@@ -19,6 +19,7 @@ Reusable answers that aren’t specific to any company.
 
 - [Tell Me About Yourself](General%20Preparation/Tell%20Me%20About%20Yourself.md): the standard 90-second intro (and 30-second version) used across every company doc
 - [Behavioral Questions](General%20Preparation/Behavioral%20Questions.md)
+- [Mentorship and Team Performance](General%20Preparation/Mentorship%20and%20Team%20Performance.md): the Principal-level hiring manager answer to "how do you mentor and grow engineers?", at the individual, team and organization levels
 - [General Interview Questions](General%20Preparation/General%20Interview%20Questions.md)
 - [Practice Interview Question Bank](General%20Preparation/Practice%20Interview%20Question%20Bank.md)
 - [Core Interview Prep](General%20Preparation/Core%20Interview%20Preparation.md)

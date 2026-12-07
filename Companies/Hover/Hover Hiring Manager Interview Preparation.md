@@ -165,6 +165,8 @@ The posting says Hover is rebuilding the team around this role, so expect 'what 
 
 #### 11 · How do you raise the bar on quality and throughput?
 
+> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](../../General%20Preparation/Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
+
 Experience + proposed applicationI look for repeated review comments and turn them into something automatic: a contract test, a CI gate, a template. In the evaluation platform, a missing result is never a pass, so that became a rule in the release gate rather than something reviewers had to remember. I treat quality and speed as linked. A good regression harness is what makes it safe to ship quickly, and I'd want that especially for an estimates engine, where a change can silently alter what customers are charged. For feedback to engineering managers, I keep it specific: what I saw in the code or design, why it matters, and what I'd try. Performance decisions stay with the manager.
 
 The posting says you'd give engineering managers technical feedback. Ask how that works in practice with Austen's team.
@@ -194,6 +196,8 @@ The posting asks for comfort making progress while direction is forming. Before 
 **Be ready for:** How did you get teams to accept your definitions?
 
 ###### 15 · How do you mentor engineers?
+
+> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](../../General%20Preparation/Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
 
 Approach · verify your exampleI try to transfer decision-making, not just tasks. I start with bounded ownership, explain the constraints and alternatives, pair on an early piece, then move from author to reviewer. \[Add your real example: who, what they needed to learn, what you did, and what they later owned without you.\] The signal of growth is whether they can make and explain the next decision without me.
 

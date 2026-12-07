@@ -264,6 +264,8 @@ I make the **right path the cheapest path**. Mandates don’t work across teams,
 
 ##### 24. How do you mentor and grow engineers?
 
+> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
+
 **Situation:** On the evaluation platform, I had **become the bottleneck**: every release and most design questions came through me. A **mid-level engineer** on the itinerary agent team was using the toolkit and clearly wanted to go deeper.
 
 **Task:** Turn them from a **consumer of the platform into an owner** of part of it.

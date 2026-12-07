@@ -364,6 +364,8 @@ Likely follow-up
 
 ###### 24. How do you mentor engineers?
 
+> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](../../General%20Preparation/Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
+
 > By giving real ownership with a safety net. A mid-level engineer on my team took over releases of the evaluation SDK. I paired on the first two, then reviewed, then stepped back, and within a quarter they owned the roadmap.
 >
 > For AI work specifically, I pair on real tickets: write the spec together, let the agent draft tests, and review the diff out loud so they see where I push back. Most people who struggle with AI tools either prompt too vaguely or accept output too quickly.
