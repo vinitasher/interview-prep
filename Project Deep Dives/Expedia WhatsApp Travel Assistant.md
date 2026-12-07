@@ -113,19 +113,19 @@ The assistant drove about **thirty million dollars** in incremental revenue, and
 - [Hardest technical challenge](#hardest-technical-challenge)
 - [A missed deadline](#a-missed-deadline)
 
-### 1. Ground everything, validate the output
+#### 1. Ground everything, validate the output
 
 **Alternative:** let the model answer directly and filter obviously bad answers. That was faster but not safe. **Retrieve, generate, validate** added latency, about half a second, but it meant **no invented prices or rules** reached travelers.
 
-### 2. Deep links instead of in-chat payment
+#### 2. Deep links instead of in-chat payment
 
 In-chat payment would have shortened the funnel but brought **PCI scope**, fraud risk and a much longer launch. A **pre-filled deep link** into checkout kept conversion high and got us to market **months sooner**.
 
-### 3. An adapter around the provider
+#### 3. An adapter around the provider
 
 After the provider changed its model, I put an **adapter** between the provider and our logic, with **our own model** of a restriction. Provider changes now touch **one place**.
 
-### 4. Hybrid: structured skills plus generative
+#### 4. Hybrid: structured skills plus generative
 
 Booking lookups, changes and cancellations stayed as **structured skills**, because they're transactional and must be exact. **Generative AI** handled open questions. Using the model only where it adds value kept risk and cost down.
 

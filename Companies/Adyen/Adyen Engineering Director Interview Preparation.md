@@ -2447,33 +2447,33 @@ Suggested order: ask \#2 first to extend the technical conversation, follow with
 
 ### Top five questions
 
-### 1. Staff-level expectations — top pick
+#### 1. Staff-level expectations — top pick
 
 “You mentioned that Staff Engineers at Adyen operate more like Principal Engineers at other organizations and aren't embedded within individual teams. What does exceptional performance look like for a Staff Engineer in your organization, particularly when it comes to influencing technical direction across teams?”
 
-### 2. AI strategy and architectural direction
+#### 2. AI strategy and architectural direction
 
 “As Adyen evolves its customer interfaces with AI capabilities, how do you envision the balance between traditional deterministic workflows and more agentic experiences? Where do you see the biggest architectural challenges?”
 
-### 3. Build vs. buy vs. augment
+#### 3. Build vs. buy vs. augment
 
 “We talked a little about build versus buy decisions. How is Adyen thinking about which AI capabilities should be built as shared internal infrastructure versus leveraging existing platforms or external providers?”
 
-### 4. Cross-team architectural influence
+#### 4. Cross-team architectural influence
 
 “Given that Customer Interfaces owns merchant-facing experiences, internal operations tools, and shared capabilities like the design system, where do you see the biggest opportunities for technical standardization across these areas without slowing down individual teams?”
 
-### 5. Biggest unsolved technical problem
+#### 5. Biggest unsolved technical problem
 
 “What's one significant technical or architectural challenge in Customer Interfaces that you believe needs Staff-level ownership but hasn't yet been fully addressed?”
 
 ### Two additional questions if there’s time
 
-### 6. AI reliability and security
+#### 6. AI reliability and security
 
 “For AI-driven workflows that could eventually perform sensitive merchant operations, how is the organization thinking about establishing trust boundaries, evaluation standards, and human oversight?”
 
-### 7. Measuring impact
+#### 7. Measuring impact
 
 “How do you measure the success of Staff Engineers here? Is it primarily through architectural impact, engineering velocity, platform adoption, customer outcomes, or some combination?”
 

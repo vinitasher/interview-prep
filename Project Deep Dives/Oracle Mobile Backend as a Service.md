@@ -111,15 +111,15 @@ The result was that a mobile team could go from an idea to a working app on real
 - [Connectors as first-class objects](#3-connectors-as-first-class-objects)
 - [Hardest technical challenge](#hardest-technical-challenge)
 
-### 1. API-first with instant mocks
+#### 1. API-first with instant mocks
 
 It let **mobile and backend teams work in parallel**, which was the single biggest time saving. The trade-off was keeping mocks and implementations **in sync**, which we handled by **validating responses against the contract** in the test console.
 
-### 2. Node.js for custom APIs
+#### 2. Node.js for custom APIs
 
 Oracle was a Java company, and Java was the obvious choice. But **mobile developers knew JavaScript**, and Node.js was a better fit for **lightweight, I/O-heavy glue code**. We chose Node.js for implementations and kept the **platform in Java**.
 
-### 3. Connectors as first-class objects
+#### 3. Connectors as first-class objects
 
 Instead of each API calling enterprise systems directly, **connectors** owned **auth, transformation, timeouts and error mapping**. One connector served **many APIs**, and a credential change was **one update**.
 

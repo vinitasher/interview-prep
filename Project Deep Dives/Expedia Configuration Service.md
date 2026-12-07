@@ -119,19 +119,19 @@ Today it handles **more than a hundred requests per second** over **more than te
 - [Schema compatibility rules](#4-schema-compatibility-rules)
 - [Hardest technical challenge](#hardest-technical-challenge)
 
-### 1. Push via events, with local caches
+#### 1. Push via events, with local caches
 
 **Alternative:** consumers read the service on every request. Simple, but it puts the service in **every request path** and makes it a single point of failure. **Events plus local caches** mean the service can be down and **runtime traffic keeps working**. The trade-off is **eventual consistency**, a few seconds, which is fine for configuration.
 
-### 2. Transactional outbox, not dual writes
+#### 2. Transactional outbox, not dual writes
 
 Writing to the database and then publishing to Kafka can **lose events** or publish events for **rolled-back writes**. The **outbox** makes the write and the event **atomic**. It costs a relay process, which is cheap.
 
-### 3. PostgreSQL plus Cassandra
+#### 3. PostgreSQL plus Cassandra
 
 All history in PostgreSQL would have grown painfully past ten terabytes. All data in Cassandra would have made **pointer updates and concurrency** harder. Splitting by access pattern gave us **transactions where we needed them** and **cheap, scalable history** elsewhere.
 
-### 4. Schema compatibility rules
+#### 4. Schema compatibility rules
 
 Each resource type has a **JSON Schema** with **compatibility rules**: new versions can **add optional fields**, but can't remove or change existing ones without a **new major version**. That stopped producers from breaking consumers.
 

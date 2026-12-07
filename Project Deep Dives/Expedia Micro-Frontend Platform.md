@@ -114,19 +114,19 @@ It grew to more than **fifty teams**, more than **a hundred and fifty micro-apps
 - [Server-side checks for permissions](#4-server-side-checks-for-permissions)
 - [Hardest technical challenge](#hardest-technical-challenge)
 
-### 1. Runtime composition, not a monorepo or build-time composition
+#### 1. Runtime composition, not a monorepo or build-time composition
 
 **Alternatives:** one shared repo, or apps composed as npm packages at build time. Both **couple releases**: one team's change means rebuilding everyone. Runtime composition lets each team **deploy alone**. The trade-off is **runtime risk**, like version conflicts, which I handled with the registry's **compatibility checks** and singleton ranges.
 
-### 2. A tiny contract
+#### 2. A tiny contract
 
 I kept the contract to a manifest plus mount and unmount, and resisted adding framework features to it. A **small contract** is easy to keep **backward compatible**, which matters when fifty teams depend on it. Everything else is opt-in libraries.
 
-### 3. Rollback as a pointer move
+#### 3. Rollback as a pointer move
 
 Because bundles are immutable on the CDN, **rollback is changing one pointer** in the registry, which takes seconds and needs no rebuild. That made teams comfortable deploying **many times a day**.
 
-### 4. Server-side checks for permissions
+#### 4. Server-side checks for permissions
 
 The shell hides routes a user can't access, but that's only **convenience**. Every app's **API still checks permissions** server-side. I made that explicit in the onboarding checklist, because a frontend check alone isn't security.
 

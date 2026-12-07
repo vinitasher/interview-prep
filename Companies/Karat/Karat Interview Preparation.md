@@ -216,7 +216,7 @@ public class BadgeAccess {
 }
 ```
 
-### 2. Parent and child relationships (very common)
+##### 2. Parent and child relationships (very common)
 
 Part 1: people with zero parents and with exactly one parent. Part 2: do two people share an ancestor. Part 3: the earliest (farthest) ancestor.
 
@@ -298,7 +298,7 @@ public class FamilyTree {
 }
 ```
 
-### 3. Students and shared courses
+##### 3. Students and shared courses
 
 Part 1: for every pair of students, the courses they share. Part 2: prerequisites form one chain; return the middle course.
 
@@ -350,7 +350,7 @@ public class CourseOverlap {
 }
 ```
 
-### 4. Domain click counts and shared browsing history
+##### 4. Domain click counts and shared browsing history
 
 Part 1: add each click count to the domain and all its parent domains. Part 2: longest contiguous run of URLs two users both visited (longest common subarray, DP).
 
@@ -406,7 +406,7 @@ public class DomainClicks {
 }
 ```
 
-### 5. Rectangles and shapes of 0s in a grid
+##### 5. Rectangles and shapes of 0s in a grid
 
 Part 1: find the one rectangle of 0s. Part 2: find all rectangles. Part 3: arbitrary shapes, so switch to BFS flood fill.
 
@@ -474,7 +474,7 @@ public class Rectangles {
 }
 ```
 
-### 6. Meeting scheduling
+##### 6. Meeting scheduling
 
 Part 1: can a new meeting fit. Part 2: list all free slots in the day.
 
@@ -521,7 +521,7 @@ public class MeetingSlots {
 }
 ```
 
-### 7. Basic calculator
+##### 7. Basic calculator
 
 Part 1: plus and minus with multi-digit numbers. Part 2: parentheses. Part 3 (sometimes): variables from a map.
 
@@ -567,7 +567,7 @@ public class Calculator {
 }
 ```
 
-### 8. Word wrap and justification
+##### 8. Word wrap and justification
 
 Part 1: break words into lines of at most N characters. Part 2: pad each line to exactly N, extra padding to the left gaps.
 
@@ -626,7 +626,7 @@ public class WordWrap {
 }
 ```
 
-### 9. Words from letters, then word in a grid
+##### 9. Words from letters, then word in a grid
 
 Part 1: which word can be built from a set of letters. Part 2: find a word in a grid moving right or down, returning the path.
 
@@ -681,7 +681,7 @@ public class WordFinder {
 }
 ```
 
-### 10. Maze / treasure grid
+##### 10. Maze / treasure grid
 
 Part 1: legal moves from a cell. Part 2: can every open cell be reached. Part 3: shortest path with BFS.
 

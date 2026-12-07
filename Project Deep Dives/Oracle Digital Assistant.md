@@ -112,15 +112,15 @@ Testing went from **days of manual chatting** to **minutes of automated runs**, 
 - [Translate at the edge vs. train per language](#3-translate-at-the-edge-vs-train-per-language)
 - [Hardest technical challenge](#hardest-technical-challenge)
 
-### 1. Assert on behavior layers, not just output text
+#### 1. Assert on behavior layers, not just output text
 
 Asserting only on the final message makes tests brittle and tells you nothing about **why** something broke. Asserting on **intent, entities, state and output** separately made failures **diagnosable**. This is the same idea as separating **intent accuracy, tool correctness and task success** in agent evaluation today.
 
-### 2. Overlays for store skills
+#### 2. Overlays for store skills
 
 **Alternative:** let customers copy and edit store skills. Simple, but they could never **upgrade**. Overlays were harder to build but let customers get **fixes and new features** without losing their changes.
 
-### 3. Translate at the edge vs. train per language
+#### 3. Translate at the edge vs. train per language
 
 Training NLU in every language needed data customers didn't have. A **translation layer** let one skill serve many languages immediately, with **native bundles** for the messages that mattered most. The trade-off was some **accuracy loss** on idioms, which we tracked by language with the utterance tester.
 

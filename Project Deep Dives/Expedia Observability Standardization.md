@@ -115,19 +115,19 @@ We onboarded about **forty services**, the launch still **hit its date**, and in
 - [Hardest technical challenge](#hardest-technical-challenge)
 - [The disagreement with my manager](#the-disagreement-with-my-manager)
 
-### 1. A library, not just a document
+#### 1. A library, not just a document
 
 A naming standard on a wiki would have been ignored. A **library that emits the standard automatically** made compliance the **default**. It cost us maintaining SDKs in two languages, which was worth it.
 
-### 2. Low-cardinality labels
+#### 2. Low-cardinality labels
 
 Teams wanted labels like user ID on metrics. That **explodes cardinality** and cost. I kept metric labels to a **fixed, small set**, and put high-cardinality detail in **traces and logs**, linked by trace ID.
 
-### 3. Burn-rate alerts instead of thresholds
+#### 3. Burn-rate alerts instead of thresholds
 
 Threshold alerts were noisy. **Burn-rate alerts** on SLOs fire on what users feel and how fast the budget is going, which cut pages while catching real problems **sooner**.
 
-### 4. A balanced plan instead of an either-or
+#### 4. A balanced plan instead of an either-or
 
 I didn't ask for the quarter. I asked for **two people for six weeks**, with a **week-three checkpoint**. A **small, reversible bet** is much easier for a manager to say yes to.
 

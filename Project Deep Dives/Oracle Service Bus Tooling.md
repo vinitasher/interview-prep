@@ -103,15 +103,15 @@ It was my first experience of a pattern I've used ever since: **make the system'
 - [Validate before activate](#3-validate-before-activate)
 - [Hardest technical challenge](#hardest-technical-challenge)
 
-### 1. A resource dependency graph
+#### 1. A resource dependency graph
 
 Impact analysis needed to know **what references what**. We built a **dependency graph** of resources at design time and updated it **incrementally** on each change, so a reverse traversal from a changed schema found every dependent **in milliseconds**, instead of scanning every resource.
 
-### 2. Debug mode in the runtime instead of a simulator
+#### 2. Debug mode in the runtime instead of a simulator
 
 A simulator would have drifted from real behavior. Running the **real pipeline** in a **debug mode** that captured snapshots meant the tester showed **exactly** what production would do. The trade-off was making sure debug capture had **no cost** when it was off.
 
-### 3. Validate before activate
+#### 3. Validate before activate
 
 Change sessions already existed; I added a **mandatory validation and impact step** before activation. It added seconds to every change and saved hours of incident work.
 

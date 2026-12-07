@@ -112,19 +112,19 @@ The result was that a virtual agent went from **more than a week to under a day*
 - [Hardest technical challenge](#hardest-technical-challenge)
 - [A failure or incident](#a-failure-or-incident)
 
-### 1. Canvas as a view over a definition
+#### 1. Canvas as a view over a definition
 
 **Alternative:** store the canvas layout itself as the source of truth. That's faster to build but you can't **validate, diff or test** a drawing. Making the **definition** primary meant extra work mapping between canvas and schema, but every engineering practice we wanted came for free.
 
-### 2. Hot reload instead of deploys
+#### 2. Hot reload instead of deploys
 
 Shipping a definition change through a service deploy was the main source of the week-long delay. Publishing through the **Configuration Service with Kafka events** made promotion take **seconds**. The trade-off was that the runtime had to handle **versioned definitions safely mid-conversation**, so in-flight conversations **finish on the version they started** with.
 
-### 3. Validation as you build, not at publish
+#### 3. Validation as you build, not at publish
 
 Showing errors **on the node, as you type**, changed behavior: designers fixed problems immediately instead of discovering them at the end. It cost us a fast, incremental validator, which was worth it.
 
-### 4. Two-person rule for production
+#### 4. Two-person rule for production
 
 Low-code makes changes **easy**, which also makes **mistakes easy**. A **reviewer approval** for production promotion added minutes, not days, and prevented risky changes.
 

@@ -115,19 +115,19 @@ Mean time to **detect** and to **resolve** live conversation issues both dropped
 - [Privacy by default](#4-privacy-by-default)
 - [Hardest technical challenge](#hardest-technical-challenge)
 
-### 1. Structured decision events, not more logs
+#### 1. Structured decision events, not more logs
 
 Logs tell you what code ran. We needed **what the agent decided**. A **typed event schema** made timelines, search and rules possible. The trade-off was getting every runtime service to adopt the library, which I made easy by making it **one line** to emit an event.
 
-### 2. Journey-level rules
+#### 2. Journey-level rules
 
 Request-level metrics were all **green** during the incident. **Journey rules** over a conversation window catch the failures travelers actually feel. They're harder to compute, which is why we used **stateful stream processing** keyed by conversation.
 
-### 3. Replay with recorded connector responses
+#### 3. Replay with recorded connector responses
 
 Replaying against live connectors would be **unsafe** and **non-reproducible**. Recording connector responses and replaying them in a **sandbox** makes replay **safe and deterministic**. That idea came back later in the agent evaluation platform's **multi-turn replay**.
 
-### 4. Privacy by default
+#### 4. Privacy by default
 
 Conversation data includes names, bookings and sometimes payment details. **Redaction at the source**, **masking by default** and **audited unmasking** let support use the tool without exposing data unnecessarily.
 

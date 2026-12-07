@@ -103,7 +103,7 @@ Likely follow-up
 
 > About half my time is hands-on: architecture, code and reviews, mostly with a coding agent next to me. The other half is technical leadership: design reviews, setting standards with other teams, unblocking engineers and planning with product.
 
-#### 02. Why GM?
+### 02. Why GM?
 
 > Three reasons. First, the business moment. GM's software and services business is heading to about three billion dollars this year, with OnStar close to thirteen million subscribers and Super Cruise growing fast. Those are recurring revenue streams, and every one of them runs through a subscribe, bill, renew and manage journey. The quality of that journey directly drives the highest-margin revenue the company has.
 >
@@ -111,19 +111,19 @@ Likely follow-up
 >
 > Third, the way this team wants to work. The posting is explicit that AI should be a force multiplier for delivery, with standards so it's safe. That's the problem I've been working on for the last two years, and I'd love to apply it to a domain where the results show up on the P and L.
 
-##### 03. Why this role, and why a Staff IC role?
+### 03. Why this role, and why a Staff IC role?
 
 > Because I'm at my best when I'm close to the code and also responsible for the direction of a system. A Staff role lets me do both: I can own the architecture of checkout or subscriptions, write the hard parts myself, and spend the rest of my time making the whole team faster through reviews, patterns and standards.
 >
 > And this particular role combines the two things I care about most right now: correctness-critical customer systems and AI-accelerated engineering done responsibly. Most roles give you one or the other.
 
-###### 04. Why are you leaving Expedia, and why now?
+### 04. Why are you leaving Expedia, and why now?
 
 > I've had a great run at Expedia. What I set out to build, the agent runtime patterns and the shared evaluation platform, is in production and owned by the teams that use it, so it doesn't depend on me anymore. That's the right moment to move.
 >
 > What I want next is a domain where engineering quality shows up directly in revenue and customer trust, and a company that is investing in AI-assisted engineering as a discipline. GM is doing both at real scale.
 
-###### 05. What do you know about our digital commerce work?
+### 05. What do you know about our digital commerce work?
 
 > From the outside, I see three areas. First, vehicle shopping: configurators, reservations and ordering, and now CarBravo bringing certified pre-owned into one marketplace, plus programs like CoreBuild that simplify dealer ordering. Second, connected services: OnStar plans, Super Cruise, connectivity and data plans, which customers buy at purchase or later in the app. Third, accessories, energy and services sold online.
 >
@@ -149,7 +149,7 @@ Likely follow-up
 
 > Claude Code and GitHub Copilot day to day, Cursor for some front-end work, and MCP servers that give the agent read access to our tickets, docs and logs. The tool matters less than the workflow: spec, tests, small diffs, review.
 
-#### 07. How do you judge whether AI-generated code is production-ready?
+### 07. How do you judge whether AI-generated code is production-ready?
 
 > I ask four questions, the same ones the posting lists.
 >
@@ -169,7 +169,7 @@ Likely follow-up
 
 > We asked an agent to add retries to a client that wrote feedback events. It produced clean code with exponential backoff, and the tests passed. But it retried on a timeout for a non-idempotent write, so a slow response could produce duplicate records. I caught it in review because I always check retry logic against idempotency. We added an idempotency key and a test that simulates a timeout after the server commits. In checkout that same bug would be a double charge, which is why I'd make it an explicit review checklist item.
 
-##### 08. How would you roll out AI-assisted workflows to a team, safely and without overengineering?
+### 08. How would you roll out AI-assisted workflows to a team, safely and without overengineering?
 
 > I'd do it in three stages and measure as I go.
 >
@@ -187,19 +187,19 @@ Likely follow-up
 
 > Final decisions on security, money movement logic and data migrations. AI can draft them, but a human designs them and a second human reviews them. Also anything where we can't share the context with the tool under our data policy.
 
-###### 09. How do you keep AI from lowering code quality or creating a pile of code nobody understands?
+### 09. How do you keep AI from lowering code quality or creating a pile of code nobody understands?
 
 > Three habits. Small diffs: AI makes it easy to generate a thousand-line pull request, and nobody reviews a thousand lines well. I cap pull requests and ask the agent to slice the work. Tests as the contract: humans review tests most carefully, because tests define behavior. And design before code: if there's no agreed design note for a non-trivial change, the AI-generated code is a guess.
 >
 > I also watch a few signals: code churn on files written in the last month, the number of new dependencies, and duplicated logic. If churn rises, people are merging code they then have to rewrite, and we slow down.
 
-###### 10. How do you use AI for testing and debugging specifically?
+### 10. How do you use AI for testing and debugging specifically?
 
 > For testing, the biggest win is coverage of edge cases. I give the agent the API contract and ask it to list every boundary and failure case before writing any test: expired card, currency mismatch, a promotion that expires during checkout, a duplicate submit. Then it writes the tests. It's also great at generating contract tests and test data, and at turning a production incident into a regression test.
 >
 > For debugging, I use it to read logs and traces faster. With an MCP server connected to our logging, I can ask "show me every request for this order ID across services and point out where the latency jumped." It doesn't replace thinking, but it gets me to the right hypothesis in minutes instead of an hour. The final step is always to reproduce the bug in a test before fixing it.
 
-###### 11. Where do MCP, RAG and agents fit in a commerce team?
+### 11. Where do MCP, RAG and agents fit in a commerce team?
 
 > Two places: in how we build, and in what we ship.
 >
@@ -279,7 +279,7 @@ Likely follow-up
 
 > The order stays confirmed and the customer has paid, so provisioning retries with backoff from the event. If it still fails after a threshold, the order moves to a 'needs attention' state, an alert fires, and support can see it. If we can't provision at all, for example the vehicle is offline for weeks, we refund or pause billing automatically until it activates. The customer should never pay for something they don't have.
 
-#### 13. How would you model subscriptions and billing?
+### 13. How would you model subscriptions and billing?
 
 > I'd model the subscription as an explicit state machine: trialing, active, past due, paused, canceled, expired. Every transition is triggered by an event, such as payment succeeded, payment failed, customer canceled or trial ended, and every transition is logged, so we can answer "why was I charged" for any customer.
 >
@@ -316,7 +316,7 @@ public final class SubscriptionMachine {
 }
 ```
 
-##### 14. How do you design the front end for checkout with React and Next.js?
+### 14. How do you design the front end for checkout with React and Next.js?
 
 > For browse and catalog pages I'd use server rendering with caching, static or incremental regeneration, because they need to be fast and indexable. For cart and checkout I'd render on the server per request, since prices, eligibility and the customer's session are personal and must be fresh, and keep the client bundle small, because every hundred milliseconds on checkout costs conversion.
 >
@@ -324,19 +324,19 @@ public final class SubscriptionMachine {
 >
 > At Expedia I built a micro-frontend platform that more than fifty teams ship through, and the lessons carry over: shared design system, a performance budget enforced in CI, feature flags for every change, and real-user monitoring on the core web vitals of the checkout pages. I'd also argue against splitting checkout itself into micro-frontends owned by different teams; it's one critical flow and should have one owner.
 
-###### 15. How do you design APIs between commerce domains?
+### 15. How do you design APIs between commerce domains?
 
 > I start from the domain boundaries: catalog, pricing, cart, order, payment, subscription and entitlement each own their data, and nobody reads another domain's database. Synchronous calls for things the user waits on, like a price quote. Events for things that happen afterward, like order confirmed or payment failed.
 >
 > For each API I insist on four things: a versioned contract, usually OpenAPI, with contract tests in CI; idempotency keys on every write; a clear error model that distinguishes "retry" from "don't retry"; and correlation IDs end to end. I'd also design APIs so they're agent-ready: typed, well described, with explicit confirmation steps for anything that moves money, because AI assistants, ours and external ones, will be calling them.
 
-###### 16. How would you handle eligibility and qualification across vehicles, trims and markets?
+### 16. How would you handle eligibility and qualification across vehicles, trims and markets?
 
 > Qualification is a rules problem, and the mistake is scattering rules across the front end, the cart and support tools. I'd centralize it in one qualification service that takes customer, vehicle and offer, and returns eligible or not eligible with a reason code, like "hardware not supported" or "trial already used", so the UI can explain it.
 >
 > The rules themselves should be data, not code: maintained by the product team through a reviewed configuration with versioning, tests and staged rollout. That's very close to the configuration service I built at Expedia, where we treated config changes like code changes: validated, reviewed, rolled out gradually, and instantly reversible. Vehicle facts come from a cached vehicle profile service so qualification stays fast.
 
-###### 17. How do you make commerce systems reliable and observable?
+### 17. How do you make commerce systems reliable and observable?
 
 > I define reliability by the customer journey, not by service uptime. The core SLOs are things like "checkout submit succeeds within two seconds for 99.9 percent of attempts" and "a paid subscription is active on the vehicle within five minutes."
 >
@@ -344,7 +344,7 @@ public final class SubscriptionMachine {
 >
 > For releases: feature flags, canaries, automatic rollback on error rate, and contract tests between services. And the daily reconciliation job, because the worst commerce bugs don't throw errors, they silently disagree.
 
-###### 18. Shopify or build your own? How do you think about commerce platforms?
+### 18. Shopify or build your own? How do you think about commerce platforms?
 
 > I'd decide per capability, based on where GM is different. Generic commerce, like catalog management for accessories, carts, tax calculation, invoicing and payment processing, is a solved problem, and a platform like Shopify or a billing provider gets you speed and reliability you'd otherwise spend years building.
 >
@@ -368,13 +368,13 @@ Likely follow-up
 
 > Start with two pilot teams and a one-page design, and build the scale-out path only once adoption proves the need.
 
-#### 20. How do you raise engineering standards across a team you don't manage?
+### 20. How do you raise engineering standards across a team you don't manage?
 
 > By making the right way the easy way. At Expedia I didn't have authority over the agent teams, so instead of mandating standards I built them into tools: the evaluation SDK, a tracing library with our schema baked in, and templates for new services. Then I wrote short decision records explaining why, and ran design reviews that were about helping teams ship, not gatekeeping.
 >
 > When a team pushed back, for example on our tracing schema, I didn't escalate. I sat with them, found that their need was real, changed the schema, and added a contract test so it couldn't silently break again. Influence comes from being useful and from being willing to change your own mind.
 
-##### 21. Tell me about a production incident you led
+### 21. Tell me about a production incident you led
 
 > At Expedia, after we migrated our feedback tracking from Langfuse to LangSmith, we discovered that a fraction of user feedback events were being silently lost. No errors, no alerts; the dashboards just looked slightly quiet.
 >
@@ -382,13 +382,13 @@ Likely follow-up
 >
 > The lesson is directly relevant to commerce: silent data loss is worse than an outage, so you need reconciliation, idempotency and alerts on business counts, not just on errors.
 
-###### 22. How do you handle disagreement with a product partner or your manager?
+### 22. How do you handle disagreement with a product partner or your manager?
 
 > I separate the goal from the solution. Usually we agree on the goal and disagree on the path, so I bring data and a recommendation with options.
 >
 > One example: my manager wanted the next quarter focused on new agent features. I believed we couldn't safely ship more features without better observability, because we were debugging production issues by reading raw logs. I showed how much time we'd lost to three recent incidents, proposed a smaller observability investment of about four weeks, and offered to cut one feature to fund it. We agreed, and the next incident took an hour to diagnose instead of two days. I've found that when you frame tech debt in terms of customer impact and speed, it stops being a debate.
 
-###### 23. How do you mentor and coach engineers, including on AI-assisted workflows?
+### 23. How do you mentor and coach engineers, including on AI-assisted workflows?
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
@@ -396,7 +396,7 @@ Likely follow-up
 >
 > For AI workflows specifically, I've found pairing is the fastest way to teach. Engineers who struggle with AI tools usually prompt too vaguely or accept output too quickly. So I pair with them on a real ticket: write the spec together, let the agent draft tests, review the diff out loud, and show them where I push back. I also coach senior engineers to review AI-written code differently: start with the tests and the error paths, not the happy path.
 
-###### 24. Tell me about a time you had to deliver under pressure while keeping quality
+### 24. Tell me about a time you had to deliver under pressure while keeping quality
 
 > Our trip-planning agent had a launch date tied to a marketing moment, and three weeks out our evaluation scores on multi-turn conversations were below the bar. Instead of slipping or shipping something risky, I narrowed scope: we launched the destinations and lodging flows that passed, put flights behind a flag, and used the remaining time on the failure cases the evals had found.
 >
@@ -410,15 +410,15 @@ Likely follow-up
 >
 > And the newest part of this role, using AI to speed up delivery without lowering the bar, is where I'm genuinely ahead. I'd spend my first month learning the payments and billing specifics from your engineers and the code, and I learn domains quickly. I'd rather be honest about that and bring the strengths I have.
 
-#### 26. How do you feel about the hybrid schedule and location?
+### 26. How do you feel about the hybrid schedule and location?
 
 > I'm comfortable with three days on site; for design work and coaching I actually prefer being with the team. PERSONALIZE: name your preferred site among Sunnyvale, Mountain View, Austin and Warren, and whether you'd relocate. I'd want to sit with the commerce team, so I'd ask which site most of them are at.
 
-##### 27. What are your compensation expectations?
+### 27. What are your compensation expectations?
 
 > I'm focused on the role and team first, and I'd expect GM to be competitive for a Staff role. I know the posted range for the Bay Area is about one sixty to two forty-six base plus incentive, and given my level I'd expect to be toward the upper end of that, with the total package including bonus and any equity or sign-on. I'm happy to go into specifics with the recruiter.
 
-###### 28. Is there anything else you'd like us to know? (Your close)
+### 28. Is there anything else you'd like us to know? (Your close)
 
 > Just that I'm genuinely excited about this. GM's software and services business is becoming one of its most important profit engines, and the commerce journeys this team owns are where customers actually say yes to those services. I'd bring staff-level design for correctness-critical systems, a working, measured approach to AI-accelerated engineering, and the habit of making the whole team faster. I'd love to be part of it.
 

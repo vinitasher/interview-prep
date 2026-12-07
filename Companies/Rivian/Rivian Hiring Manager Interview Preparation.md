@@ -82,15 +82,15 @@ Likely follow-up
 
 > About half my time is hands-on: architecture, code and reviews on the agent runtime and the evaluation platform. The other half is leadership: design reviews, setting evaluation standards with agent teams, unblocking engineers, planning with product, and helping new teams adopt the shared tooling.
 
-#### 02. Why Rivian?
+### 02. Why Rivian?
 
 > Three reasons. First, the moment. R2 became Rivian's best seller in its first full quarter and RJ has called 2027 an inflection year, so the software the team builds now reaches far more drivers very quickly. Second, the problem. Rivian Assistant isn't voice commands; it's a real agent that talks to every vehicle system, keeps context, does multi-step tasks and calls apps like Google Calendar through an in-house agentic framework. On R2 it can even run offline. Getting tool selection, latency and safety right inside a car is the hardest version of what I've been doing at Expedia, and I find that exciting. Third, the way Rivian builds. It owns the stack, from its own autonomy chip to Rivian Unified Intelligence, and Volkswagen and Uber are betting on that architecture. I want to build AI where the engineering decisions matter end to end, for a company whose mission I believe in.
 
-##### 03. Why are you leaving Expedia, and why now?
+### 03. Why are you leaving Expedia, and why now?
 
 > I've had a great run at Expedia. What I set out to build, the agent runtime patterns and the shared evaluation platform, is in production, documented, and owned by the teams that use it, so the platform doesn't depend on me anymore. That's the right moment to move. What I want next is a place where AI is part of a physical product, where quality, latency and safety really matter, and where I can own a meaningful piece of the system. Rivian is one of very few places doing that at real scale.
 
-###### 04. What are you looking for in your next role and your next manager?
+### 04. What are you looking for in your next role and your next manager?
 
 > In the role: ownership of a product-critical AI problem, scope across teams, and a clear line from engineering decisions to what the driver experiences. In a manager: someone who sets a clear goal and gives real ownership, expects me to bring problems with a recommendation, and is direct when something isn't working. I like one-on-ones that are about decisions and risks rather than status, because status should already be visible in our dashboards. And I appreciate a manager who pushes me on growing other leaders.
 
@@ -108,27 +108,27 @@ Likely follow-up
 
 > A stale hotel context. When a traveler changed destinations mid-conversation, one specialist kept reasoning over the previous city's hotels. I traced it to state that wasn't invalidated on an intent change, fixed the transition, and added replay tests with mid-conversation changes, because that class of bug only shows up across turns. In a car the same bug would be the assistant acting on an old destination after the driver changed plans.
 
-#### 06. How would you design or evolve Rivian Assistant's agentic framework?
+### 06. How would you design or evolve Rivian Assistant's agentic framework?
 
 > I'd design it around one principle: the model proposes, the vehicle decides. Every capability, whether it's climate, drive modes, cameras, navigation or a third-party app like Calendar, is a typed tool with a schema, an owner team, and a policy: is it allowed while driving, does it need confirmation, is it reversible. A router validates every call against that policy and the live vehicle state before anything runs. Then three things make it scale. First, a capability registry so vehicle and app teams can ship new tools independently, each with its own contract tests and evaluations, without touching the core agent. Second, hybrid routing: on-device models for vehicle control and anything that must work offline or within tight latency, and frontier models in the cloud for open-ended questions and multi-step planning, with the same tool contracts on both paths. Third, tracing and evaluation built in from day one, so every request, tool call and decision can be replayed. I'd be careful not to arrive with a redesign, though. The first thing I'd do is learn how the current framework works and where it actually fails.
 
-##### 07. How would you evaluate an in-car assistant before an over-the-air release?
+### 07. How would you evaluate an in-car assistant before an over-the-air release?
 
 > I'd split it into what's objective and what needs judgment. The objective part is large: did it pick the right vehicle function with the right arguments, did it ask for confirmation when it should, did it refuse unsafe actions while driving, did it keep context across turns, and did it respond within the latency budget. Those are deterministic checks on a golden set of multi-turn conversations, including noisy speech transcripts and people changing their minds. The judgment part, like whether an answer was helpful or a recommendation was good, uses model-based judges calibrated against human labels. Then I'd make it release-gating: every model, prompt or tool change replays the golden set, and regressions block the OTA. After release I'd do a staged rollout, starting with the employee fleet, with online scoring on sampled traces and implicit signals like the driver repeating a request or undoing an action. That's what I built at Expedia, and the car raises the bar on the safety checks.
 
-###### 08. How do you make agents safe and reliable in a vehicle?
+### 08. How do you make agents safe and reliable in a vehicle?
 
 > In layers, because no single guardrail is enough. Before release: evaluation gates, multi-turn replay, and red-teaming for prompt injection, for example through a calendar invite or a message the assistant reads aloud. At run time: typed tool contracts with validation, vehicle-state policies, confirmation for high-impact actions, least-privilege scopes for third-party apps, and treating everything that comes back from tools or the web as data, never as instructions. Also timeouts, retry budgets, idempotent actions and a graceful fallback, because the driver should never be left waiting. After release: tracing on every step, quality alerts rather than only error alerts, and a fast rollback through feature flags. And a clear boundary: the assistant never touches safety-critical driving functions, which stay with the autonomy and vehicle control systems and their functional-safety process.
 
-###### 09. How do you manage latency and cost for LLM features?
+### 09. How do you manage latency and cost for LLM features?
 
 > I track two latency numbers: time to first response and time to a completed action, and one cost number: cost per successful task, because a cheap call that fails is expensive. Then the levers: route by difficulty so simple commands never reach a large model, handle common vehicle commands on-device, trim context by passing references and caching stable prompt prefixes, run independent tool calls in parallel, and stream as soon as something is validated. For voice in a car, latency is the experience: if 'set the cabin to 70' takes three seconds, people stop using it. One concrete example: a payload projection I wrote cut about two-thirds of the tokens on a large flight-offer response. The first version changed the meaning of one field and a reviewer caught it, so now anything that reshapes model input has golden tests.
 
-###### 10. How do multi-agent systems fail, and how do you debug them?
+### 10. How do multi-agent systems fail, and how do you debug them?
 
 > They fail in the seams: a handoff that loses context, state that isn't invalidated when the user changes their mind, an agent that loops between tools, a tool result that silently truncates, or a judge that rewards the wrong thing. To debug them you need the whole conversation, not one call. At Expedia I built a conversation debugger that shows every agent decision, prompt, tool call, state change and timing, joined by one correlation ID. That cut our time to detect and resolve issues by about seventy percent. Then every bug becomes a replayable test, so over time the suite is the team's memory of everything that ever went wrong.
 
-###### 11. Build or buy: models and agent frameworks?
+### 11. Build or buy: models and agent frameworks?
 
 > I ask three questions: is it core to our differentiation, can we swap it later, and what's the total cost including the people who maintain it. For models, Rivian already does the right thing: in-house edge models plus frontier models where they're stronger. I'd keep that model-agnostic behind a gateway with one interface, routing, quotas and evaluation, because model quality and pricing change every quarter. For frameworks, use open ones where they're good enough but own the contracts: tool schemas, the state model, the trace format and evaluation hooks. At Expedia we built on LangGraph but kept our handoff and memory contracts our own, which let us change patterns without rewriting agents.
 
@@ -140,7 +140,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 
 > High clarity, high ownership, and evidence over opinion. Clarity: the team always knows the goal, the constraints and how we'll know we've succeeded, usually in a one-page decision note, so people can make good calls without me. Ownership: I give engineers real problems, not tasks. I pair closely at the start, then step back to reviewer, then step out. My test is whether the work keeps moving when I'm on vacation. Evidence: we settle disagreements with data, an evaluation run or a prototype, not seniority. That matters even more in AI, where intuition about model behavior is often wrong. And I stay close to the technical work, because in agentic AI the important decisions hide in the details.
 
-#### 13. Tell me about a team you built or grew STAR
+### 13. Tell me about a team you built or grew STAR
 
 > **Situation:** When we started the shared evaluation platform it was me and two engineers, and more than ten agent teams were each building their own evaluation scripts with different definitions of quality.
 >
@@ -152,7 +152,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** A team scales when the reasoning is written down, not when the lead works harder.
 
-#### 14. How do you mentor and grow engineers? STAR
+### 14. How do you mentor and grow engineers? STAR
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
@@ -166,7 +166,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** Mentoring works when you hand over the reasoning, not just the code.
 
-#### 15. How do you handle an underperformer? STAR
+### 15. How do you handle an underperformer? STAR
 
 > My first assumption is that something is in the way, and it's my job to find out quickly, because waiting is unfair to the person and the team.
 >
@@ -180,7 +180,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** Start with clarity and support, and be explicit about the bar. If it hadn't improved, I'd have moved to a written plan with the manager and HR.
 
-#### 16. Tell me about giving someone difficult feedback STAR
+### 16. Tell me about giving someone difficult feedback STAR
 
 > **Situation:** A strong senior engineer was dominating design reviews. Two junior engineers told me privately they'd stopped raising concerns.
 >
@@ -192,7 +192,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** Feedback lands when it's fast, specific and about impact, and comes with a way to grow.
 
-#### 17. How do you handle conflict between teams? STAR
+### 17. How do you handle conflict between teams? STAR
 
 > **Situation:** A senior engineer on a partner team pushed back on every change to a shared tracing schema our evaluation platform needed. Meetings were getting tense.
 >
@@ -204,11 +204,11 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** Hard pushback usually has a reasonable concern behind it. Finding it is faster than winning the argument.
 
-###### 18. Do you want to manage people, or stay technical?
+### 18. Do you want to manage people, or stay technical?
 
 > Honestly, I want both, and this kind of role needs both. I've led through a mix of direct leadership and influence: I've run a core platform team, set direction across several agent teams, hired, mentored and handled the hard conversations. What I won't do is lose touch with the technical decisions, because in agentic AI the most important calls are technical calls with product consequences. If this is a people-management role, I'm ready to own the team's outcomes, growth and health, and I'd still spend time in design reviews. If it's a senior technical leadership role, I'd still invest heavily in growing people. How do you see the balance for this position?
 
-###### 19. How do you hire? What's your bar?
+### 19. How do you hire? What's your bar?
 
 > I look for judgment, ownership and learning speed. Tools change every few months in AI, so I care less about a specific framework and more about whether someone can reason about failure modes. I make the interview look like the job: for senior engineers, I give them a real but anonymized agent trace that went wrong and ask them to diagnose it and propose how they'd catch it next time. I keep the bar consistent with a written rubric and debriefs where people write feedback before hearing others, and I'd rather leave a role open than hire someone who's only fine. Over the last couple of years I've interviewed more than forty senior and principal candidates, and the biggest lesson is that a bad hire costs far more than a slow one.
 
@@ -284,19 +284,19 @@ Likely follow-up
 >
 > **Learning:** Frame reliability in business terms, bring data, and offer a bet with a checkpoint.
 
-###### 25. How do you partner with product, design and hardware teams?
+### 25. How do you partner with product, design and hardware teams?
 
 > I treat product and engineering as co-owners of the outcome: product owns the why and the what, engineering owns the how and the cost, and we both own whether the customer got value. I get involved before the roadmap is fixed, because in AI the feasibility, latency and cost change what's worth building. I translate options into customer terms: not 'we need a second model call', but 'this adds a second of delay and catches most wrong actions'. And I push to agree on a quality bar up front, with an evaluation set product helped write. At Rivian I'd add the vehicle teams: the assistant depends on their signals and APIs, so I'd treat them as platform partners with clear contracts and shared tests, the same way I worked with the teams adopting my platforms at Expedia.
 
-###### 26. Rivian is scaling fast while managing costs. How do you work in that environment?
+### 26. Rivian is scaling fast while managing costs. How do you work in that environment?
 
 > I'm comfortable with it, and I think it's healthy. I start with the smallest version that proves the value, measure it, and scale what works. I look hard at cost per successful task for AI features, because model spend can grow quietly. And I avoid building platforms before there are at least two real users for them. At Expedia the evaluation SDK replaced heavier cluster infrastructure and made onboarding self-service, which was both cheaper and faster. Doing more with a focused team is how I like to work.
 
-###### 27. You don't have automotive experience. Why would you succeed here?
+### 27. You don't have automotive experience. Why would you succeed here?
 
 > That's fair, I haven't shipped car software. But the hard parts of Rivian Assistant are ones I know well: an agent that picks the right tool, keeps context, respects permissions, and is measurably reliable. The vehicle-specific parts, like functional safety, embedded constraints and on-device models, I'd learn from the experts on the team, and I've changed domains before, from enterprise integration at Oracle to consumer travel at Expedia. I'd start by listening, riding along with the test fleet if that's possible, and shipping something small.
 
-###### 28. What would you do in your first 90 days?
+### 28. What would you do in your first 90 days?
 
 > In the first thirty days I'd listen and learn: one-to-ones with every engineer, time with product, the vehicle software teams and the data team, and a read of recent incident reviews and evaluation results. I want to know what drivers struggle with, where the assistant fails today, and how the team knows. I'd also ship something small myself to learn the codebase and the OTA release path. In days thirty to sixty, I'd agree a short list of priorities with you, written down with metrics, usually a quality bar everyone trusts, the top latency or reliability issue, and one gap in the team. In days sixty to ninety, I'd deliver a visible improvement against one of those metrics and put the operating rhythm in place: design reviews, release gates and dashboards. What I wouldn't do is arrive with a rewrite.
 
@@ -308,15 +308,15 @@ Short, honest and forward-looking. Practise the last one as your closing stateme
 
 > My biggest strength is turning an ambiguous, cross-team AI problem into a system other teams rely on, with the reasoning written down so it scales beyond me. My weakness has been an instinct to build the reference implementation myself. It's fast in the moment but can make me a bottleneck. During the evaluation rollout I reviewed every team's integration personally, and within weeks teams were waiting on me. I wrote the checklist down, turned the common issues into automated contract tests and shared reviews with an engineer I was mentoring. Now I review only the unusual cases, and more of my impact comes through other people.
 
-#### 30. Why should we hire you?
+### 30. Why should we hire you?
 
 > Because I've done the hard middle part of this journey. Plenty of people can build an agent demo, and plenty can run a large team. I've done the part in between: taking agents into production, building the evaluation and observability that tell you whether they actually work, and turning that into platforms many teams adopted without me in the loop. I also bring a long enterprise platform background from Oracle Digital Assistant. Rivian Assistant needs exactly that: shipping new capabilities fast, while every release stays trustworthy in a car.
 
-##### 31. Where do you see yourself in three to five years?
+### 31. Where do you see yourself in three to five years?
 
 > I'd like to be the person Rivian trusts for how AI in the vehicle gets built well: reliable, measurable and safe. Concretely, I'd want my team to own a part of the assistant platform that many teams build on, to have grown several engineers into leaders, and for our evaluation practices to be the standard other teams copy, maybe even across the Volkswagen joint venture.
 
-###### 32. Closing statement (when they ask if there's anything else)
+### 32. Closing statement (when they ask if there's anything else)
 
 > Thank you, this was a great conversation. What I heard today makes me more excited: Rivian Assistant is at the point where it has to go from impressive to dependable for every driver, and that's exactly the work I've been doing. I'd love to bring that here. Is there anything in my background you'd like me to clarify before we wrap up?
 

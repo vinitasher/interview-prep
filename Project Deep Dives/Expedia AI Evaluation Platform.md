@@ -129,23 +129,23 @@ I didn't manage the agent teams, so instead of asking them to adopt it, I **migr
 - [The per-run allowlist (saying no)](#the-per-run-allowlist-saying-no)
 - [Cutting scope on the release gate](#cutting-scope-on-the-release-gate)
 
-### 1. Library, not a central service
+#### 1. Library, not a central service
 
 **Alternatives:** a central evaluation service with a job API, or a hosted vendor tool. **Why:** a library needed **no on-call, no tenancy model and no new availability promise**, and left agent-specific behavior with agent owners. It's the **cheaper and more reversible bet** when you don't know how many teams will adopt. **Trade-off accepted:** some **integration work in each repo**, and no central scheduling. **Trigger to revisit, written in the design doc:** a real need for **central scheduling** or a **shared cross-team result store**. It hasn't fired.
 
-### 2. Reversing my own first execution layer
+#### 2. Reversing my own first execution layer
 
 My first version ran evaluations as **Kubernetes jobs on Spark**, a familiar batch pattern at Expedia. It worked for the first adopter, but setup took **days** and **local debugging was painful**. I replaced it with a **Python-native pipeline** teams run in their own repositories. Time to a first evaluation went from **about three days to under an hour**. That's my go-to **mistake story**.
 
-### 3. Could-not-score is explicit
+#### 3. Could-not-score is explicit
 
 **Alternative:** drop failed cases or score them zero. Dropping inflates the pass rate; zero mixes "bad answer" with "broken judge". An explicit result keeps them separate, and the gate treats too many could-not-scores as a **failure**.
 
-### 4. Judges must earn trust
+#### 4. Judges must earn trust
 
 A judge is only allowed to **block a release** after it agrees with human labels. Our task-completion judge started around **0.6 agreement** with the first rubric, and reached about **0.82** after we rewrote the rubric into **specific pass and fail criteria** and added **reference answers**. We track a **confusion matrix**, not just agreement, so we know whether a judge is too lenient or too strict.
 
-### 5. Floors plus baseline, per slice
+#### 5. Floors plus baseline, per slice
 
 An absolute threshold alone **misses a regression** on an agent that was already good. A baseline comparison alone **accepts** an agent that was already bad. Per-slice gating stops a regression in cancellation questions from being **averaged away** by gains elsewhere.
 

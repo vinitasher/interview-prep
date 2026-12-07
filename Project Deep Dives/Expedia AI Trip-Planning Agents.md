@@ -135,29 +135,29 @@ The traveler's message arrives at the **FastAPI service**, which checks they own
 - [Hardest technical challenge](#hardest-technical-challenge)
 - [Delaying a release to migrate to LangGraph](#delaying-a-release-to-migrate-to-langgraph)
 
-### 1. Moving from a deterministic workflow to model-centered tool selection
+#### 1. Moving from a deterministic workflow to model-centered tool selection
 
 The original design predated me: the model extracted fields and **fixed workflows** handled everything else. I replaced the fixed tool routing with **model-centered tool selection**, but I didn't throw away the deterministic frame. I proved the change with a **comparison pipeline**: both versions ran the **same simulated conversations**, scored on **conversation success** and **task completion**. The new workflow won clearly on open-ended and multi-turn requests, and **traveler thumbs-up** rose after rollout. We rolled out **gradually** behind a flag, watching the same metrics in production.
 
 The principle I kept: start from a **deterministic workflow as the baseline**. For a fixed request, like museums in Seattle on a known date, extracting fields and calling search is enough. The agent earns its cost only when the **next step depends on earlier results and evolving intent**, like a traveler who asks for two days and then asks to swap one afternoon. So code owns context loading, routing, tool exposure, argument sanitizing and output validation, and the model owns interpretation, tool choice and synthesis. The trade-off is **extra model calls, latency and variable behavior**, so we justified the loop on **task completion, constraint preservation and cost per successful task**, and used simple paths wherever they did as well.
 
-### 2. Host and specialists, with a typed contract instead of shared state
+#### 2. Host and specialists, with a typed contract instead of shared state
 
 Sharing one big graph state between agents is fast to build and painful to own: any team can break any other team. I chose a **typed task-and-result envelope**. The host owns the conversation; specialists own their domain. I use a **remote agent** for work that is **independently owned and context-heavy**, and a **local tool** for **bounded, deterministic** work. The trade-off is some **serialization and coordination overhead**, which was worth it for **independent releases** and **clear ownership** of failures.
 
-### 3. References, not payloads
+#### 3. References, not payloads
 
 I originally wanted to pass **full search results** between agents to save a fetch. A colleague argued for **references**. I **tested both on our evaluation set**. References **cut tokens noticeably**, removed a class of **stale-data bugs**, and moved **less personal data** between services, and the extra fetch was cheap. So I **changed my position** and wrote it into the contract.
 
-### 4. Three memory classes with different authority
+#### 4. Three memory classes with different authority
 
 Putting everything in conversation history ties preferences to one thread. Treating every remembered fact as durable truth applies **stale context**. So I separated **thread state**, **preference memory** and **trip facts**. A traveler who usually likes museums but asks for outdoor activities this trip gets outdoor activities: **the explicit request wins over memory**, and **trip facts win over both**. Preference memory is **optional**: if it's slow or down, we **continue without it** instead of failing the turn.
 
-### 5. Personalization: load at conversation start, refresh periodically
+#### 5. Personalization: load at conversation start, refresh periodically
 
 The data team wanted personalization retrieved **on every turn** for freshness; the ML team wanted it **loaded once** for latency and dependency load. Both were protecting something real. I brought the discussion back to one **traveler journey**: someone who usually likes museums asks for outdoor activities today. That showed the **current request** has to guide the turn no matter what, so **freshness of stored preferences** was a separate, smaller requirement. We agreed a **freshness target**, and chose **conversation-start loading with a periodic refresh**, about every ten turns or fifteen minutes. That cut personalization calls by roughly **eighty percent** compared with per-turn retrieval, with no measurable drop in task completion on our evaluation set.
 
-### 6. Normalized failure classes
+#### 6. Normalized failure classes
 
 Tools fail in different ways, so every tool result is normalized into **timeout, unavailable, malformed or domain error**. Each class gets a different response: retry, degrade, ask the traveler or stop. And **missing telemetry is "unknown," never success**.
 
