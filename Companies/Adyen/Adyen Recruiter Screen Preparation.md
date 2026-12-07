@@ -188,3 +188,11 @@ https://www.jointaro.com/interviews/companies/adyen/experiences/software-enginee
 - [Expedia Ask Filter — related Expedia product context](https://www.expedia.com/product/ask-filter/). AI Filters and Property Q&A; no claim of personal ownership or contribution.
 
 These pages provide public product context. They do not establish personal authorship, evaluation SDK implementation, backend architecture or performance results. The shared evaluation SDK was built in private repositories; direct contribution evidence remains separate.
+
+## Extra practice questions
+
+Short cues for questions specific to Adyen, moved here from the general practice bank.
+
+1.  **Which Adyen Formula principle resonates with you?** “Building for all customers”: common eval contracts for many agent teams while leaving product behavior with the owners. Use an example, not a slogan.
+2.  **You haven’t worked in payments. Why are you a fit?** Safe retries via deterministic IDs and exact accounting of partial writes transfer directly; say you’d learn settlement and ledger correctness rules first.
+3.  **Tell me about stakeholder management.** Reported in Adyen screens. Use the revenue-causality pushback or the per-run allowlist (“said no” story).

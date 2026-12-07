@@ -37,24 +37,19 @@ S7’s timing, plus any mentoring or disagree-and-commit example, are marked as 
 
 These come up in nearly every first call. Your goal is to establish relevance, personal ownership and fit in under a minute each.
 
-1.  **Tell me about yourself.**
-    - Read the standard intro in [Tell Me About Yourself](Tell%20Me%20About%20Yourself.md) (about 90 seconds).
-    - Principal Software Engineer at Expedia: technical strategy, distributed systems, hands-on code, cross-team alignment.
-    - Suite of AI agents across Expedia, Hotels.com and Vrbo: over \$50M top-line impact and \$15M in cost savings.
-    - Led the AI evaluation platform now used by more than 10 engineering teams.
-    - Close with the thread: “I spot problems several teams are solving on their own and turn them into platform capabilities that speed everyone up.”
-2.  **Walk me through a recent project you’re proud of.** Use S1 in 60 seconds: problem (bespoke runners per team), your contribution (contracts, Python tooling, trace linkage), the trade-off (shared contract, not shared runtime), the outcome (production adopter, traceable results).
-3.  **What did you personally own versus the team?** You built the shared evaluation plumbing, reusable evaluators and the itinerary-planner integration. Agent teams owned their agents, prompts and domain quality work.
-4.  **Why are you leaving Expedia?** PERSONALIZE. Frame it as moving toward something: deeper ownership of a core platform, closer link between engineering and customer outcomes. Never criticize the current team.
-5.  **Why this company?** Name one concrete product or customer problem from the job description, then one achievement of yours that maps to it. The generic version is a starting point only.
-6.  **What are you looking for next?** Hands-on technical ownership, a problem worth building a strong foundation for, and close feedback from the people using it.
-7.  **Management or IC?** Senior IC who shapes technical direction and stays close to the code. Ask how they separate technical leadership from people management.
-8.  **Strongest technologies?** Python for AI infrastructure (typed libraries, eval runners, observability), Java and Spring from Oracle and Expedia backends, React for developer tooling. Say which is current depth and which is past depth.
-9.  **What’s your AI and LLM experience?** Application engineering, not model training: LangGraph agents, tool calling, memory, deterministic and LLM-judge evaluators, trace-based diagnosis.
-10. **Explain your work to a non-technical person.** “An AI travel assistant can sound confident and still do the wrong thing. I built the tools that check what it actually did, and let us replay the conversation when it goes wrong.”
-11. **You don’t have experience in our domain (payments, insurance, voice).** Admit it’s new, name what transfers (safe retries, partial failure, observability, contracts), and say how you’d learn the domain’s failure modes first.
-12. **Compensation expectations?** Ask for the budgeted range and how base, bonus and equity split before giving a number. PERSONALIZE your target and floor before the call.
-13. **Logistics.** Prepare one-line answers for work authorization, notice period, location and onsite days, and on-call expectations.
+1.  **Tell me about yourself.** Answer: [1. Tell me about yourself (90 seconds, standard)](Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+2.  **Walk me through a recent project you’re proud of.** Answer: [15. Walk me through a recent project you’re proud of](Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
+3.  **What did you personally own versus the team?** Answer: [16. What did you personally own, versus your team?](Behavioral%20Questions.md#16-what-did-you-personally-own-versus-your-team).
+4.  **Why are you leaving Expedia?** Answer: [3. Why are you looking to leave?](Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
+5.  **Why this company?** Answer: [5. Why this company?](Behavioral%20Questions.md#5-why-this-company).
+6.  **What are you looking for next?** Answer: [4. What are you looking for in your next role?](Behavioral%20Questions.md#4-what-are-you-looking-for-in-your-next-role).
+7.  **Management or IC?** Answer: [8. Do you want to stay an individual contributor or move into management?](Behavioral%20Questions.md#8-do-you-want-to-stay-an-individual-contributor-or-move-into-management).
+8.  **Strongest technologies?** Answer: [20. What are your strongest technologies?](Behavioral%20Questions.md#20-what-are-your-strongest-technologies).
+9.  **What’s your AI and LLM experience?** Answer: [19. What is your AI and LLM experience?](Behavioral%20Questions.md#19-what-is-your-ai-and-llm-experience).
+10. **Explain your work to a non-technical person.** Answer: [18. Explain your work to a non-technical person](Behavioral%20Questions.md#18-explain-your-work-to-a-non-technical-person).
+11. **You don’t have experience in our domain (payments, insurance, voice).** Answer: [21. You don’t have experience in our domain. Why are you a fit?](Behavioral%20Questions.md#21-you-dont-have-experience-in-our-domain-why-are-you-a-fit).
+12. **Compensation expectations?** Answer: [13. What are your compensation expectations?](Behavioral%20Questions.md#13-what-are-your-compensation-expectations).
+13. **Logistics.** Answer: [14. Logistics: location, work authorization, notice period, start date](Behavioral%20Questions.md#14-logistics-location-work-authorization-notice-period-start-date).
 
 ## Behavioral questions
 
@@ -62,43 +57,34 @@ Use Situation, Task, Action, Result, Learning. Spend most of the time on Action,
 
 ### Leadership and influence
 
-1.  **Tell me about a project you led end to end.** (S1)
-    - S: Five agent teams had bespoke eval scripts with incompatible metric names and thresholds.
-    - T: Shared infrastructure without forcing one runtime or adding a service to the request path.
-    - A: Typed library over central service; evaluator protocol with an explicit could-not-score result; versioned run-output contract; pinned prompts and judges; you migrated the production itinerary agent yourself.
-    - R: Org-wide versioned releases; one adopter ran 8 scheduled suites and 12 online evaluators.
-    - L: Share contracts before you share services.
-2.  **How do you influence teams you don’t manage?** (S1) Make the right path the cheapest path: a reference implementation, one real migration you did yourself, then scaffolding, a tutorial and contract-test fixtures.
-3.  **What are you proudest of?** (S1) That teammates announced releases and ran an 11-lesson tutorial without you in the room. That’s when a project becomes an organizational capability.
-4.  **Tell me about someone you grew or mentored.** PERSONALIZE. Your notes have no verified example. Name a real person, what they came to own, and how you helped.
+1.  **Tell me about a project you led end to end.** Answer: [22. Tell me about a project you led end to end](Behavioral%20Questions.md#22-tell-me-about-a-project-you-led-end-to-end).
+2.  **How do you influence teams you don’t manage?** Answer: [23. How do you influence teams you don’t manage?](Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
+3.  **What are you proudest of?** Answer: [15. Walk me through a recent project you’re proud of](Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
+4.  **Tell me about someone you grew or mentored.** Answer: [Mentorship](Mentorship.md#1-how-do-you-think-about-mentorship).
 
 ### Conflict and disagreement
 
-5.  **Tell me about a time you disagreed with a technical direction.** (S3)
-    - The proposal: a durable shared priority-queue scheduler for LLM gateway capacity.
-    - Your position: static sub-quotas, bounded client concurrency with backpressure, and batching for wait-tolerant judge calls.
-    - Your extra finding: the design dropped the agent-under-test’s own calls, which can’t be deferred.
-    - Outcome: the team avoided building an unnecessary distributed subsystem. Frame it as a decision, not a metric.
-6.  **Tell me about a time you said no.** Publishing every evaluator’s scores onto production traces by default. You said no to the default and offered a per-run allowlist, so teams got the feature with deliberate permission.
-7.  **Tell me about a difficult colleague.** PERSONALIZE. Show that you looked for their underlying concern before arguing the solution.
-8.  **Disagree and commit.** PERSONALIZE the decision-maker. Shape: you argued to converge all agent runtimes at once; the team chose two because the third was mid-launch; you committed and made the eval and observability contracts work across both.
+5.  **Tell me about a time you disagreed with a technical direction.** Answer: [25. Tell me about a time you disagreed with a technical direction](Behavioral%20Questions.md#25-tell-me-about-a-time-you-disagreed-with-a-technical-direction).
+6.  **Tell me about a time you said no.** Answer: [26. Tell me about a time you said no](Behavioral%20Questions.md#26-tell-me-about-a-time-you-said-no).
+7.  **Tell me about a difficult colleague.** Answer: [29. Tell me about a conflict with a teammate or a difficult colleague. How did you resolve it?](Behavioral%20Questions.md#29-tell-me-about-a-conflict-with-a-teammate-or-a-difficult-colleague-how-did-you-resolve-it).
+8.  **Disagree and commit.** Answer: [27. Tell me about disagreeing and then committing](Behavioral%20Questions.md#27-tell-me-about-disagreeing-and-then-committing).
 9.  **Pushing back on a stakeholder.** Presenting self-selected engagement as causal revenue lift. You explained why only randomized experiments support causal claims.
 
 ### Failure, mistakes and feedback
 
-10. **Tell me about a mistake you made.** (S5) Your projection trimmed about two-thirds of a flight-offer payload, but changed one field’s meaning. A teammate caught it in review. You fixed it, added golden tests against full payloads, and now treat any reshaping that feeds a model as behavior that needs tests.
-11. **Tell me about a time you failed.** (S6) Three Trip Expert online-eval PRs never merged because you built ahead of the team’s priorities and an unready CI dependency. Lesson: get the adopter to commit before building. You applied it to the itinerary planner, which reached production.
-12. **Tell me about critical feedback you received.** PERSONALIZE. Candidate from your notes: design docs that buried the decision, fixed by opening every doc with decision, options and recommendation in three lines.
-13. **Tell me about difficult feedback you gave.** Architecture review: 8 findings, 4 real defects. You walked through the four serious ones live with a failing scenario each, and marked the rest optional.
+10. **Tell me about a mistake you made.** Answer: [31. Tell me about a mistake you made](Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made).
+11. **Tell me about a time you failed.** Answer: [32. Tell me about a project that failed or didn’t ship](Behavioral%20Questions.md#32-tell-me-about-a-project-that-failed-or-didnt-ship).
+12. **Tell me about critical feedback you received.** Answer: [33. Tell me about critical feedback you received](Behavioral%20Questions.md#33-tell-me-about-critical-feedback-you-received).
+13. **Tell me about difficult feedback you gave.** Answer: [34. Tell me about difficult feedback you gave](Behavioral%20Questions.md#34-tell-me-about-difficult-feedback-you-gave).
 
 ### Execution and judgment
 
-14. **Walk me through a production incident.** (S2) Detect (reconciliation showed about half the writes missing), root-cause (unacknowledged async writes plus mismatched projects after a cutover), fix (acknowledged writes, deterministic IDs, intended/written/failed/skipped counts that must reconcile), recover (backfill), prevent (tests for each rejection path).
-15. **Tight deadline.** (S7) A 10+ hour judging run blocked a launch review. You shipped a client-side concurrency gate with rate-limit pacing in days and wrote up server-side admission as a separate milestone.
-16. **Cutting scope.** The release gate’s privileged PR workflow depended on security approval. You shipped the comparison contract alone and staged the rest with acceptance criteria, telling stakeholders early.
-17. **Decision with incomplete information.** (S1) Library versus service when adoption was unknown. The library was the cheap, reversible bet, and you wrote down what would trigger a service: central scheduling or a shared result store.
-18. **Handling ambiguity.** (S4) “Is the portfolio healthy?” You defined layer, scope, window, unit and denominator for every number, treated no-data as unknown rather than zero, and found a hidden eval collapse and an exhausted error budget.
-19. **Using data to change a decision.** A cross-agent review turned “we duplicate work” into specifics (three image-ID schemes, two coordinate conventions, about 400 lines of compression code) and a four-wave migration plan.
+14. **Walk me through a production incident.** Answer: [35. Walk me through a production incident you handled](Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
+15. **Tight deadline.** Answer: [37. Tell me about a hard or tight deadline](Behavioral%20Questions.md#37-tell-me-about-a-hard-or-tight-deadline).
+16. **Cutting scope.** Answer: [39. Tell me about a time you cut scope](Behavioral%20Questions.md#39-tell-me-about-a-time-you-cut-scope).
+17. **Decision with incomplete information.** Answer: [43. Tell me about a decision you made with incomplete information](Behavioral%20Questions.md#43-tell-me-about-a-decision-you-made-with-incomplete-information).
+18. **Handling ambiguity.** Answer: [41. Tell me about handling ambiguity](Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
+19. **Using data to change a decision.** Answer: [46. Tell me about a time you used data to change a decision](Behavioral%20Questions.md#46-tell-me-about-a-time-you-used-data-to-change-a-decision).
 20. **A time your thoroughness cost something.** PERSONALIZE. Your notes suggest about two weeks reconciling dashboards before sharing a first read; say what you’d now share earlier.
 
 ## Expedia agent project deep dive
@@ -178,40 +164,13 @@ Work in this order every time: requirements and invariants, entities and keys, A
 
 ## Company-specific questions
 
-Each company adds a few questions the general bank doesn’t cover. Your full per-company guides in the Companies folder have the long answers; these are the ones to rehearse last.
+Each company’s extra questions now live in its own document:
 
-### Adyen (payments)
-
-1.  **Which Adyen Formula principle resonates with you?** “Building for all customers”: common eval contracts for many agent teams while leaving product behavior with the owners. Use an example, not a slogan.
-2.  **You haven’t worked in payments. Why are you a fit?** Safe retries via deterministic IDs and exact accounting of partial writes transfer directly; say you’d learn settlement and ledger correctness rules first.
-3.  **Tell me about stakeholder management.** Reported in Adyen screens. Use the revenue-causality pushback or the per-run allowlist (“said no” story).
-
-### C3 AI (enterprise agentic AI)
-
-4.  **Walk me through every role in order: why you joined, what you did, why you left.** C3 reportedly runs a chronological career review and calls references, so every detail must survive a call to your manager.
-5.  **Which parts of the trip-planning agent did you personally write?** Three decisions: references not payloads in handoffs, typed failure classes, and per-layer telemetry with its own denominator. PERSONALIZE: confirm against your PRs.
-6.  **Why leave with initiatives in flight?** The platform is shipped and documented; remaining rollout is owned by adopter teams. You want governed agentic AI to be the product, not a feature.
-7.  **How would your manager, peers and partner teams each rate you?** Prepare one strength and one growth area per perspective, consistent with what they’d say.
-8.  **Was the 0% tool-selection result real or a broken judge?** PERSONALIZE. Your notes assume an evaluator bug from a changed trace format; verify before saying it.
-
-### Coinbase (crypto, high-bar coding)
-
-9.  **Which Coinbase tenet fits you best?** Pick from the 2021 culture doc: clear communication, act like an owner, or repeatable innovation, with a story each (S4, S1, S1).
-10. **Are you comfortable with mission first and not discussing politics at work?** Coinbase states this explicitly. Answer directly and honestly.
-11. **AI-assisted round: find a bug, plan a feature, review a PR, debug a production issue.** Narrate how you verify AI output, and keep the same evidence discipline you use for evals.
-
-### GEICO (Staff Software Engineer, Digital Experience)
-
-12. **What makes your work Staff-level?** Scope of the decision, who depended on it, alternatives considered, and how adoption happened. Not lines of code.
-13. **What’s your Azure and Kubernetes experience?** PERSONALIZE. Be explicit about gaps; general cloud familiarity isn’t the same as running Azure services.
-14. **Why insurance?** New domain; you’re drawn to dependable customer experiences at a large established business. Ask which part of the modernization this team owns.
-15. **How do you mentor?** PERSONALIZE. The posting stresses mentoring, and your notes have no verified example yet.
-
-### Retell AI (voice agents, startup)
-
-16. **Have you built real-time voice systems?** No; what transfers is multi-turn evaluation and tracing across components. Name what you’d learn: audio streaming, turn-taking, telephony.
-17. **Why a startup?** Tighter link between your decisions and customer outcomes, end-to-end ownership, fast feedback.
-18. **How would you evaluate a voice agent?** Add latency to first audio, interruption handling and turn-taking to your existing intent, tool and task-success layers.
+- **Adyen (payments):** [Adyen Recruiter Screen Preparation](../Companies/Adyen/Adyen%20Recruiter%20Screen%20Preparation.md#extra-practice-questions)
+- **C3 AI (enterprise agentic AI):** [C3 AI Interview QA](../Companies/C3%20AI/C3%20AI%20Interview%20QA.md#extra-practice-questions)
+- **Coinbase (crypto, high-bar coding):** [Coinbase Coding Interview Preparation](../Companies/Coinbase/Coinbase%20Coding%20Interview%20Preparation.md#extra-practice-questions)
+- **GEICO (Staff Software Engineer, Digital Experience):** [GEICO Staff Engineer Interview Preparation](../Companies/GEICO/GEICO%20Staff%20Engineer%20Interview%20Preparation.md#extra-practice-questions)
+- **Retell AI (voice agents, startup):** [Retell AI Interview Preparation](../Companies/Retell%20AI/Retell%20AI%20Interview%20Preparation.md#extra-practice-questions)
 
 ## Questions to ask interviewers
 

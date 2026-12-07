@@ -105,35 +105,35 @@ Eight stories cover almost every behavioral and project question. Rehearse each 
 
 ## Likely questions
 
-These questions recur across your C3 AI, GEICO, Adyen and Coinbase prep, so expect them anywhere. Story numbers point to the story bank above.
+These questions recur across your C3 AI, GEICO, Adyen and Coinbase prep, so expect them anywhere. Each links to its single answer in [Behavioral Questions](Behavioral%20Questions.md); the stories behind them are in the story bank above.
 
 ### Recruiter and hiring manager
 
-| Question                                        | Answer pointer                                                                                                |
-|-------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| Tell me about yourself                          | Standard 90-second intro in [Tell Me About Yourself](Tell%20Me%20About%20Yourself.md); stop and let them pull |
-| Recent project you’re proud of                  | Story 1                                                                                                       |
-| What did you own versus the team?               | Story 1 ownership line; “I” for implementation, “we” for portfolio outcomes                                   |
-| Why are you leaving Expedia?                    | Forward-looking reason from Positioning                                                                       |
-| Why this company?                               | One concrete product problem from the job post + one matching achievement                                     |
-| IC or management?                               | Senior IC who shapes direction and stays close to code                                                        |
-| Strongest technologies?                         | Python for AI infrastructure now; Java/Spring depth from Oracle; React for dev tools                          |
-| Compensation, location, sponsorship, start date | Fill your real numbers before every call (see Gaps)                                                           |
+| Question | Answer |
+|---|---|
+| Tell me about yourself | [1. Tell me about yourself (90 seconds, standard)](Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard) |
+| Recent project you’re proud of | [15. Walk me through a recent project you’re proud of](Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of) |
+| What did you own versus the team? | [16. What did you personally own, versus your team?](Behavioral%20Questions.md#16-what-did-you-personally-own-versus-your-team) |
+| Why are you leaving Expedia? | [3. Why are you looking to leave?](Behavioral%20Questions.md#3-why-are-you-looking-to-leave) |
+| Why this company? | [5. Why this company?](Behavioral%20Questions.md#5-why-this-company) |
+| IC or management? | [8. Do you want to stay an individual contributor or move into management?](Behavioral%20Questions.md#8-do-you-want-to-stay-an-individual-contributor-or-move-into-management) |
+| Strongest technologies? | [20. What are your strongest technologies?](Behavioral%20Questions.md#20-what-are-your-strongest-technologies) |
+| Compensation, location, sponsorship, start date | [13. What are your compensation expectations?](Behavioral%20Questions.md#13-what-are-your-compensation-expectations) |
 
 ### Behavioral
 
-| Question                       | Answer pointer                                                                                               |
-|--------------------------------|--------------------------------------------------------------------------------------------------------------|
-| Disagreement                   | Story 4                                                                                                      |
-| Failure or production incident | Story 3                                                                                                      |
-| Ambiguity                      | Story 5                                                                                                      |
-| Influence without authority    | Story 1: working code and a reference integration, not a mandate                                             |
-| Difficult technical decision   | Story 1: library versus central service                                                                      |
-| Mentoring                      | Gap: needs a real, named example                                                                             |
-| Mistake or difficult feedback  | Gap: needs a true event in situation, assumption, impact, change, lesson form                                |
-| Speed versus quality           | Ship the smallest complete outcome, then expand from observed gaps (Expedia prioritization diagram)          |
-| Strengths                      | Turning ambiguity into contracts; rigor about evidence; hands-on leadership                                  |
-| Growth areas                   | Over-investing in proof before sharing progress; building the reference myself instead of scaffolding others |
+| Question | Answer |
+|---|---|
+| Disagreement | [25. Tell me about a time you disagreed with a technical direction](Behavioral%20Questions.md#25-tell-me-about-a-time-you-disagreed-with-a-technical-direction) |
+| Failure or production incident | [35. Walk me through a production incident you handled](Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled) |
+| Ambiguity | [41. Tell me about handling ambiguity](Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity) |
+| Influence without authority | [23. How do you influence teams you don’t manage?](Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage) |
+| Difficult technical decision | [98. Tell me about a difficult technical decision](Behavioral%20Questions.md#98-tell-me-about-a-difficult-technical-decision) |
+| Mentoring | [Mentorship](Mentorship.md#1-how-do-you-think-about-mentorship) |
+| Mistake or difficult feedback | [31. Tell me about a mistake you made](Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made) |
+| Speed versus quality | [45. How do you balance delivery speed and quality?](Behavioral%20Questions.md#45-how-do-you-balance-delivery-speed-and-quality) |
+| Strengths | [10. What is your biggest strength?](Behavioral%20Questions.md#10-what-is-your-biggest-strength) |
+| Growth areas | [11. What is your biggest weakness?](Behavioral%20Questions.md#11-what-is-your-biggest-weakness) |
 
 ### Project deep dive (Expedia agent)
 

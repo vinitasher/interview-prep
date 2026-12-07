@@ -461,3 +461,13 @@ static boolean reachingPoints(int sx, int sy, int tx, int ty) {
 - [Expedia Ask Filter — related Expedia product context](https://www.expedia.com/product/ask-filter/). AI Filters and Property Q&A; no claim of personal ownership or contribution.
 
 These pages provide public product context. They do not establish personal authorship, evaluation SDK implementation, backend architecture or performance results. The shared evaluation SDK was built in private repositories; direct contribution evidence remains separate.
+
+## Extra practice questions
+
+Short cues for questions specific to C3 AI, moved here from the general practice bank.
+
+1.  **Walk me through every role in order: why you joined, what you did, why you left.** C3 reportedly runs a chronological career review and calls references, so every detail must survive a call to your manager.
+2.  **Which parts of the trip-planning agent did you personally write?** Three decisions: references not payloads in handoffs, typed failure classes, and per-layer telemetry with its own denominator. PERSONALIZE: confirm against your PRs.
+3.  **Why leave with initiatives in flight?** The platform is shipped and documented; remaining rollout is owned by adopter teams. You want governed agentic AI to be the product, not a feature.
+4.  **How would your manager, peers and partner teams each rate you?** Prepare one strength and one growth area per perspective, consistent with what they’d say.
+5.  **Was the 0% tool-selection result real or a broken judge?** PERSONALIZE. Your notes assume an evaluator bug from a changed trace format; verify before saying it.

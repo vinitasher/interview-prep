@@ -619,3 +619,11 @@ All sources were accessed October 24, 2026. “First-person” means the author 
 | S17 | [CodeJeet: Coinbase LeetCode problems](https://codejeet.com/company/coinbase)                                                                                                                                          | Checked Oct 24, 2026           | Secondary list       | Coinbase-tagged LeetCode problems; basis of its frequency figures not stated                         |
 | S18 | [Glassdoor question: Order book reconstruction](https://www.glassdoor.com/Interview/Please-implement-order-book-reconstruction-based-on-the-Coinbase-Exchange-market-data-feed-QTN_1398535.htm)                        | Not shown                      | Question page        | Order book from market data feed                                                                     |
 | S19 | [PracHub: Coinbase coding questions](https://prachub.com/companies/coinbase/categories/coding-and-algorithms)                                                                                                          | Jul 2025 – Jun 2026            | Secondary list       | Banking, KV with TTL and backups, cloud storage, order manager (entries not labeled as first-person) |
+
+## Extra practice questions
+
+Short cues for questions specific to Coinbase, moved here from the general practice bank.
+
+1.  **Which Coinbase tenet fits you best?** Pick from the 2021 culture doc: clear communication, act like an owner, or repeatable innovation, with a story each (S4, S1, S1).
+2.  **Are you comfortable with mission first and not discussing politics at work?** Coinbase states this explicitly. Answer directly and honestly.
+3.  **AI-assisted round: find a bug, plan a feature, review a PR, debug a production issue.** Narrate how you verify AI output, and keep the same evidence discipline you use for evals.

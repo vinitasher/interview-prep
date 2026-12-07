@@ -108,3 +108,11 @@ Lead with production adoption and traceability. Your evidence supports those out
 Retell careers: https://www.retellai.com/careers — checked October 19, 2026 for voice-agent focus, ownership, office location, and technology stack. Confirm the interview format and working schedule directly with the recruiter.
 
 Personal contributions: Expedia resume-support/interview-agent-impact-metrics.md and associated evidence portfolio. This preparation document generalizes internal details and excludes confidential performance figures.
+
+## Extra practice questions
+
+Short cues for questions specific to Retell AI, moved here from the general practice bank.
+
+1.  **Have you built real-time voice systems?** No; what transfers is multi-turn evaluation and tracing across components. Name what you’d learn: audio streaming, turn-taking, telephony.
+2.  **Why a startup?** Tighter link between your decisions and customer outcomes, end-to-end ownership, fast feedback.
+3.  **How would you evaluate a voice agent?** Add latency to first audio, interruption handling and turn-taking to your existing intent, tool and task-success layers.

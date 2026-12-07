@@ -14,6 +14,22 @@ Answer shape: lead with the one-sentence answer, give one example, name the trad
 
 Some details here, like timelines, team sizes and the mentoring example, are filled in so the answer is complete. Read them once before each loop and change anything that doesn’t match what happened, because a reference call or a deep follow-up will test them.
 
+### Fill in before relying on these answers
+
+These blanks recur throughout. Filling each one once fixes every answer that uses it.
+
+| Item                                                     | Used in                        |
+|----------------------------------------------------------|--------------------------------|
+| A real mentoring example (see Mentorship)                | Mentoring, growth, staff scope |
+| Your real reason for leaving and why you joined Expedia  | Why leave, career walkthrough  |
+| Real review wording from your manager and peers          | Self-evaluation                |
+| One real instance of giving and receiving hard feedback  | People and communication       |
+| What you personally owned in the stale-hotel incident    | Production incident            |
+| Why the unmerged trip-planning pull requests didn’t land | Failure                        |
+| The AI tools you actually use, with one example          | AI coding tools                |
+| Your compensation target, minimum, timeline and status   | Closing                        |
+| Source, time window and your share of each résumé number | Impact and all follow-ups      |
+
 ### Contents
 
 1.  [Opening and motivation (questions 1 to 14)](#1-opening-and-motivation)
@@ -23,7 +39,10 @@ Some details here, like timelines, team sizes and the mentoring example, are fil
 5.  [Agentic AI technical (56 to 73)](#5-agentic-ai-technical)
 6.  [System design and distributed systems (74 to 80)](#6-system-design-and-distributed-systems)
 7.  [Leadership and AI follow-ups (81 to 87)](#7-leadership-and-ai-follow-ups)
-8.  [Questions to ask the interviewer](#8-questions-to-ask-the-interviewer)
+8.  [Self-evaluation and fit (88 to 97)](#8-self-evaluation-and-fit)
+9.  [Delivery, communication and scope (98 to 108)](#9-delivery-communication-and-scope)
+10. [Technical judgment follow-ups (109 to 116)](#10-technical-judgment-follow-ups)
+11. [Questions to ask the interviewer](#11-questions-to-ask-the-interviewer)
 
 ------------------------------------------------------------------------
 
@@ -167,6 +186,8 @@ I’m **based in California**. I’m **authorized to work in the US** and don’
 
 ------------------------------------------------------------------------
 
+For the exact wording on current pay, location, sponsorship, start date, level and on-call, use questions 22 to 26 in [Initial Recruiter Screen Questions and Answers](Initial%20Recruiter%20Screen%20Questions%20and%20Answers.md#compensation-and-practical-questions).
+
 ## 2. Experience and ownership
 
 ### 15. Walk me through a recent project you’re proud of
@@ -275,6 +296,14 @@ I make the **right path the cheapest path**. Mandates don’t work across teams,
 
 **Learning:** **Measure before you build**, and disagree with a document, not a debate.
 
+**Another example you can use:**
+
+Data and ML teams disagreed on whether to retrieve personalization **every turn** or **load it at conversation start**. I brought it back to **a customer scenario**: someone who usually likes museums but asks for outdoor activities today.
+
+That **separated two requirements**: **respecting current intent** and **how fresh stored preferences need to be**. We aligned on loading at conversation start with periodic refresh, and shipped **without per-turn retrieval**. I learned that **a shared customer scenario resolves disagreement** better than debating implementations.
+
+**Be ready for:** the agreed freshness target and who owned the decision. Don’t guess if you can’t recall them.
+
 ### 26. Tell me about a time you said no
 
 **Situation:** A team asked for **every evaluator’s scores to be published onto production traces by default**. It sounded harmless.
@@ -361,6 +390,12 @@ My first assumption is that **something is in the way**.
 
 **Learning:** Anything that reshapes data going into a model is **behavior, not plumbing**, and it needs tests like any other behavior.
 
+**Another example you can use:**
+
+I chose **Kubernetes jobs and Spark** for our evaluation platform because it was an established pattern at Expedia. That was **my decision**. It worked for one agent, but I’d **underestimated setup friction and local execution** once more squads worked in parallel.
+
+I **revisited the requirements** and designed a Python-native SDK. My lesson: **validate familiar infrastructure against the developer’s actual workflow**, and revisit the decision as adoption grows.
+
 ### 32. Tell me about a project that failed or didn’t ship
 
 **Situation:** Early in our agent work, I built **prototype online-evaluation integrations** for one of our agent teams. It was solid work, but **three of those pull requests never merged**.
@@ -408,6 +443,16 @@ My first assumption is that **something is in the way**.
 **Result:** We **backfilled the missing window** through reconciliation and added **tests for every rejection path**.
 
 **Learning:** Since then, I treat **“no error” and “succeeded” as different things**.
+
+**Another example you can use:**
+
+Recommendations were using an earlier hotel after the traveler changed their selection. Slow adjustments were also reported, but the **correctness problem we confirmed** was **stale context**.
+
+I investigated **agent traces, dependency behavior and API failures** to find where the old hotel was reused. The fix moved context handling to **the latest confirmed selection**, with **a regression test for that transition**, and it went out through **a gradual rollout**.
+
+**\[State which steps you owned.\]** The lasting value was turning a real failure into **an explicit test**.
+
+**Be ready for:** which trace exposed it, and what evidence allowed the rollout to continue.
 
 ### 36. Tell me about a time you went above and beyond for a customer
 
@@ -807,7 +852,147 @@ Then **every bug becomes a replayable test**. When we found the stale hotel cont
 
 ------------------------------------------------------------------------
 
-## 8. Questions to ask the interviewer
+## 8. Self-evaluation and fit
+
+### 88. What impact did your work have?
+
+I’d separate three things. **What shipped:** shared evaluation in a production itinerary agent, with **eight scheduled suites and twelve online evaluators**. **What changed for other engineers:** another team could **onboard from the documentation**. **What we observed:** clear improvement in **conversation success and task completion** in comparison runs.
+
+I don’t attribute a business number to my change unless **a controlled comparison** supports it. On my next platform, I’d **define outcome metrics before the first commit**.
+
+**Be ready for:** every number on your résumé. Know the source, window and your share, or don’t raise it.
+
+### 89. You’ve been a Principal. Why consider a Staff or Senior title?
+
+Titles don’t map directly between companies. I care more about **scope, ownership and expected influence**. I’d like to understand **how you level this role** and what it’s accountable for.
+
+### 90. Why should we hire you?
+
+Three things that don’t always come together. I’m **hands-on at the code level**. I think in **contracts and failure modes** across teams. And I’m **disciplined about evidence**: what shipped, what was measured and what actually caused a result. You’d get someone who can **take an ambiguous problem to a working system** that others can own.
+
+### 91. What feedback have you heard more than once?
+
+**\[Use the real pattern from your reviews.\]** Then say what you changed and how you know it’s working.
+
+### 92. Rate yourself from 1 to 10 as an engineer
+
+**\[Your number\]**. I’m strong on **platform design, correctness and hands-on execution**. It isn’t a 10 because **\[a real gap, such as growing other engineers or working in a stack you haven’t used\]**.
+
+### 93. How have you grown in the last few years?
+
+I’ve moved from **building tools myself** toward **building platforms others can own**. The SDK redesign is the clearest example: success stopped meaning that my code worked and started meaning **another team could succeed without me**.
+
+### 94. What kind of work don’t you enjoy?
+
+Work measured by **activity instead of outcomes**, and **purely advisory roles** where I can’t build or be accountable for a result.
+
+### 95. What motivates you?
+
+Seeing **other teams depend on something I built**, and **making a system trustworthy** when it’s easy to make it merely impressive.
+
+### 96. Are you interviewing elsewhere? What’s your timeline?
+
+I’m **\[your real status\]**, and my timeline is **\[your real timeline\]**. This role interests me because **\[specific reason\]**.
+
+**Don’t invent** competing offers or deadlines.
+
+### 97. Is there anything else we should know?
+
+I’d summarize my fit this way: **\[one sentence linking your strongest story to their biggest need\]**. Is there anything in my background you’d like me to clarify?
+
+------------------------------------------------------------------------
+
+## 9. Delivery, communication and scope
+
+### 98. Tell me about a difficult technical decision
+
+Whether to build a **central evaluation service** or share **a library and contracts**. A service could centralize scheduling, but it brought **deployment, availability and on-call obligations**, and would pull product-specific logic into one place.
+
+I chose **shared contracts**. The tradeoff was **accepting some integration work per team** in exchange for **a smaller operational footprint**. I’d revisit that only if we **truly needed central scheduling or storage**.
+
+### 99. How do you handle technical debt?
+
+I pay it down when it’s **slowing delivery, causing incidents or blocking the next feature**, and **attach it to feature work** where I can. I want **a measurable problem, an incremental path and a rollback**. Without those, it’s a rewrite with a nicer name.
+
+A cross-agent review once showed **duplicated identifiers and incompatible conventions**. I turned that into **a four-wave, reversible migration plan** rather than a rewrite. That plan is **a proposal, not a completed migration**.
+
+### 100. Tell me about delaying a release for the right reason
+
+We delayed a release by about two weeks to migrate part of the stack to LangGraph, for **observability, tracing, state management and clearer workflow transitions**. **\[Add the original limitation, the alternative, your role and who accepted the tradeoff. Without those, choose another story.\]**
+
+### 101. How do you roll out a risky change?
+
+I agree on **compatibility and acceptance criteria**, start with **a representative adopter**, and expand only when **the evidence supports it**. For the agent workflow, that meant **a common-dataset comparison** before **a gradual production rollout**. I also check **what can actually be reverted**, because state and data changes can make a code rollback insufficient.
+
+### 102. How do you communicate bad news or uncertainty?
+
+I **lead with user impact and the decision needed**, then **separate confirmed facts from hypotheses**. During an incident, I share **affected behavior, current mitigation, owner and next checkpoint**. When evidence changes an estimate, I **correct it early**.
+
+### 103. Tell me about going beyond your role
+
+**\[Choose an example you can back up.\]** One option is the cross-agent review: nobody asked me to compare how the runtimes consumed shared data, but I noticed the same work being repeated, and I **turned a vague concern into specific findings** and a staged plan.
+
+### 104. How do you learn a new technology quickly?
+
+I **build something real with it right away** and **read the source when the docs run out**. I learned agent protocols and graph orchestration by building against real agents, which **forced me to understand each framework’s actual contract**. Then I **write it down for the next person**.
+
+### 105. How do you stay hands-on while leading across teams?
+
+I write **the riskiest pieces and the first working integration** myself, and I **hand off the rest with clear contracts**. I stay close to code because **I make better decisions from there**. I know I’ve done it well when **others can change the system without me**.
+
+### 106. How do you set technical direction across teams?
+
+I start from **a shared problem** and **make the competing constraints explicit**. I write down **the boundary and the rejected alternatives**, then **prove it with a working reference**. Direction sticks when teams **can see why, and can adopt it incrementally**.
+
+### 107. When should something become a shared platform?
+
+When **the need repeats**, **the interface is stable** and **someone can own its operation**. Otherwise a small local solution is better. Domain criteria should **stay with the teams that understand them**.
+
+### 108. How do you know a platform is working?
+
+*Approach.*
+
+**A first successful run**, then **sustained use**, **decisions informed by its results**, and **support burden**. A team’s trial **isn’t the same as repeat use**, so I’d measure them separately.
+
+------------------------------------------------------------------------
+
+## 10. Technical judgment follow-ups
+
+### 109. How do you handle a timeout on a write?
+
+**A timeout is an unknown outcome**, not a failure. I persist **a request identity**, use **an idempotency key** bound to the caller and request, and **reconcile before retrying** something that may have committed. If needed, I return **a clear pending status**. A local record alone **can’t make an external operation exactly once**.
+
+### 110. How do you handle duplicate and out-of-order events?
+
+**Stable event identity** for deduplication, **versions or sequence numbers** for ordering, and **idempotent consumers**. An older event **must not overwrite newer state**, and a timestamp alone may not establish order. I also **quarantine invalid payloads**, **alert on lag** and **reconcile with the source of truth**.
+
+### 111. How do you publish an event reliably after a database write?
+
+I avoid **write-then-publish**, because a crash between the two loses the event. I’d use **an outbox or change data capture**, so the event is tied to the commit, and consumers **handle duplicates**.
+
+### 112. How do you ship a breaking change to a shared library?
+
+First I **find who’s affected and which versions they run**. I found **version skew** across teams using a shared AI gateway library and defined **an incremental rollout contract**, so changes didn’t need **synchronized releases**. I add new behavior **alongside the old**, **deprecate with a timeline**, and provide **a migration guide and contract tests**. I retire the old path once **usage shows it’s safe**.
+
+### 113. When would you choose a service over a library?
+
+A library when you can **share behavior without runtime ownership**. A service when you need **one authoritative owner of state or semantics**, or a fix must reach everyone **without waiting for upgrades**. The cost of a service is **availability, deployment and on-call**.
+
+### 114. How do you find a performance problem?
+
+**Measure before changing anything.** I find **which dependency saturates**, and look at **tail latency per layer** rather than a service average. I **remove repeated work first**, then address **concurrency and capacity**. Per-node instrumentation has turned one vague latency number into a specific target for me.
+
+### 115. How do you test a system beyond the happy path?
+
+I build **a scenario matrix** covering **conflicts, stale reads, duplicates and timeouts after commit**, and add **concurrency and fault-injection tests**. Every real incident becomes **a regression test for that transition**.
+
+### 116. How do you keep an agent safe?
+
+**Controls in code, not just prompts**: **scoped tool permissions**, **authorization at the receiving service**, and **human approval for irreversible actions**. I treat tool output as **untrusted input**, because of prompt injection.
+
+------------------------------------------------------------------------
+
+## 11. Questions to ask the interviewer
 
 Pick two or three based on who you’re talking to.
 

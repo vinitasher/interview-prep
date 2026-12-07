@@ -48,11 +48,13 @@ Use this guide for an initial conversation with a recruiter about senior individ
 
 These are preparation questions, not a verified script for a particular employer. The answers use your résumé and evidence-backed career material. Company motivation and personal logistics require your own confirmation.
 
+Questions that come up in every round link to the single answer in [Behavioral Questions](Behavioral%20Questions.md). This guide keeps only what is specific to a recruiter screen: your current role, compensation and practical questions, and the rehearsal checklist.
+
 ### Your opening answer
 
-“Most recently, I was a Principal Software Engineer at Expedia Group, where I worked on conversational AI and shared platform infrastructure. My recent hands-on work focused on AI evaluation: building reusable Python tooling and integrating shared offline and online evaluation into a production itinerary-planning agent. Before Expedia, I spent about ten years at Oracle working on Digital Assistant, mobile cloud, and integration tooling. I enjoy solving a concrete product problem and turning the repeated engineering work into a dependable platform that other teams can use.”
+> **Answer:** [2. Tell me about yourself (30 seconds, for recruiters and voice screens)](Behavioral%20Questions.md#2-tell-me-about-yourself-30-seconds-for-recruiters-and-voice-screens). The full version is [Tell Me About Yourself](Tell%20Me%20About%20Yourself.md).
 
-**Delivery** Aim for about 45–60 seconds, then pause. For an AI role, emphasize agent evaluation and production behavior. For a backend or platform role, emphasize component contracts, retries, traceability, and the working integration.
+**Delivery** Aim for about 30 seconds, then pause; go to a minute only if they ask for more. For an AI role, emphasize agent evaluation and production behavior. For a backend or platform role, emphasize component contracts, retries, traceability, and the working integration.
 
 ### Prepare these facts before every call
 
@@ -72,15 +74,7 @@ These are preparation questions, not a verified script for a particular employer
 
 ### 1 Can you walk me through your background
 
-“Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
-
-My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
-
-One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
-
-Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
-
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's exactly the kind of work I'm looking to do next.”
+> **Answer:** [17. Walk me through your career](Behavioral%20Questions.md#17-walk-me-through-your-career). In a recruiter screen, give the first minute and stop.
 
 ### 2 What are you doing in your current role
 
@@ -88,19 +82,15 @@ What I enjoy most is spotting problems that several teams are solving on their o
 
 ### 3 Tell me about a recent project you are proud of
 
-“I built shared evaluation infrastructure for AI agents and integrated it into a production itinerary planner. Different teams had bespoke evaluation runners and scoring paths, which made reuse and consistent reporting difficult. I implemented reusable Python tooling, evaluator contracts, and trace linkage, while keeping agent-specific behavior with the agent team. The result was a working production integration using shared offline and online evaluation, with results traceable to the execution and configuration that produced them.”
-
-**Preparation note** *This is your main 60-second project story. If the recruiter wants depth, explain one trade-off rather than listing the entire platform.*
+> **Answer:** [15. Walk me through a recent project you’re proud of](Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of). In a recruiter screen, give the first minute and stop.
 
 ### 4 What did you personally own and what did the team own
 
-“I implemented the shared evaluation plumbing, reusable evaluator behavior, and the itinerary-planner integration. My contribution included the interfaces, validation, and traceability needed for the common tooling to work in a real agent. Other engineers and teams owned their agents, product flows, and specialized quality improvements. I distinguish my implementation work from the broader portfolio outcome.”
+> **Answer:** [16. What did you personally own, versus your team?](Behavioral%20Questions.md#16-what-did-you-personally-own-versus-your-team). In a recruiter screen, give the first minute and stop.
 
 ### 5 What impact did your work have
 
-“The work replaced bespoke evaluation plumbing in a production itinerary-planning agent with shared offline and online infrastructure. That gave the integration a consistent evaluation contract and results traceable to the execution and configuration that produced them. It also provided a concrete integration that other teams could inspect rather than having to work out the shared approach from a library alone.”
-
-**Preparation note** *Use a stronger quantitative claim only when you can explain its source, time window, denominator, and your contribution. The draft résumé’s revenue and percentage claims are not used here.*
+> **Answer:** [88. What impact did your work have?](Behavioral%20Questions.md#88-what-impact-did-your-work-have). In a recruiter screen, give the first minute and stop.
 
 ## Motivation and role fit
 
@@ -108,59 +98,45 @@ Suggested positioning on this page must reflect your real intentions. Replace th
 
 ### 6 Why are you looking to leave Expedia
 
-“I’ve had valuable opportunities at Expedia, particularly in production AI and shared infrastructure. I’m exploring roles where I can own a meaningful platform or AI systems problem, remain hands-on, and work closely with the teams using what I build. I’d like to understand whether this opportunity offers that combination.”
-
-**Preparation note** *Use this only if it describes your actual reason. If a reorganization, role change, or other event matters, add one factual sentence without criticizing individuals.*
+> **Answer:** [3. Why are you looking to leave?](Behavioral%20Questions.md#3-why-are-you-looking-to-leave). In a recruiter screen, give the first minute and stop.
 
 ### 7 Why this company
 
-“What interests me is the problem this team is solving and how directly the engineering work affects the product. My experience building shared AI infrastructure and production integrations seems relevant. I’d like to understand the team’s priorities and where you need someone to take ownership.”
-
-**Preparation note** *Before using this, replace the first sentence with a concrete product or customer problem from the current job description, then name one relevant achievement. This generic version is a starting point, not a finished company answer.*
+> **Answer:** [5. Why this company?](Behavioral%20Questions.md#5-why-this-company). In a recruiter screen, give the first minute and stop.
 
 ### 8 What are you looking for in your next role
 
-“I’m looking for hands-on technical ownership, a problem important enough to justify building a strong foundation, and close feedback from the people using the system. AI infrastructure and developer platforms are especially relevant to my background. I also want clarity on the team’s priorities and what success would look like in the first six months.”
+> **Answer:** [4. What are you looking for in your next role?](Behavioral%20Questions.md#4-what-are-you-looking-for-in-your-next-role). In a recruiter screen, give the first minute and stop.
 
 ### 9 Why are you a fit for this role
 
-“I bring experience taking shared infrastructure from implementation into a working product integration. In my recent evaluation work, I had to balance a reusable contract with the practical needs of a production agent. For a role involving AI quality, backend reliability, or developer platforms, that combination of implementation and platform judgment is directly relevant.”
-
-**Preparation note** *Name the role’s actual requirement. For AI product work, emphasize evaluation and agent behavior; for backend work, emphasize reliability and integration; for platform work, emphasize interfaces and adoption.*
+> **Answer:** [90. Why should we hire you?](Behavioral%20Questions.md#90-why-should-we-hire-you). In a recruiter screen, give the first minute and stop.
 
 ### 10 Do you prefer management or an individual contributor role
 
-“My strongest fit is a senior individual-contributor role where I can shape technical direction and stay close to implementation. I enjoy cross-team collaboration and helping engineers work through design decisions. I’d like to understand how your organization separates technical leadership from people management.”
-
-**Preparation note** *Confirm that the IC preference is yours. Do not imply direct reports or formal management experience unless you have it.*
+> **Answer:** [8. Do you want to stay an individual contributor or move into management?](Behavioral%20Questions.md#8-do-you-want-to-stay-an-individual-contributor-or-move-into-management). In a recruiter screen, give the first minute and stop.
 
 ## Technical strengths in recruiter language
 
 ### 11 What are your strongest technologies
 
-“My strongest recent hands-on work is Python for shared AI infrastructure: typed libraries, evaluation runners, service integration, and observability. I’ve also worked with Java and Spring, and with JavaScript and React on developer-facing products. I’m comfortable learning a stack, but my deeper strength is defining clear contracts and making systems testable, debuggable, and dependable.”
-
-**Preparation note** *Ask which part of the stack matters most. Describe depth honestly rather than treating every résumé keyword as a current specialty.*
+> **Answer:** [20. What are your strongest technologies?](Behavioral%20Questions.md#20-what-are-your-strongest-technologies). In a recruiter screen, give the first minute and stop.
 
 ### 12 What AI and LLM experience do you have
 
-“My recent experience is in the engineering around conversational AI, especially evaluation and reliability. I’ve built reusable deterministic evaluators and model-based judging infrastructure, supported offline and online evaluation, and connected results to the right execution traces. I’ve also worked with LangSmith traces and experiments. I focus on whether an agent used the right tools, stayed grounded, and behaved correctly across a conversation.”
-
-**Preparation note** *Keep broader LangGraph, memory, multi-agent, or product claims tied to code you can personally explain. Application engineering is distinct from training foundation models.*
+> **Answer:** [19. What is your AI and LLM experience?](Behavioral%20Questions.md#19-what-is-your-ai-and-llm-experience). In a recruiter screen, give the first minute and stop.
 
 ### 13 How would you explain that project to a nontechnical person
 
-“An AI travel assistant can sound confident and still do the wrong thing. My work helps the team check what it actually did: whether it understood the request, used the right information, and made a mistake anywhere in the conversation. I built common testing and reporting tools so teams could investigate those issues consistently instead of each creating their own approach.”
+> **Answer:** [18. Explain your work to a non-technical person](Behavioral%20Questions.md#18-explain-your-work-to-a-non-technical-person). In a recruiter screen, give the first minute and stop.
 
 ### 14 What makes you effective at a principal or staff level
 
-“I look for recurring problems across teams, define a clear boundary for the shared part, and stay involved until there is a working integration. For the evaluation platform, the important decision was to share the contracts and infrastructure without forcing every agent into one runtime. I could contribute directly to implementation while also making the approach easier for other engineers to adopt.”
+> **Answer:** [48. What makes your work Staff or Principal level?](Behavioral%20Questions.md#48-what-makes-your-work-staff-or-principal-level). In a recruiter screen, give the first minute and stop.
 
 ### 15 What if you do not have experience in our business domain
 
-“I would need to learn the domain-specific workflows and constraints. What transfers is my experience building shared infrastructure, integrating services, handling partial failure, and making system behavior visible. I would start by understanding the customer journey and the failure modes that matter most, then validate the design with people who know the domain.”
-
-**Preparation note** *Do not equate general reliability work with having already mastered a regulated or specialized domain.*
+> **Answer:** [21. You don’t have experience in our domain. Why are you a fit?](Behavioral%20Questions.md#21-you-dont-have-experience-in-our-domain-why-are-you-a-fit). In a recruiter screen, give the first minute and stop.
 
 ## Collaboration and behavioral questions
 
@@ -168,31 +144,23 @@ These may arise in a recruiter screen, but deeper behavioral probing often comes
 
 ### 16 How do you work across teams or influence without authority
 
-“I try to make the proposed approach concrete and easy to evaluate. In the shared evaluation work, I implemented reusable contracts and exercised them through a production agent integration. That let the discussion focus on what worked for an adopter and what needed to stay agent-specific. Working code, examples, and a clear integration boundary gave other engineers something practical to review.”
+> **Answer:** [23. How do you influence teams you don’t manage?](Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage). In a recruiter screen, give the first minute and stop.
 
 ### 17 Tell me about a difficult technical decision
 
-“A decision in the evaluation platform was whether to centralize everything in a new service or share a library and contracts. A central service would also introduce deployment, availability, and operational responsibilities. We could meet the immediate need with shared tooling while leaving product-specific behavior with agent owners. The trade-off was accepting some local integration work in exchange for a smaller common operational footprint.”
-
-**Preparation note** *This is a design-trade-off story. Do not present it as a personal conflict or claim universal agreement unless you can describe the actual event.*
+> **Answer:** [98. Tell me about a difficult technical decision](Behavioral%20Questions.md#98-tell-me-about-a-difficult-technical-decision). In a recruiter screen, give the first minute and stop.
 
 ### 18 What is an area you are working to improve
 
-“One area I’m working on is making technical proposals easier for a mixed audience to evaluate. I want to lead with the user problem and the decision needed, then make the engineering detail available for people who need it. A specific change I’m practicing is separating the short decision summary from the deeper design discussion.”
-
-**Preparation note** *Use only if true, and add an actual example of feedback and a change you made. Otherwise choose a real development area; do not invent one to match this wording.*
+> **Answer:** [11. What is your biggest weakness?](Behavioral%20Questions.md#11-what-is-your-biggest-weakness). In a recruiter screen, give the first minute and stop.
 
 ### 19 Tell me about a mistake failure or disagreement
 
-Prepare a true event using this spoken structure: “The situation was … My responsibility was … I initially chose or assumed … That caused … I changed … The result was … What I do differently now is …”
-
-**Preparation note** *No specific incident is supplied here because the available material does not establish a personal failure or interpersonal dispute. Rehearse one real example before the call; never present a hypothetical as something that happened.*
+> **Answer:** [31. Tell me about a mistake you made](Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made), [32. Tell me about a project that failed or didn’t ship](Behavioral%20Questions.md#32-tell-me-about-a-project-that-failed-or-didnt-ship) or [25. Tell me about a time you disagreed with a technical direction](Behavioral%20Questions.md#25-tell-me-about-a-time-you-disagreed-with-a-technical-direction). In a recruiter screen, give the first minute and stop.
 
 ### 20 How do you use AI coding assistants
 
-“I use AI assistance for the tasks where it is useful, but I stay responsible for the design, correctness, and verification of the result. I review the output and use the project’s tests and checks before relying on it.”
-
-**Preparation note** *Use only if accurate. Add the tools you personally use and one real example. Repository configuration alone is not evidence of your daily use of Codex, Claude Code, Cursor, or Copilot.*
+> **Answer:** [84. How do you use AI in your own engineering work?](Behavioral%20Questions.md#84-how-do-you-use-ai-in-your-own-engineering-work). In a recruiter screen, give the first minute and stop.
 
 ## Compensation and practical questions
 
@@ -200,9 +168,7 @@ These are response templates, not confirmed facts about your employment terms or
 
 ### 21 What are your compensation expectations
 
-“I’d like to understand the scope and level, and I’m considering the overall package rather than base salary alone. Could you share the budgeted base range and how bonus and equity are structured for this role and location?”
-
-**Preparation note** *If a number is required: “For this scope, I’m targeting a base range of \[your researched range\], with total compensation depending on bonus and equity.” Fill in a real target before speaking; do not quote a fabricated market rate.*
+> **Answer:** [13. What are your compensation expectations?](Behavioral%20Questions.md#13-what-are-your-compensation-expectations). In a recruiter screen, give the first minute and stop.
 
 ### 22 What do you currently earn or what if our budget is lower
 

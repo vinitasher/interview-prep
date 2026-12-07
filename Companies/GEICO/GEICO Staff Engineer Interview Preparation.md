@@ -153,3 +153,12 @@ The listed questions are recommended practice rather than a verified recruiter s
 - [Expedia Ask Filter — related Expedia product context](https://www.expedia.com/product/ask-filter/). AI Filters and Property Q&A; no claim of personal ownership or contribution.
 
 These pages provide public product context. They do not establish personal authorship, evaluation SDK implementation, backend architecture or performance results. The shared evaluation SDK was built in private repositories; direct contribution evidence remains separate.
+
+## Extra practice questions
+
+Short cues for questions specific to GEICO, moved here from the general practice bank.
+
+1.  **What makes your work Staff-level?** Scope of the decision, who depended on it, alternatives considered, and how adoption happened. Not lines of code.
+2.  **What’s your Azure and Kubernetes experience?** PERSONALIZE. Be explicit about gaps; general cloud familiarity isn’t the same as running Azure services.
+3.  **Why insurance?** New domain; you’re drawn to dependable customer experiences at a large established business. Ask which part of the modernization this team owns.
+4.  **How do you mentor?** PERSONALIZE. The posting stresses mentoring, and your notes have no verified example yet.
