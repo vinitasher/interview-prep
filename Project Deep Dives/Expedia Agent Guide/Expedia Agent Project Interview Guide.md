@@ -2,7 +2,7 @@
 
 [All project deep dives](../Project%20Documents%20Index.md) · [Trip-Planning Agents project deep dive](../Expedia%20AI%20Trip-Planning%20Agents.md) · [Evaluation Platform project deep dive](../Expedia%20AI%20Evaluation%20Platform.md) · [Details to verify](#facts-to-complete-before-rehearsal)
 
-### Contents
+## Contents
 
 - [Expedia Agent Project Interview Guide](#expedia-agent-project-interview-guide)
   - [Recruiter screen draft options](#recruiter-screen-draft-options)

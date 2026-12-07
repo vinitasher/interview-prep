@@ -1,9 +1,6 @@
-Rippling · recruiter prep  
-Ready · editable spoken drafts
+# Rippling Staff Workflows Platform Recruiter Preparation
 
 01 / Quick briefing
-
-# Rippling recruiter preparation
 
 Staff Software Engineer — Workflows Platform
 

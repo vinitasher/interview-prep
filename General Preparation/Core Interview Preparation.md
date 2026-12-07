@@ -1,6 +1,6 @@
-# Core Interview Prep: Vinit Asher
+# Core Interview Preparation
 
-### Contents
+## Contents
 
 - [Core Interview Prep: Vinit Asher](#core-interview-prep-vinit-asher)
   - [How to use this doc](#how-to-use-this-doc)
@@ -32,7 +32,7 @@ Your one-line identity: **a hands-on principal engineer who turns repeated engin
 
 **60-second intro (newest to oldest):**
 
-> I’m a Principal Developer at Expedia Group on the agentic AI team. I work on production AI agents for trip planning and discovery, built on LangGraph with multi-agent orchestration, streaming, multi-turn elicitation and memory. I also built the shared evaluation platform behind them: typed evaluators, LLM judges calibrated against human labels, and candidate-versus-baseline release gates, which I proved out by migrating a production itinerary agent myself. Earlier at Expedia I built conversation-platform tooling like Conversation Studio and a live conversation debugger, and led the WhatsApp travel assistant. Before that I spent ten years at Oracle, finishing as an architect on Oracle Digital Assistant. The common thread is making AI systems testable, observable and safe to ship.
+> Most recently, I was a Principal Software Engineer at Expedia Group on the agentic AI team. I worked on production AI agents for trip planning and discovery, built on LangGraph with multi-agent orchestration, streaming, multi-turn elicitation and memory. I also built the shared evaluation platform behind them: typed evaluators, LLM judges calibrated against human labels, and candidate-versus-baseline release gates, which I proved out by migrating a production itinerary agent myself. Earlier at Expedia I built conversation-platform tooling like Conversation Studio and a live conversation debugger, and led the WhatsApp travel assistant. Before that I spent ten years at Oracle, finishing as an architect on Oracle Digital Assistant. The common thread is making AI systems testable, observable and safe to ship.
 
 Stop there and let them pull. Have a 30-second version ready for AI voice screens and recruiters.
 

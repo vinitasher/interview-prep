@@ -1,6 +1,6 @@
-# Retell AI \| Interview Preparation
+# Retell AI Interview Preparation
 
-### Contents
+## Contents
 
 - [Retell AI \| Interview Preparation](#retell-ai-interview-preparation)
   - [Core message](#core-message)

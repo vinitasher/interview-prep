@@ -1,4 +1,4 @@
-# Zocdoc: System Design Round
+# Zocdoc Staff Engineer System Design Interview Preparation
 
 Vinit Asher · Role: **Staff Software Engineer, Appointment Management** (backend scheduling services, APIs and data models; the posting lists C#/.NET, AWS DynamoDB, Lambda, SQS/SNS, Kinesis, and React/TypeScript), from your [hiring manager prep](Zocdoc%20Hiring%20Manager%20Interview%20Preparation.md) for Elizabeth Ford on 3 Nov. You told me this round is **system design**; date and length not stated, so I planned for 45 to 60 minutes. Prepared 4 Dec 2026. Built on the 8 steps in [System Design Master Template](../../General%20Preparation/System%20Design%20Master%20Template.md), in the same format as the [Rippling](../Rippling/Rippling%20Staff%20Engineer%20System%20Design%20Interview%20Preparation.md) and [Adyen](../Adyen/Adyen%20Staff%20Engineer%20System%20Design%20Interview%20Preparation.md) system design preps. Shaded quote blocks are written to be read aloud. Purple blocks are where to bring up AI agents without being asked. Code is Java (Zocdoc uses C#, and the interview is language-agnostic; say so once and move on). **Contents**
 
@@ -108,22 +108,24 @@ Clarifying questions to ask: Is Zocdoc the source of truth for some providers an
 
 ### Step 4: API
 
-    GET  /v1/providers/{providerId}/availability?locationId&visitTypeId&from&to
-         → { slots: [{ slotId, start, end, tz, source, asOf }], asOf }
+```text
+GET  /v1/providers/{providerId}/availability?locationId&visitTypeId&from&to
+     → { slots: [{ slotId, start, end, tz, source, asOf }], asOf }
 
-    POST /v1/holds                      Idempotency-Key: <uuid>
-         { slotId, providerId, visitTypeId, patientId }
-         → 201 { holdId, expiresAt }      409 SLOT_TAKEN
+POST /v1/holds                      Idempotency-Key: <uuid>
+     { slotId, providerId, visitTypeId, patientId }
+     → 201 { holdId, expiresAt }      409 SLOT_TAKEN
 
-    POST /v1/appointments               Idempotency-Key: <uuid>
-         { holdId, patientId, insurancePlanId, visitReasonId }
-         → 201 { appointmentId, status: CONFIRMED }
-         → 202 { appointmentId, status: PENDING }     // EHR outcome unknown, we will tell you
-         → 409 SLOT_TAKEN | 422 NOT_ELIGIBLE
+POST /v1/appointments               Idempotency-Key: <uuid>
+     { holdId, patientId, insurancePlanId, visitReasonId }
+     → 201 { appointmentId, status: CONFIRMED }
+     → 202 { appointmentId, status: PENDING }     // EHR outcome unknown, we will tell you
+     → 409 SLOT_TAKEN | 422 NOT_ELIGIBLE
 
-    POST /v1/appointments/{id}:cancel   Idempotency-Key   // repeated calls converge
-    POST /v1/appointments/{id}:reschedule { newHoldId }
-    GET  /v1/appointments/{id}                            // poll PENDING; also pushed by event
+POST /v1/appointments/{id}:cancel   Idempotency-Key   // repeated calls converge
+POST /v1/appointments/{id}:reschedule { newHoldId }
+GET  /v1/appointments/{id}                            // poll PENDING; also pushed by event
+```
 
 > "Two details I care about here. The slot carries an **asOf** timestamp so clients and agents know how fresh it is. And booking can return 202 PENDING. I'd rather design an honest 'we're confirming with your doctor's office' state into the contract on day one than discover later that we've been telling patients 'confirmed' for bookings the EHR rejected."
 
@@ -157,134 +159,142 @@ Clarifying questions to ask: Is Zocdoc the source of truth for some providers an
 
 ### Step 7: Deep dives
 
-### 7a. Preventing double booking (the question you will get)
+#### 7a. Preventing double booking (the question you will get)
 
 > "There are two races. The first is between Zocdoc users, including agents and Zo. That one we fully control: a conditional update on the SlotLedger item: 'decrement remaining capacity and increment held, only if remaining is at least one.' DynamoDB evaluates that atomically on one item, so exactly the right number of callers succeed and the rest get SLOT_TAKEN immediately. No distributed lock, no lock service to fail."
 >
 > "The second race is with the front desk booking the same time directly in the EHR. A lock on our side gives no guarantee there. So it depends on what the EHR offers. If it has an atomic booking API that rejects conflicts, we use it as the final arbiter and treat our hold as an optimisation that cuts collisions. If it doesn't, we can't promise atomicity, so we shorten the window: frequent sync for that integration, recheck immediately before writing, PENDING until the EHR echoes the appointment back, and a clear conflict policy with the practice, usually 'the front desk wins and we rebook the patient with an apology and the next slot.' I'd measure conflict rate per integration, because that tells us which adapters need investment."
 
-### Java: conditional hold on the SlotLedger (AWS SDK v2)
+##### Java: conditional hold on the SlotLedger (AWS SDK v2)
 
-    // Takes a short hold on one slot. Succeeds only if capacity remains.
-    // DynamoDB applies the condition and the update atomically within the transaction,
-    // so concurrent callers can never push booked + held above capacity.
-    public Optional<Hold> tryHold(SlotKey slot, String patientId, Duration ttl) {
-        String holdId = UUID.randomUUID().toString();
-        Instant expiresAt = clock.instant().plus(ttl);           // e.g. 5 minutes
+```java
+// Takes a short hold on one slot. Succeeds only if capacity remains.
+// DynamoDB applies the condition and the update atomically within the transaction,
+// so concurrent callers can never push booked + held above capacity.
+public Optional<Hold> tryHold(SlotKey slot, String patientId, Duration ttl) {
+    String holdId = UUID.randomUUID().toString();
+    Instant expiresAt = clock.instant().plus(ttl);           // e.g. 5 minutes
 
-        TransactWriteItemsRequest tx = TransactWriteItemsRequest.builder()
-            .transactItems(
-                // 1) Reserve capacity on the ledger item, guarded by the invariant
-                TransactWriteItem.builder().update(Update.builder()
-                    .tableName("SlotLedger")
-                    .key(Map.of(
-                        "pk", s(slot.providerId() + "#" + slot.date()),   // provider-day partition
-                        "sk", s(slot.start() + "#" + slot.locationId())))
-                    // DynamoDB conditions cannot do arithmetic, so we keep a "remaining"
-                    // counter (capacity - booked - held) maintained on every write.
-                    .updateExpression("SET held = held + :one, remaining = remaining - :one, version = version + :one")
-                    .conditionExpression("attribute_exists(pk) AND remaining >= :one")
-                    .expressionAttributeValues(Map.of(":one", n(1)))
-                    .build()).build(),
-                // 2) Record the hold itself, with a TTL so abandoned holds disappear
-                TransactWriteItem.builder().put(Put.builder()
-                    .tableName("Holds")
-                    .item(Map.of(
-                        "holdId", s(holdId),
-                        "slotPk", s(slot.providerId() + "#" + slot.date()),
-                        "slotSk", s(slot.start() + "#" + slot.locationId()),
-                        "patientId", s(patientId),
-                        "expiresAt", n(expiresAt.getEpochSecond())))      // DynamoDB TTL attribute
-                    .conditionExpression("attribute_not_exists(holdId)")
-                    .build()).build())
-            .build();
-        try {
-            dynamo.transactWriteItems(tx);
-            return Optional.of(new Hold(holdId, slot, patientId, expiresAt));
-        } catch (TransactionCanceledException e) {
-            // Condition failed: the slot is full (or vanished). Caller returns 409 SLOT_TAKEN.
-            return Optional.empty();
-        }
+    TransactWriteItemsRequest tx = TransactWriteItemsRequest.builder()
+        .transactItems(
+            // 1) Reserve capacity on the ledger item, guarded by the invariant
+            TransactWriteItem.builder().update(Update.builder()
+                .tableName("SlotLedger")
+                .key(Map.of(
+                    "pk", s(slot.providerId() + "#" + slot.date()),   // provider-day partition
+                    "sk", s(slot.start() + "#" + slot.locationId())))
+                // DynamoDB conditions cannot do arithmetic, so we keep a "remaining"
+                // counter (capacity - booked - held) maintained on every write.
+                .updateExpression("SET held = held + :one, remaining = remaining - :one, version = version + :one")
+                .conditionExpression("attribute_exists(pk) AND remaining >= :one")
+                .expressionAttributeValues(Map.of(":one", n(1)))
+                .build()).build(),
+            // 2) Record the hold itself, with a TTL so abandoned holds disappear
+            TransactWriteItem.builder().put(Put.builder()
+                .tableName("Holds")
+                .item(Map.of(
+                    "holdId", s(holdId),
+                    "slotPk", s(slot.providerId() + "#" + slot.date()),
+                    "slotSk", s(slot.start() + "#" + slot.locationId()),
+                    "patientId", s(patientId),
+                    "expiresAt", n(expiresAt.getEpochSecond())))      // DynamoDB TTL attribute
+                .conditionExpression("attribute_not_exists(holdId)")
+                .build()).build())
+        .build();
+    try {
+        dynamo.transactWriteItems(tx);
+        return Optional.of(new Hold(holdId, slot, patientId, expiresAt));
+    } catch (TransactionCanceledException e) {
+        // Condition failed: the slot is full (or vanished). Caller returns 409 SLOT_TAKEN.
+        return Optional.empty();
     }
-    // Note: DynamoDB TTL deletion is lazy (can lag), so a sweeper also releases
-    // expired holds: it decrements "held" with a condition on the hold still existing.
-    // Readers treat a hold past expiresAt as released even before it is deleted.
+}
+// Note: DynamoDB TTL deletion is lazy (can lag), so a sweeper also releases
+// expired holds: it decrements "held" with a condition on the hold still existing.
+// Readers treat a hold past expiresAt as released even before it is deleted.
+```
 
-### 7b. The booking state machine, idempotency and timeout after commit
+###### 7b. The booking state machine, idempotency and timeout after commit
 
 > "Here's the failure I'd design for first. We send the booking to the EHR, it commits, and our call times out. If we report failure, the patient retries and gets two appointments, or books elsewhere and no-shows. If we report success and it actually failed, the patient shows up to no appointment. Both are bad. So **a timeout is an unknown outcome**. The appointment goes to PENDING, the patient sees 'we're confirming with the office', and the reconciler resolves it by looking up the booking in the EHR using our correlation id, before anything retries a possibly committed write."
 >
 > "Idempotency covers the client side. The Idempotency-Key is stored with the patient id and a hash of the request body. A retry with the same key returns the original result. The same key with a different body is rejected, so a buggy client or agent can't reuse a key to book something else."
 
-    HELD ──book──▶ COMMITTING ──EHR ok──▶ CONFIRMED ──cancel──▶ CANCELLED
-      │                │  └──EHR rejects──▶ FAILED (release hold, offer next slot)
-      │                └──timeout / 5xx──▶ PENDING ──reconciler finds it──▶ CONFIRMED
-      │                                       └──reconciler: not found after N checks──▶ FAILED
-      └──TTL──▶ EXPIRED (capacity released)
+```text
+HELD ──book──▶ COMMITTING ──EHR ok──▶ CONFIRMED ──cancel──▶ CANCELLED
+  │                │  └──EHR rejects──▶ FAILED (release hold, offer next slot)
+  │                └──timeout / 5xx──▶ PENDING ──reconciler finds it──▶ CONFIRMED
+  │                                       └──reconciler: not found after N checks──▶ FAILED
+  └──TTL──▶ EXPIRED (capacity released)
+```
 
-### Java: booking orchestration with idempotency, outbox and PENDING
+###### Java: booking orchestration with idempotency, outbox and PENDING
 
-    public BookingResult book(BookRequest req, String idemKey) {
-        // 1) Idempotency: same key + same patient + same body returns the stored result.
-        String reqHash = sha256(canonicalJson(req));
-        IdempotencyRecord prior = idempotency.findOrStart(idemKey, req.patientId(), reqHash);
-        if (prior.isCompleted()) return prior.result();                 // safe replay
-        if (!prior.requestHash().equals(reqHash))
-            throw new ConflictException("Idempotency-Key reused with a different request");
+```java
+public BookingResult book(BookRequest req, String idemKey) {
+    // 1) Idempotency: same key + same patient + same body returns the stored result.
+    String reqHash = sha256(canonicalJson(req));
+    IdempotencyRecord prior = idempotency.findOrStart(idemKey, req.patientId(), reqHash);
+    if (prior.isCompleted()) return prior.result();                 // safe replay
+    if (!prior.requestHash().equals(reqHash))
+        throw new ConflictException("Idempotency-Key reused with a different request");
 
-        Hold hold = holds.require(req.holdId(), req.patientId());       // must be ours and unexpired
-        Appointment appt = Appointment.newCommitting(hold, req, clock.instant());
+    Hold hold = holds.require(req.holdId(), req.patientId());       // must be ours and unexpired
+    Appointment appt = Appointment.newCommitting(hold, req, clock.instant());
 
-        // 2) Persist COMMITTING + outbox event in ONE transaction before calling the EHR,
-        //    so a crash after the external call still leaves a record the reconciler can find.
-        store.transact(appt, Outbox.of("AppointmentCommitting", appt));
+    // 2) Persist COMMITTING + outbox event in ONE transaction before calling the EHR,
+    //    so a crash after the external call still leaves a record the reconciler can find.
+    store.transact(appt, Outbox.of("AppointmentCommitting", appt));
 
-        // 3) Commit to the source of truth. The correlation id lets us look it up later.
-        CommitOutcome outcome;
-        try {
-            outcome = sourceOfTruth(appt.providerId())                   // Zocdoc calendar or EHR adapter
-                .book(appt.toExternalRequest(), appt.appointmentId(), Duration.ofSeconds(8));
-        } catch (TimeoutException | TransientIntegrationException e) {
-            outcome = CommitOutcome.unknown();                           // NOT a failure
-        }
-
-        // 4) Move to the next state with a version check (optimistic concurrency),
-        //    and write the matching event in the same transaction (transactional outbox).
-        Appointment next = switch (outcome.kind()) {
-            case ACCEPTED -> appt.confirm(outcome.externalId());         // ledger: held-1, booked+1
-            case REJECTED -> appt.fail(outcome.reason());                // ledger: held-1
-            case UNKNOWN  -> appt.pending();                             // keep the hold; reconciler decides
-        };
-        store.transactWithVersion(next, appt.version(), Outbox.of(next.eventType(), next));
-
-        BookingResult result = BookingResult.from(next);                 // 201, 202 or 409/422
-        idempotency.complete(idemKey, result);
-        return result;
+    // 3) Commit to the source of truth. The correlation id lets us look it up later.
+    CommitOutcome outcome;
+    try {
+        outcome = sourceOfTruth(appt.providerId())                   // Zocdoc calendar or EHR adapter
+            .book(appt.toExternalRequest(), appt.appointmentId(), Duration.ofSeconds(8));
+    } catch (TimeoutException | TransientIntegrationException e) {
+        outcome = CommitOutcome.unknown();                           // NOT a failure
     }
 
-### Java: reconciler for PENDING bookings
+    // 4) Move to the next state with a version check (optimistic concurrency),
+    //    and write the matching event in the same transaction (transactional outbox).
+    Appointment next = switch (outcome.kind()) {
+        case ACCEPTED -> appt.confirm(outcome.externalId());         // ledger: held-1, booked+1
+        case REJECTED -> appt.fail(outcome.reason());                // ledger: held-1
+        case UNKNOWN  -> appt.pending();                             // keep the hold; reconciler decides
+    };
+    store.transactWithVersion(next, appt.version(), Outbox.of(next.eventType(), next));
 
-    // Runs every few seconds per integration. Never blindly re-sends a booking:
-    // it first asks the EHR whether our correlation id already exists.
-    @Scheduled(fixedDelay = 5_000)
-    public void resolvePending() {
-        for (Appointment a : store.findPendingOlderThan(Duration.ofSeconds(10), 500)) {
-            SourceOfTruth src = sourceOfTruth(a.providerId());
-            Optional<ExternalAppointment> found = src.findByCorrelationId(a.appointmentId());
+    BookingResult result = BookingResult.from(next);                 // 201, 202 or 409/422
+    idempotency.complete(idemKey, result);
+    return result;
+}
+```
 
-            if (found.isPresent()) {
-                store.transition(a, a.confirm(found.get().id()));        // it committed after all
-            } else if (a.reconcileAttempts() < 3 && src.supportsIdempotentBook()) {
-                src.book(a.toExternalRequest(), a.appointmentId(), Duration.ofSeconds(8)); // safe retry
-                store.incrementAttempts(a);
-            } else if (a.age(clock).compareTo(Duration.ofMinutes(5)) > 0) {
-                store.transition(a, a.fail("UNCONFIRMED"));              // release hold, notify patient
-                alerts.count("booking.unconfirmed", a.integrationId());  // per-integration signal
-            }
+###### Java: reconciler for PENDING bookings
+
+```java
+// Runs every few seconds per integration. Never blindly re-sends a booking:
+// it first asks the EHR whether our correlation id already exists.
+@Scheduled(fixedDelay = 5_000)
+public void resolvePending() {
+    for (Appointment a : store.findPendingOlderThan(Duration.ofSeconds(10), 500)) {
+        SourceOfTruth src = sourceOfTruth(a.providerId());
+        Optional<ExternalAppointment> found = src.findByCorrelationId(a.appointmentId());
+
+        if (found.isPresent()) {
+            store.transition(a, a.confirm(found.get().id()));        // it committed after all
+        } else if (a.reconcileAttempts() < 3 && src.supportsIdempotentBook()) {
+            src.book(a.toExternalRequest(), a.appointmentId(), Duration.ofSeconds(8)); // safe retry
+            store.incrementAttempts(a);
+        } else if (a.age(clock).compareTo(Duration.ofMinutes(5)) > 0) {
+            store.transition(a, a.fail("UNCONFIRMED"));              // release hold, notify patient
+            alerts.count("booking.unconfirmed", a.integrationId());  // per-integration signal
         }
     }
+}
+```
 
-### 7c. Keeping availability fresh from 175+ systems
+###### 7c. Keeping availability fresh from 175+ systems
 
 > "Integrations differ, so the ingest layer has three modes behind one interface: webhooks or HL7/FHIR feeds where the EHR pushes changes, polling with a cursor where it doesn't, and an on-premise agent for practice systems inside a clinic's network. Each change becomes a normalised event with the source's own version or sequence, and the builder applies it only if it's newer than what it has. That way a late or duplicated event can't resurrect a cancelled slot."
 >
@@ -292,67 +302,71 @@ Clarifying questions to ask: Is Zocdoc the source of truth for some providers an
 >
 > "For hot providers I'd also do a just-in-time recheck: when a patient opens the booking sheet, we fetch that provider-day from the EHR if our copy is older than, say, 60 seconds."
 
-### Java: apply a change only if it is newer (out-of-order and duplicate safe)
+###### Java: apply a change only if it is newer (out-of-order and duplicate safe)
 
-    // Consumer of the change stream. Kinesis/SQS give at-least-once delivery and
-    // only per-shard ordering, so the consumer must be idempotent and version-aware.
-    public void onSlotChanged(SlotChangedEvent e) {
-        if (processed.seen(e.eventId())) return;                      // duplicate delivery
-        try {
-            dynamo.updateItem(UpdateItemRequest.builder()
-                .tableName("SlotLedger")
-                .key(e.ledgerKey())
-                // remaining = (capacity - booked) - held; SET supports simple + and - arithmetic.
-                .updateExpression("SET booked = :b, capacity = :c, remaining = :free - held, sourceVersion = :v")
-                // Only move forward: an older source version is ignored, not applied.
-                .conditionExpression("attribute_not_exists(sourceVersion) OR sourceVersion < :v")
-                .expressionAttributeValues(Map.of(
-                    ":b", n(e.booked()), ":c", n(e.capacity()),
-                    ":free", n(e.capacity() - e.booked()), ":v", n(e.sourceVersion())))
-                .build());
-            availabilityBuilder.invalidate(e.providerId(), e.date());   // rebuild that provider-day
-        } catch (ConditionalCheckFailedException stale) {
-            metrics.increment("ingest.stale_event", e.integrationId());   // expected occasionally
-        }
-        processed.mark(e.eventId());
+```java
+// Consumer of the change stream. Kinesis/SQS give at-least-once delivery and
+// only per-shard ordering, so the consumer must be idempotent and version-aware.
+public void onSlotChanged(SlotChangedEvent e) {
+    if (processed.seen(e.eventId())) return;                      // duplicate delivery
+    try {
+        dynamo.updateItem(UpdateItemRequest.builder()
+            .tableName("SlotLedger")
+            .key(e.ledgerKey())
+            // remaining = (capacity - booked) - held; SET supports simple + and - arithmetic.
+            .updateExpression("SET booked = :b, capacity = :c, remaining = :free - held, sourceVersion = :v")
+            // Only move forward: an older source version is ignored, not applied.
+            .conditionExpression("attribute_not_exists(sourceVersion) OR sourceVersion < :v")
+            .expressionAttributeValues(Map.of(
+                ":b", n(e.booked()), ":c", n(e.capacity()),
+                ":free", n(e.capacity() - e.booked()), ":v", n(e.sourceVersion())))
+            .build());
+        availabilityBuilder.invalidate(e.providerId(), e.date());   // rebuild that provider-day
+    } catch (ConditionalCheckFailedException stale) {
+        metrics.increment("ingest.stale_event", e.integrationId());   // expected occasionally
     }
+    processed.mark(e.eventId());
+}
+```
 
-### 7d. Computing slots: time zones, buffers and stacking
+###### 7d. Computing slots: time zones, buffers and stacking
 
 > "Schedule rules are stored as local intent: 'Tuesdays, 9 to 12, America/New_York, 20-minute new-patient visits.' I expand them to instants for a given date using the location's zone, which handles daylight saving correctly: on the spring-forward day a 2:30 a.m. slot doesn't exist, and on fall-back there are two 1:30s. Then I subtract blocks and full slots. Expanding rules is pure and deterministic, so it's easy to test with a table of tricky dates, and easy to compare old and new rule engines side by side before a rollout."
 
-### Java: expand rules into bookable slots (pure function)
+###### Java: expand rules into bookable slots (pure function)
 
-    // Expands one provider's rules for one local date into bookable slots.
-    // Pure and deterministic: no I/O, so it is easy to test across DST transitions.
-    public List<Slot> slotsFor(LocalDate date, List<ScheduleRule> rules,
-                               List<Interval> blocks, Map<Instant, LedgerRow> ledger, ZoneId zone) {
-        List<Slot> out = new ArrayList<>();
-        for (ScheduleRule r : rules) {
-            if (!r.appliesOn(date)) continue;                            // day of week + effective dates
-            // Local intent → real instants. atZone() resolves DST gaps/overlaps by the
-            // java.time rules (gap: shifted later; overlap: earlier offset).
-            ZonedDateTime cursor = date.atTime(r.localStart()).atZone(zone);
-            ZonedDateTime end    = date.atTime(r.localEnd()).atZone(zone);
-            Duration step = r.duration().plus(r.buffer());               // visit length + cleanup buffer
+```java
+// Expands one provider's rules for one local date into bookable slots.
+// Pure and deterministic: no I/O, so it is easy to test across DST transitions.
+public List<Slot> slotsFor(LocalDate date, List<ScheduleRule> rules,
+                           List<Interval> blocks, Map<Instant, LedgerRow> ledger, ZoneId zone) {
+    List<Slot> out = new ArrayList<>();
+    for (ScheduleRule r : rules) {
+        if (!r.appliesOn(date)) continue;                            // day of week + effective dates
+        // Local intent → real instants. atZone() resolves DST gaps/overlaps by the
+        // java.time rules (gap: shifted later; overlap: earlier offset).
+        ZonedDateTime cursor = date.atTime(r.localStart()).atZone(zone);
+        ZonedDateTime end    = date.atTime(r.localEnd()).atZone(zone);
+        Duration step = r.duration().plus(r.buffer());               // visit length + cleanup buffer
 
-            while (!cursor.plus(r.duration()).isAfter(end)) {
-                Interval candidate = new Interval(cursor.toInstant(), cursor.plus(r.duration()).toInstant());
-                boolean blocked = blocks.stream().anyMatch(b -> b.overlaps(candidate));
-                LedgerRow row = ledger.get(candidate.start());
-                int capacity = r.capacity();                              // >1 when the practice stacks
-                int used = row == null ? 0 : row.booked() + row.activeHolds(clock.instant());
-                if (!blocked && used < capacity) {
-                    out.add(new Slot(candidate, r.visitTypeIds(), capacity - used));
-                }
-                cursor = cursor.plus(step);
+        while (!cursor.plus(r.duration()).isAfter(end)) {
+            Interval candidate = new Interval(cursor.toInstant(), cursor.plus(r.duration()).toInstant());
+            boolean blocked = blocks.stream().anyMatch(b -> b.overlaps(candidate));
+            LedgerRow row = ledger.get(candidate.start());
+            int capacity = r.capacity();                              // >1 when the practice stacks
+            int used = row == null ? 0 : row.booked() + row.activeHolds(clock.instant());
+            if (!blocked && used < capacity) {
+                out.add(new Slot(candidate, r.visitTypeIds(), capacity - used));
             }
+            cursor = cursor.plus(step);
         }
-        out.sort(Comparator.comparing(s -> s.interval().start()));
-        return out;
     }
+    out.sort(Comparator.comparing(s -> s.interval().start()));
+    return out;
+}
+```
 
-### 7e. Cancel and reschedule
+###### 7e. Cancel and reschedule
 
 > "Cancel is idempotent: a second cancel returns the same result. It releases capacity through the same ledger update, emits AppointmentCancelled, and that event both rebuilds availability and triggers the waitlist. Reschedule is the subtle one: I take the new hold first, commit the new appointment, and only then cancel the old one. If the EHR supports an atomic move, I use that. If the new booking fails, the patient keeps the original. If the cancel of the old one fails, the reconciler retries it, and in the meantime the patient sees the new time, because that's the one they asked for. What I won't do is cancel first and hope the rebook works."
 
@@ -390,27 +404,29 @@ Clarifying questions to ask: Is Zocdoc the source of truth for some providers an
 
 ### Java: phase two, join candidates with availability and re-rank
 
-    // Phase 2 of search: the index already filtered by specialty, geo and insurance.
-    // Here we attach availability in ONE batched read and re-rank.
-    public List<SearchHit> rankWithAvailability(List<Candidate> candidates, LocalDate from, int days) {
-        // Batch get: one network round trip for up to ~200 provider-day keys.
-        Map<String, AvailabilitySummary> avail = availabilityCache.multiGet(
-            candidates.stream().map(c -> c.providerId() + "#" + from).toList());
+```java
+// Phase 2 of search: the index already filtered by specialty, geo and insurance.
+// Here we attach availability in ONE batched read and re-rank.
+public List<SearchHit> rankWithAvailability(List<Candidate> candidates, LocalDate from, int days) {
+    // Batch get: one network round trip for up to ~200 provider-day keys.
+    Map<String, AvailabilitySummary> avail = availabilityCache.multiGet(
+        candidates.stream().map(c -> c.providerId() + "#" + from).toList());
 
-        return candidates.stream()
-            .map(c -> {
-                AvailabilitySummary a = avail.get(c.providerId() + "#" + from);
-                // Unknown availability is NOT "no availability": keep the provider, mark it.
-                double soonScore = (a == null) ? 0.5
-                    : a.nextAvailable() == null ? 0.0
-                    : 1.0 / (1 + ChronoUnit.DAYS.between(from, a.nextAvailable()));
-                double score = 0.6 * c.relevance() + 0.3 * soonScore + 0.1 * c.qualityScore();
-                return new SearchHit(c, a, score);
-            })
-            .sorted(Comparator.comparingDouble(SearchHit::score).reversed())
-            .limit(20)                                                  // first page only
-            .toList();
-    }
+    return candidates.stream()
+        .map(c -> {
+            AvailabilitySummary a = avail.get(c.providerId() + "#" + from);
+            // Unknown availability is NOT "no availability": keep the provider, mark it.
+            double soonScore = (a == null) ? 0.5
+                : a.nextAvailable() == null ? 0.0
+                : 1.0 / (1 + ChronoUnit.DAYS.between(from, a.nextAvailable()));
+            double score = 0.6 * c.relevance() + 0.3 * soonScore + 0.1 * c.qualityScore();
+            return new SearchHit(c, a, score);
+        })
+        .sorted(Comparator.comparingDouble(SearchHit::score).reversed())
+        .limit(20)                                                  // first page only
+        .toList();
+}
+```
 
 ## 7. Design 3: Booking platform for AI agents
 
@@ -430,37 +446,39 @@ This is Zocdoc's newest bet (the "welcome agents" letter, MCP server, Gemini, Am
 
 ### Java: guard for an agent's book_appointment tool call
 
-    // Every agent write passes these checks before reaching the shared booking service.
-    public ToolResult bookAppointmentTool(AgentContext ctx, BookArgs args) {
-        // 1) Consent: token must belong to this patient, include the "book" scope, and be unexpired.
-        Consent consent = consents.verify(ctx.accessToken());
-        if (!consent.patientId().equals(args.patientId()) || !consent.hasScope("appointments:book"))
-            return ToolResult.error("CONSENT_REQUIRED", "Ask the patient to approve booking.");
+```java
+// Every agent write passes these checks before reaching the shared booking service.
+public ToolResult bookAppointmentTool(AgentContext ctx, BookArgs args) {
+    // 1) Consent: token must belong to this patient, include the "book" scope, and be unexpired.
+    Consent consent = consents.verify(ctx.accessToken());
+    if (!consent.patientId().equals(args.patientId()) || !consent.hasScope("appointments:book"))
+        return ToolResult.error("CONSENT_REQUIRED", "Ask the patient to approve booking.");
 
-        // 2) Quotas: per agent (protect the platform) and per patient (stop slot hoarding).
-        if (!rateLimiter.tryAcquire("agent:" + ctx.agentId(), 1)
-            || !rateLimiter.tryAcquire("patient:" + args.patientId() + ":book", 1))
-            return ToolResult.error("RATE_LIMITED", "Retry after " + rateLimiter.retryAfter(ctx.agentId()));
+    // 2) Quotas: per agent (protect the platform) and per patient (stop slot hoarding).
+    if (!rateLimiter.tryAcquire("agent:" + ctx.agentId(), 1)
+        || !rateLimiter.tryAcquire("patient:" + args.patientId() + ":book", 1))
+        return ToolResult.error("RATE_LIMITED", "Retry after " + rateLimiter.retryAfter(ctx.agentId()));
 
-        // 3) Idempotency key is mandatory for agents: models may repeat a tool call.
-        if (args.idempotencyKey() == null)
-            return ToolResult.error("IDEMPOTENCY_KEY_REQUIRED", "Provide a unique key per intended booking.");
+    // 3) Idempotency key is mandatory for agents: models may repeat a tool call.
+    if (args.idempotencyKey() == null)
+        return ToolResult.error("IDEMPOTENCY_KEY_REQUIRED", "Provide a unique key per intended booking.");
 
-        // 4) Same path as the app. The channel is recorded for billing and analytics.
-        BookingResult r = bookingService.book(args.toBookRequest(Channel.agent(ctx.agentId())),
-                                              args.idempotencyKey());
+    // 4) Same path as the app. The channel is recorded for billing and analytics.
+    BookingResult r = bookingService.book(args.toBookRequest(Channel.agent(ctx.agentId())),
+                                          args.idempotencyKey());
 
-        // 5) Audit without clinical content: ids, outcome, consent id, timestamps.
-        audit.record(ctx.agentId(), args.patientId(), consent.id(), "book", r.status());
+    // 5) Audit without clinical content: ids, outcome, consent id, timestamps.
+    audit.record(ctx.agentId(), args.patientId(), consent.id(), "book", r.status());
 
-        // 6) Machine-readable result so the agent can recover (e.g. offer alternatives).
-        return switch (r.status()) {
-            case CONFIRMED -> ToolResult.ok(r.appointmentSummary());
-            case PENDING   -> ToolResult.ok(r.appointmentSummary(), "Tell the patient it is being confirmed.");
-            case SLOT_TAKEN -> ToolResult.error("SLOT_TAKEN", "Alternatives: " + r.alternatives());
-            default        -> ToolResult.error(r.status().name(), r.message());
-        };
-    }
+    // 6) Machine-readable result so the agent can recover (e.g. offer alternatives).
+    return switch (r.status()) {
+        case CONFIRMED -> ToolResult.ok(r.appointmentSummary());
+        case PENDING   -> ToolResult.ok(r.appointmentSummary(), "Tell the patient it is being confirmed.");
+        case SLOT_TAKEN -> ToolResult.error("SLOT_TAKEN", "Alternatives: " + r.alternatives());
+        default        -> ToolResult.error(r.status().name(), r.message());
+    };
+}
+```
 
 ## 8. Design 4: Reminders, cancellations and waitlist backfill
 
@@ -472,25 +490,27 @@ This is Zocdoc's newest bet (the "welcome agents" letter, MCP server, Gemini, Am
 
 ### Java: send a reminder only if it is still true
 
-    // Reminder worker: the stored reminder is a hint; the appointment is the truth.
-    public void sendDue(Reminder r) {
-        Appointment a = appointments.get(r.appointmentId());
-        // Drop stale reminders: cancelled, rescheduled (version changed) or already past.
-        if (a.status() != Status.CONFIRMED || a.version() != r.appointmentVersion()
-            || a.start().isBefore(clock.instant())) {
-            reminders.markSkipped(r);
-            return;
-        }
-        // Quiet hours are evaluated in the patient's zone, not UTC.
-        if (quietHours.contains(clock.instant(), r.patientZone())) {
-            reminders.reschedule(r, quietHours.nextAllowed(r.patientZone()));
-            return;
-        }
-        // Dedup key makes the provider call safe to retry (at-least-once queue).
-        String dedupKey = a.appointmentId() + ":" + r.type() + ":" + a.version();
-        sender.send(r.channel(), r.patientContactRef(), templates.render(r.type(), a), dedupKey);
-        reminders.markSent(r);
+```java
+// Reminder worker: the stored reminder is a hint; the appointment is the truth.
+public void sendDue(Reminder r) {
+    Appointment a = appointments.get(r.appointmentId());
+    // Drop stale reminders: cancelled, rescheduled (version changed) or already past.
+    if (a.status() != Status.CONFIRMED || a.version() != r.appointmentVersion()
+        || a.start().isBefore(clock.instant())) {
+        reminders.markSkipped(r);
+        return;
     }
+    // Quiet hours are evaluated in the patient's zone, not UTC.
+    if (quietHours.contains(clock.instant(), r.patientZone())) {
+        reminders.reschedule(r, quietHours.nextAllowed(r.patientZone()));
+        return;
+    }
+    // Dedup key makes the provider call safe to retry (at-least-once queue).
+    String dedupKey = a.appointmentId() + ":" + r.type() + ":" + a.version();
+    sender.send(r.channel(), r.patientContactRef(), templates.render(r.type(), a), dedupKey);
+    reminders.markSent(r);
+}
+```
 
 ## 9. Shorter prompts: two minutes each
 
@@ -498,48 +518,50 @@ This is Zocdoc's newest bet (the "welcome agents" letter, MCP server, Gemini, Am
 
 > "Eligibility calls go to clearinghouses or payers, are slow and cost money. I'd call it asynchronously after the hold, cache results per patient and plan for a day, set a strict timeout, and never block a booking on it unless the practice requires it; instead show 'we'll verify your coverage' and flag the appointment for the practice. Results are sensitive, so they're stored encrypted with tight access and a retention limit."
 
-### Provider calendar and inbox (the practice side)
+#### Provider calendar and inbox (the practice side)
 
 > "The practice UI needs a live view of the day and an inbox of new, changed and pending bookings. I'd serve the calendar from the Appointment GSI by provider and date, push updates over WebSockets or server-sent events from the same change stream, and make inbox items idempotent tasks with states: new, acknowledged, actioned. Bulk actions, like blocking a whole afternoon, become one rule change, and the system computes which existing appointments conflict and puts them in the inbox, rather than silently cancelling them."
 
-### Zo, the AI phone assistant
+##### Zo, the AI phone assistant
 
 > "Telephony and speech-to-text feed a conversation agent with a small set of tools, the same as the MCP tools: find patient, check availability, hold, book, cancel, hand off to staff. The model handles language; the booking service makes every decision. I'd put hard limits on the agent: it can only offer slots the service returned in this call, it must read back the time and confirm before booking, and anything outside scope, clinical questions especially, goes to a human. Zo is billed per successfully managed appointment, so 'managed' needs a precise, auditable definition, which is the same evaluation-contract problem I solved at Expedia."
 
-### Reviews and ratings
+###### Reviews and ratings
 
 > "Only verified patients who had a completed appointment can review, so the review is linked to an appointment id. Submission goes through moderation, automated plus human for flagged content, before publishing. Aggregates per provider are computed incrementally and written to the search index. Writes are tiny; the work is trust and moderation."
 
-### Rate limiter (generic, but relevant to agents)
+###### Rate limiter (generic, but relevant to agents)
 
 > "Token bucket per key in Redis, updated atomically with a Lua script, keys like agent id, patient id, and IP. Local in-memory buckets in front for very hot keys, with a small allowance to tolerate drift. Return 429 with Retry-After. Limits are configured per agent tier, and I'd fail open for reads and fail closed for booking writes if Redis is unavailable."
 
-### Java: in-memory token bucket (the local layer)
+###### Java: in-memory token bucket (the local layer)
 
-    // Simple thread-safe token bucket. Used as the local first layer; the
-    // authoritative shared count lives in Redis for limits across instances.
-    public final class TokenBucket {
-        private final long capacity;          // max burst
-        private final double refillPerNano;   // steady rate
-        private double tokens;
-        private long lastRefill;
+```java
+// Simple thread-safe token bucket. Used as the local first layer; the
+// authoritative shared count lives in Redis for limits across instances.
+public final class TokenBucket {
+    private final long capacity;          // max burst
+    private final double refillPerNano;   // steady rate
+    private double tokens;
+    private long lastRefill;
 
-        public TokenBucket(long capacity, long perSecond) {
-            this.capacity = capacity;
-            this.refillPerNano = perSecond / 1_000_000_000.0;
-            this.tokens = capacity;
-            this.lastRefill = System.nanoTime();
-        }
-
-        public synchronized boolean tryAcquire(int n) {
-            long now = System.nanoTime();
-            // Refill based on elapsed time, capped at capacity.
-            tokens = Math.min(capacity, tokens + (now - lastRefill) * refillPerNano);
-            lastRefill = now;
-            if (tokens >= n) { tokens -= n; return true; }
-            return false;                     // caller returns 429 with Retry-After
-        }
+    public TokenBucket(long capacity, long perSecond) {
+        this.capacity = capacity;
+        this.refillPerNano = perSecond / 1_000_000_000.0;
+        this.tokens = capacity;
+        this.lastRefill = System.nanoTime();
     }
+
+    public synchronized boolean tryAcquire(int n) {
+        long now = System.nanoTime();
+        // Refill based on elapsed time, capped at capacity.
+        tokens = Math.min(capacity, tokens + (now - lastRefill) * refillPerNano);
+        lastRefill = now;
+        if (tokens >= n) { tokens -= n; return true; }
+        return false;                     // caller returns 429 with Retry-After
+    }
+}
+```
 
 ## 10. The AI layer: where agents fit, and where they must not decide
 

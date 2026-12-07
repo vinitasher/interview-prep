@@ -1,6 +1,6 @@
-# C3 AI Interview Research and Preparation Guide
+# C3 AI Interview Research Guide
 
-### Contents
+## Contents
 
 - [How to interpret the evidence](#how-to-interpret-the-evidence)
 - [What matters most for your preparation](#what-matters-most-for-your-preparation)
@@ -32,7 +32,7 @@ Prepare for coding, detailed software design, and a thorough career walkthrough.
 
 This guide focuses on senior and lead software engineering interviews. Forward Deployed Engineer (FDE), Solutions Engineer, and older early-career reports provide additional context and are identified where used.
 
-## How to interpret the evidence
+### How to interpret the evidence
 
 - Official information describes hiring stages and current role requirements, but does not guarantee the exact interview loop.
 
@@ -40,7 +40,7 @@ This guide focuses on senior and lead software engineering interviews. Forward D
 
 - Practice suggestions and inferred AI questions are recommendations, not claims that C3 AI has asked those exact questions. Numbered citations link to the source directory.
 
-## What matters most for your preparation
+### What matters most for your preparation
 
 | **Priority** | **Preparation focus**                                                 |
 |--------------|-----------------------------------------------------------------------|
@@ -52,7 +52,7 @@ This guide focuses on senior and lead software engineering interviews. Forward D
 
 Your Expedia work on agent orchestration and evaluation is especially relevant to the Agentic AI Platform role, whose description explicitly includes evaluation, feedback loops, latency, inference cost, approvals, and auditability. \[14\]
 
-# Interview process and expectations
+## Interview process and expectations
 
 C3 AI officially describes application review, screening, a possible coding challenge or written assignment and presentation, followed by interviews with managers and senior leaders. The company does not publish one fixed engineering loop. \[1\]
 
@@ -67,15 +67,15 @@ C3 AI officially describes application review, screening, a possible coding chal
 
 Sources for the combined process: senior/lead SWE offer report, Solutions Engineer offer report, and recent FDE accounts. \[2, 3, 4, 5\]
 
-## Coding environment
+### Coding environment
 
 An October 2026 FDE review describes CoderPad sessions with no predefined tests: the candidate had to compile the code and supply test cases. Practice from a blank Java editor instead of relying only on supplied LeetCode method signatures. \[4\]
 
-## AI screening
+### AI screening
 
 An official application notice confirms that some roles use a recorded voice screening tool. A human reviews the results and makes the final decision. This is not a universal requirement for every role. \[13\]
 
-# Reported coding questions
+## Reported coding questions
 
 The prompts below were described by candidates. The preparation column is guidance; it is not a claim about the interviewer’s intended solution.
 
@@ -95,9 +95,9 @@ The prompts below were described by candidates. The preparation column is guidan
 
 A January 2025 senior SWE hire also reported graph and dynamic-programming questions without exact prompts. Do not omit DP because some reported questions look straightforward. \[12\]
 
-# Older questions and design interviews
+## Older questions and design interviews
 
-## Older coding reports
+### Older coding reports
 
 | **Question**                                                       | **Report context**                                            |
 |--------------------------------------------------------------------|---------------------------------------------------------------|
@@ -108,7 +108,7 @@ A January 2025 senior SWE hire also reported graph and dynamic-programming quest
 
 Use these for breadth after the more relevant senior-role patterns. Older reports are weaker evidence of current question selection.
 
-## Reported design prompts
+### Reported design prompts
 
 | **Prompt**                      | **Reported emphasis**                                                                                     |
 |---------------------------------|-----------------------------------------------------------------------------------------------------------|
@@ -119,17 +119,17 @@ Use these for breadth after the more relevant senior-role patterns. Older report
 | Flight seat booking \[16\]      | Object-oriented design; older 2021 report.                                                                |
 | Elevator \[17\]                 | Design discussion; early-career 2022 report.                                                              |
 
-## What to practice for every design
+### What to practice for every design
 
 Move from requirements and invariants to entities, keys, indexes, APIs, Java classes, transactions, and failure handling. Explain scaling choices only after establishing the core model. A recent FDE account explicitly mentions HTTP verbs and idempotency. \[9\]
 
 Suggested follow-up exercise: two users reserve the same seat. Explain exclusivity, expiring holds, payment failure, and a retry after a successful payment response is lost. These are practice questions, not verified C3 AI prompts.
 
-# Behavioral interviews and project walkthroughs
+## Behavioral interviews and project walkthroughs
 
 Candidates describe detailed reviews of education and career history, sometimes called a WHO interview. Prepare to explain each transition as well as the technical work. \[3, 5, 19\]
 
-## Questions reported by candidates
+### Questions reported by candidates
 
 - Why C3 AI, and why this role? \[5, 9\]
 
@@ -147,13 +147,13 @@ Candidates describe detailed reviews of education and career history, sometimes 
 
 - Describe a time you collaborated with customers to develop something. \[9\]
 
-## Prepare your career narrative
+### Prepare your career narrative
 
 For each major role, rehearse: why you joined, what you owned, the hardest decision, the outcome, what you learned, and why you moved on. Keep an initial answer concise, with details ready for follow-up.
 
 Prepare six examples covering technical leadership, a production failure, disagreement, ambiguity, mentoring, and a reliability or cost improvement. These categories are recommended preparation, not a verified C3 AI behavioral rubric.
 
-## Choose two project deep dives
+### Choose two project deep dives
 
 For Vinit, a useful pairing is one large-scale distributed system and one conversational-agent or evaluation platform. Explain your personal contribution separately from team achievements. Use verified metrics rather than estimates presented as facts.
 
@@ -165,7 +165,7 @@ For Vinit, a useful pairing is one large-scale distributed system and one conver
 
 - Outcomes and reflection: measured impact, lessons, and what you would change now.
 
-# AI preparation by team
+## AI preparation by team
 
 The exact team determines how much AI depth to prioritize. These are official role requirements, not reported interview questions. \[13, 14, 15\]
 
@@ -175,7 +175,7 @@ The exact team determines how much AI depth to prioritize. These are official ro
 | Agentic AI Platform | Evaluation, grounding, feedback loops, latency, inference cost, permissions, human approvals, escalation, auditability, rollback. \[14\] |
 | Generative AI       | Production ML and LLM systems, Python, distributed ML pipelines, heterogeneous hardware, training and fine-tuning. \[15\]                |
 
-## Suggested agent questions for your background
+### Suggested agent questions for your background
 
 The following questions are inferred from the Agentic AI Platform responsibilities and your Expedia work. They have not been verified as C3 AI interview prompts.
 
@@ -193,17 +193,17 @@ The following questions are inferred from the Agentic AI Platform responsibiliti
 
 - How do you make agent actions auditable and recover from a failed tool call or workflow?
 
-## Company reading that connects to your work
+### Company reading that connects to your work
 
 C3 AI’s April 2026 article on its MCP Gateway discusses publishing, finding, and governing tools and skills across teams. Read it to prepare concrete questions about shared agent infrastructure, evaluation, and developer productivity. \[22\]
 
-## Discussion angle
+### Discussion angle
 
 Connect your evaluation work to a practical engineering decision: what evidence should allow an agent to act autonomously, what should trigger escalation, and how would the team detect a regression after deployment?
 
-# Preparation plan and recruiter checklist
+## Preparation plan and recruiter checklist
 
-## Recommended practice order
+### Recommended practice order
 
 | **Session** | **Focus**                      | **Expected output**                                                               |
 |-------------|--------------------------------|-----------------------------------------------------------------------------------|
@@ -213,7 +213,7 @@ Connect your evaluation work to a practical engineering decision: what evidence 
 | 4           | Career and projects            | Two project walkthroughs and six behavioral examples.                             |
 | 5           | Team-specific rehearsal        | Agent questions if relevant; a timed coding and design mock.                      |
 
-## Questions to confirm with the recruiter
+### Questions to confirm with the recruiter
 
 - What exact team and level am I being assessed for?
 
@@ -229,7 +229,7 @@ Connect your evaluation work to a practical engineering decision: what evidence 
 
 - What are the in-person interview and regular office expectations?
 
-## Practical considerations
+### Practical considerations
 
 Reference calls recur in candidate accounts; some describe two references, while one senior SWE report describes an additional managerial reference. Clarify expectations early. \[2, 12, 23\]
 
@@ -237,7 +237,7 @@ Experiences vary. A January 2025 senior hire described a supportive process; oth
 
 The current Platform application asks about working in Redwood City five days per week and attending in-person interviews. Confirm the requirement for your specific role, particularly given the commute from Fremont. \[13\]
 
-# Source directory
+## Source directory
 
 Sources reviewed October 14 2026. Click a title to open the source. Review aggregators may reorder entries or require sign-in. Dates in titles identify the candidate report or article where available; they are not inferred from search-engine crawl dates.
 

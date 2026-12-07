@@ -1,6 +1,6 @@
-[← All projects](Project%20Documents%20Index.md)
-
 # Expedia AI Evaluation Platform
+
+[← All projects](Project%20Documents%20Index.md)
 
 Vinit Asher · Project deep dive · Expedia Group, Agentic AI · 2024 to present
 
@@ -244,43 +244,43 @@ The **privileged pull-request workflow** that posts results on PRs needed a **se
 
 **Decision reversal practice.** “Tell me about a decision you reversed” and “How did you know your first design needed to change?” both draw on [Reversing my own first execution layer](#2-reversing-my-own-first-execution-layer). For the first, open with your original choice and what you changed. For the second, open with the evidence that changed your mind.
 
-### Why not a central service? Wouldn't that be easier to govern?
+#### Why not a central service? Wouldn't that be easier to govern?
 
 Related section · [Library, not a central service](#1-library-not-a-central-service)
 
 It's easier to govern and harder to own. A service means **on-call, tenancy, quotas and availability promises**, and it pulls decisions about an agent's behavior into a platform team that doesn't understand the agent. With a library, **contracts are shared** and **behavior stays with the owners**. I wrote down the trigger for a service, **central scheduling or a shared result store**, so it's a decision we can revisit with data.
 
-### How do you calibrate an LLM judge?
+##### How do you calibrate an LLM judge?
 
 Related section · [Judges must earn trust](#4-judges-must-earn-trust)
 
 I build a **human-labeled set**, a few hundred real conversations labeled by at least two reviewers, and I check **inter-rater agreement** first, because if humans disagree, the rubric is the problem. Then I run the judge and look at the **confusion matrix**, not just agreement, to see whether it's lenient or strict. I rewrite the rubric into **concrete pass and fail criteria** with **reference answers**, and the judge can only **block releases** once it clears the bar. Judge prompt, model and rubric are **pinned and versioned together**.
 
-### How do you detect a judge that rewards persuasive text over correct answers?
+###### How do you detect a judge that rewards persuasive text over correct answers?
 
 Related section · [Judges must earn trust](#4-judges-must-earn-trust)
 
 Two ways. I include **adversarial cases** in calibration: fluent, confident answers that are wrong, like an itinerary with the wrong city. And I never let a judge stand alone on things code can check: **deterministic invariants** catch wrong dates, wrong hotels and ungrounded items regardless of how good the prose is.
 
-### How do production traces become regression tests?
+###### How do production traces become regression tests?
 
 Related section · [Diagram 3: Production traces become regression tests](#diagram-3-production-traces-become-regression-tests)
 
 We **sample** production traces, score them with **online evaluators**, and route failures and low-confidence cases into a **labeled review queue**. When a reviewer confirms a real failure, it's **promoted into a regression dataset** with its **provenance**: the trace, the version and the reason. The stale-hotel case came in exactly that way.
 
-### How do you evaluate multi-turn conversations?
+###### How do you evaluate multi-turn conversations?
 
 Related section · [Architecture](#architecture)
 
 Two methods. **Replay** real conversations, turn by turn, against the candidate, and **simulate** travelers with an LLM persona for coverage we don't have in traffic. Simulated scenarios are only used as **variations of real ones, with human review**, because when I tried fully synthetic scenarios, agents scored **noticeably higher** than on real traffic, so they overstated quality.
 
-### What does "safe to release" mean, concretely?
+###### What does "safe to release" mean, concretely?
 
 Related section · [Floors plus baseline, per slice](#5-floors-plus-baseline-per-slice)
 
 The candidate is **above the absolute floor** on every gated metric, **no slice drops more than the allowed amount** against baseline, the **could-not-score rate is under its limit**, and **all deterministic invariants pass**. If any of those fail, the release is blocked or needs an explicit, recorded override.
 
-### Walk me through one blocked regression. What did the evaluator catch, and why did it block the release?
+###### Walk me through one blocked regression. What did the evaluator catch, and why did it block the release?
 
 Related sections · [Floors plus baseline, per slice](#5-floors-plus-baseline-per-slice) · [What counts as safe to release](#what-does-safe-to-release-mean-concretely)
 
@@ -304,19 +304,19 @@ Related sections · [Floors plus baseline, per slice](#5-floors-plus-baseline-pe
 
 > “Suppose a traveler asked if they could cancel a hotel booking for free. The policy said cancellation was free until Friday at 6 p.m., but the candidate answered, ‘You can cancel anytime for free.’ The faithfulness evaluator compared the answer with the policy it received and flagged the missing deadline. On the cancellation questions, the baseline scored 95% and the candidate scored 88%. That seven-point drop exceeded the allowed three-point drop, so the gate blocked the release. A traveler could rely on that answer, miss the deadline, and get charged. The next step would be to fix how the agent handles the deadline and rerun the cancellation cases.”
 
-### What did you personally build versus the team?
+###### What did you personally build versus the team?
 
 Related section · [What I owned and what the team owned](#what-i-owned-and-what-the-team-owned)
 
 I designed the **contracts**, wrote the **core library**, the **evaluator protocol**, the **comparison and gate logic**, redesigned the **feedback write path**, and did the **itinerary agent migration** myself. Other engineers built the CLI, dashboards and many shared evaluators. Agent teams own their own evaluators and decisions.
 
-### How did you get adoption without authority?
+###### How did you get adoption without authority?
 
 Related section · [Gateway fairness pushback (disagreement)](#gateway-fairness-pushback-disagreement)
 
 I made the **right path the cheapest path**. I migrated a **production agent myself** so there was a real reference, then added **scaffolding**, an **eleven-lesson tutorial** and **contract-test fixtures**. And I listened for each team's real objection. One team's concern was **latency**, so I showed them evaluation runs **entirely off the request path**, and they adopted it on their own.
 
-### How do you keep evaluation costs under control?
+###### How do you keep evaluation costs under control?
 
 Related section · [Diagram 2: A release decision in CI](#diagram-2-a-release-decision-in-ci)
 

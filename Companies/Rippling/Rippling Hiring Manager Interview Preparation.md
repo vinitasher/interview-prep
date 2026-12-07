@@ -89,7 +89,7 @@ Vinit Asher • Prepared December 3, 2026 (interview today) • Staff Software E
 
 Under ninety seconds each, and end on Rippling.
 
-### 01. Tell me about yourself Read aloud
+### 01. Tell me about yourself
 
 > Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
 >
@@ -107,7 +107,7 @@ Likely follow-up
 
 > About half hands-on: design, code and reviews, usually with a coding agent beside me. The other half is technical leadership: design reviews, evaluation standards with other teams, unblocking engineers and planning with product.
 
-### 02. Why Rippling? Read aloud
+#### 02. Why Rippling?
 
 > Three reasons.
 >
@@ -117,7 +117,7 @@ Likely follow-up
 >
 > Third, the pace and the ownership. Rippling builds many products at once with small teams that own a lot. I do my best work close to the code and close to the customer, with room to set direction, and that seems to be how Rippling works.
 
-### 03. Why the Workflows Platform team specifically? Read aloud
+##### 03. Why the Workflows Platform team specifically?
 
 > Because it's the hands of the platform. The graph knows what changed; workflows decide what happens because of it, across every product.
 >
@@ -125,7 +125,7 @@ Likely follow-up
 >
 > I'd want to help the team get that boundary right, so AI makes workflows faster to build without making them less predictable to run.
 
-### 04. Why are you leaving Expedia, and why now? Read aloud
+###### 04. Why are you leaving Expedia, and why now?
 
 > I've had a great run at Expedia. The agent tooling and the evaluation platform I set out to build are in production and other teams are using them without me in the loop, which is the point where a platform builder should look for the next hard problem.
 >
@@ -137,7 +137,7 @@ Personalize: keep it positive and true. Don't invent a reorg or dissatisfaction.
 
 Expect one project for 20 to 30 minutes. Lead with the evaluation platform (strongest platform story), and keep the agent workflow ready if they want something closer to workflow execution. Structure: context, your role, architecture, the hard decision, what went wrong, results, what you'd do differently.
 
-### 05. Walk me through the project you're most proud of (evaluation platform) Read aloud
+### 05. Walk me through the project you're most proud of (evaluation platform)
 
 > Context. Expedia had several teams building AI agents, and no shared way to answer "is this version better than the last one, and is it safe to ship?" Every team was hand-rolling scripts, and results weren't comparable.
 >
@@ -171,7 +171,7 @@ Likely follow-up
 
 > Workflow Studio has the same two audiences: customers authoring workflows, and internal product teams adding triggers and actions. If adding a new action requires the platform team's help, the platform becomes the bottleneck. I'd want the action and trigger SDK to be as self-serve as the evaluation SDK became.
 
-### 06. Walk me through the agent workflow you implemented (tool selection) Read aloud
+#### 06. Walk me through the agent workflow you implemented (tool selection)
 
 > Context. Expedia's trip-planning agent originally used a mostly deterministic design, built before I joined, where code decided which tools to call. It struggled with open-ended and cross-turn requests, like "actually, make it a beach town instead and keep the same dates."
 >
@@ -191,7 +191,7 @@ Likely follow-up
 
 "How would you approach" questions. Answer with principles plus one concrete mechanism. These are proposals, not claims about Rippling's internals.
 
-### 07. What makes a workflow platform trustworthy? Read aloud
+### 07. What makes a workflow platform trustworthy?
 
 > Four properties, and I'd say them in this order.
 >
@@ -203,7 +203,7 @@ Likely follow-up
 >
 > Four, isolated. One customer's bulk import of ten thousand employees can't delay another customer's offboarding.
 
-### 08. How would you handle changing a workflow definition while runs are in flight? Read aloud
+#### 08. How would you handle changing a workflow definition while runs are in flight?
 
 > Version definitions and pin each run to the version it started on. Publishing creates a new immutable version; new triggers use it, running instances finish on the old one. That's the safe default.
 >
@@ -211,7 +211,7 @@ Likely follow-up
 >
 > And I'd show the admin how many runs are on each version, so nobody is surprised.
 
-### 09. How do you prevent a noisy tenant from hurting others? Read aloud
+##### 09. How do you prevent a noisy tenant from hurting others?
 
 > Fair scheduling at every shared resource. Per-tenant queues or task-queue partitions with weighted fair dequeueing, per-tenant concurrency caps, and rate limits per tenant and per external connector, because third-party APIs like Google Workspace or Slack have their own quotas.
 >
@@ -219,7 +219,7 @@ Likely follow-up
 >
 > Finally, observability by tenant: queue age per tenant is the metric I'd alert on, not just global throughput.
 
-### 10. A customer says a workflow didn't fire. How do you debug it, and how would you make that easier? Read aloud
+###### 10. A customer says a workflow didn't fire. How do you debug it, and how would you make that easier?
 
 > I'd walk the chain: did the change event get emitted, did the trigger match, did the conditions pass, did the run start, which step failed, and what did the connector return. The usual culprits are a missed or out-of-order event, a condition evaluated against stale data, or a step stuck in retries against a rate-limited API.
 >
@@ -231,7 +231,7 @@ Likely follow-up
 
 > Transactional outbox on the graph write, so the change and the event commit together; at-least-once delivery to the bus; idempotent consumers keyed by event ID. Plus a periodic reconciliation that compares graph changes to runs started, because silent loss is the dangerous failure.
 
-### 11. How would you measure the success of the Workflows Platform? Read aloud
+###### 11. How would you measure the success of the Workflows Platform?
 
 > Three layers.
 >
@@ -241,7 +241,7 @@ Likely follow-up
 >
 > Platform leverage: how quickly a product team can add a new trigger or action without the platform team's help. That's the metric that tells you whether you're a platform or a bottleneck.
 
-### 12. How do you make a big migration without stopping feature work? Read aloud
+###### 12. How do you make a big migration without stopping feature work?
 
 > Incrementally, behind a seam. Put an interface in front of the old engine, run the new path in shadow mode on real traffic and compare outcomes, migrate one workflow type or one customer cohort at a time, and keep a fast way back.
 >
@@ -249,7 +249,7 @@ Likely follow-up
 
 ## AI inside workflows
 
-### 13. Where should AI live in a workflow product, and where shouldn't it? Read aloud
+### 13. Where should AI live in a workflow product, and where shouldn't it?
 
 > My rule: AI drafts and decides at the edges; the engine executes deterministically.
 >
@@ -259,7 +259,7 @@ Likely follow-up
 >
 > And anything destructive or sensitive, like wiping a device, changing compensation or revoking an executive's access, requires a human approval no matter who or what drafted the workflow.
 
-### 14. How would you make natural-language workflow authoring safe? Read aloud
+#### 14. How would you make natural-language workflow authoring safe?
 
 > Treat the model's output as a draft that must pass a validator before it can be published. The model produces a structured workflow definition, not free text. Then deterministic checks: every action exists in the catalog, the author has permission for it, the graph has no cycles or unreachable steps, and destructive steps are flagged for approval.
 >
@@ -273,7 +273,7 @@ Likely follow-up
 
 > Yes. The Java warm-up at the end of this doc does exactly that: catalog check, approvals for destructive actions, cycle detection and reachability.
 
-### 15. How would you evaluate an AI step that runs inside customer workflows? Read aloud
+##### 15. How would you evaluate an AI step that runs inside customer workflows?
 
 > Offline first: a labelled set from real cases, with categories that matter, like ambiguous requests and edge cases. I score accuracy per category, not just on average, and I calibrate any LLM-as-judge against human labels.
 >
@@ -283,13 +283,13 @@ Likely follow-up
 
 ## Staff-level leadership and behavioral
 
-### 16. What does a Staff engineer do, in your view? Read aloud
+### 16. What does a Staff engineer do, in your view?
 
 > Three things. Set technical direction for an area, written down so others can disagree with it. Write the hard parts of the code, so the direction is grounded in reality. And make the people around you more effective, through reviews, paved roads and mentoring.
 >
 > For a platform team I'd add a fourth: be the bridge to the product teams that build on you, so the platform solves their real problems instead of the ones we imagine.
 
-### 17. How do you influence teams you don't manage? Read aloud
+#### 17. How do you influence teams you don't manage?
 
 > Two examples. At Expedia the data and ML teams disagreed on whether to fetch personalization on every turn or once at the start of a conversation. Instead of arguing about implementations, I made it concrete: a traveler who usually likes museums asks for outdoor activities today. Today's intent must drive that turn; how fresh the stored preferences are is a separate requirement. Once we separated those, we agreed on a freshness target and chose loading at conversation start with a periodic refresh.
 >
@@ -301,7 +301,7 @@ Likely follow-up
 
 > The teams together, with their leads signing off. My role was framing the decision and implementing the agent-side loading. I'd be precise about that.
 
-### 18. Tell me about a time you changed your mind Read aloud
+##### 18. Tell me about a time you changed your mind
 
 > The evaluation platform. I chose Kubernetes jobs and Spark because it was the familiar pattern, and I defended it at first. When I sat with adopting teams and watched them try to set it up and debug locally, it was clear I'd optimized for the wrong thing. I rebuilt it as a Python SDK.
 >
@@ -309,13 +309,13 @@ Likely follow-up
 
 This maps directly to Rippling's go-and-see and change-your-mind principles. Don't name the principles; let the story show it.
 
-### 19. Tell me about a time you disagreed with your manager Read aloud
+###### 19. Tell me about a time you disagreed with your manager
 
 > My manager wanted the next quarter focused on new agent features. I believed we couldn't safely ship more without better observability, because we were debugging production issues by reading raw logs. I brought the time we'd lost on three recent incidents, proposed about four weeks of observability work, and offered to cut one feature to pay for it. We agreed, and the next incident took about an hour to diagnose instead of two days.
 >
 > I separate the goal from the path. We usually agree on the goal, so I bring data, options and a recommendation, and then I commit fully to whatever we decide.
 
-### 20. Tell me about a production incident you led Read aloud
+###### 20. Tell me about a production incident you led
 
 > After we moved feedback tracking from Langfuse to LangSmith, some user feedback events were silently lost. No errors, the dashboards just looked a little quiet. I led the investigation: the new client batched writes and dropped a batch when a request timed out, and our retries weren't safe to replay.
 >
@@ -323,7 +323,7 @@ This maps directly to Rippling's go-and-see and change-your-mind principles. Don
 >
 > The lesson I'd bring to Workflows: silent failures are the dangerous ones. A workflow that didn't fire throws no error. You have to alert on business counts, like changes that should have triggered runs versus runs started, not just on exceptions.
 
-### 21. How do you handle pace? Rippling moves very fast. Read aloud
+###### 21. How do you handle pace? Rippling moves very fast.
 
 > I like it, and I've learned to move fast by being strict about a few things and relaxed about the rest. I'm strict about correctness boundaries, like idempotency, data integrity and rollback, and relaxed about everything that's cheap to change later.
 >
@@ -331,25 +331,25 @@ This maps directly to Rippling's go-and-see and change-your-mind principles. Don
 >
 > A clear quality bar lets you negotiate scope instead of quality.
 
-### 22. How do you decide what not to do? Read aloud
+###### 22. How do you decide what not to do?
 
 > I ask what fails if we don't do it, and for whom. For a platform team, requests come from everywhere, so I'd keep a visible list ranked by customer impact and by how many product teams it unblocks, and say no out loud with a reason and an alternative, like "not this quarter, but here's a workaround."
 >
 > And I look for the one primitive that solves three requests at once, which is usually the real platform work.
 
-### 23. How do you use AI tools in your own engineering? Read aloud
+###### 23. How do you use AI tools in your own engineering?
 
 > Daily. I write the spec and the tests first, let a coding agent draft the implementation, and review the diff as carefully as a colleague's. It makes me noticeably faster on well-specified work, roughly a third on the tasks where it fits.
 >
 > Where I'm careful is concurrency, retries and data migrations, which are exactly the things a workflow engine is made of. Once an agent-drafted retry loop looked fine but wasn't idempotent, and the test I'd written first caught it. So: AI for speed, tests and review for trust.
 
-### 24. How do you mentor engineers? Read aloud
+###### 24. How do you mentor engineers?
 
 > By giving real ownership with a safety net. A mid-level engineer took over releases of the evaluation SDK. I paired on the first two, then reviewed, then stepped back, and within a quarter they owned its roadmap.
 >
 > I also review designs out loud with people, so they see the questions I ask: what's the invariant, what happens on retry, how do we roll back.
 
-### 25. You haven't used Temporal at scale or worked in HR tech. Why would you succeed? Read aloud
+###### 25. You haven't used Temporal at scale or worked in HR tech. Why would you succeed?
 
 > That's fair. What I bring is the underlying model: durable state, idempotent steps, deterministic replay, versioning running work, and fair scheduling across tenants. I've worked through those problems in the agent runtime, the configuration service, and multi-tenant platforms at Oracle. Temporal is a well-designed implementation of ideas I already use, and I'd ramp on your setup quickly by reading the code and taking on-call early.
 >
@@ -357,17 +357,17 @@ This maps directly to Rippling's go-and-see and change-your-mind principles. Don
 
 ## Closing and logistics
 
-### 26. What are you looking for in your next role? Read aloud
+### 26. What are you looking for in your next role?
 
 > A Staff role where I own a core platform end to end, stay hands-on, and set direction across teams. A place where correctness really matters to customers, and where AI is being added carefully rather than for show. As I understand this role, it's exactly that.
 
-### 27. Compensation and location Read aloud
+#### 27. Compensation and location
 
 > I'm focused on scope and team first, and I'm happy to go into specifics with the recruiter. I'd expect a package in line with Staff level in the Bay Area, with equity an important part of it.
 
 Hiring managers rarely push on this; defer to the recruiter. Fill in your number and your in-office expectations (Rippling is known for strong in-office expectations; confirm with the recruiter).
 
-### 28. Is there anything else you'd like us to know? (your close) Read aloud
+##### 28. Is there anything else you'd like us to know? (your close)
 
 > Just that I'm genuinely excited about this. Rippling has already done the hardest part, getting every employee's data into one accurate graph. The workflow engine is what turns that data into work getting done, correctly, once and on time, and AI is about to make it far easier to build those workflows. Making that safe and dependable is exactly what I've been doing, and I'd love to do it here.
 
@@ -385,124 +385,126 @@ Useful if the manager asks you to sketch something, and good practice for the co
 
 ### WorkflowValidator.java Java
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    public class WorkflowValidator {
+public class WorkflowValidator {
 
-        // One step in a drafted workflow (for example, produced by natural-language authoring)
-        record Step(String id, String action, List<String> next) {}
+    // One step in a drafted workflow (for example, produced by natural-language authoring)
+    record Step(String id, String action, List<String> next) {}
 
-        // Actions the caller is allowed to use, and which of them are destructive
-        record ActionSpec(String name, boolean destructive) {}
+    // Actions the caller is allowed to use, and which of them are destructive
+    record ActionSpec(String name, boolean destructive) {}
 
-        record Result(boolean publishable, List<String> errors, List<String> needsApproval) {}
+    record Result(boolean publishable, List<String> errors, List<String> needsApproval) {}
 
-        private final Map<String, ActionSpec> catalog;
+    private final Map<String, ActionSpec> catalog;
 
-        public WorkflowValidator(Map<String, ActionSpec> catalog) {
-            this.catalog = catalog;
-        }
-
-        // Validate before publish: the model drafts, deterministic code decides
-        public Result validate(String startId, List<Step> steps) {
-            List<String> errors = new ArrayList<>();
-            List<String> approvals = new ArrayList<>();
-            Map<String, Step> byId = new HashMap<>();
-
-            // 1. Unique step ids, so references are unambiguous
-            for (Step s : steps) {
-                if (byId.put(s.id(), s) != null) errors.add("Duplicate step id: " + s.id());
-            }
-            if (!byId.containsKey(startId)) errors.add("Missing start step: " + startId);
-
-            for (Step s : steps) {
-                // 2. Every action must exist in the catalog (no invented actions)
-                ActionSpec spec = catalog.get(s.action());
-                if (spec == null) errors.add("Unknown action '" + s.action() + "' in " + s.id());
-                // 3. Destructive actions (wipe device, change pay) need a human approval
-                else if (spec.destructive()) approvals.add(s.id());
-                // 4. Every edge must point at a real step
-                for (String n : s.next()) {
-                    if (!byId.containsKey(n)) errors.add("Step " + s.id() + " points to missing " + n);
-                }
-            }
-
-            // 5. No cycles: a cycle could run actions forever
-            if (errors.isEmpty() && hasCycle(byId)) errors.add("Workflow contains a cycle");
-
-            // 6. No orphans: unreachable steps usually mean the draft is wrong
-            if (errors.isEmpty()) {
-                Set<String> seen = reachable(startId, byId);
-                for (String id : byId.keySet()) {
-                    if (!seen.contains(id)) errors.add("Unreachable step: " + id);
-                }
-            }
-            return new Result(errors.isEmpty(), errors, approvals);
-        }
-
-        // Iterative DFS with three colors: 0 = unvisited, 1 = on stack, 2 = done
-        private boolean hasCycle(Map<String, Step> byId) {
-            Map<String, Integer> color = new HashMap<>();
-            for (String root : byId.keySet()) {
-                if (color.getOrDefault(root, 0) != 0) continue;
-                Deque<String> stack = new ArrayDeque<>();
-                Deque<Iterator<String>> iters = new ArrayDeque<>();
-                stack.push(root);
-                iters.push(byId.get(root).next().iterator());
-                color.put(root, 1);
-                while (!stack.isEmpty()) {
-                    Iterator<String> it = iters.peek();
-                    if (it.hasNext()) {
-                        String n = it.next();
-                        int c = color.getOrDefault(n, 0);
-                        if (c == 1) return true;          // back edge: cycle found
-                        if (c == 0) {                     // descend into unvisited step
-                            color.put(n, 1);
-                            stack.push(n);
-                            iters.push(byId.get(n).next().iterator());
-                        }
-                    } else {
-                        color.put(stack.pop(), 2);        // all children done
-                        iters.pop();
-                    }
-                }
-            }
-            return false;
-        }
-
-        // BFS from the start step
-        private Set<String> reachable(String start, Map<String, Step> byId) {
-            Set<String> seen = new HashSet<>(List.of(start));
-            Deque<String> q = new ArrayDeque<>(List.of(start));
-            while (!q.isEmpty()) {
-                for (String n : byId.get(q.poll()).next()) {
-                    if (seen.add(n)) q.add(n);
-                }
-            }
-            return seen;
-        }
-
-        public static void main(String[] args) {
-            Map<String, ActionSpec> catalog = Map.of(
-                "notify_manager", new ActionSpec("notify_manager", false),
-                "revoke_sso", new ActionSpec("revoke_sso", false),
-                "wipe_laptop", new ActionSpec("wipe_laptop", true));
-            WorkflowValidator v = new WorkflowValidator(catalog);
-
-            // Offboarding draft: notify, revoke access, then wipe the laptop
-            List<Step> ok = List.of(
-                new Step("s1", "notify_manager", List.of("s2")),
-                new Step("s2", "revoke_sso", List.of("s3")),
-                new Step("s3", "wipe_laptop", List.of()));
-            System.out.println(v.validate("s1", ok));   // publishable, s3 needs approval
-
-            // Bad draft: invented action (the cycle check runs once the basics pass)
-            List<Step> bad = List.of(
-                new Step("a", "revoke_sso", List.of("b")),
-                new Step("b", "delete_payroll", List.of("a")));
-            System.out.println(v.validate("a", bad));   // not publishable: unknown action
-        }
+    public WorkflowValidator(Map<String, ActionSpec> catalog) {
+        this.catalog = catalog;
     }
+
+    // Validate before publish: the model drafts, deterministic code decides
+    public Result validate(String startId, List<Step> steps) {
+        List<String> errors = new ArrayList<>();
+        List<String> approvals = new ArrayList<>();
+        Map<String, Step> byId = new HashMap<>();
+
+        // 1. Unique step ids, so references are unambiguous
+        for (Step s : steps) {
+            if (byId.put(s.id(), s) != null) errors.add("Duplicate step id: " + s.id());
+        }
+        if (!byId.containsKey(startId)) errors.add("Missing start step: " + startId);
+
+        for (Step s : steps) {
+            // 2. Every action must exist in the catalog (no invented actions)
+            ActionSpec spec = catalog.get(s.action());
+            if (spec == null) errors.add("Unknown action '" + s.action() + "' in " + s.id());
+            // 3. Destructive actions (wipe device, change pay) need a human approval
+            else if (spec.destructive()) approvals.add(s.id());
+            // 4. Every edge must point at a real step
+            for (String n : s.next()) {
+                if (!byId.containsKey(n)) errors.add("Step " + s.id() + " points to missing " + n);
+            }
+        }
+
+        // 5. No cycles: a cycle could run actions forever
+        if (errors.isEmpty() && hasCycle(byId)) errors.add("Workflow contains a cycle");
+
+        // 6. No orphans: unreachable steps usually mean the draft is wrong
+        if (errors.isEmpty()) {
+            Set<String> seen = reachable(startId, byId);
+            for (String id : byId.keySet()) {
+                if (!seen.contains(id)) errors.add("Unreachable step: " + id);
+            }
+        }
+        return new Result(errors.isEmpty(), errors, approvals);
+    }
+
+    // Iterative DFS with three colors: 0 = unvisited, 1 = on stack, 2 = done
+    private boolean hasCycle(Map<String, Step> byId) {
+        Map<String, Integer> color = new HashMap<>();
+        for (String root : byId.keySet()) {
+            if (color.getOrDefault(root, 0) != 0) continue;
+            Deque<String> stack = new ArrayDeque<>();
+            Deque<Iterator<String>> iters = new ArrayDeque<>();
+            stack.push(root);
+            iters.push(byId.get(root).next().iterator());
+            color.put(root, 1);
+            while (!stack.isEmpty()) {
+                Iterator<String> it = iters.peek();
+                if (it.hasNext()) {
+                    String n = it.next();
+                    int c = color.getOrDefault(n, 0);
+                    if (c == 1) return true;          // back edge: cycle found
+                    if (c == 0) {                     // descend into unvisited step
+                        color.put(n, 1);
+                        stack.push(n);
+                        iters.push(byId.get(n).next().iterator());
+                    }
+                } else {
+                    color.put(stack.pop(), 2);        // all children done
+                    iters.pop();
+                }
+            }
+        }
+        return false;
+    }
+
+    // BFS from the start step
+    private Set<String> reachable(String start, Map<String, Step> byId) {
+        Set<String> seen = new HashSet<>(List.of(start));
+        Deque<String> q = new ArrayDeque<>(List.of(start));
+        while (!q.isEmpty()) {
+            for (String n : byId.get(q.poll()).next()) {
+                if (seen.add(n)) q.add(n);
+            }
+        }
+        return seen;
+    }
+
+    public static void main(String[] args) {
+        Map<String, ActionSpec> catalog = Map.of(
+            "notify_manager", new ActionSpec("notify_manager", false),
+            "revoke_sso", new ActionSpec("revoke_sso", false),
+            "wipe_laptop", new ActionSpec("wipe_laptop", true));
+        WorkflowValidator v = new WorkflowValidator(catalog);
+
+        // Offboarding draft: notify, revoke access, then wipe the laptop
+        List<Step> ok = List.of(
+            new Step("s1", "notify_manager", List.of("s2")),
+            new Step("s2", "revoke_sso", List.of("s3")),
+            new Step("s3", "wipe_laptop", List.of()));
+        System.out.println(v.validate("s1", ok));   // publishable, s3 needs approval
+
+        // Bad draft: invented action (the cycle check runs once the basics pass)
+        List<Step> bad = List.of(
+            new Step("a", "revoke_sso", List.of("b")),
+            new Step("b", "delete_payroll", List.of("a")));
+        System.out.println(v.validate("a", bad));   // not publishable: unknown action
+    }
+}
+```
 
 How to talk through it
 

@@ -1,4 +1,4 @@
-# Tern: interview questions and principal-level answers
+# Tern Interview Guide
 
 _Interview preparation for Tern. The live, editable version is a Claude Doc; this copy is kept with the code so they stay in step._
 
@@ -147,7 +147,7 @@ flowchart TB
 
 The questions interviewers ask most also have a **[STAR](https://en.wikipedia.org/wiki/Situation,_task,_action,_result) version** (Situation, Task, Action, Result) with a diagram you can sketch on a whiteboard. Aim for about two minutes: S and T in 20 seconds, A in about a minute, R in 20 seconds, then stop and let them dig in. Action is most of the answer: what *you* did, as decisions with their trade-offs. Before you use a story, check every "I" against what you actually did, and keep internal numbers out unless you're cleared to share them.
 
-Search for "STAR version" or use the three STAR-only questions at the end of the hiring manager section. Evals STAR answers are in [evals-interview-guide.md](evals-interview-guide.md).
+Search for "STAR version" or use the three STAR-only questions at the end of the hiring manager section. Evals STAR answers are in [evals-interview-guide.md](Tern%20Evals%20Interview%20Guide.md).
 
 ### Ground rules for every answer
 
@@ -1066,7 +1066,7 @@ It's a library plus a CLI that each team runs in its own repo, not a central ser
 
 I don't, until it agrees with people. Each judge is a versioned prompt file plus an output schema. The reply must match the schema; a bad reply is retried once with the error, then marked not applicable, never guessed. Every score records the prompt hash and judge model. `tern-eval calibrate` runs a judge on a small human-labelled set and writes a card with accuracy, precision, recall and [F1](https://en.wikipedia.org/wiki/F-score) for the failure label, and [Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa). Below 0.6 the judge is report-only: its scores show up, but it can't gate. Editing the prompt or changing the model makes the card stale. Faithfulness is scored per claim (supported over total minus generic), so a reviewer sees which sentence failed instead of a single "ungrounded" flag.
 
-_STAR version: see "How do you trust an LLM judge?" in [evals-interview-guide.md](evals-interview-guide.md#how-do-you-trust-an-llm-judge)._
+_STAR version: see "How do you trust an LLM judge?" in [evals-interview-guide.md](Tern%20Evals%20Interview%20Guide.md#how-do-you-trust-an-llm-judge)._
 
 ### How do you test the runtime without calling a model?
 

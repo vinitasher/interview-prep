@@ -1,4 +1,4 @@
-# Adyen Engineering Director Interview
+# Adyen Engineering Director Interview Preparation
 
 Converted from the interactive notebook. Original Excalidraw files are in [Diagrams/Excalidraw](Diagrams/Excalidraw/).
 
@@ -306,7 +306,6 @@ Opening challenge: You changed a fixed workflow into model-driven tool selection
 
 **Result.** Distinguish a prompt instruction, a framework backstop, and an enforced resource budget. Name the actual check, where it runs, and what happens when the budget is exhausted.
 
-
 **Critical probe:** Why would a crashed worker return a consumed call budget if its external request may still be running or have incurred cost?
 
 **Likely follow-up:** Several parallel calls compete for the final remaining budget slot. How do you enforce the limit atomically across workers?
@@ -336,7 +335,6 @@ Does first-party tooling change your trust assumptions?
 If retrieved content tells the agent to export customer information, what prevents the actual call?
 
 **Result.** Model-generated arguments cannot grant authority. Internal tools may return untrusted content. Explain trusted identity, object-level checks, and what adversarial execution tests establish.
-
 
 **Critical probe:** How do you prevent a malicious tool argument from changing tenant scope even when the outer request is authenticated?
 
@@ -368,7 +366,6 @@ Two tabs modify the same itinerary. Which result wins, and how do you reject a s
 
 **Result.** Give a concrete consistency policy. Explain which source is authoritative for each fact, what a confirmed update means, and how stale work is detected. Refreshing context alone is not a concurrency policy.
 
-
 **Critical probe:** How do you reconcile a checkpoint that says a tool is pending with a domain service that has already committed its action?
 
 **Likely follow-up:** The traveler changes their selection while a recommendation is being generated. What happens to that in-flight result and anything already streamed?
@@ -399,7 +396,6 @@ The user cancels. Does the underlying work stop, or only the response?
 
 **Result.** Reason about underlying work, total attempts, dependency load, and deadlines. Show who owns retries, which failures stop immediately, and how lingering work is cancelled or bounded.
 
-
 **Critical probe:** What recovery rule distinguishes work that can be replayed from a non-idempotent operation whose outcome is unknown?
 
 **Likely follow-up:** You promise no uncontrolled background work remains. How can you make that promise when a downstream synchronous call ignores cancellation?
@@ -429,7 +425,6 @@ Who creates the idempotency key, and what makes two requests the same logical op
 Can you safely claim exactly-once execution?
 
 **Result.** Persistence cannot make a remote side effect atomic. Explain stable operation identity, destination guarantees, reconciliation, and honest unknown outcomes. State what is implemented and what you would add for financial actions.
-
 
 **Target design clarification:** Target contract: operation fingerprints and durable ledgers must survive the relevant replay window. A retry after provider dedupe expiry is not safe by default. Compensation is a separately authorized operation with its own failure and unknown-outcome handling.
 
@@ -462,7 +457,6 @@ A card reaches the client and later fails validation. How do you retract it?
 What evidence permits the UI to say completed?
 
 **Result.** Give precise guarantees. Separate schema validation from factual grounding and action completion, and explain how provisional content is corrected after a late failure.
-
 
 **Target design clarification:** Target contract: schema and ID checks are necessary but not sufficient. Financial values should be rendered from authorized structured service results; unrestricted prose can still misstate them. Check supported claims and withhold unsupported content; do not promise that comparing every number proves semantic correctness.
 
@@ -498,7 +492,6 @@ Did the evaluation block a real release, or merely produce a report?
 
 **Result.** Show that added autonomy earned its complexity. Explain the baseline, dataset and evaluator versions, failure slices, actual release use, and the limits of qualitative production feedback.
 
-
 **Critical probe:** Which comparative results actually exist, and what missing causal evidence would stop you claiming the architecture itself was proven better?
 
 **Likely follow-up:** Were the simulated conversations created independently of the redesign, or could your dataset favor the behavior you built?
@@ -528,7 +521,6 @@ How do you avoid storing a one-trip requirement as a lifelong preference?
 A user deletes a preference. Which copies disappear, including traces and derived context?
 
 **Result.** Treat memory as governed data with scope and ownership. Explain current intent versus persistent preferences, user correction, retention, deletion, and the implementation boundary you personally owned.
-
 
 **Critical probe:** How do preference deletion, provenance and schema changes propagate to cached context and already-running conversations?
 

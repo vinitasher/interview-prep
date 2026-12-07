@@ -1,4 +1,4 @@
-# Tern Evals: interview questions and principal-level answers
+# Tern Evals Interview Guide
 
 _Interview preparation for Tern Evals. The live, editable version is a Claude Doc; this copy is kept with the code so they stay in step._
 
@@ -20,7 +20,7 @@ This is the evals companion to the Tern interview guide. Each answer starts with
 
 The questions interviewers ask most also have a **[STAR](https://en.wikipedia.org/wiki/Situation,_task,_action,_result) version** (Situation, Task, Action, Result) with a diagram you can sketch on a whiteboard. Aim for about two minutes: S and T in 20 seconds, A in about a minute, R in 20 seconds, then stop and let them dig in. Action is most of the answer: what *you* did, as decisions with their trade-offs. Before you use a story, check every "I" against what you actually did, and keep internal numbers out unless you're cleared to share them.
 
-Search for "STAR version". Tern runtime STAR answers are in [interview-guide.md](interview-guide.md).
+Search for "STAR version". Tern runtime STAR answers are in [interview-guide.md](Tern%20Interview%20Guide.md).
 
 ### Ground rules for every answer
 

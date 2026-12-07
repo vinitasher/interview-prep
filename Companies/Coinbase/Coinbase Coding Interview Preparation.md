@@ -1,6 +1,6 @@
-# Coinbase Coding Interview Prep
+# Coinbase Coding Interview Preparation
 
-### Contents
+## Contents
 
 - [Coinbase Coding Interview Prep](#coinbase-coding-interview-prep)
   - [The short version](#the-short-version)
@@ -384,7 +384,7 @@ These build the skills behind the reported problems. Do Priority A first.
 
 ### Iterator family (R1)
 
-``` sourceCode
+```java
 interface IntIterator {
     boolean hasNext();
     int next();
@@ -453,7 +453,7 @@ Test: `[[0,1,2],[],[3,4],[5]]` gives `0,3,5,1,4,2`. Mixing `new RangeIterator(0,
 
 ### Filter and cursor pagination (R3)
 
-``` sourceCode
+```java
 record Transaction(long id, long time, long userId, String currency, long amountMinor) {}
 
 enum Op { EQ, GT, GTE, LT, LTE }
@@ -531,7 +531,7 @@ Talking points: the cursor encodes the last `id` and is opaque to clients. New r
 
 ### Best exchange rate with arbitrage check (R7)
 
-``` sourceCode
+```java
 record Quote(String from, String to, double rate) {}
 
 static OptionalDouble bestRate(List<Quote> quotes, String source, String target) {

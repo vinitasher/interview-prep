@@ -1,6 +1,6 @@
-# Answer review: what changed and why
+# 2026-11-02 Answer Review Changes
 
-### Contents
+## Contents
 
 - [Answer review: what changed and why](#answer-review-what-changed-and-why)
   - [Rewritten to match the new architecture section](#rewritten-to-match-the-new-architecture-section)

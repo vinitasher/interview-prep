@@ -1,6 +1,6 @@
-# GEICO Coding Interview Prep
+# GEICO Coding Interview Preparation
 
-### Contents
+## Contents
 
 - [The short version](#the-short-version)
 - [What the coding rounds look like](#rounds)
@@ -110,7 +110,7 @@ These were named by candidates who went through GEICO loops, so practise them fi
 
 #### Can one string become another with at most one edit (add, remove, replace or move)?
 
-P1ReportedNo LeetCode equivalent
+_P1 · Reported_ No LeetCode equivalent
 
 **Why GEICO might ask it:** This was the whole of Coding Round 2 in a reported 2025–26 GEICO Senior loop. The interviewer pushed on edge cases like `"abc" → "abca"` and `"abc" → "bca"` \[S7\]. It's the classic “one edit away” with a twist: a move counts as one edit.
 
@@ -122,7 +122,7 @@ P1ReportedNo LeetCode equivalent
 
 **Solution (Java 21):**
 
-``` java
+```java
 class OneEditAway {
     // Reported GEICO round: can a become b with at most one add, remove, replace, or move?
     // Time O(n), space O(n) for the substrings.
@@ -174,7 +174,7 @@ Equal strings, the empty string against one character, a pure insert at the star
 
 #### Find N unique integers that sum to zero
 
-P2Reported[LeetCode 1304](https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/)
+_P2 · Reported_ [LeetCode 1304](https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/)
 
 **Why GEICO might ask it:** This was the coding exercise in the hiring-manager round of the same reported loop. The follow-up was how to make the output look more random \[S7\]. Easy problems in a manager round are about clarity and the follow-up, not the trick.
 
@@ -186,7 +186,7 @@ P2Reported[LeetCode 1304](https://leetcode.com/problems/find-n-unique-integers-s
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class SumZero {
@@ -231,7 +231,7 @@ I test properties rather than exact values: length is n, all values distinct, su
 
 #### Grid Game: two robots on a 2-row grid
 
-P1Reported (likely match)[LeetCode 2017](https://leetcode.com/problems/grid-game/)
+_P1 · Reported_  (likely match)[LeetCode 2017](https://leetcode.com/problems/grid-game/)
 
 **Why GEICO might ask it:** Coding Round 1 in the reported Senior loop was described as reducing “a 2-row movement grid problem to a single decision point” \[S7\]. That's the signature of Grid Game, where the first robot's whole path is decided by the one column where it drops down. The write-up didn't name the problem, so treat this as the most likely match.
 
@@ -243,7 +243,7 @@ P1Reported (likely match)[LeetCode 2017](https://leetcode.com/problems/grid-game
 
 **Solution (Java 21):**
 
-``` java
+```java
 class GridGame {
     // LeetCode 2017. Robot 1 picks one column to go down; robot 2 then takes the better leftover row.
     // Time O(n), space O(1).
@@ -278,7 +278,7 @@ Then a single decision point no longer exists. Robot 1's path is a monotone path
 
 #### Valid Sudoku
 
-P1Reported[LeetCode 36](https://leetcode.com/problems/valid-sudoku/)
+_P1 · Reported_ [LeetCode 36](https://leetcode.com/problems/valid-sudoku/)
 
 **Why GEICO might ask it:** A candidate reported Valid Sudoku and said it was harder than they expected \[S8\]. It's also on the GEICO-tagged list \[S9, S10\]. It looks easy; the box index is where people slip.
 
@@ -290,7 +290,7 @@ P1Reported[LeetCode 36](https://leetcode.com/problems/valid-sudoku/)
 
 **Solution (Java 21):**
 
-``` java
+```java
 class ValidSudoku {
     // LeetCode 36. One pass, three sets of seen flags: rows, columns, boxes.
     // Time O(81), space O(243): constant for a 9x9 board.
@@ -325,7 +325,7 @@ An empty board is valid. Then one duplicate per rule type: same row, same column
 
 #### Top K frequent words
 
-P2Reported[LeetCode 692](https://leetcode.com/problems/top-k-frequent-words/)
+_P2 · Reported_ [LeetCode 692](https://leetcode.com/problems/top-k-frequent-words/)
 
 **Why GEICO might ask it:** Listed among questions from GEICO candidate reports \[S8\]. It's a good test of writing a comparator correctly under pressure, and it has an obvious production follow-up.
 
@@ -337,7 +337,7 @@ P2Reported[LeetCode 692](https://leetcode.com/problems/top-k-frequent-words/)
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class TopKWords {
@@ -383,7 +383,7 @@ Most of GEICO's company-tagged list is greedy, and a 2025 Senior candidate said 
 
 #### Largest palindromic number
 
-P1Reported + GEICO-tagged[LeetCode 2384](https://leetcode.com/problems/largest-palindromic-number/)
+_P1 · Reported_  + GEICO-tagged[LeetCode 2384](https://leetcode.com/problems/largest-palindromic-number/)
 
 **Why GEICO might ask it:** Named in more than one GEICO candidate account and at the top of the GEICO-tagged list \[S8, S10\]. It's the single most frequently cited GEICO problem.
 
@@ -395,7 +395,7 @@ P1Reported + GEICO-tagged[LeetCode 2384](https://leetcode.com/problems/largest-p
 
 **Solution (Java 21):**
 
-``` java
+```java
 class LargestPalindromic {
     // LeetCode 2384. Build the left half greedily from 9 down to 0, then mirror it.
     // Time O(n), space O(n) for the output string.
@@ -439,7 +439,7 @@ The input can be 10⁵ digits long, so the answer doesn't fit in any numeric typ
 
 #### Maximum number of potholes that can be fixed
 
-P1GEICO-tagged[LeetCode 3119](https://leetcode.com/problems/maximum-number-of-potholes-that-can-be-fixed/)
+_P1 · GEICO tagged_ [LeetCode 3119](https://leetcode.com/problems/maximum-number-of-potholes-that-can-be-fixed/)
 
 **Why GEICO might ask it:** Ranked at the top of the GEICO-tagged list alongside the palindrome problem \[S10\]. It's a premium LeetCode problem, so many candidates haven't seen it. It also has a natural insurance and claims flavour.
 
@@ -451,7 +451,7 @@ P1GEICO-tagged[LeetCode 3119](https://leetcode.com/problems/maximum-number-of-po
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class Potholes {
@@ -495,7 +495,7 @@ Then it isn't greedy anymore. If each run had its own overhead, choosing runs be
 
 #### Cinema seat allocation
 
-P1GEICO-tagged (recent)[LeetCode 1386](https://leetcode.com/problems/cinema-seat-allocation/)
+_P1 · GEICO tagged_  (recent)[LeetCode 1386](https://leetcode.com/problems/cinema-seat-allocation/)
 
 **Why GEICO might ask it:** One of two GEICO-tagged problems marked as asked in the last six months \[S9\]. It tests whether you notice that n can be a billion and you can't loop over rows.
 
@@ -507,7 +507,7 @@ P1GEICO-tagged (recent)[LeetCode 1386](https://leetcode.com/problems/cinema-seat
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class CinemaSeats {
@@ -555,7 +555,7 @@ I'd keep the bitmask per row in a map and update the count incrementally: when a
 
 #### Steps to reduce a binary number to one
 
-P2GEICO-tagged[LeetCode 1404](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/)
+_P2 · GEICO tagged_ [LeetCode 1404](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/)
 
 **Why GEICO might ask it:** High on the GEICO-tagged list \[S10\]. The input is up to 500 bits, so the point is to simulate the arithmetic without converting to a number.
 
@@ -567,7 +567,7 @@ P2GEICO-tagged[LeetCode 1404](https://leetcode.com/problems/number-of-steps-to-r
 
 **Solution (Java 21):**
 
-``` java
+```java
 class BinaryStepsToOne {
     // LeetCode 1404. Walk from the least significant bit, carrying the +1 from odd numbers.
     // Time O(n), space O(1). No number conversion: the input can be 500 bits long.
@@ -599,7 +599,7 @@ I compared it with a BigInteger simulation on 500 random numbers up to 2²⁰, p
 
 #### Minimum food buckets to feed the hamsters
 
-P1GEICO-tagged (recent)[LeetCode 2086](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/)
+_P1 · GEICO tagged_  (recent)[LeetCode 2086](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/)
 
 **Why GEICO might ask it:** The other GEICO-tagged problem marked as asked in the last six months \[S9\]. Same shape as placing coverage to serve customers with the fewest resources.
 
@@ -611,7 +611,7 @@ P1GEICO-tagged (recent)[LeetCode 2086](https://leetcode.com/problems/minimum-num
 
 **Solution (Java 21):**
 
-``` java
+```java
 class FoodBuckets {
     // LeetCode 2086. Greedy: prefer the spot to the right, because it can also feed the next hamster.
     // Time O(n), space O(n) for the char array copy.
@@ -644,7 +644,7 @@ Then it's interval covering: each hamster needs a bucket in the window \[i − 2
 
 #### Longest happy string
 
-P2GEICO-tagged[LeetCode 1405](https://leetcode.com/problems/longest-happy-string/)
+_P2 · GEICO tagged_ [LeetCode 1405](https://leetcode.com/problems/longest-happy-string/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list \[S9, S10\]. It's the same idea as spreading out tasks so no type runs three times in a row, which comes up in scheduling questions.
 
@@ -656,7 +656,7 @@ P2GEICO-tagged[LeetCode 1405](https://leetcode.com/problems/longest-happy-string
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class HappyString {
@@ -702,7 +702,7 @@ Same greedy, but check the last k characters instead of two. For the related “
 
 #### Remove all occurrences of a substring
 
-P2GEICO-tagged[LeetCode 1910](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/)
+_P2 · GEICO tagged_ [LeetCode 1910](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list \[S9, S10\]. The follow-up to a faster version is what separates levels.
 
@@ -714,7 +714,7 @@ P2GEICO-tagged[LeetCode 1910](https://leetcode.com/problems/remove-all-occurrenc
 
 **Solution (Java 21):**
 
-``` java
+```java
 class RemoveOccurrences {
     // LeetCode 1910. Use the builder as a stack; check the tail after every character.
     // Time O(n * m), space O(n).
@@ -773,7 +773,7 @@ The same stack idea with a part of length two made of equal characters. It's the
 
 #### Integer to Roman
 
-P3GEICO-tagged[LeetCode 12](https://leetcode.com/problems/integer-to-roman/)
+_P3 · GEICO tagged_ [LeetCode 12](https://leetcode.com/problems/integer-to-roman/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list \[S9, S10\]. Low difficulty, but a good warm-up on a Codility screen where hidden tests check every edge.
 
@@ -785,7 +785,7 @@ P3GEICO-tagged[LeetCode 12](https://leetcode.com/problems/integer-to-roman/)
 
 **Solution (Java 21):**
 
-``` java
+```java
 class IntegerToRoman {
     // LeetCode 12. Greedy over a table that already includes the subtractive pairs.
     // Time O(1): output is at most 15 characters for 1..3999.
@@ -819,7 +819,7 @@ A 2025 Senior candidate called out knapsack-style DP as common \[S5\]. Coin Chan
 
 #### Coin change (fewest coins)
 
-P1GEICO-tagged + reported topic[LeetCode 322](https://leetcode.com/problems/coin-change/)
+_P1 · GEICO tagged_  + reported topic[LeetCode 322](https://leetcode.com/problems/coin-change/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list, and the clearest example of the “knapsack” questions a 2025 Senior candidate said were common \[S5, S10\].
 
@@ -831,7 +831,7 @@ P1GEICO-tagged + reported topic[LeetCode 322](https://leetcode.com/problems/coin
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class CoinChange {
@@ -876,7 +876,7 @@ Fewest coins is a shortest path where each amount is a node and each coin is an 
 
 #### Best time to buy and sell stock with cooldown
 
-P1GEICO-tagged[LeetCode 309](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
+_P1 · GEICO tagged_ [LeetCode 309](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list \[S10\]. It tests whether you can define states clearly, which is what a Staff interviewer listens for.
 
@@ -888,7 +888,7 @@ P1GEICO-tagged[LeetCode 309](https://leetcode.com/problems/best-time-to-buy-and-
 
 **Solution (Java 21):**
 
-``` java
+```java
 class StockCooldown {
     // LeetCode 309. Three states per day: holding, just sold (cooling down), free to buy.
     // Time O(n), space O(1).
@@ -918,7 +918,7 @@ Keep a hold and cash value for each transaction count from 1 to k. That's O(n·k
 
 #### Best time to buy and sell stock II
 
-P2GEICO-tagged[LeetCode 122](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
+_P2 · GEICO tagged_ [LeetCode 122](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list \[S9, S10\]. Usually a warm-up before the cooldown version.
 
@@ -930,7 +930,7 @@ P2GEICO-tagged[LeetCode 122](https://leetcode.com/problems/best-time-to-buy-and-
 
 **Solution (Java 21):**
 
-``` java
+```java
 class StockII {
     // LeetCode 122. Unlimited transactions: take every upward step.
     // Time O(n), space O(1).
@@ -957,7 +957,7 @@ Three of these are on GEICO's tagged list, and Valid Sudoku was named in a candi
 
 #### Spaces cleaned by a cleaning robot
 
-P2GEICO-tagged[LeetCode 2061](https://leetcode.com/problems/number-of-spaces-cleaning-robot-cleaned/)
+_P2 · GEICO tagged_ [LeetCode 2061](https://leetcode.com/problems/number-of-spaces-cleaning-robot-cleaned/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list (premium) \[S10\]. It's a simulation with a termination question, which is the kind of thing interviewers use to see how you reason about loops.
 
@@ -969,7 +969,7 @@ P2GEICO-tagged[LeetCode 2061](https://leetcode.com/problems/number-of-spaces-cle
 
 **Solution (Java 21):**
 
-``` java
+```java
 class CleaningRobot {
     // LeetCode 2061. Simulate until a (cell, direction) state repeats.
     // Time and space O(rows * cols * 4): each state is visited at most once.
@@ -1009,7 +1009,7 @@ A single cell, a grid with no obstacles (it walks the outer ring), a start boxed
 
 #### Path with maximum minimum value
 
-P2GEICO-tagged[LeetCode 1102](https://leetcode.com/problems/path-with-maximum-minimum-value/)
+_P2 · GEICO tagged_ [LeetCode 1102](https://leetcode.com/problems/path-with-maximum-minimum-value/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list (premium) \[S10\]. Classic “bottleneck path”, and you can solve it three ways, which gives you something to discuss.
 
@@ -1021,7 +1021,7 @@ P2GEICO-tagged[LeetCode 1102](https://leetcode.com/problems/path-with-maximum-mi
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class MaxMinPath {
@@ -1062,7 +1062,7 @@ Bandwidth routing, where a path is only as fast as its slowest link, and reliabi
 
 #### Minimum moves to spread stones over a grid
 
-P2GEICO-tagged[LeetCode 2850](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/)
+_P2 · GEICO tagged_ [LeetCode 2850](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list \[S10\]. The grid is fixed at 3×3 with nine stones, so the test is whether you notice that brute force is fine.
 
@@ -1074,7 +1074,7 @@ P2GEICO-tagged[LeetCode 2850](https://leetcode.com/problems/minimum-moves-to-spr
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class SpreadStones {
@@ -1124,7 +1124,7 @@ The short warm-up problems candidates report (duplicates, overlap, target indice
 
 #### Merge intervals
 
-P1GEICO-tagged[LeetCode 56](https://leetcode.com/problems/merge-intervals/)
+_P1 · GEICO tagged_ [LeetCode 56](https://leetcode.com/problems/merge-intervals/)
 
 **Why GEICO might ask it:** On the GEICO-tagged list \[S9, S10\]. Intervals map directly to insurance work, such as policy coverage periods and claims date ranges, so it's a likely base for a domain-flavoured variant.
 
@@ -1136,7 +1136,7 @@ P1GEICO-tagged[LeetCode 56](https://leetcode.com/problems/merge-intervals/)
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class MergeIntervals {
@@ -1174,7 +1174,7 @@ Keep them in a TreeMap keyed by start. For each new interval, look at the floor 
 
 #### First missing positive
 
-P2GEICO-tagged (the one Hard)[LeetCode 41](https://leetcode.com/problems/first-missing-positive/)
+_P2 · GEICO tagged_  (the one Hard)[LeetCode 41](https://leetcode.com/problems/first-missing-positive/)
 
 **Why GEICO might ask it:** The only Hard problem on GEICO's tagged list \[S10\]. The O(1)-space requirement is the whole problem.
 
@@ -1186,7 +1186,7 @@ P2GEICO-tagged (the one Hard)[LeetCode 41](https://leetcode.com/problems/first-m
 
 **Solution (Java 21):**
 
-``` java
+```java
 class FirstMissingPositive {
     // LeetCode 41. Put each value v in 1..n at index v - 1, then find the first slot that's wrong.
     // Time O(n) (each swap places one value for good), space O(1) extra.
@@ -1218,7 +1218,7 @@ I'd ask. If not, copy it, which costs O(n) space, or use a HashSet, which is sim
 
 #### Find all duplicates in an array
 
-P3Reported (warm-up)[LeetCode 442](https://leetcode.com/problems/find-all-duplicates-in-an-array/)
+_P3 · Reported_  (warm-up)[LeetCode 442](https://leetcode.com/problems/find-all-duplicates-in-an-array/)
 
 **Why GEICO might ask it:** “Find duplicate numbers in a list” appears among reported GEICO questions \[S8\]. As asked it's probably the easy HashSet version; know the O(1)-space version in case they push.
 
@@ -1230,7 +1230,7 @@ P3Reported (warm-up)[LeetCode 442](https://leetcode.com/problems/find-all-duplic
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class FindDuplicates {
@@ -1256,7 +1256,7 @@ Treat the array as a linked list where i points to nums\[i\]. A duplicate value 
 
 #### Rectangle overlap
 
-P3Reported (warm-up)[LeetCode 836](https://leetcode.com/problems/rectangle-overlap/)
+_P3 · Reported_  (warm-up)[LeetCode 836](https://leetcode.com/problems/rectangle-overlap/)
 
 **Why GEICO might ask it:** Listed among reported GEICO questions \[S8\].
 
@@ -1268,7 +1268,7 @@ P3Reported (warm-up)[LeetCode 836](https://leetcode.com/problems/rectangle-overl
 
 **Solution (Java 21):**
 
-``` java
+```java
 class RectangleOverlap {
     // LeetCode 836. Rectangles are {x1, y1, x2, y2} (bottom-left, top-right). Time O(1).
     static boolean isRectangleOverlap(int[] a, int[] b) {
@@ -1288,7 +1288,7 @@ Q: Overlap area?
 
 #### Target indices after sorting
 
-P3Reported (warm-up)[LeetCode 2089](https://leetcode.com/problems/find-target-indices-after-sorting-array/)
+_P3 · Reported_  (warm-up)[LeetCode 2089](https://leetcode.com/problems/find-target-indices-after-sorting-array/)
 
 **Why GEICO might ask it:** Listed among reported GEICO questions \[S8\].
 
@@ -1300,7 +1300,7 @@ P3Reported (warm-up)[LeetCode 2089](https://leetcode.com/problems/find-target-in
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class TargetIndices {
@@ -1327,7 +1327,7 @@ Counting sort and rank queries. It's also how you'd find a value's percentile in
 
 #### Remove all adjacent duplicates in a string
 
-P3GEICO-tagged (the one Easy)[LeetCode 1047](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/)
+_P3 · GEICO tagged_  (the one Easy)[LeetCode 1047](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/)
 
 **Why GEICO might ask it:** The only Easy problem on the GEICO-tagged list \[S10\]. Two-minute drill.
 
@@ -1339,7 +1339,7 @@ P3GEICO-tagged (the one Easy)[LeetCode 1047](https://leetcode.com/problems/remov
 
 **Solution (Java 21):**
 
-``` java
+```java
 class AdjacentDuplicates {
     // LeetCode 1047. A stack: a character equal to the top cancels it.
     // Time O(n), space O(n). Each character is pushed and popped at most once.
@@ -1366,7 +1366,7 @@ A San Jose Senior candidate with an accepted offer was asked to “design an aut
 
 #### Autocomplete: trie with top-k suggestions and a minimum prefix length
 
-P2Reported prompt[LeetCode 642](https://leetcode.com/problems/design-search-autocomplete-system/)
+_P2 · Reported_  prompt[LeetCode 642](https://leetcode.com/problems/design-search-autocomplete-system/)
 
 **Why GEICO might ask it:** A San Jose Senior candidate who accepted an offer was asked to “design an autocomplete, track the length” \[S2, S6\]. It may be a design round rather than coding, so be ready for both: code the core, then talk about production. Think quote search or a help-centre search box at GEICO.
 
@@ -1378,7 +1378,7 @@ P2Reported prompt[LeetCode 642](https://leetcode.com/problems/design-search-auto
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class Autocomplete {
@@ -1456,7 +1456,7 @@ Below the minimum length returns nothing. Unknown prefix returns nothing. Ties a
 
 #### LRU cache
 
-P2Common pattern[LeetCode 146](https://leetcode.com/problems/lru-cache/)
+_P2 · Common_  pattern[LeetCode 146](https://leetcode.com/problems/lru-cache/)
 
 **Why GEICO might ask it:** Not reported at GEICO specifically, but it's the most common build-a-component coding question at senior and Staff level, and it leads straight into the caching discussion a Digital Experience team would care about.
 
@@ -1468,7 +1468,7 @@ P2Common pattern[LeetCode 146](https://leetcode.com/problems/lru-cache/)
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 class LruCache<K, V> {

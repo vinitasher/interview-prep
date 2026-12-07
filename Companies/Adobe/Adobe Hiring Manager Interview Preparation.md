@@ -1,10 +1,6 @@
-Interview notebook · Adobe
-
-# Hiring Manager and Director Interview Engineering leadership, agentic AI
+# Adobe Hiring Manager Interview Preparation
 
 Vinit Asher · Prepared November 6, 2026 · 37 read-aloud answers, Adobe context, and questions to ask
-
-Search the guide
 
 [Interview brief](#brief) [Adobe in two minutes](#adobe) [Fit and gaps](#fit) [Story map](#stories) [Agent design to remember](#model) [Opening and motivation](#open)[Leadership and people](#lead)[Execution, strategy and product partnership](#exec)[Technical depth: agentic AI at Adobe](#tech)[Closing questions](#close) [Questions to ask](#ask) [Night-before checklist](#checklist) [Details filled in](#filled) [Sources](#sources)
 
@@ -14,7 +10,7 @@ Search the guide
 
 **What a hiring manager or director at Adobe is probably testing:** can you lead people and raise the bar, can you set technical direction for agents in production, do you partner well with product and research, can you connect engineering to business outcomes, and why Adobe, why now.
 
-**Format reports:** Adobe's director and engineering-manager loops usually have separate conversations on technical vision, people leadership, product and business alignment, and an executive review. Some candidates report a short coding problem even in hiring-manager rounds, so skim the top five in the [Adobe Coding Interview Prep](Adobe%20Coding%20Interview%20Prep.md) (LRU cache, merge intervals, search a 2D matrix, reverse nodes in k-group, sliding window).
+**Format reports:** Adobe's director and engineering-manager loops usually have separate conversations on technical vision, people leadership, product and business alignment, and an executive review. Some candidates report a short coding problem even in hiring-manager rounds, so skim the top five in the [Adobe Coding Interview Prep](Adobe%20Coding%20Interview%20Preparation.md) (LRU cache, merge intervals, search a 2D matrix, reverse nodes in k-group, sliding window).
 
 **Still needed:** the job description, the interviewer's name and title, and the date. Once you send them, the role-specific answers (Why Adobe, 90 days, the design questions) can be tuned to the exact team.
 
@@ -74,7 +70,7 @@ Then add the three things that make it real: evaluation that gates releases (obj
 
 The first ten minutes decide the frame. Keep each answer under ninety seconds and end on Adobe, not on Expedia.
 
-### 01 Tell me about yourself Read aloud
+### 01 Tell me about yourself
 
 Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
 
@@ -90,7 +86,7 @@ Likely follow-up: What does your day look like today?
 
 About half my time is hands-on: architecture, code and reviews on the agent runtime and the evaluation platform. The other half is leadership work: design reviews, setting evaluation standards with agent teams, unblocking engineers, planning with product, and helping new teams adopt the shared tooling.
 
-### 02 Why Adobe? Read aloud
+#### 02 Why Adobe?
 
 Three reasons.
 
@@ -104,19 +100,19 @@ Likely follow-up: What do you know about our recent results?
 
 Adobe's AI-first ARR grew more than 150 percent year over year last quarter, to above six hundred and fifty million dollars, and the platform passed a billion monthly active users, with creative freemium users above a hundred million. Anil Chakravarthy takes over as CEO on December first, and the message from the earnings call was that Adobe wants to be the leader in agentic software for creativity, productivity and customer experience. MAX in Miami Beach next week will probably show the next step. For an engineering leader, that says the agents are now a growth engine, not an experiment, which raises the bar on reliability and cost.
 
-### 03 Why are you leaving Expedia, and why now? Read aloud
+##### 03 Why are you leaving Expedia, and why now?
 
 I've had a great run at Expedia. What I set out to build, the agent runtime patterns and the shared evaluation platform, is in production, documented, and owned by the teams that use it. That's the right moment to move, because the platform no longer depends on me.
 
 What I want next is a place where the AI system is the product, where the scale and the stakes are bigger, and where I can lead a larger group of engineers toward one ambitious outcome. Adobe is at exactly that point, with agents moving into the core of Creative Cloud, Acrobat and the experience cloud. So it isn't about leaving something. It's about taking what I've learned to where it will have the most impact.
 
-### 04 What are you looking for in your next role, and in your next manager? Read aloud
+###### 04 What are you looking for in your next role, and in your next manager?
 
 In the role, I'm looking for ownership of a product-critical AI problem, scope across teams, and a clear line from engineering decisions to a customer or business outcome.
 
 In a manager, I do best with someone who gives me a clear goal and real ownership, expects me to bring problems with a recommendation, and is direct when something isn't working. I like a regular one-on-one that's about decisions and risks rather than status, because the status should already be visible in our dashboards and docs. And I appreciate a manager who pushes me on growing other leaders, because that's where I want to keep getting better.
 
-### 05 Why should we hire you over other candidates? Read aloud
+###### 05 Why should we hire you over other candidates?
 
 Because I've already done the hard middle part of this journey. Plenty of people can build an agent demo, and plenty of people can run a large engineering team. I've done the part in between: taking agents into production, building the evaluation and observability that tell you whether they actually work, and turning that into shared platforms that more than ten agent teams and more than fifty product teams adopted without me in the loop.
 
@@ -126,7 +122,7 @@ I also bring a long platform background from Oracle, where I was architect on a 
 
 Directors spend the most time here. Every answer should show how you grow people and raise the bar, not only what you built.
 
-### 06 How would you describe your leadership style? Read aloud
+### 06 How would you describe your leadership style?
 
 I'd describe it as high clarity, high ownership, and evidence over opinion.
 
@@ -142,7 +138,7 @@ Likely follow-up: How does that change under pressure?
 
 I get more directive on priorities and less directive on how. In an incident or a hard deadline, I'll make the call on what we drop, and say it clearly, but I still let the owners decide how to solve their part.
 
-### 07 Tell me about a team you built or grew STAR story
+#### 07 Tell me about a team you built or grew STAR story
 
 Situation When we started the shared evaluation platform, it was me and two engineers, and more than ten agent teams were each building their own evaluation scripts with different definitions of quality.
 
@@ -154,7 +150,7 @@ Result The platform is used by more than ten agents, two of the engineers now le
 
 Learning The team scales when the reasoning is written down, not when the lead works harder.
 
-### 08 How do you hire? What's your bar? Read aloud
+##### 08 How do you hire? What's your bar?
 
 I look for three things: judgment, ownership and learning speed. In agentic AI, the tools change every few months, so I care less about whether someone knows a specific framework and more about whether they can reason about failure modes and trade-offs.
 
@@ -164,7 +160,7 @@ I keep the bar consistent with a written rubric, calibrated debriefs where peopl
 
 I also hire for the team, not just the role: if the team is all builders, I'll look for someone strong at reliability or evaluation, and I actively look for different backgrounds, because a team that thinks alike misses the same failure modes.
 
-### 09 How do you mentor and grow engineers? STAR story
+###### 09 How do you mentor and grow engineers? STAR story
 
 Situation On the evaluation platform, I'd become the bottleneck: every release and most design questions came through me. A mid-level engineer on the itinerary agent team was using the toolkit and clearly wanted to go deeper.
 
@@ -176,7 +172,7 @@ Result Over about three months, they took over versioned releases, wrote the mig
 
 Learning Mentoring works when you hand over the reasoning, not just the code.
 
-### 10 How do you handle an underperformer? STAR story
+###### 10 How do you handle an underperformer? STAR story
 
 My first assumption is that something is in the way, and my second is that it's my job to find out quickly, because waiting is unfair to both the person and the team.
 
@@ -190,7 +186,7 @@ Result Their next milestones landed on time, and they delivered the following tw
 
 Learning Start with clarity and support, and be explicit about the bar. If it hadn't improved, I'd have moved to a written performance plan with the manager and HR, with specific examples, because being kind also means being clear.
 
-### 11 Tell me about giving someone difficult feedback STAR story
+###### 11 Tell me about giving someone difficult feedback STAR story
 
 Situation A strong senior engineer on my team was technically excellent but was dominating design reviews. Two junior engineers told me privately they'd stopped raising concerns.
 
@@ -202,7 +198,7 @@ Result Within a few weeks the reviews were noticeably more balanced, the junior 
 
 Learning Feedback lands when it's fast, specific and about impact, and when it comes with a way to grow, not just a correction.
 
-### 12 How do you handle conflict between engineers or teams? STAR story
+###### 12 How do you handle conflict between engineers or teams? STAR story
 
 Situation A senior engineer on a partner team pushed back hard on every change we proposed to a shared tracing schema. Our evaluation platform needed new fields on the traces, and meetings were getting tense. We were close to escalating it to our managers.
 
@@ -214,7 +210,7 @@ Result The change shipped a week later with no breakage, and they became one of 
 
 Learning Hard pushback usually has a reasonable concern behind it. Finding that concern is faster than winning the argument.
 
-### 13 Do you want to manage people, or stay technical? Read aloud
+###### 13 Do you want to manage people, or stay technical?
 
 Honestly, I want both, and I think this kind of role needs both. Over the last few years I've led through a mix of direct leadership and influence: I've run a core platform team, set direction for engineers across several agent teams, hired, mentored and handled the hard conversations.
 
@@ -222,7 +218,7 @@ What I won't do is lose touch with the technical decisions. In agentic AI, the m
 
 So if this role is a people-management role, I'm ready to own the team's outcomes, its growth and its health, and I'd still spend part of my time in design reviews and code. If it's a senior technical leadership role, I'd still invest heavily in growing people. I'd love to hear how you see the balance for this position.
 
-### 14 How do you build a healthy, high-performing team culture? Read aloud
+###### 14 How do you build a healthy, high-performing team culture?
 
 I focus on three habits.
 
@@ -234,7 +230,7 @@ Third, sustainable pace. I watch on-call load, after-hours pages and how often w
 
 Adobe's values say it well: own the outcome and raise the bar, but be genuine. I'd want my team to feel all three.
 
-### 15 How do you lead a team spread across locations and time zones? Read aloud
+###### 15 How do you lead a team spread across locations and time zones?
 
 Adobe has big engineering centers in the US and in India, so I'd expect that. What's worked for me is to make the written record the source of truth: decisions, designs and status live in documents and dashboards, not in meetings that half the team can't attend.
 
@@ -256,7 +252,7 @@ Result We fixed and backfilled the data within the week, hit the adoption goal, 
 
 Learning Say no early and in writing. People handle a clear no much better than a vague yes.
 
-### 17 How do you balance new features with tech debt and reliability? STAR story
+#### 17 How do you balance new features with tech debt and reliability? STAR story
 
 I don't treat it as a separate budget fight. I tie reliability work to customer or business risk, the same way features are tied to customer value.
 
@@ -268,7 +264,7 @@ Result Incident detection and resolution time dropped by about seventy percent, 
 
 Learning Frame reliability in business terms, bring data, and offer a bet with a checkpoint.
 
-### 18 How do you partner with product management? Read aloud
+##### 18 How do you partner with product management?
 
 I see product and engineering as co-owners of the outcome. Product owns the why and the what, engineering owns the how and the cost, and we both own whether customers actually got value.
 
@@ -276,7 +272,7 @@ In practice that means three things. I get involved before the roadmap is fixed,
 
 At Expedia that's how we handled personalization in the trip planner. Product wanted the freshest preferences on every turn, engineering worried about latency, and we settled it with a customer scenario and data: load at the start of the conversation with a periodic refresh, which met the product need at a fraction of the cost.
 
-### 19 How do you measure your team's success? Read aloud
+###### 19 How do you measure your team's success?
 
 At three levels.
 
@@ -288,7 +284,7 @@ Team health third: delivery predictability, on-call load, and whether people are
 
 I'm careful with one trap in AI: offline scores can look great while users struggle. So I always tie the offline evaluation back to production traces and real user behavior, and if the two disagree, I trust production.
 
-### 20 Tell me about a decision you made with incomplete information STAR story
+###### 20 Tell me about a decision you made with incomplete information STAR story
 
 Situation Midway through building our evaluation SDK, Expedia's ML platform switched its default GenAI observability platform from Langfuse to LangSmith. We had teams onboarding in parallel, and we didn't know yet how complete the new platform's APIs would be.
 
@@ -300,7 +296,7 @@ Result The migration happened without stopping any team, and that reconciliation
 
 Learning When information is incomplete, make the decision cheap to reverse and loud when it's wrong.
 
-### 21 Tell me about a time you failed STAR story
+###### 21 Tell me about a time you failed STAR story
 
 Situation I chose Kubernetes jobs and Spark for our first evaluation platform, because it was the familiar pattern at Expedia for heavy processing.
 
@@ -312,7 +308,7 @@ Result Onboarding became self-service: another team got its whole evaluation sui
 
 Learning Validate familiar infrastructure against the adopter's actual experience, and treat the first architecture as a decision to revisit, not a monument.
 
-### 22 Tell me about your most impactful project STAR story
+###### 22 Tell me about your most impactful project STAR story
 
 Situation Expedia was launching AI agents for trip planning and lodging recommendations, but every team was measuring quality differently, releases were decided by a few people reading transcripts, and we'd had regressions reach customers.
 
@@ -328,7 +324,7 @@ Likely follow-up: What was your personal contribution versus the team's?
 
 I owned the architecture and the core contracts, I wrote the first runner, the replay engine and the CI gate, and I led the design reviews and the adoption plan. The team built out the evaluator library, the calibration tooling and the dashboards. The revenue number is a portfolio result that many teams contributed to; my part was making it safe to ship and improve the agents quickly.
 
-### 23 What would you do in your first 90 days? Read aloud
+###### 23 What would you do in your first 90 days?
 
 In the first thirty days, I'd listen and learn. I'd meet every engineer one-to-one, sit with product, research and design, and read the last few incident reviews and evaluation results. I'd want to understand three things: what users actually struggle with, where the agents fail today, and how the team knows. I'd also ship something small myself, to learn the codebase and the release path.
 
@@ -338,7 +334,7 @@ In days sixty to ninety, I'd deliver a visible improvement against one of those 
 
 What I wouldn't do is arrive with a reorganization or a rewrite. I'd earn the right to change things by understanding them first.
 
-### 24 How do you make build-versus-buy decisions, for example on models or agent frameworks? Read aloud
+###### 24 How do you make build-versus-buy decisions, for example on models or agent frameworks?
 
 I ask three questions. Is it core to our differentiation? Can we swap it later if the market moves? And what's the total cost, including operations and the people who must maintain it?
 
@@ -350,7 +346,7 @@ For agent frameworks, I'd use an open framework where it's good enough, but own 
 
 A director will go one or two levels deep to check you're real. Draw the picture in words: components, failure modes, how you'd know.
 
-### 25 Walk me through the architecture of your trip-planning agents Read aloud
+### 25 Walk me through the architecture of your trip-planning agents
 
 At the top there's a supervisor agent that understands the traveler's goal and routes work to specialist agents: discovery, lodging, flights and customer service. We built it on LangGraph, with explicit state for each conversation, so every step is inspectable and resumable.
 
@@ -364,7 +360,7 @@ Likely follow-up: What was the hardest bug?
 
 A stale hotel context: when a traveler changed destinations mid-conversation, one specialist kept reasoning over the previous city's hotels. I traced it to state that wasn't invalidated on an intent change. We fixed the transition, and I added a regression test that replays conversations with mid-stream changes, because that class of bug only shows up across turns.
 
-### 26 How would you evaluate a creative agent like Firefly AI Assistant, where 'good' is subjective? Read aloud
+#### 26 How would you evaluate a creative agent like Firefly AI Assistant, where 'good' is subjective?
 
 I'd split quality into what's objective and what's taste, and measure each the right way.
 
@@ -374,7 +370,7 @@ The taste part needs people and signals. I'd use expert raters from Adobe's desi
 
 Then I'd make it release-gating: every model, prompt or tool change replays the golden tasks across apps, and we block on regressions in the objective checks and watch the taste metrics in a controlled rollout. I'd also evaluate the multi-step plan, not just the final image, because a wrong step early in a Photoshop-to-Premiere workflow is expensive for the user to undo.
 
-### 27 How would you design an agent that works across Photoshop, Premiere, Illustrator and Express? Read aloud
+##### 27 How would you design an agent that works across Photoshop, Premiere, Illustrator and Express?
 
 I'd design it as an orchestrator with app-specific skills, where each app exposes its capabilities as well-typed tools, ideally through a standard like MCP, rather than the agent driving the user interface.
 
@@ -384,7 +380,7 @@ The important design points are: a shared session state that moves with the user
 
 For reliability, each skill has its own contract tests and evaluations, and the orchestrator has end-to-end evaluations on real multi-app tasks. That way app teams can ship skills independently without breaking the agent, which is how you scale this across many teams.
 
-### 28 How do you make agents reliable and safe in production? Read aloud
+###### 28 How do you make agents reliable and safe in production?
 
 I think of it as layers, because no single guardrail is enough.
 
@@ -396,7 +392,7 @@ After release: tracing on every step, online evaluation on sampled production tr
 
 For Adobe specifically, I'd add IP and brand safety checks and Content Credentials on generated content, because trust is part of Adobe's brand promise.
 
-### 29 How do you manage cost and latency for LLM features at Adobe's scale? Read aloud
+###### 29 How do you manage cost and latency for LLM features at Adobe's scale?
 
 I measure two latency numbers, time to first meaningful token and time to a complete, validated result, and one cost number, cost per successful task, not cost per call, because a cheap call that fails is expensive.
 
@@ -406,7 +402,7 @@ One concrete example: a payload projection I wrote cut about two-thirds of the t
 
 With freemium funnels bringing in a hundred million new creative users, cost per task becomes a product decision, so I'd make it visible on the same dashboard as quality.
 
-### 30 How do multi-agent systems fail, and how do you debug them? Read aloud
+###### 30 How do multi-agent systems fail, and how do you debug them?
 
 They fail in the seams: a handoff that loses context, state that isn't invalidated when the user changes their mind, an agent that loops between tools, a tool result that silently truncates, or a judge that rewards the wrong thing.
 
@@ -414,7 +410,7 @@ To debug them you need to see the whole conversation, not just one call. At Expe
 
 Then every bug becomes a replayable test. When we found the stale hotel context bug, we didn't just fix it, we added conversations with mid-stream intent changes to the replay suite. Over time that suite is the team's memory of everything that ever went wrong.
 
-### 31 What's your view on open protocols like MCP and agent-to-agent communication? Read aloud
+###### 31 What's your view on open protocols like MCP and agent-to-agent communication?
 
 I'm strongly in favor, with discipline. MCP is a good way to expose tools and context to agents in a standard way, and Adobe is already using it in CX Enterprise and to bring its marketing agent into Claude, ChatGPT and Copilot. That openness matters, because customers want Adobe's capabilities wherever they work.
 
@@ -422,7 +418,7 @@ Agent-to-agent handoffs, which I've built in production, are powerful but need c
 
 The risks are security and quality. Every external tool or agent is an injection surface and a new failure mode, so I'd require scoped permissions, signed and versioned tool definitions, and evaluation of the end-to-end task, not just each agent alone.
 
-### 32 How do you stay current in AI, and how do you decide what's worth adopting? Read aloud
+###### 32 How do you stay current in AI, and how do you decide what's worth adopting?
 
 I read papers and release notes every week, but the habit that matters most is trying things on our own evaluation set. Every new model or technique gets a small, time-boxed comparison against our golden tasks before anyone argues about it.
 
@@ -432,25 +428,25 @@ I adopt when it's measurably better on something we care about, like quality, la
 
 Short, honest, and forward-looking. Practise the last one as your closing statement.
 
-### 33 What are your strengths and your biggest weakness? Read aloud
+### 33 What are your strengths and your biggest weakness?
 
 My biggest strength is turning an ambiguous, cross-team AI problem into a system other teams can rely on, with the reasoning written down so it scales beyond me. A second is rigor: I don't claim a result I can't support.
 
 My biggest weakness has been an instinct to build the reference implementation myself. It's fast in the moment, but it can make me a bottleneck. During the evaluation platform rollout, I reviewed every team's integration personally, and within a few weeks teams were waiting on me. I wrote the checklist down, turned the common issues into automated contract tests and shared reviews with an engineer I was mentoring. Now I review only the unusual cases, and more of my impact comes through other people, which is the shift I keep investing in as a leader.
 
-### 34 Where do you see yourself in three to five years? Read aloud
+#### 34 Where do you see yourself in three to five years?
 
 I'd like to be the leader people at Adobe trust for how agentic products get built well: reliable, measurable and safe. Concretely, I'd want the team I lead to own a part of the agent platform that many product teams build on, I'd want to have grown several engineers into leaders, and I'd want our quality and evaluation practices to be the standard other teams copy. Whether that's in a larger people-leadership role or a senior technical one, the measure is the same: more impact through other people.
 
-### 35 What are your compensation expectations? Read aloud
+##### 35 What are your compensation expectations?
 
 I'm focused on finding the right role first, and I'm confident we can get to a fair number if it's the right match. I'd like to understand the level and the full package for this position. If it helps, I can share that I'm looking at senior leadership roles in AI, and I'd expect the offer to be competitive with that market, including equity.
 
-### 36 Logistics: location, work authorization and start date Read aloud
+###### 36 Logistics: location, work authorization and start date
 
 I'm based in California. I'm authorized to work in the US and don't need visa sponsorship. I'm comfortable with Adobe's hybrid model in San Jose or San Francisco; I'd just like to know the expected office days. I'd give my current team a few weeks to hand over properly, so I could start about three to four weeks after an offer.
 
-### 37 Is there anything else you'd like us to know? (closing statement) Read aloud
+###### 37 Is there anything else you'd like us to know? (closing statement)
 
 Just that I'm genuinely excited about this. Adobe is at the moment where agents move from impressive launches to something millions of creative and enterprise users depend on every day, and that's exactly the problem I've spent the last few years solving: orchestration, evaluation and safety, built as platforms other teams adopt.
 

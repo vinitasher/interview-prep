@@ -1,6 +1,6 @@
-# C3 AI — Answers to the Hard Follow-up Questions
+# C3 AI Grill Answers
 
-### Contents
+## Contents
 
 - [C3 AI — Answers to the Hard Follow-up Questions](#c3-ai-answers-to-the-hard-follow-up-questions)
   - [Assumptions to verify or replace](#assumptions-to-verify-or-replace)
@@ -165,7 +165,7 @@
 
 **Status and version are both in the update. Isn’t that redundant?** \> For exclusivity, `status='AVAILABLE'` alone is enough, because the seat state machine \> only ever moves forward. I’d use the version column for general edits to the seat \> row, like seat class or price, where lost updates matter. Either one alone works \> for the hold. Keeping both costs nothing.
 
-``` sourceCode
+```java
 @Transactional
 public Hold hold(long seatId, long userId) {
     int updated = jdbc.update(
@@ -207,7 +207,7 @@ public Booking confirm(long holdId, String paymentToken, String idemKey, long us
 
 \*Ignoring the sort’s own stack space. Note that Java’s `Arrays.sort(int[])` is quicksort with O(log n) stack.
 
-``` sourceCode
+```java
 static int[] twoSumSorted(int[] a, int target) {   // values only, may mutate
     Arrays.sort(a);
     int i = 0, j = a.length - 1;
@@ -228,7 +228,7 @@ static int[] twoSumSorted(int[] a, int target) {   // values only, may mutate
 
 **First, say out loud:** “Just to confirm: do you want the largest or the smallest remaining number? Can the input have leading zeros?”
 
-``` sourceCode
+```java
 // Largest number after removing k digits, keeping order.
 static String removeKdigitsMax(String num, int k) {
     Deque<Character> st = new ArrayDeque<>();

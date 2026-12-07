@@ -1,6 +1,6 @@
-# Scout AI Coding Interview Prep
+# Scout AI Coding Interview Preparation
 
-### Contents
+## Contents
 
 - [The short version](#the-short-version)
 - [Which Scout AI, and which role](#which-scout)
@@ -95,7 +95,7 @@ This is the most likely shape of a practical round for the Agent Harnessing role
 
 #### Build a minimal agent loop with a tool registry
 
-P1Role-inferred
+_P1 · Role inferred_
 
 **Why Scout might ask it:** The job is to “design and evolve the agent harness”. A from-scratch loop is the most direct way to test that in 45 minutes, and it is your strongest area from Expedia.
 
@@ -109,7 +109,7 @@ P1Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.*;
@@ -203,7 +203,7 @@ I log a trace per step: a trace id, the full model input and output, the tool na
 
 #### Call a flaky tool with retries, backoff and jitter
 
-P1Role-inferred
+_P1 · Role inferred_
 
 **Why Scout might ask it:** Radios, vehicles and model endpoints fail transiently. Harness code that retries the wrong thing (a non-idempotent command, or a validation error) is a classic safety bug.
 
@@ -217,7 +217,7 @@ P1Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.concurrent.Callable;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.DoubleSupplier;
@@ -266,7 +266,7 @@ Without it, every client that failed at the same moment retries at the same mome
 
 #### Run several tools in parallel with per-tool timeouts
 
-P1Role-inferred
+_P1 · Role inferred_
 
 **Why Scout might ask it:** “Low-latency communication across pipelines” and multi-robot work both mean fan-out. Interviewers often check that one hung call doesn't block the step.
 
@@ -280,7 +280,7 @@ P1Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.List;
 import java.util.concurrent.*;
 import java.util.function.Supplier;
@@ -322,7 +322,7 @@ Tool calls are mostly waiting on the network, so on Java 21 I'd use virtual thre
 
 #### Token-bucket rate limiter
 
-P2Common pattern
+_P2 · Common_  pattern
 
 **Why Scout might ask it:** Rate-limiting model calls or command traffic over a constrained link. It is also a very common senior coding question across companies.
 
@@ -336,7 +336,7 @@ P2Common pattern
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.function.LongSupplier;
 
 class TokenBucket {
@@ -387,7 +387,7 @@ I'd keep the bucket in Redis and do the refill and take in one Lua script, so it
 
 #### Frame a byte stream into JSON messages
 
-P2Role-inferred
+_P2 · Role inferred_
 
 **Why Scout might ask it:** “Own the connectors that translate AI model output into physical action.” Reading from a socket or serial link means handling partial reads, garbage and peers that never send a delimiter.
 
@@ -401,7 +401,7 @@ P2Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayOutputStream;
@@ -466,7 +466,7 @@ Fury and the harness consume sensor and vehicle telemetry continuously. These ar
 
 #### Sliding window maximum, and a time-based moving average
 
-P1Common pattern · [practice link](https://leetcode.com/problems/sliding-window-maximum/)
+_P1 · Common_  pattern · [practice link](https://leetcode.com/problems/sliding-window-maximum/)
 
 **Why Scout might ask it:** Smoothing a noisy sensor, or alerting on the peak reading in the last N samples, is an everyday task on a robot.
 
@@ -480,7 +480,7 @@ P1Common pattern · [practice link](https://leetcode.com/problems/sliding-window
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -530,7 +530,7 @@ I use an exponential moving average: `avg = alpha × value + (1 − alpha) × av
 
 #### Merge k time-sorted sensor streams
 
-P1Common pattern · [practice link](https://leetcode.com/problems/merge-k-sorted-lists/)
+_P1 · Common_  pattern · [practice link](https://leetcode.com/problems/merge-k-sorted-lists/)
 
 **Why Scout might ask it:** Fusing IMU, GPS and camera streams in time order is LC 23 (Merge k Sorted Lists) in another form.
 
@@ -544,7 +544,7 @@ P1Common pattern · [practice link](https://leetcode.com/problems/merge-k-sorted
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 record Reading(long ts, String sensor, String payload) {}
@@ -587,7 +587,7 @@ A heap keeps one item per stream, so each output costs O(log k), and the iterato
 
 #### Reorder out-of-order messages by sequence number
 
-P2Role-inferred
+_P2 · Role inferred_
 
 **Why Scout might ask it:** Radio links drop, duplicate and reorder packets. A control loop must stay live rather than wait forever for a lost packet.
 
@@ -601,7 +601,7 @@ P2Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 /** Deliver messages in sequence order. Out-of-order arrivals wait; duplicates are dropped.
@@ -654,7 +654,7 @@ Path planning and coverage are the most natural classic-DSA questions for an aut
 
 #### Shortest path on an occupancy grid (BFS) and reconstruct the path
 
-P1Common pattern · [practice link](https://leetcode.com/problems/shortest-path-in-binary-matrix/)
+_P1 · Common_  pattern · [practice link](https://leetcode.com/problems/shortest-path-in-binary-matrix/)
 
 **Why Scout might ask it:** A robot on a map with obstacles is the textbook warm-up for autonomy teams. Return the path, not just its length.
 
@@ -668,7 +668,7 @@ P1Common pattern · [practice link](https://leetcode.com/problems/shortest-path-
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 final class GridPath {
@@ -723,7 +723,7 @@ I'd use A\* to explore fewer cells, keep visited cells in a `BitSet` or a primit
 
 #### A\* on a weighted terrain grid
 
-P1Role-inferred
+_P1 · Role inferred_
 
 **Why Scout might ask it:** The natural follow-up to BFS: mud, slopes or threat zones cost more. Being able to explain admissibility shows you understand planning, not just the code.
 
@@ -737,7 +737,7 @@ P1Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 record PathResult(int cost, List<int[]> path) {}
@@ -804,7 +804,7 @@ Weighted A\*: multiply the heuristic by a factor above 1. It explores far fewer 
 
 #### Network Delay Time (Dijkstra)
 
-P2Common pattern · [practice link](https://leetcode.com/problems/network-delay-time/)
+_P2 · Common_  pattern · [practice link](https://leetcode.com/problems/network-delay-time/)
 
 **Why Scout might ask it:** Message propagation across a mesh of vehicles, or travel time across a road graph.
 
@@ -818,7 +818,7 @@ P2Common pattern · [practice link](https://leetcode.com/problems/network-delay-
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 final class NetworkDelay {
@@ -861,7 +861,7 @@ A cheaper path to it may still be found later. Only when it's popped as the mini
 
 #### Number of Islands
 
-P2Common pattern · [practice link](https://leetcode.com/problems/number-of-islands/)
+_P2 · Common_  pattern · [practice link](https://leetcode.com/problems/number-of-islands/)
 
 **Why Scout might ask it:** Counting connected regions: unexplored areas, detected clusters, or separate no-go zones.
 
@@ -875,7 +875,7 @@ P2Common pattern · [practice link](https://leetcode.com/problems/number-of-isla
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.ArrayDeque;
 
 final class Islands {
@@ -921,7 +921,7 @@ Recursive DFS uses one stack frame per cell. On a 1000 by 1000 map, a single isl
 
 #### Order mission tasks with dependencies (topological sort)
 
-P2Common pattern · [practice link](https://leetcode.com/problems/course-schedule-ii/)
+_P2 · Common_  pattern · [practice link](https://leetcode.com/problems/course-schedule-ii/)
 
 **Why Scout might ask it:** Mission plans are dependency graphs: preflight before launch, survey before report. LC 210 (Course Schedule II).
 
@@ -935,7 +935,7 @@ P2Common pattern · [practice link](https://leetcode.com/problems/course-schedul
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 final class MissionPlanner {
@@ -980,7 +980,7 @@ The tasks left with positive in-degree are in a cycle or depend on one. To print
 
 #### Assign robots to targets with minimum total distance
 
-P3Role-inferred · [practice link](https://leetcode.com/problems/campus-bikes-ii/)
+_P3 · Role inferred_  · [practice link](https://leetcode.com/problems/campus-bikes-ii/)
 
 **Why Scout might ask it:** Multi-robot coordination is the Fury Orchestration team's stated focus. LC 1066 (Campus Bikes II) is the coding-sized version.
 
@@ -994,7 +994,7 @@ P3Role-inferred · [practice link](https://leetcode.com/problems/campus-bikes-ii
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.Arrays;
 
 final class Assignment {
@@ -1038,7 +1038,7 @@ Mission windows, sensor coverage and vehicle availability are interval problems.
 
 #### Merge coverage windows, and the fewest vehicles for overlapping missions
 
-P2Common pattern · [practice link](https://leetcode.com/problems/merge-intervals/)
+_P2 · Common_  pattern · [practice link](https://leetcode.com/problems/merge-intervals/)
 
 **Why Scout might ask it:** LC 56 and LC 253 (Meeting Rooms II) are among the most asked problems anywhere, and they map directly onto fleet scheduling.
 
@@ -1052,7 +1052,7 @@ P2Common pattern · [practice link](https://leetcode.com/problems/merge-interval
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 final class Intervals {
@@ -1099,7 +1099,7 @@ I store (end time, vehicle id) in the heap. When I reuse a vehicle I pop its id 
 
 #### Priority command queue with cancel
 
-P2Role-inferred
+_P2 · Role inferred_
 
 **Why Scout might ask it:** Abort or return-to-base must jump the queue, and operators cancel commands. Tests heaps, stable ordering and lazy deletion.
 
@@ -1113,7 +1113,7 @@ P2Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 /** Priority queue of commands: FIFO within a priority, and cancel by id (lazy delete).
@@ -1159,7 +1159,7 @@ Expect at least one question that needs simple 2D maths. These are easy to get w
 
 #### K closest points (nearest threats or targets)
 
-P2Common pattern · [practice link](https://leetcode.com/problems/k-closest-points-to-origin/)
+_P2 · Common_  pattern · [practice link](https://leetcode.com/problems/k-closest-points-to-origin/)
 
 **Why Scout might ask it:** LC 973 in a defense setting: the k nearest detections to a vehicle.
 
@@ -1173,7 +1173,7 @@ P2Common pattern · [practice link](https://leetcode.com/problems/k-closest-poin
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 final class Nearest {
@@ -1205,7 +1205,7 @@ I'd build a spatial index once, a k-d tree or a uniform grid, and answer each qu
 
 #### Point in polygon (geofence check)
 
-P2Role-inferred
+_P2 · Role inferred_
 
 **Why Scout might ask it:** Keep-in and keep-out zones are a basic safety check before an agent sends a waypoint to a vehicle.
 
@@ -1219,7 +1219,7 @@ P2Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 final class Geofence {
     /** Ray casting. poly: vertices in order as {x, y}. Points on an edge count as inside. */
     static boolean contains(double[][] poly, double x, double y) {
@@ -1258,7 +1258,7 @@ For a keep-out zone, the safe answer is to treat the boundary as forbidden. For 
 
 #### Robot frame to world frame, and angle wrapping
 
-P2Role-inferred
+_P2 · Role inferred_
 
 **Why Scout might ask it:** Turning “object 2 m ahead” into map coordinates, and comparing headings, comes up whenever model output becomes a waypoint.
 
@@ -1272,7 +1272,7 @@ P2Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 final class Frames {
     /** A detection at (px, py) in the robot's frame (x forward, y left) -> world frame. */
     static double[] bodyToWorld(double robotX, double robotY, double heading, double px, double py) {
@@ -1308,7 +1308,7 @@ The robot moves between when the camera saw the object and when I process it. I 
 
 #### IoU and non-max suppression
 
-P3Role-inferred
+_P3 · Role inferred_
 
 **Why Scout might ask it:** A common perception coding question for AI and robotics teams; the Fury team builds “real-time perception and decision-making systems”.
 
@@ -1322,7 +1322,7 @@ P3Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 
 final class Detections {
@@ -1370,7 +1370,7 @@ A senior loop at a startup often has one round where you build a small component
 
 #### LRU cache
 
-P2Common pattern · [practice link](https://leetcode.com/problems/lru-cache/)
+_P2 · Common_  pattern · [practice link](https://leetcode.com/problems/lru-cache/)
 
 **Why Scout might ask it:** LC 146 is asked at most companies; for an agent harness, caching tool or map results is a natural framing.
 
@@ -1384,7 +1384,7 @@ P2Common pattern · [practice link](https://leetcode.com/problems/lru-cache/)
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -1426,7 +1426,7 @@ I track the size of each value and a running total, and evict from the least rec
 
 #### Topic-based pub/sub bus with wildcards and bounded queues
 
-P2Role-inferred
+_P2 · Role inferred_
 
 **Why Scout might ask it:** ROS and ROS 2 are named in the postings. A small publish/subscribe bus tests interface design and back-pressure thinking.
 
@@ -1440,7 +1440,7 @@ P2Role-inferred
 
 **Solution (Java 21):**
 
-``` java
+```java
 import java.util.*;
 import java.util.regex.Pattern;
 

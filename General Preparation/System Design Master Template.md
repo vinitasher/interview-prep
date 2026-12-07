@@ -2,11 +2,11 @@
 
 *Vinit Asher · General Preparation · November 21, 2026*
 
-One repeatable framework for any system design round, with the words to say at each step, a time budget, a worked example, and an AI-system variant. Use it with the short prompts in the [Practice Interview Question Bank](Practice%20Interview%20Question%20Bank.md) and the long-form [Configuration Service Architecture Prep](../Project%20Deep%20Dives/Expedia%20Configuration%20Service%20Architecture%20Prep.md).
+One repeatable framework for any system design round, with the words to say at each step, a time budget, a worked example, and an AI-system variant. Use it with the short prompts in the [Practice Interview Question Bank](Practice%20Interview%20Question%20Bank.md) and the long-form [Configuration Service Architecture Prep](../Project%20Deep%20Dives/Expedia%20Configuration%20Service%20Architecture%20Preparation.md).
 
 > **About the source.** This was requested from javinpaul's Medium article ["I Tried 30+ System Design Courses: Here Are My Top 5"](https://medium.com/javarevisited/i-tried-30-system-design-courses-here-are-my-top-5-recommendations-for-2025-3c4971206a39). The full article was readable (no paywall), but it doesn't actually contain a step-by-step template. It's a ranked list of courses, and it only says that Grokking teaches "a clear, repeatable framework" without listing the steps. The template below is the standard framework those courses teach (Alex Xu's four steps and Grokking's seven, merged), tightened with the habits that already work for you: state invariants first, name the unknown-outcome failure before you're asked, and close on trade-offs. The article's course picks are summarized at the end.
 
-### Contents
+## Contents
 
 - [One-page cheat sheet](#cheat)
 - [Opening script](#open)
@@ -97,12 +97,12 @@ Always end the estimate with a "so what" sentence. Numbers without a design conc
 - List endpoints use cursor pagination, not offset.
 - Version in the path (`/v1/`) and return explicit error codes that tell the client whether to retry.
 
-&nbsp;
-
-    POST /v1/orders            Idempotency-Key: <uuid>   body: {items, customerId}   → 201 {orderId, status}
-    GET  /v1/orders/{orderId}                                                      → 200 {order}
-    GET  /v1/orders?customerId=..&cursor=..&limit=50                              → 200 {items, nextCursor}
-    POST /v1/orders/{orderId}/cancel  Idempotency-Key: <uuid>                     → 200 {status}
+```text
+POST /v1/orders            Idempotency-Key: <uuid>   body: {items, customerId}   → 201 {orderId, status}
+GET  /v1/orders/{orderId}                                                      → 200 {order}
+GET  /v1/orders?customerId=..&cursor=..&limit=50                              → 200 {items, nextCursor}
+POST /v1/orders/{orderId}/cancel  Idempotency-Key: <uuid>                     → 200 {status}
+```
 
 Here's the API. Every write takes an idempotency key, so a client that times out can safely retry and get the same result back instead of creating a duplicate. Listing uses an opaque cursor, which stays stable while new rows are inserted, unlike offsets. Errors tell the client whether a retry is safe: a 409 means "this already happened, here's the result," a 429 or 503 means "back off and retry," and a 400 means "don't retry, fix the request."
 
@@ -128,11 +128,13 @@ The main entities are Customer, Order and OrderItem. The hot access patterns are
 
 ### Default skeleton
 
-    Client → CDN → API gateway (auth, rate limit) → Load balancer
-           → Stateless services (autoscaled)
-               ├─ write path → Primary DB → Outbox → Kafka → consumers (search, notifications, analytics)
-               └─ read path  → Redis cache → Read replicas
-           Blob store (S3) for files · Observability (logs, metrics, traces) on everything
+```text
+Client → CDN → API gateway (auth, rate limit) → Load balancer
+       → Stateless services (autoscaled)
+           ├─ write path → Primary DB → Outbox → Kafka → consumers (search, notifications, analytics)
+           └─ read path  → Redis cache → Read replicas
+       Blob store (S3) for files · Observability (logs, metrics, traces) on everything
+```
 
 Let me walk a request through. A write comes in through the gateway, which handles auth and rate limiting, and lands on a stateless order service. The service writes the order and an outbox row in the same database transaction, so the state change and the event can never disagree. A relay publishes the outbox to Kafka, and downstream consumers update search, send notifications and feed analytics. Reads go to the cache first and fall back to a read replica. Every service is stateless so I can scale it horizontally behind the load balancer. Which part would you like me to go deeper on? If you don't have a preference, I'd start with how we guarantee no duplicate charges, since that's the invariant.
 
@@ -247,118 +249,126 @@ Only if the interviewer asks you to make a component concrete. Keep them short o
 
 ### Idempotent create with a unique constraint
 
-    // Handles POST /v1/payments so that retries with the same key return the original result.
-    public PaymentResponse createPayment(String merchantId, String idempotencyKey, PaymentRequest req) {
-        // 1. Fast path: if this key was already processed, return the stored response.
-        Optional<PaymentResponse> existing = idempotencyRepo.find(merchantId, idempotencyKey);
-        if (existing.isPresent()) {
-            return existing.get();
-        }
-        return tx.execute(() -> {
-            try {
-                // 2. Claim the key. The unique constraint on (merchant_id, key) means only one
-                //    concurrent request can insert it; the loser gets DuplicateKeyException.
-                idempotencyRepo.insertPending(merchantId, idempotencyKey, hash(req));
-            } catch (DuplicateKeyException e) {
-                // 3. Another request with the same key won the race; return its result
-                //    (or 409 "in progress" if it hasn't finished yet).
-                return idempotencyRepo.awaitResult(merchantId, idempotencyKey);
-            }
-            // 4. Do the work and write the outbox event in the same transaction,
-            //    so the state change and the event can never disagree.
-            Payment p = paymentRepo.insert(Payment.created(merchantId, req));
-            outboxRepo.insert(new PaymentCreatedEvent(p.id()));
-            PaymentResponse resp = PaymentResponse.from(p);
-            // 5. Store the response so future retries replay it exactly.
-            idempotencyRepo.complete(merchantId, idempotencyKey, resp);
-            return resp;
-        });
+```java
+// Handles POST /v1/payments so that retries with the same key return the original result.
+public PaymentResponse createPayment(String merchantId, String idempotencyKey, PaymentRequest req) {
+    // 1. Fast path: if this key was already processed, return the stored response.
+    Optional<PaymentResponse> existing = idempotencyRepo.find(merchantId, idempotencyKey);
+    if (existing.isPresent()) {
+        return existing.get();
     }
+    return tx.execute(() -> {
+        try {
+            // 2. Claim the key. The unique constraint on (merchant_id, key) means only one
+            //    concurrent request can insert it; the loser gets DuplicateKeyException.
+            idempotencyRepo.insertPending(merchantId, idempotencyKey, hash(req));
+        } catch (DuplicateKeyException e) {
+            // 3. Another request with the same key won the race; return its result
+            //    (or 409 "in progress" if it hasn't finished yet).
+            return idempotencyRepo.awaitResult(merchantId, idempotencyKey);
+        }
+        // 4. Do the work and write the outbox event in the same transaction,
+        //    so the state change and the event can never disagree.
+        Payment p = paymentRepo.insert(Payment.created(merchantId, req));
+        outboxRepo.insert(new PaymentCreatedEvent(p.id()));
+        PaymentResponse resp = PaymentResponse.from(p);
+        // 5. Store the response so future retries replay it exactly.
+        idempotencyRepo.complete(merchantId, idempotencyKey, resp);
+        return resp;
+    });
+}
+```
 
 ### Conditional state transition (optimistic locking)
 
-    // Moves a payment from one state to another only if nobody changed it since we read it.
-    public boolean transition(String paymentId, Status from, Status to, long expectedVersion) {
-        // Reject illegal moves up front, e.g. REFUNDED -> CAPTURED.
-        if (!from.canMoveTo(to)) {
-            throw new IllegalStateException(from + " cannot move to " + to);
-        }
-        // The WHERE clause is the lock: it matches zero rows if the status or version changed.
-        int updated = jdbc.update(
-            "UPDATE payment SET status = ?, version = version + 1 " +
-            "WHERE id = ? AND status = ? AND version = ?",
-            to.name(), paymentId, from.name(), expectedVersion);
-        // 1 row means we won; 0 means a concurrent writer got there first, so the caller re-reads.
-        return updated == 1;
+```java
+// Moves a payment from one state to another only if nobody changed it since we read it.
+public boolean transition(String paymentId, Status from, Status to, long expectedVersion) {
+    // Reject illegal moves up front, e.g. REFUNDED -> CAPTURED.
+    if (!from.canMoveTo(to)) {
+        throw new IllegalStateException(from + " cannot move to " + to);
     }
+    // The WHERE clause is the lock: it matches zero rows if the status or version changed.
+    int updated = jdbc.update(
+        "UPDATE payment SET status = ?, version = version + 1 " +
+        "WHERE id = ? AND status = ? AND version = ?",
+        to.name(), paymentId, from.name(), expectedVersion);
+    // 1 row means we won; 0 means a concurrent writer got there first, so the caller re-reads.
+    return updated == 1;
+}
+```
 
 ### Token bucket rate limiter
 
-    // Allows bursts up to 'capacity' while enforcing an average of 'refillPerSecond'.
-    public final class TokenBucket {
-        private final long capacity;          // maximum burst size
-        private final double refillPerNano;   // tokens added per nanosecond
-        private double tokens;                // tokens currently available
-        private long lastRefill;              // timestamp of the last refill, in nanos
+```java
+// Allows bursts up to 'capacity' while enforcing an average of 'refillPerSecond'.
+public final class TokenBucket {
+    private final long capacity;          // maximum burst size
+    private final double refillPerNano;   // tokens added per nanosecond
+    private double tokens;                // tokens currently available
+    private long lastRefill;              // timestamp of the last refill, in nanos
 
-        public TokenBucket(long capacity, double refillPerSecond) {
-            this.capacity = capacity;
-            this.refillPerNano = refillPerSecond / 1_000_000_000.0;
-            this.tokens = capacity;           // start full so the first burst is allowed
-            this.lastRefill = System.nanoTime();
-        }
-
-        // synchronized keeps refill and take atomic for this bucket; in a cluster
-        // the same logic runs as a Redis Lua script keyed by client ID.
-        public synchronized boolean tryAcquire() {
-            long now = System.nanoTime();
-            // Add tokens for the time elapsed, but never above capacity.
-            tokens = Math.min(capacity, tokens + (now - lastRefill) * refillPerNano);
-            lastRefill = now;
-            if (tokens >= 1) {
-                tokens -= 1;                  // spend one token for this request
-                return true;
-            }
-            return false;                     // caller returns HTTP 429 with Retry-After
-        }
+    public TokenBucket(long capacity, double refillPerSecond) {
+        this.capacity = capacity;
+        this.refillPerNano = refillPerSecond / 1_000_000_000.0;
+        this.tokens = capacity;           // start full so the first burst is allowed
+        this.lastRefill = System.nanoTime();
     }
+
+    // synchronized keeps refill and take atomic for this bucket; in a cluster
+    // the same logic runs as a Redis Lua script keyed by client ID.
+    public synchronized boolean tryAcquire() {
+        long now = System.nanoTime();
+        // Add tokens for the time elapsed, but never above capacity.
+        tokens = Math.min(capacity, tokens + (now - lastRefill) * refillPerNano);
+        lastRefill = now;
+        if (tokens >= 1) {
+            tokens -= 1;                  // spend one token for this request
+            return true;
+        }
+        return false;                     // caller returns HTTP 429 with Retry-After
+    }
+}
+```
 
 ### Consistent hash ring
 
-    // Maps keys to nodes so adding or removing a node moves only about 1/N of keys.
-    public final class ConsistentHashRing {
-        private final TreeMap<Long, String> ring = new TreeMap<>(); // hash position -> node
-        private final int virtualNodes;                               // replicas per node, smooths load
+```java
+// Maps keys to nodes so adding or removing a node moves only about 1/N of keys.
+public final class ConsistentHashRing {
+    private final TreeMap<Long, String> ring = new TreeMap<>(); // hash position -> node
+    private final int virtualNodes;                               // replicas per node, smooths load
 
-        public ConsistentHashRing(int virtualNodes) { this.virtualNodes = virtualNodes; }
+    public ConsistentHashRing(int virtualNodes) { this.virtualNodes = virtualNodes; }
 
-        public void addNode(String node) {
-            // Place each node many times on the ring to avoid uneven slices.
-            for (int i = 0; i < virtualNodes; i++) {
-                ring.put(hash(node + "#" + i), node);
-            }
-        }
-
-        public void removeNode(String node) {
-            for (int i = 0; i < virtualNodes; i++) {
-                ring.remove(hash(node + "#" + i));
-            }
-        }
-
-        public String nodeFor(String key) {
-            if (ring.isEmpty()) throw new IllegalStateException("no nodes");
-            // Walk clockwise to the first node at or after the key's position; wrap to the start.
-            Map.Entry<Long, String> e = ring.ceilingEntry(hash(key));
-            return (e != null ? e : ring.firstEntry()).getValue();
-        }
-
-        private static long hash(String s) {
-            // Any well-distributed 64-bit hash works; murmur3 is the usual choice in production.
-            long h = 1125899906842597L;
-            for (int i = 0; i < s.length(); i++) h = 31 * h + s.charAt(i);
-            return h;
+    public void addNode(String node) {
+        // Place each node many times on the ring to avoid uneven slices.
+        for (int i = 0; i < virtualNodes; i++) {
+            ring.put(hash(node + "#" + i), node);
         }
     }
+
+    public void removeNode(String node) {
+        for (int i = 0; i < virtualNodes; i++) {
+            ring.remove(hash(node + "#" + i));
+        }
+    }
+
+    public String nodeFor(String key) {
+        if (ring.isEmpty()) throw new IllegalStateException("no nodes");
+        // Walk clockwise to the first node at or after the key's position; wrap to the start.
+        Map.Entry<Long, String> e = ring.ceilingEntry(hash(key));
+        return (e != null ? e : ring.firstEntry()).getValue();
+    }
+
+    private static long hash(String s) {
+        // Any well-distributed 64-bit hash works; murmur3 is the usual choice in production.
+        long h = 1125899906842597L;
+        for (int i = 0; i < s.length(); i++) h = 31 * h + s.charAt(i);
+        return h;
+    }
+}
+```
 
 ## Variant for AI and agent systems
 

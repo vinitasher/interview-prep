@@ -1,4 +1,4 @@
-# Project Documents
+# Project Documents Index
 
 Vinit Asher · One deep dive per project · November 5, 2026
 
@@ -29,7 +29,7 @@ Open a project for its spoken walkthroughs, architecture, decisions, results, an
 
 ## Companion guides
 
-- [Configuration Service architecture prep](Expedia%20Configuration%20Service%20Architecture%20Prep.md)
+- [Configuration Service architecture prep](Expedia%20Configuration%20Service%20Architecture%20Preparation.md)
 - [Expedia Agent Project Interview Guide](Expedia%20Agent%20Guide/Expedia%20Agent%20Project%20Interview%20Guide.md)
 - [Shared Evaluation SDK application response](Shared%20Evaluation%20SDK%20Project%20Application%20Response.md)
 

@@ -1,6 +1,6 @@
-# C3 AI — Self-Evaluation Round Prep
+# C3 AI Self Evaluation Preparation
 
-### Contents
+## Contents
 
 - [C3 AI — Self-Evaluation Round Prep](#c3-ai-self-evaluation-round-prep)
   - [1. Your career timeline (the interviewer will walk this in order)](#your-career-timeline-the-interviewer-will-walk-this-in-order)

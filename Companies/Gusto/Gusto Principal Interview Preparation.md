@@ -1,4 +1,4 @@
-# Gusto — Principal Developer Interview Prep
+# Gusto Principal Interview Preparation
 
 Hiring manager preparation · November 12, 2026
 

@@ -1,9 +1,6 @@
-**Retell technical preparation**  
-Checkboxes and notes save in this browser when local storage is available.Progress  
+# Retell Backend Technical Screen Preparation Checklist
 
 01 / Confirm the format and start tonight
-
-# Retell technical screen checklist
 
 Senior Software Engineer, Backend
 

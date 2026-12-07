@@ -1,6 +1,6 @@
 # C3 AI Coding Interview Questions
 
-### Contents
+## Contents
 
 - [How to read the evidence](#how-to-read-the-evidence)
 - [Guide map](#guide-map)
@@ -81,7 +81,7 @@ Research checked October 23, 2026
 
 Use this guide to prepare for C3 AI software engineering, forward deployed engineering, solutions engineering, and related coding rounds. Start with the named problems and documented variants, then use the topic-only reports to choose broader practice. The collection includes 23 reported items or topic families, plus 8 explicitly recommended exercises.
 
-# How to read the evidence
+## How to read the evidence
 
 Verified report means that a public candidate account and its relevant text were inspected. It does not mean the candidate identity, interview event, or question has been independently authenticated. None of these reports is an official C3 AI question bank, and public sources cannot establish every question ever asked.
 
@@ -97,15 +97,15 @@ Verified report means that a public candidate account and its relevant text were
 
 Difficulty labels are preparation estimates unless a candidate or linked LeetCode page is explicitly identified. Java approaches, tests, and suggested follow-ups are editorial guidance, not candidate testimony. Unknown constraints are not filled in as facts.
 
-# Guide map
+## Guide map
 
 Pages 2–7: reported algorithms and topics. Page 8: weaker evidence. Page 9: design prompts. Page 10: recommended practice. Pages 11–12: Java examples. Page 13: study plan. Pages 14–16: sources.
 
 Difficulty index: Easy: Q5. Easy to Medium: Q1. Medium: Q2–Q4, Q7–Q9, Q11, Q13, Q16, Q20. Hard: Q6, Q10, Q19. Variable or unclear: Q12, Q14–Q15, Q17–Q18, Q21–Q23. See each entry for the basis of its label.
 
-# Arrays sorting and grouping
+## Arrays sorting and grouping
 
-## Q1 Sort integers by frequency
+### Q1 Sort integers by frequency
 
 Variant report • Difficulty: Easy to Medium
 
@@ -117,7 +117,7 @@ Clarify and test: Ask whether frequency increases or decreases and whether ties 
 
 Report evidence: [S1](https://leetcode.com/discuss/post/1988156/c3ai-forward-deployed-software-engineer-early-professional-redwood-city-april-2022/) \| [S4](https://leetcode.com/discuss/post/1033856/c3ai-jan-2021-oa/) \| [S5](https://leetcode.com/discuss/post/955149/c3ai-oa-arrays/) \| [LeetCode practice problem](https://leetcode.com/problems/sort-array-by-increasing-frequency/)
 
-## Q2 Group people by required group size
+### Q2 Group people by required group size
 
 Named report • Difficulty: Medium on LeetCode
 
@@ -129,7 +129,7 @@ Clarify and test: Do not clear a list already stored in the result. Test singlet
 
 Report evidence: [S3](https://leetcode.com/discuss/post/836952/c3ai-oa-and-phone-interview-forward-deployed-engineer/) \| [LeetCode practice problem](https://leetcode.com/problems/group-the-people-given-the-group-size-they-belong-to/)
 
-## Q3 Top K frequent words
+### Q3 Top K frequent words
 
 Named report • Difficulty: Medium on LeetCode
 
@@ -141,9 +141,9 @@ Clarify and test: Test ties at the kth boundary, k=1, and k=u. Confirm case sens
 
 Report evidence: [S3](https://leetcode.com/discuss/post/836952/c3ai-oa-and-phone-interview-forward-deployed-engineer/) \| [LeetCode practice problem](https://leetcode.com/problems/top-k-frequent-words/)
 
-# Stacks and two pointer problems
+## Stacks and two pointer problems
 
-## Q4 Daily Temperatures variant
+### Q4 Daily Temperatures variant
 
 Variant report • Difficulty: Medium estimate
 
@@ -155,7 +155,7 @@ Clarify and test: Clarify whether equality qualifies, whether the output is a di
 
 Report evidence: [S1](https://leetcode.com/discuss/post/1988156/c3ai-forward-deployed-software-engineer-early-professional-redwood-city-april-2022/) \| [S2](https://leetcode.com/discuss/post/1587019/c3ai-software-engineer-data-redwood-city-nov-2021-reject/) \| [LeetCode practice problem](https://leetcode.com/problems/daily-temperatures/)
 
-## Q5 Valid Parentheses
+### Q5 Valid Parentheses
 
 Named report • Difficulty: Easy estimate
 
@@ -167,7 +167,7 @@ Clarify and test: Test an empty string, a closing bracket first, mismatched nest
 
 Report evidence: [S3](https://leetcode.com/discuss/post/836952/c3ai-oa-and-phone-interview-forward-deployed-engineer/) \| [LeetCode practice problem](https://leetcode.com/problems/valid-parentheses/)
 
-## Q6 Trapping Rain Water
+### Q6 Trapping Rain Water
 
 Named report • Difficulty: Hard on LeetCode
 
@@ -179,9 +179,9 @@ Clarify and test: Test monotone heights, plateaus, fewer than three bars, and mu
 
 Report evidence: [S3](https://leetcode.com/discuss/post/836952/c3ai-oa-and-phone-interview-forward-deployed-engineer/) \| [LeetCode practice problem](https://leetcode.com/problems/trapping-rain-water/)
 
-# Graphs and nested structures
+## Graphs and nested structures
 
-## Q7 Course Schedule
+### Q7 Course Schedule
 
 Named report • Difficulty: Medium estimate
 
@@ -193,7 +193,7 @@ Clarify and test: Orient prerequisite edges consistently. Test a self-loop, disc
 
 Report evidence: [S2](https://leetcode.com/discuss/post/1587019/c3ai-software-engineer-data-redwood-city-nov-2021-reject/) \| [LeetCode practice problem](https://leetcode.com/problems/course-schedule/)
 
-## Q8 Count islands
+### Q8 Count islands
 
 Variant report from a comment • Difficulty: Medium as described by candidate
 
@@ -205,7 +205,7 @@ Clarify and test: Ask whether diagonal cells connect and whether the input is re
 
 Report evidence: [S11](https://www.reddit.com/r/PlacementsPrep/comments/1vmrewz/recent_c3_ai_forward_deployed_engineer_interview/) \| [LeetCode practice problem](https://leetcode.com/problems/number-of-islands/)
 
-## Q9 Flatten a nested list to a depth
+### Q9 Flatten a nested list to a depth
 
 Variant report • Difficulty: Medium estimate
 
@@ -217,9 +217,9 @@ Clarify and test: Confirm depth 0 and negative-depth behavior, empty lists, whit
 
 Report evidence: [S6](https://leetcode.com/discuss/post/1335894/c3ai-phone-interview/) \| [LeetCode practice problem](https://leetcode.com/problems/flatten-nested-list-iterator/)
 
-# Dynamic programming and indexed insertion
+## Dynamic programming and indexed insertion
 
-## Q10 Count Vowels Permutation
+### Q10 Count Vowels Permutation
 
 Named report • Difficulty: Hard on LeetCode
 
@@ -231,7 +231,7 @@ Clarify and test: For the canonical count problem, test n=1 → 5 and n=2 → 10
 
 Report evidence: [S1](https://leetcode.com/discuss/post/1988156/c3ai-forward-deployed-software-engineer-early-professional-redwood-city-april-2022/) \| [S4](https://leetcode.com/discuss/post/1033856/c3ai-jan-2021-oa/) \| [S5](https://leetcode.com/discuss/post/955149/c3ai-oa-arrays/) \| [LeetCode practice problem](https://leetcode.com/problems/count-vowels-permutation/)
 
-## Q11 Perfect Squares
+### Q11 Perfect Squares
 
 Named report • Difficulty: Medium as reported
 
@@ -243,7 +243,7 @@ Clarify and test: Test n=1, a perfect square, and n=12 → 3. For generalized in
 
 Report evidence: [S7](https://www.glassdoor.com/Interview/1st-round-went-well-30min-behavioral-about-my-goal-strong-and-weak-points-2nd-round-was-given-LeetCode-Medium-279-Pe-QTN_7868030.htm) \| [LeetCode practice problem](https://leetcode.com/problems/perfect-squares/)
 
-## Q12 Photo Album
+### Q12 Photo Album
 
 Named report with incomplete statement access • Difficulty: Medium to Hard estimate
 
@@ -255,9 +255,9 @@ Clarify and test: Confirm zero-based indices, insertion semantics, valid index b
 
 Report evidence: [S1](https://leetcode.com/discuss/post/1988156/c3ai-forward-deployed-software-engineer-early-professional-redwood-city-april-2022/) \| [S4](https://leetcode.com/discuss/post/1033856/c3ai-jan-2021-oa/) \| [S5](https://leetcode.com/discuss/post/955149/c3ai-oa-arrays/) \| [S14](https://leetcode.com/discuss/post/424737/photo-album-problem/)
 
-# Linked lists and partially specified coding
+## Linked lists and partially specified coding
 
-## Q13 Reverse a linked list subrange
+### Q13 Reverse a linked list subrange
 
 Variant report • Difficulty: Medium estimate
 
@@ -269,7 +269,7 @@ Clarify and test: Clarify inclusive positions versus node references, valid boun
 
 Report evidence: [S8](https://leetcode.com/discuss/post/7367334/c3ai-usa-lead-software-engineer-offer-by-oulv/) \| [LeetCode practice problem](https://leetcode.com/problems/reverse-linked-list-ii/)
 
-## Q14 Hash map traversal and aggregation
+### Q14 Hash map traversal and aggregation
 
 Topic-only report • Difficulty: Easy as described by candidate
 
@@ -281,7 +281,7 @@ Clarify and test: Confirm duplicate keys, missing fields, numeric range, and out
 
 Report evidence: [S9](https://leetcode.com/discuss/post/7473489/)
 
-## Q15 Balanced parentheses with unspecified twist
+### Q15 Balanced parentheses with unspecified twist
 
 Topic-only report • Difficulty: Medium to Hard as described by candidate
 
@@ -293,9 +293,9 @@ Clarify and test: Ask whether the task validates, generates, repairs, counts, or
 
 Report evidence: [S8](https://leetcode.com/discuss/post/7367334/c3ai-usa-lead-software-engineer-offer-by-oulv/)
 
-# Recent topic reports and weaker evidence
+## Recent topic reports and weaker evidence
 
-## Q16 Sliding window with a hash map
+### Q16 Sliding window with a hash map
 
 Topic-only report • Difficulty: Medium as described by candidate
 
@@ -307,7 +307,7 @@ Clarify and test: The validity rule determines the algorithm. Do not assume long
 
 Report evidence: [S10](https://www.reddit.com/r/leetcode/comments/1vepsh4/c3_ai_forward_deployed_engineer_interview_process/)
 
-## Q17 Greedy array variation
+### Q17 Greedy array variation
 
 Topic-only report • Difficulty: Not specified
 
@@ -319,7 +319,7 @@ Clarify and test: Ask for the objective, operation rules, and counterexamples to
 
 Report evidence: [S10](https://www.reddit.com/r/leetcode/comments/1vepsh4/c3_ai_forward_deployed_engineer_interview_process/)
 
-## Q18 REST API assessment task
+### Q18 REST API assessment task
 
 Topic-only report • Difficulty: Easy as described by candidate
 
@@ -333,9 +333,9 @@ Report evidence: [S12](https://leetcode.com/discuss/post/4911890/c3-AI-or-OA-or-
 
 Additional context: S17 reports a 90-minute OA with four medium questions spanning data structures, DP, graphs, and strings. It supplies no exact prompts and therefore does not create additional named questions here.
 
-# Secondhand and partially accessible reports
+## Secondhand and partially accessible reports
 
-## Q19 Binary palindromic subsequences of length five
+### Q19 Binary palindromic subsequences of length five
 
 Secondhand report • Difficulty: Hard estimate
 
@@ -347,7 +347,7 @@ Clarify and test: Confirm modulus and length bounds. Without a modulus, counts c
 
 Report evidence: [S13](https://leetcode.com/discuss/post/1790062/c3ai-software-engineernew-grad-oa/) \| [LeetCode practice problem](https://leetcode.com/problems/count-palindromic-subsequences/)
 
-## Q20 Merge overlapping intervals
+### Q20 Merge overlapping intervals
 
 Search-index-only candidate text • Difficulty: Medium estimate
 
@@ -359,17 +359,17 @@ Clarify and test: Clarify whether touching endpoints merge and whether input may
 
 Report evidence: [S16](https://leetcode.com/discuss/post/1426157/c3ai-sdet-role-interview/) \| [LeetCode practice problem](https://leetcode.com/problems/merge-intervals/)
 
-## Why these items are separate
+### Why these items are separate
 
 A detailed prompt can still have weaker provenance. Q19 is explicitly a story about a friend, while Q20 is supported by indexed text rather than a readable opened report. Neither receives the same evidence status as a directly inspected first-person account.
 
 Conversely, a recent first-person report can have strong provenance but little question detail. Q16–Q18 establish topic families; they do not justify inventing inputs, examples, constraints, or exact LeetCode matches.
 
-# Design prompts that may involve coding
+## Design prompts that may involve coding
 
 These are adjacent to algorithm rounds. Scope and difficulty depend on requirements, so no universal Easy, Medium, or Hard label is assigned. The Java designs below are suggested starting points.
 
-## Q21 Flight seat booking system
+### Q21 Flight seat booking system
 
 Reported object oriented design prompt • Difficulty: Scope dependent
 
@@ -381,7 +381,7 @@ Clarify and test: Discuss idempotency and races between expiration and payment. 
 
 Report evidence: [S2](https://leetcode.com/discuss/post/1587019/c3ai-software-engineer-data-redwood-city-nov-2021-reject/)
 
-## Q22 Elevator
+### Q22 Elevator
 
 Reported design prompt • Difficulty: Scope dependent
 
@@ -393,7 +393,7 @@ Clarify and test: Clarify hall versus car requests, capacity, maintenance mode, 
 
 Report evidence: [S1](https://leetcode.com/discuss/post/1988156/c3ai-forward-deployed-software-engineer-early-professional-redwood-city-april-2022/)
 
-## Q23 Book shop with class design
+### Q23 Book shop with class design
 
 Reported design and coding prompt • Difficulty: Senior or Lead scope
 
@@ -405,47 +405,47 @@ Clarify and test: Test simultaneous checkout/purchase, idempotent requests, and 
 
 Report evidence: [S8](https://leetcode.com/discuss/post/7367334/c3ai-usa-lead-software-engineer-offer-by-oulv/)
 
-# General preparation recommendations
+## General preparation recommendations
 
 The following eight exercises are recommendations. Their exact prompts are not established as C3 AI questions by the evidence in this guide. Difficulty is an editorial estimate. Practice links lead to canonical problem pages, not company-attribution evidence.
 
-### R1 Longest Substring Without Repeating Characters
+#### R1 Longest Substring Without Repeating Characters
 
 Medium recommendation. Build the sliding-window invariant behind Q16. Track last-seen positions and never move the left boundary backward. O(n) expected time. [LeetCode problem](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
-### R2 Group Anagrams
+#### R2 Group Anagrams
 
 Medium recommendation. Practice hash-map grouping for Q14. Use a character-count signature or sorted key and define alphabet assumptions. O(total characters) with a fixed alphabet. [LeetCode problem](https://leetcode.com/problems/group-anagrams/)
 
-### R3 Generate Parentheses
+#### R3 Generate Parentheses
 
 Medium recommendation. Explore one possible parentheses objective for Q15. Backtrack with open≤n and close≤open; runtime is proportional to output length. [LeetCode problem](https://leetcode.com/problems/generate-parentheses/)
 
-### R4 Longest Valid Parentheses
+#### R4 Longest Valid Parentheses
 
 Hard recommendation. Explore a different Q15 objective. Use an index stack with a boundary sentinel or DP. O(n) time, O(n) space. [LeetCode problem](https://leetcode.com/problems/longest-valid-parentheses/)
 
-### R5 Course Schedule II
+#### R5 Course Schedule II
 
 Medium recommendation. Extend Q7 to emit a valid order. Return failure on a cycle; do not confuse topological order with breadth-first distances. O(V+E). [LeetCode problem](https://leetcode.com/problems/course-schedule-ii/)
 
-### R6 Non overlapping Intervals
+#### R6 Non overlapping Intervals
 
 Medium recommendation. Practice a provable greedy choice for Q17. Sort by ending time and keep compatible intervals. O(n log n). [LeetCode problem](https://leetcode.com/problems/non-overlapping-intervals/)
 
-### R7 LRU Cache
+#### R7 LRU Cache
 
 Medium recommendation. Practice class design and invariants. Combine a hash map with a doubly linked list for expected O(1) operations. Discuss thread safety separately. [LeetCode problem](https://leetcode.com/problems/lru-cache/)
 
-### R8 Binary Tree Level Order Traversal
+#### R8 Binary Tree Level Order Traversal
 
 Medium recommendation. Broaden traversal fluency beyond the directly reported graph tasks. Queue one level at a time; O(n) time and O(width) queue space. [LeetCode problem](https://leetcode.com/problems/binary-tree-level-order-traversal/)
 
-# Java examples for reported problem families
+## Java examples for reported problem families
 
 These original Java methods implement canonical practice formulations, not proprietary interview submissions. Use Java 11 or later and import java.util.\*. Input arrays are assumed non-null. The examples below are tested separately from the report evidence.
 
-## Daily Temperatures for Q4
+### Daily Temperatures for Q4
 
 static int\[\] dailyTemperatures(int\[\] values) {  
 int\[\] answer = new int\[values.length\];  
@@ -463,7 +463,7 @@ return answer;
 
 Invariant: pending indices have nonincreasing values from bottom to top. A popped index receives its first strictly warmer successor. Equal values remain unresolved. O(n) time and O(n) space.
 
-## Count Vowels Permutation for Q10
+### Count Vowels Permutation for Q10
 
 static int countVowels(int n) {  
 if (n \< 1) throw new IllegalArgumentException("n \>= 1");  
@@ -482,9 +482,9 @@ return (int) ((a + e + i + o + u) % mod);
 
 Each variable counts strings ending in that vowel. The recurrence follows incoming transitions, not outgoing ones. New variables prevent updates from contaminating the same iteration. O(n) time and O(1) space.
 
-# Java graph implementation
+## Java graph implementation
 
-## Course Schedule for Q7
+### Course Schedule for Q7
 
 Contract: each pair is \[course, prerequisite\]; course IDs are in \[0, n). This method rejects cycles and accepts disconnected acyclic components. Duplicate edges remain safe because both indegree and adjacency count them.
 
@@ -515,7 +515,7 @@ return completed == n;
 
 Invariant: ready contains courses whose prerequisites have all been removed. If processing stops early, the remaining vertices contain a directed cycle. Time and space are O(V+E).
 
-## Tests to explain aloud
+### Tests to explain aloud
 
 - Daily Temperatures: \[70,70,71\] → \[2,1,0\]; a descending array → all zeros; empty array → empty result.
 
@@ -523,159 +523,159 @@ Invariant: ready contains courses whose prerequisites have all been removed. If 
 
 - Courses: no prerequisites → true; \[1,0\] → true; \[1,0\] and \[0,1\] → false; \[0,0\] → false; duplicate \[1,0\] edges → true.
 
-## Java habits that transfer across questions
+### Java habits that transfer across questions
 
 Use ArrayDeque for queue and stack behavior. Compare integers with Integer.compare. Use long for sums, products and intermediate modular arithmetic. State whether you mutate input. Separate parsing from the algorithm when the editor supplies no harness. For graph searches, record discovery when adding a state to the frontier.
 
-# A focused preparation plan
+## A focused preparation plan
 
 This is a suggested study sequence, not a prediction of the interview loop. Adjust it to the role and recruiter instructions. Spend more time on explaining variants than memorizing question names.
 
-## Session 1 Arrays and maps
+### Session 1 Arrays and maps
 
 Solve Q1–Q3 and Q14. Write the comparator contract first. Re-run frequency sorting under three tie rules: ascending value, descending value, and first occurrence.
 
-## Session 2 Stacks and windows
+### Session 2 Stacks and windows
 
 Solve Q4–Q6, then R1. Explain why every index enters and leaves the stack or window at most once. Compare validation, generation and optimization interpretations of Q15.
 
-## Session 3 Graphs and parsing
+### Session 3 Graphs and parsing
 
 Implement Q7 and the standard Q8 grid variant. Finish Q9 with a parser and serializer, not only the flattening function. Use a blank file to simulate an unsupplied harness.
 
-## Session 4 Dynamic programming
+### Session 4 Dynamic programming
 
 Implement Q10 and Q11. Derive base cases before writing loops. Attempt Q19 only after clarifying its weaker provenance and missing numeric contract.
 
-## Session 5 Data structures and practical tasks
+### Session 5 Data structures and practical tasks
 
 Practice Q12’s reconstructed insertion model, Q13, and one paginated-API exercise. Explain baseline complexity before optimizing. Check the permitted Java and JSON libraries.
 
-## Session 6 Object oriented design
+### Session 6 Object oriented design
 
 Pick one of Q21–Q23. Define entities, operations and invariants, then code a narrow end-to-end workflow. Test simultaneous requests and invalid state transitions.
 
-## Session 7 Mock interview
+### Session 7 Mock interview
 
 Run a 45–60 minute coding mock with an unfamiliar medium problem. Reserve time for clarifications, a worked example, complexity, and executable tests. Follow with a design mock if relevant to the role.
 
-## Current process signals
+### Current process signals
 
 An October 22, 2026 New Grad FDE report describes a late-September HackerRank assessment followed by a 30-minute AI voice interview. An October 20 Data Scientist report describes a September interview with design, ML and coding. These reports support current process context but reveal no named coding questions. \[S15\]
 
 Older OA reports describe three questions in 90 minutes, whereas S17 describes four. Live rounds also vary. Confirm your specific timing, language environment, and design expectations rather than treating any single account as company policy.
 
-# Source register 1
+## Source register 1
 
 All links were checked during research on October 23, 2026. A source date describes a post or interview only where explicitly available; crawl dates and relative display ages are not substituted for interview dates. The report links in the question entries are clickable.
 
-## S1 FDE early professional experience
+### S1 FDE early professional experience
 
 April 2022 interview; anonymous; Redwood City. First-person report. Supports frequency-sort variation, Photo Album, vowel counting, Daily Temperatures variation and elevator design. The named OA problems are historical evidence, not proof of current reuse.
 
 [Open source](https://leetcode.com/discuss/post/1988156/c3ai-forward-deployed-software-engineer-early-professional-redwood-city-april-2022/)
 
-## S2 Software Engineer Data experience
+### S2 Software Engineer Data experience
 
 November 19, 2021 post; bhargavi1997; Redwood City. First-person report. Supports a Daily Temperatures-like problem, Course Schedule and flight-seat booking design.
 
 [Open source](https://leetcode.com/discuss/post/1587019/c3ai-software-engineer-data-redwood-city-nov-2021-reject/)
 
-## S3 OA and phone interview for FDE
+### S3 OA and phone interview for FDE
 
 Zoravor; publication date not visible in retrieved page. First-person report. Explicitly names LC 20, 1282 and 692 for OA and LC 42 for a phone round. The retrieved page does not establish a calendar date.
 
 [Open source](https://leetcode.com/discuss/post/836952/c3ai-oa-and-phone-interview-forward-deployed-engineer/)
 
-## S4 Applications and FDE online assessment
+### S4 Applications and FDE online assessment
 
 January 2021 in title; anonymous; early professional. First-person OA account. Supports frequency sorting with ascending value tie order, vowel counting and Photo Album.
 
 [Open source](https://leetcode.com/discuss/post/1033856/c3ai-jan-2021-oa/)
 
-## S5 C3 AI OA Arrays
+### S5 C3 AI OA Arrays
 
 November 30, 2020 post, updated December 1; Junnun Safoan. First-person OA account. Its vowel question says to return strings and its sort tie wording is ambiguous. Those differences are retained rather than normalized away.
 
 [Open source](https://leetcode.com/discuss/post/955149/c3ai-oa-arrays/)
 
-## S6 Depth limited flattening phone interview
+### S6 Depth limited flattening phone interview
 
 July 13, 2021 post; anonymous; role unspecified. First-person prompt description with depth examples. Supports parsing, depth-limited flattening and printing in a 45-minute interview.
 
 [Open source](https://leetcode.com/discuss/post/1335894/c3ai-phone-interview/)
 
-# Source register 2
+## Source register 2
 
-## S7 Full Stack Developer question report
+### S7 Full Stack Developer question report
 
 Interview and publication dates not exposed. First-person Glassdoor question entry. Explicitly identifies LC 279 for a Full Stack Developer round; dates are not visible.
 
 [Open source](https://www.glassdoor.com/Interview/1st-round-went-well-30min-behavioral-about-my-goal-strong-and-weak-points-2nd-round-was-given-LeetCode-Medium-279-Pe-QTN_7868030.htm)
 
-## S8 Senior application and Lead offer experience
+### S8 Senior application and Lead offer experience
 
 Anonymous; USA; date not exposed. First-person senior-to-lead offer account. Supports an unspecified parentheses task, linked-list subrange reversal and book-shop design involving coded classes.
 
 [Open source](https://leetcode.com/discuss/post/7367334/c3ai-usa-lead-software-engineer-offer-by-oulv/)
 
-## S9 Solutions Engineer loop
+### S9 Solutions Engineer loop
 
 tzz5184; date and location not exposed. First-person loop account. Supports only a hash-map traversal/aggregation topic, plus a low-level design round with no named design prompt.
 
 [Open source](https://leetcode.com/discuss/post/7473489/)
 
-## S10 FDE interview process discussion
+### S10 FDE interview process discussion
 
 2026 discussion; comments display relative dates; Chicago and other locations. Read the comments by BalanceOdd144 for sliding window/hash map and Important-Pack-2432 for greedy/arrays. The original thread includes questions from prospective applicants, which are not reports of completed interviews.
 
 [Open source](https://www.reddit.com/r/leetcode/comments/1vepsh4/c3_ai_forward_deployed_engineer_interview_process/)
 
-## S11 FDE coding and technical design discussion
+### S11 FDE coding and technical design discussion
 
 August 2026 thread; Ok-Quality-2799 comment displays two months ago. The Ok-Quality-2799 comment reports island counting. It does not supply the exact prompt or prove equivalence to LC 200. Other replies containing promotional links are not used to establish a question.
 
 [Open source](https://www.reddit.com/r/PlacementsPrep/comments/1vmrewz/recent_c3_ai_forward_deployed_engineer_interview/)
 
-## S12 C3 AI OA and virtual onsite experience
+### S12 C3 AI OA and virtual onsite experience
 
 Anonymous; US; date not exposed. First-person US report. Describes graph and REST API tasks but omits exact questions. Difficulty is the candidate’s characterization.
 
 [Open source](https://leetcode.com/discuss/post/4911890/c3-AI-or-OA-or-VO-or-US-or-reject/)
 
-# Source register 3 and research scope
+## Source register 3 and research scope
 
-## S13 New graduate OA secondhand report
+### S13 New graduate OA secondhand report
 
 February 21, 2022 post, updated February 22; anonymous. Explicitly secondhand: the author attributes the OA to a friend. Supports only a lower-confidence binary length-five palindrome task.
 
 [Open source](https://leetcode.com/discuss/post/1790062/c3ai-software-engineernew-grad-oa/)
 
-## S14 Photo Album linked problem
+### S14 Photo Album linked problem
 
 Anonymous; date not exposed; main statement is an image. Problem discussion linked by several C3 AI accounts. It is not itself proof of a C3 AI interview. Full statement image was not recovered; Q12 labels its practice formulation as a reconstruction.
 
 [Open source](https://leetcode.com/discuss/post/424737/photo-album-problem/)
 
-## S15 Current C3 AI candidate reports
+### S15 Current C3 AI candidate reports
 
 Page updated October 22, 2026; individual reports dated October 20 and 22. Current public page inspected, including reports dated October 20 and 22, 2026. Used for process recency only, not for new named coding questions.
 
 [Open source](https://www.glassdoor.com/Interview/C3-AI-Interview-Questions-E312703.htm)
 
-## S16 SDET phone interview report
+### S16 SDET phone interview report
 
 August 25, 2021; linkcrux; search-index text available, opened page incomplete. Search-index candidate text describes interval merging. Direct page opening did not reveal the report body. Kept as limited evidence.
 
 [Open source](https://leetcode.com/discuss/post/1426157/c3ai-sdet-role-interview/)
 
-## S17 AI Solution Engineer offer experience
+### S17 AI Solution Engineer offer experience
 
 Suman Saurabh; date and location not exposed. First-person AI Solution Engineer account describes four medium OA questions and broad subject areas, without exact coding prompts.
 
 [Open source](https://leetcode.com/discuss/post/6381632/c3ai-ai-solution-engineer-offer-accepted-x7ss/)
 
-## Scope and selection
+### Scope and selection
 
 Research covered public LeetCode candidate discussions, Glassdoor candidate entries, and Reddit accounts across software engineering, FDE, Solutions, Full Stack and SDET roles. Recent 2026 process reports were checked alongside older posts containing concrete problem details. Repeated historical accounts were grouped by problem rather than counted as separate questions.
 

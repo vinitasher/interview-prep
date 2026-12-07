@@ -1,4 +1,4 @@
-# Stanford Recruiter Screen
+# Stanford Recruiter Screen Preparation
 
 Vinit Asher • Prepared November 11, 2026 • Assumed role: senior engineering / AI leadership (Stanford Medicine, University IT, or a lab). Confirm title and team.
 

@@ -1,4 +1,4 @@
-# Headway Recruiter Screen
+# Headway Recruiter Screen Preparation
 
 Vinit Asher • Prepared November 23, 2026 • Assumed role: Staff / Principal AI Engineer or AI engineering leader at Headway (mental health care network), most likely on the Patient team (AI-assisted intake and matching), the Provider team (AI-assisted notes in the EHR), or the internal AI platform "Eddy". **Confirm the exact title, team, level, and location on the call.**
 

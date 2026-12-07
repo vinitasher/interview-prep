@@ -1,4 +1,4 @@
-# Adyen Staff Engineer: System Design Round
+# Adyen Staff Engineer System Design Interview Preparation
 
 Vinit Asher · Customer Experience (CX) Staff Engineer · Prepared 24 Nov 2026 from the recruiter's interviewer guide. Everything inside a shaded quote block is written to be read aloud. Purple blocks are the places to bring up AI before the interviewer has to ask. Related: [Director prep](Adyen%20Engineering%20Director%20Interview%20Preparation.md) · [System Design Master Template](../../General%20Preparation/System%20Design%20Master%20Template.md) · [Evaluation Platform deep dive](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md) · [Trip-Planning Agents deep dive](../../Project%20Deep%20Dives/Expedia%20AI%20Trip-Planning%20Agents.md) **Contents**
 
@@ -139,59 +139,61 @@ Non-functional
 
 ### A7. Code you can sketch if they ask "how do you keep the projection correct?"
 
-    // Projection consumer for the Customer Area payment read model.
-    // Goal: idempotent and order-safe, so replays and out-of-order events can't corrupt a record.
-    public final class PaymentProjectionConsumer {
+```java
+// Projection consumer for the Customer Area payment read model.
+// Goal: idempotent and order-safe, so replays and out-of-order events can't corrupt a record.
+public final class PaymentProjectionConsumer {
 
-        private final PaymentViewRepository repo;   // wraps the search index (or a PostgreSQL staging table)
-        private final PciScrubber scrubber;          // removes PAN and anything in PCI scope before storage
-        private final Enricher enricher;             // adds storeId, method, issuerCountry from reference data
+    private final PaymentViewRepository repo;   // wraps the search index (or a PostgreSQL staging table)
+    private final PciScrubber scrubber;          // removes PAN and anything in PCI scope before storage
+    private final Enricher enricher;             // adds storeId, method, issuerCountry from reference data
 
-        public PaymentProjectionConsumer(PaymentViewRepository repo, PciScrubber scrubber, Enricher enricher) {
-            this.repo = repo;
-            this.scrubber = scrubber;
-            this.enricher = enricher;
-        }
-
-        // Called once per Kafka record. Kafka gives at-least-once delivery, so this must be safe to repeat.
-        public void onEvent(PaymentEvent event) {
-            PaymentEvent clean = scrubber.scrub(event);            // never store raw card data in a read model
-            PaymentView current = repo.find(clean.pspReference()).orElse(PaymentView.empty(clean.pspReference()));
-
-            // Sequence check: ignore anything we've already applied, or anything older than what we have.
-            if (clean.sequence() <= current.lastSequence()) {
-                return;                                            // duplicate or stale: dropping it is correct
-            }
-
-            PaymentView next = current.apply(enricher.enrich(clean)); // pure function: old view + event = new view
-
-            // Conditional write: only succeeds if nobody else advanced the record since we read it.
-            boolean written = repo.compareAndSet(clean.pspReference(), current.lastSequence(), next);
-            if (!written) {
-                onEvent(event);                                    // lost a race with another consumer: re-read and retry
-            }
-        }
+    public PaymentProjectionConsumer(PaymentViewRepository repo, PciScrubber scrubber, Enricher enricher) {
+        this.repo = repo;
+        this.scrubber = scrubber;
+        this.enricher = enricher;
     }
 
-    // Events and views are immutable records, which keeps apply() easy to test.
-    record PaymentEvent(String pspReference, long sequence, String type, long amountMinor,
-                        String currency, String merchantAccount, String refusalReason) {}
+    // Called once per Kafka record. Kafka gives at-least-once delivery, so this must be safe to repeat.
+    public void onEvent(PaymentEvent event) {
+        PaymentEvent clean = scrubber.scrub(event);            // never store raw card data in a read model
+        PaymentView current = repo.find(clean.pspReference()).orElse(PaymentView.empty(clean.pspReference()));
+
+        // Sequence check: ignore anything we've already applied, or anything older than what we have.
+        if (clean.sequence() <= current.lastSequence()) {
+            return;                                            // duplicate or stale: dropping it is correct
+        }
+
+        PaymentView next = current.apply(enricher.enrich(clean)); // pure function: old view + event = new view
+
+        // Conditional write: only succeeds if nobody else advanced the record since we read it.
+        boolean written = repo.compareAndSet(clean.pspReference(), current.lastSequence(), next);
+        if (!written) {
+            onEvent(event);                                    // lost a race with another consumer: re-read and retry
+        }
+    }
+}
+
+// Events and views are immutable records, which keeps apply() easy to test.
+record PaymentEvent(String pspReference, long sequence, String type, long amountMinor,
+                    String currency, String merchantAccount, String refusalReason) {}
+```
 
 ### A8. Deep dives to offer (pick one or two, let them choose)
 
-### Freshness: "a payment from thirty seconds ago isn't showing up"
+#### Freshness: "a payment from thirty seconds ago isn't showing up"
 
 > The **read model** is **eventually consistent**, so I'd make the lag a first-class metric: for every event, the time from when the platform emitted it to when it's queryable. I'd alert on p99 **consumer lag** per region, and the UI shows "data as of a few seconds ago" when lag crosses a threshold, instead of silently looking wrong. For the single-payment lookup, which is what a merchant does when a shopper is on the phone, I'd add a fallback: if the index misses on an exact reference, the query service reads through to the platform's payment status API. That covers the one case where freshness really matters without making the whole system strongly consistent.
 
-### Tenant isolation
+##### Tenant isolation
 
 > I'd enforce it in three places so no single bug leaks data. First, the gateway puts the resolved **tenant** **scope** into a signed request context; services never accept a company ID from the client as authority. Second, the **data access layer** adds the scope filter to every query, and there's no code path that queries without one; a query with no scope throws. Third, the index itself is **partitioned** by company, so even a bad filter can only read within a partition. And I'd test it: a contract test suite that tries cross-tenant reads on every endpoint in CI, and a **canary** in production that uses a synthetic tenant and alarms if it ever sees data it shouldn't.
 
-### Numbers that reconcile with the ledger
+###### Numbers that reconcile with the ledger
 
 > The fastest way to lose a merchant's trust is a **dashboard** that says one number and a settlement report that says another. So I'd label what each number means: insights show processing-time data, near real time, and reports show settled data from the **ledger**. Every night a **reconciliation** job compares daily totals per merchant account between the **rollups** and the ledger, and any drift above a tiny threshold pages the owning team and marks that day as "being reconciled" in the UI.
 
-### Scaling the biggest merchants (hot partitions)
+###### Scaling the biggest merchants (hot partitions)
 
 > A single enterprise can be a large share of traffic on a peak day, so partitioning by company alone creates a **hot shard**. I'd partition the index by company and month, and split the very largest companies further by merchant account. On the **Kafka** side the key is the payment reference, so ordering per payment holds while load spreads evenly. Large report exports run on a separate worker pool with per-tenant **concurrency** limits so one merchant's year-end export doesn't slow everyone's **dashboard**.
 
@@ -280,56 +282,58 @@ Non-functional
 
 ### B6. Code: the capability decision (the part that must never be wrong)
 
-    // Decides whether a capability can be granted for a legal entity.
-    // Pure and deterministic on purpose: AI can suggest and explain, but this function decides.
-    public final class CapabilityDecider {
+```java
+// Decides whether a capability can be granted for a legal entity.
+// Pure and deterministic on purpose: AI can suggest and explain, but this function decides.
+public final class CapabilityDecider {
 
-        private final RequirementsEngine requirements;   // country + capability rules, versioned data
-        private final DecisionLog decisionLog;           // append-only, kept for regulators
+    private final RequirementsEngine requirements;   // country + capability rules, versioned data
+    private final DecisionLog decisionLog;           // append-only, kept for regulators
 
-        public CapabilityDecider(RequirementsEngine requirements, DecisionLog decisionLog) {
-            this.requirements = requirements;
-            this.decisionLog = decisionLog;
-        }
-
-        public CapabilityStatus decide(LegalEntity entity, Capability capability) {
-            RuleSet rules = requirements.rulesFor(entity.country(), capability); // e.g. NL + RECEIVE_PAYMENTS
-            List<String> missing = new ArrayList<>();
-            List<String> failed = new ArrayList<>();
-
-            for (CheckType required : rules.requiredChecks()) {
-                CheckResult result = entity.latestResult(required);   // results are tied to an entity version
-                if (result == null || result.entityVersion() != entity.version()) {
-                    missing.add(required.name());                     // stale results don't count after a change
-                } else if (result.outcome() == Outcome.FAILED) {
-                    failed.add(required.name());
-                } else if (result.outcome() == Outcome.NEEDS_REVIEW) {
-                    missing.add(required.name() + ":review");         // a human hasn't decided yet
-                }
-            }
-
-            CapabilityStatus status = !failed.isEmpty() ? CapabilityStatus.RESTRICTED
-                                    : !missing.isEmpty() ? CapabilityStatus.PENDING
-                                    : CapabilityStatus.ALLOWED;
-
-            // Log the inputs, rule version and outcome so the decision is explainable years later.
-            decisionLog.append(new Decision(entity.id(), entity.version(), capability,
-                                            rules.version(), status, missing, failed, Instant.now()));
-            return status;
-        }
+    public CapabilityDecider(RequirementsEngine requirements, DecisionLog decisionLog) {
+        this.requirements = requirements;
+        this.decisionLog = decisionLog;
     }
+
+    public CapabilityStatus decide(LegalEntity entity, Capability capability) {
+        RuleSet rules = requirements.rulesFor(entity.country(), capability); // e.g. NL + RECEIVE_PAYMENTS
+        List<String> missing = new ArrayList<>();
+        List<String> failed = new ArrayList<>();
+
+        for (CheckType required : rules.requiredChecks()) {
+            CheckResult result = entity.latestResult(required);   // results are tied to an entity version
+            if (result == null || result.entityVersion() != entity.version()) {
+                missing.add(required.name());                     // stale results don't count after a change
+            } else if (result.outcome() == Outcome.FAILED) {
+                failed.add(required.name());
+            } else if (result.outcome() == Outcome.NEEDS_REVIEW) {
+                missing.add(required.name() + ":review");         // a human hasn't decided yet
+            }
+        }
+
+        CapabilityStatus status = !failed.isEmpty() ? CapabilityStatus.RESTRICTED
+                                : !missing.isEmpty() ? CapabilityStatus.PENDING
+                                : CapabilityStatus.ALLOWED;
+
+        // Log the inputs, rule version and outcome so the decision is explainable years later.
+        decisionLog.append(new Decision(entity.id(), entity.version(), capability,
+                                        rules.version(), status, missing, failed, Instant.now()));
+        return status;
+    }
+}
+```
 
 ### B7. Deep dives to offer
 
-### Long-running workflows: why a durable orchestrator and not a queue of jobs
+#### Long-running workflows: why a durable orchestrator and not a queue of jobs
 
 > A verification can take two seconds or three weeks, with timers like "remind the merchant after three days" and "escalate the review after the SLA." If I build that from queues and cron jobs, the state is smeared across five places and nobody can answer "where is this merchant stuck?" A **durable workflow** engine, something in the Temporal style or a well-built **state machine** table with an outbox, keeps one record per entity of where it is, what it's waiting for and when it times out. Every check call carries an **idempotency key** made from the entity ID, its version and the check type, so a retry after a crash never double-submits to an external provider, which matters because some of those providers charge per call.
 
-### Bulk onboarding from platforms
+##### Bulk onboarding from platforms
 
 > A marketplace might push fifty thousand sub-merchants in a migration. I'd accept them asynchronously with per-platform rate limits and a fair-share scheduler in front of the **check adapters**, so one platform's bulk import doesn't starve everyone else's single sign-ups or blow through an external provider's quota. The platform gets per-entity webhooks plus a batch status endpoint, and we report errors per field so their engineers can fix data in bulk.
 
-### Privacy and data residency
+###### Privacy and data residency
 
 > Identity documents are the most sensitive data we hold. They go to an **encrypted** store in the merchant's region, the onboarding record holds only a reference, and every read is logged with who and why. Analysts see documents through the console with watermarking and no bulk download. Retention follows the regulatory minimum and then deletes. And any AI processing of documents runs in-region with no training on the content unless we have a clear legal basis.
 
@@ -347,22 +351,24 @@ Non-functional
 >
 > All three sit off the critical path. If a model is down, onboarding still works; it's just slower.
 
-    // Document pre-check: runs before submission to catch mismatches early.
-    // The model extracts; deterministic code compares. Low confidence means "ask a human", never "pass".
-    public PreCheckResult preCheck(Document doc, LegalEntityDraft draft) {
-        Extraction ex = documentModel.extract(doc);                  // LLM or OCR model, pinned version
-        if (ex.confidence() < 0.85) {
-            return PreCheckResult.unclear("We couldn't read this document clearly. Please upload a sharper copy.");
-        }
-        List<String> mismatches = new ArrayList<>();
-        if (!NameMatcher.sameEntity(ex.legalName(), draft.legalName())) {    // fuzzy match handles "B.V." vs "BV"
-            mismatches.add("Company name on the document is '" + ex.legalName() + "'.");
-        }
-        if (!ex.registrationNumber().equals(draft.registrationNumber())) {
-            mismatches.add("Registration number doesn't match the document.");
-        }
-        return mismatches.isEmpty() ? PreCheckResult.ok() : PreCheckResult.fix(mismatches);
+```java
+// Document pre-check: runs before submission to catch mismatches early.
+// The model extracts; deterministic code compares. Low confidence means "ask a human", never "pass".
+public PreCheckResult preCheck(Document doc, LegalEntityDraft draft) {
+    Extraction ex = documentModel.extract(doc);                  // LLM or OCR model, pinned version
+    if (ex.confidence() < 0.85) {
+        return PreCheckResult.unclear("We couldn't read this document clearly. Please upload a sharper copy.");
     }
+    List<String> mismatches = new ArrayList<>();
+    if (!NameMatcher.sameEntity(ex.legalName(), draft.legalName())) {    // fuzzy match handles "B.V." vs "BV"
+        mismatches.add("Company name on the document is '" + ex.legalName() + "'.");
+    }
+    if (!ex.registrationNumber().equals(draft.registrationNumber())) {
+        mismatches.add("Registration number doesn't match the document.");
+    }
+    return mismatches.isEmpty() ? PreCheckResult.ok() : PreCheckResult.fix(mismatches);
+}
+```
 
 ## 5. Follow-up 1: AI for terminal fleet health alerts and configuration issues
 
@@ -407,49 +413,51 @@ Their words: "Merchants and support teams may manage large terminal fleets and r
 >
 > In production, the business metrics: time to resolve fleet incidents, the share of alerts merchants never have to look at because they were grouped, support ticket volume for terminal issues, and the false-diagnosis rate from the feedback button. And any time the agent can't diagnose, it must say so explicitly. In our evaluation platform we had a "could not score" result that counted against the release, and I'd do the same here: "I don't know" is a valid answer; a confident wrong one is the failure.
 
-    // Triage pipeline: deterministic grouping first, then an LLM agent with read-only tools.
-    public final class FleetTriageService {
+```java
+// Triage pipeline: deterministic grouping first, then an LLM agent with read-only tools.
+public final class FleetTriageService {
 
-        private final IncidentStore incidents;
-        private final RevenueAtRisk revenue;       // reads hourly volume per store from the insights rollups
-        private final TriageAgent agent;           // LLM agent; only receives read-only tools
+    private final IncidentStore incidents;
+    private final RevenueAtRisk revenue;       // reads hourly volume per store from the insights rollups
+    private final TriageAgent agent;           // LLM agent; only receives read-only tools
 
-        public FleetTriageService(IncidentStore incidents, RevenueAtRisk revenue, TriageAgent agent) {
-            this.incidents = incidents;
-            this.revenue = revenue;
-            this.agent = agent;
-        }
+    public FleetTriageService(IncidentStore incidents, RevenueAtRisk revenue, TriageAgent agent) {
+        this.incidents = incidents;
+        this.revenue = revenue;
+        this.agent = agent;
+    }
 
-        // 1. Identify: alerts with the same likely cause in the same window become one incident.
-        public void onAlert(TerminalAlert alert) {
-            String fingerprint = String.join("|",
-                    alert.companyId(), alert.type(), alert.model(),
-                    alert.firmwareVersion(), alert.configVersion());          // no store: one cause can span stores
-            Incident incident = incidents.openOrAttach(fingerprint, alert, Duration.ofMinutes(15));
+    // 1. Identify: alerts with the same likely cause in the same window become one incident.
+    public void onAlert(TerminalAlert alert) {
+        String fingerprint = String.join("|",
+                alert.companyId(), alert.type(), alert.model(),
+                alert.firmwareVersion(), alert.configVersion());          // no store: one cause can span stores
+        Incident incident = incidents.openOrAttach(fingerprint, alert, Duration.ofMinutes(15));
 
-            // 2. Prioritise: score by money at risk, not by alert count.
-            incident.setPriority(revenue.expectedVolumeNextHour(incident.affectedTerminals()));
+        // 2. Prioritise: score by money at risk, not by alert count.
+        incident.setPriority(revenue.expectedVolumeNextHour(incident.affectedTerminals()));
 
-            // 3. Diagnose once the cluster stabilises, so we don't call the model on every alert.
-            if (incident.isNew() || incident.grewBy(0.5)) {
-                incidents.enqueueForDiagnosis(incident.id());
-            }
-        }
-
-        // Runs asynchronously, off any payment path.
-        public Diagnosis diagnose(Incident incident) {
-            List<Tool> tools = List.of(                         // read-only by construction: no write tools exist here
-                    Tools.terminalEventLog(), Tools.configDiff(), Tools.firmwareRollouts(),
-                    Tools.networkTests(), Tools.knownIssues(), Tools.platformIncidents());
-            Diagnosis d = agent.run(incident, tools, Diagnosis.SCHEMA);    // structured output, not free text
-
-            // Groundedness check in code: every cited ID must appear in a tool result.
-            if (!d.citations().stream().allMatch(c -> agent.transcript().contains(c))) {
-                return Diagnosis.cannotDiagnose("Unverified evidence");    // explicit "don't know" beats a guess
-            }
-            return d;                                                      // includes a proposed fix + blast radius
+        // 3. Diagnose once the cluster stabilises, so we don't call the model on every alert.
+        if (incident.isNew() || incident.grewBy(0.5)) {
+            incidents.enqueueForDiagnosis(incident.id());
         }
     }
+
+    // Runs asynchronously, off any payment path.
+    public Diagnosis diagnose(Incident incident) {
+        List<Tool> tools = List.of(                         // read-only by construction: no write tools exist here
+                Tools.terminalEventLog(), Tools.configDiff(), Tools.firmwareRollouts(),
+                Tools.networkTests(), Tools.knownIssues(), Tools.platformIncidents());
+        Diagnosis d = agent.run(incident, tools, Diagnosis.SCHEMA);    // structured output, not free text
+
+        // Groundedness check in code: every cited ID must appear in a tool result.
+        if (!d.citations().stream().allMatch(c -> agent.transcript().contains(c))) {
+            return Diagnosis.cannotDiagnose("Unverified evidence");    // explicit "don't know" beats a guess
+        }
+        return d;                                                      // includes a proposed fix + blast radius
+    }
+}
+```
 
 Proof point
 
@@ -489,33 +497,35 @@ Add a stream aggregation job off the event log, minute rollups in the columnar s
 
 > Correctness: a nightly job recomputes yesterday's rates from raw events and compares with the **rollups**; any difference fails a data-quality check. Freshness: lag from authorization to rollup as a tracked metric with an SLO. Alert quality: precision of the drop alerts, measured by whether merchants acknowledge them or mute them, and I'd tune per segment so small segments with ten transactions an hour don't page anyone on noise.
 
-    // Minute rollup: store counts, never ratios, so any grouping can be computed later by summing.
-    record RollupKey(String merchantAccount, String storeId, String method, String network,
-                     String issuerCountry, Instant minute) {}
+```java
+// Minute rollup: store counts, never ratios, so any grouping can be computed later by summing.
+record RollupKey(String merchantAccount, String storeId, String method, String network,
+                 String issuerCountry, Instant minute) {}
 
-    final class AuthRollup {
-        long attempts;                                       // every authorization attempt in this minute
-        long authorised;                                     // attempts that were approved
-        final Map<String, Long> refusedByReason = new HashMap<>(); // e.g. "Not enough balance" -> 12
+final class AuthRollup {
+    long attempts;                                       // every authorization attempt in this minute
+    long authorised;                                     // attempts that were approved
+    final Map<String, Long> refusedByReason = new HashMap<>(); // e.g. "Not enough balance" -> 12
 
-        void add(AuthEvent e) {
-            attempts++;
-            if (e.authorised()) authorised++;
-            else refusedByReason.merge(e.refusalReason(), 1L, Long::sum);
-        }
+    void add(AuthEvent e) {
+        attempts++;
+        if (e.authorised()) authorised++;
+        else refusedByReason.merge(e.refusalReason(), 1L, Long::sum);
     }
+}
 
-    // Drop detector: compare the last 15 minutes with the same window on the same weekday, past 4 weeks.
-    final class AuthRateDropDetector {
-        Optional<Alert> check(Segment segment, Counts recent, List<Counts> baselines) {
-            if (recent.attempts() < 200) return Optional.empty();       // too little traffic: skip, avoids noisy alerts
-            double now = recent.rate();
-            double base = baselines.stream().mapToDouble(Counts::rate).average().orElse(now);
-            double dropPoints = (base - now) * 100;
-            if (dropPoints < 5) return Optional.empty();                // threshold is configurable per merchant
-            return Optional.of(new Alert(segment, base, now, recent.topRefusalReasons(3))); // include the "why"
-        }
+// Drop detector: compare the last 15 minutes with the same window on the same weekday, past 4 weeks.
+final class AuthRateDropDetector {
+    Optional<Alert> check(Segment segment, Counts recent, List<Counts> baselines) {
+        if (recent.attempts() < 200) return Optional.empty();       // too little traffic: skip, avoids noisy alerts
+        double now = recent.rate();
+        double base = baselines.stream().mapToDouble(Counts::rate).average().orElse(now);
+        double dropPoints = (base - now) * 100;
+        if (dropPoints < 5) return Optional.empty();                // threshold is configurable per merchant
+        return Optional.of(new Alert(segment, base, now, recent.topRefusalReasons(3))); // include the "why"
     }
+}
+```
 
 ## 7. Follow-up 3: Making auth-rate features discoverable, easy and safe to enable
 
@@ -632,55 +642,57 @@ Their words: "A merchant wants to give their operations team access to manage th
 >
 > And all of this is enforced in the policy service, outside the model. The model's instructions say "don't do destructive things," but I treat that as a hint, never as a control.
 
-    // Policy decision point for terminal actions. Enforced outside the model: the agent can't talk its way past it.
-    public final class TerminalActionPolicy {
+```java
+// Policy decision point for terminal actions. Enforced outside the model: the agent can't talk its way past it.
+public final class TerminalActionPolicy {
 
-        enum Risk { READ, REVERSIBLE, DESTRUCTIVE }
+    enum Risk { READ, REVERSIBLE, DESTRUCTIVE }
 
-        private final RoleBindings bindings;        // role + scope per principal, cached and event-invalidated
-        private final ApprovalStore approvals;      // human approvals bound to an exact plan hash
-        private final RateLedger rateLedger;        // counts terminals affected per principal per hour
+    private final RoleBindings bindings;        // role + scope per principal, cached and event-invalidated
+    private final ApprovalStore approvals;      // human approvals bound to an exact plan hash
+    private final RateLedger rateLedger;        // counts terminals affected per principal per hour
 
-        public TerminalActionPolicy(RoleBindings bindings, ApprovalStore approvals, RateLedger rateLedger) {
-            this.bindings = bindings;
-            this.approvals = approvals;
-            this.rateLedger = rateLedger;
-        }
-
-        public Decision evaluate(Principal actor, ActionPlan plan) {
-            // 1. Agents get the intersection of their own grant and their delegating human's grant.
-            Set<Permission> effective = bindings.permissionsFor(actor, plan.scope());
-            if (actor.isAgent()) {
-                effective.retainAll(bindings.permissionsFor(actor.delegatedBy(), plan.scope()));
-            }
-            if (!effective.contains(plan.action().requiredPermission())) {
-                return Decision.deny("Missing permission " + plan.action().requiredPermission());
-            }
-
-            // 2. Every terminal in the plan must be inside the actor's scope (e.g. "stores where region = EMEA").
-            if (!bindings.scopeContainsAll(actor, plan.terminalIds())) {
-                return Decision.deny("Plan includes terminals outside your scope");
-            }
-
-            // 3. Blast-radius limits apply to everyone, human or agent.
-            int affected = plan.terminalIds().size();
-            if (affected > plan.action().maxPerRequest()
-                    || rateLedger.affectedLastHour(actor) + affected > actor.hourlyLimit()) {
-                return Decision.deny("Too many terminals in one action; use the bulk operation flow");
-            }
-
-            // 4. Destructive actions by agents need a human approval bound to this exact plan.
-            if (plan.action().risk() == Risk.DESTRUCTIVE && actor.isAgent()) {
-                Optional<Approval> approval = approvals.find(plan.hash());   // hash covers action + terminal list
-                if (approval.isEmpty() || approval.get().isExpired()) {
-                    return Decision.requireApproval(plan.dryRunSummary()); // shows exactly what would change
-                }
-            }
-
-            // 5. Allowed: execute in waves, and record actor plus on-behalf-of in the audit log.
-            return Decision.allowInWaves(List.of(5, 50, Integer.MAX_VALUE));
-        }
+    public TerminalActionPolicy(RoleBindings bindings, ApprovalStore approvals, RateLedger rateLedger) {
+        this.bindings = bindings;
+        this.approvals = approvals;
+        this.rateLedger = rateLedger;
     }
+
+    public Decision evaluate(Principal actor, ActionPlan plan) {
+        // 1. Agents get the intersection of their own grant and their delegating human's grant.
+        Set<Permission> effective = bindings.permissionsFor(actor, plan.scope());
+        if (actor.isAgent()) {
+            effective.retainAll(bindings.permissionsFor(actor.delegatedBy(), plan.scope()));
+        }
+        if (!effective.contains(plan.action().requiredPermission())) {
+            return Decision.deny("Missing permission " + plan.action().requiredPermission());
+        }
+
+        // 2. Every terminal in the plan must be inside the actor's scope (e.g. "stores where region = EMEA").
+        if (!bindings.scopeContainsAll(actor, plan.terminalIds())) {
+            return Decision.deny("Plan includes terminals outside your scope");
+        }
+
+        // 3. Blast-radius limits apply to everyone, human or agent.
+        int affected = plan.terminalIds().size();
+        if (affected > plan.action().maxPerRequest()
+                || rateLedger.affectedLastHour(actor) + affected > actor.hourlyLimit()) {
+            return Decision.deny("Too many terminals in one action; use the bulk operation flow");
+        }
+
+        // 4. Destructive actions by agents need a human approval bound to this exact plan.
+        if (plan.action().risk() == Risk.DESTRUCTIVE && actor.isAgent()) {
+            Optional<Approval> approval = approvals.find(plan.hash());   // hash covers action + terminal list
+            if (approval.isEmpty() || approval.get().isExpired()) {
+                return Decision.requireApproval(plan.dryRunSummary()); // shows exactly what would change
+            }
+        }
+
+        // 5. Allowed: execute in waves, and record actor plus on-behalf-of in the audit log.
+        return Decision.allowInWaves(List.of(5, 50, Integer.MAX_VALUE));
+    }
+}
+```
 
 #### How the architecture changes
 
@@ -795,11 +807,11 @@ Added 24 Nov 2026 from a web search. The candidate reports are thin and mostly t
 
 ### 13b. Concurrency answers to have ready
 
-### Customer Area: two support agents refund the same payment at the same time
+#### Customer Area: two support agents refund the same payment at the same time
 
 > Two layers protect this. Each refund request carries an **idempotency key**, so a double-click or a client retry returns the first result instead of creating a second refund. But two different people are two different **keys**, so the real protection is in the payments platform: the refund is checked against the remaining refundable amount inside one transaction on that payment's record, with a **row lock** or an optimistic version check. The second refund either fails with "amount exceeds remaining balance" or succeeds if there really was enough left for a partial refund. The Customer Area never does this arithmetic on its **read model**, because the read model can be a few seconds behind.
 
-### Onboarding: a verification result arrives while the merchant is editing their data
+##### Onboarding: a verification result arrives while the merchant is editing their data
 
 > Every check result is tied to the version of the legal entity it was run against. If the merchant changed their company name at version 7 and a registry check comes back for version 6, the decider treats it as stale, records it, and the workflow reruns that check for version 7. Writes to the legal entity use **optimistic concurrency**, so two people editing on the platform side can't silently overwrite each other; the second gets a conflict and sees the latest version.
 
@@ -807,46 +819,48 @@ Added 24 Nov 2026 from a web search. The candidate reports are thin and mostly t
 
 Your recruiter's guide makes this unlikely, but a backup is cheap.
 
-### "Track card transaction counts over a rolling 10-second window" (velocity check)
+#### "Track card transaction counts over a rolling 10-second window" (velocity check)
 
 > This is a classic fraud **velocity check**: "has this card been used more than N times in the last ten seconds?" It's on the authorization path, so it must answer in about a millisecond. I'd keep **per-card** counters in memory, sharded by a **hash** of the card token so every request for a card lands on the same node. Each counter is a **ring of ten** one-second buckets, which uses constant memory and gives a sliding window that's accurate to one second. If a node dies we lose at most ten seconds of history, and for a velocity check I'd accept that rather than add a network round trip to a database on every payment. If it must survive failures, I'd replicate the increments asynchronously to a standby.
 
-    // Sliding-window counter: ten one-second buckets per card, constant memory, thread-safe.
-    public final class VelocityCounter {
+```java
+// Sliding-window counter: ten one-second buckets per card, constant memory, thread-safe.
+public final class VelocityCounter {
 
-        private static final int BUCKETS = 10;                       // 10-second window, 1-second resolution
+    private static final int BUCKETS = 10;                       // 10-second window, 1-second resolution
 
-        private static final class Window {
-            final long[] counts = new long[BUCKETS];                 // count per second
-            final long[] seconds = new long[BUCKETS];                // which epoch-second each bucket holds
-        }
-
-        private final ConcurrentHashMap<String, Window> windows = new ConcurrentHashMap<>();
-
-        // Records one attempt and returns the count in the last 10 seconds, including this one.
-        public long recordAndCount(String cardToken, long nowMillis) {
-            long nowSec = nowMillis / 1000;
-            Window w = windows.computeIfAbsent(cardToken, k -> new Window());
-            synchronized (w) {                                       // lock per card, not global: cards don't contend
-                int slot = (int) (nowSec % BUCKETS);
-                if (w.seconds[slot] != nowSec) {                     // bucket holds an old second: reuse it
-                    w.seconds[slot] = nowSec;
-                    w.counts[slot] = 0;
-                }
-                w.counts[slot]++;
-                long total = 0;
-                for (int i = 0; i < BUCKETS; i++) {
-                    if (nowSec - w.seconds[i] < BUCKETS) {           // only count buckets inside the window
-                        total += w.counts[i];
-                    }
-                }
-                return total;
-            }
-        }
-        // A background sweeper removes cards idle for more than 10 seconds so memory stays bounded.
+    private static final class Window {
+        final long[] counts = new long[BUCKETS];                 // count per second
+        final long[] seconds = new long[BUCKETS];                // which epoch-second each bucket holds
     }
 
-### "Design an idempotent payment flow that prevents duplicate charges"
+    private final ConcurrentHashMap<String, Window> windows = new ConcurrentHashMap<>();
+
+    // Records one attempt and returns the count in the last 10 seconds, including this one.
+    public long recordAndCount(String cardToken, long nowMillis) {
+        long nowSec = nowMillis / 1000;
+        Window w = windows.computeIfAbsent(cardToken, k -> new Window());
+        synchronized (w) {                                       // lock per card, not global: cards don't contend
+            int slot = (int) (nowSec % BUCKETS);
+            if (w.seconds[slot] != nowSec) {                     // bucket holds an old second: reuse it
+                w.seconds[slot] = nowSec;
+                w.counts[slot] = 0;
+            }
+            w.counts[slot]++;
+            long total = 0;
+            for (int i = 0; i < BUCKETS; i++) {
+                if (nowSec - w.seconds[i] < BUCKETS) {           // only count buckets inside the window
+                    total += w.counts[i];
+                }
+            }
+            return total;
+        }
+    }
+    // A background sweeper removes cards idle for more than 10 seconds so memory stays bounded.
+}
+```
+
+##### "Design an idempotent payment flow that prevents duplicate charges"
 
 > The merchant sends an **idempotency key** with each payment request. Before calling the card network, we insert the key with the request **hash** and a status of "in progress" using a **unique constraint**; if the insert fails, someone already started this payment, and we return the stored result, or a 409 if it's still in progress. If the same key arrives with a different request body, that's a client bug and we reject it. After the network responds, we store the result against the key in the same transaction as the payment record. The hard case is a **timeout** with the network: we don't know if the charge happened. We never blindly retry the authorization; we query the network or the acquirer for the status, or reverse it, and only then answer. Adyen has written that its **idempotent** payments API is backed by a distributed database so every payment node can check **keys** locally, which is exactly the **trade-off** I'd make: a key lookup must not depend on one central database.
 

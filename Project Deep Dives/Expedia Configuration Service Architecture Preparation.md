@@ -1,6 +1,6 @@
-[← All projects](Project%20Documents%20Index.md)
+# Expedia Configuration Service Architecture Preparation
 
-# Configuration Service (Resource Manager): Architecture Interview Prep
+[← All projects](Project%20Documents%20Index.md)
 
 [Configuration Service project deep dive](Expedia%20Configuration%20Service.md) · [Details to verify](#details-filled-in)
 
@@ -118,31 +118,31 @@ Interviewers at staff level often ask you to justify sizes. These are consistent
 
 ### Diagram 1: System context
 
-![Diagram 1](expedia-configuration-service-architecture-prep-assets/diagram-1.svg)
+![Diagram 1](expedia-configuration-service-architecture-preparation-assets/diagram-1.svg)
 
 ### Diagram 2: Inside the service
 
-![Diagram 2](expedia-configuration-service-architecture-prep-assets/diagram-2.svg)
+![Diagram 2](expedia-configuration-service-architecture-preparation-assets/diagram-2.svg)
 
 ### Diagram 3: Write path with transactional outbox
 
-![Diagram 3](expedia-configuration-service-architecture-prep-assets/diagram-3.svg)
+![Diagram 3](expedia-configuration-service-architecture-preparation-assets/diagram-3.svg)
 
 ### Diagram 4: Promotion and rollback are pointer moves
 
-![Diagram 4](expedia-configuration-service-architecture-prep-assets/diagram-4.svg)
+![Diagram 4](expedia-configuration-service-architecture-preparation-assets/diagram-4.svg)
 
 ### Diagram 5: Consumer bootstrap without a gap
 
-![Diagram 5](expedia-configuration-service-architecture-prep-assets/diagram-5.svg)
+![Diagram 5](expedia-configuration-service-architecture-preparation-assets/diagram-5.svg)
 
 ### Diagram 6: Data model
 
-![Diagram 6](expedia-configuration-service-architecture-prep-assets/diagram-6.svg)
+![Diagram 6](expedia-configuration-service-architecture-preparation-assets/diagram-6.svg)
 
 ### Diagram 7: Migration and bulk ingestion
 
-![Diagram 7](expedia-configuration-service-architecture-prep-assets/diagram-7.svg)
+![Diagram 7](expedia-configuration-service-architecture-preparation-assets/diagram-7.svg)
 
 ## Component deep dives
 
@@ -194,7 +194,7 @@ Use these when the interviewer says "go deeper on that box".
 
 ### Event contract
 
-``` sourceCode
+```json
 {
   "eventId": "4f3c9a1e-…",
   "type": "resource.pointer.moved",
@@ -286,37 +286,37 @@ Related section · [Architecture diagrams](#architecture-diagrams)
 
 Use the [60-second answer](#60-second-architecture-answer), then offer: "I can draw it if that helps, or go deep on the write path, the consumer side or storage. Which is most useful?"
 
-### Why is it called Resource Manager?
+#### Why is it called Resource Manager?
 
 Related section · [The system on one page](#the-system-on-one-page)
 
 > "Because the core abstraction is a resource. Whether it's a skill, a template or a queue, it's a typed, namespaced resource with a schema and a version history. The official name was the Configuration Service, but teams called it Resource Manager, and I'll use both."
 
-### What problem did it actually solve, in business terms?
+##### What problem did it actually solve, in business terms?
 
 Related section · [The system on one page](#the-system-on-one-page)
 
 > "Speed and safety of change. Before, a simple fix like a wrong message template or a routing rule needed a deploy and took days, and nobody could say what was live yesterday. After, changes went live in seconds, every change was reviewed and audited, and rollback was one click. That's also what made Conversation Studio possible, which took virtual-agent launches from over a week to under a day."
 
-### What's the difference between design-time and runtime data, and why does it matter?
+###### What's the difference between design-time and runtime data, and why does it matter?
 
 Related section · [The system on one page](#the-system-on-one-page)
 
 > "Design-time data describes how the system should behave, like a skill definition or a routing rule. Runtime data is what happens in a specific traveler's conversation. They have opposite shapes. Design-time data is written rarely by humans, read constantly by machines, needs versioning and review, and can be a few seconds stale. Runtime data is written constantly and needs to be fresh. Keeping them separate is why this service could be cache-heavy and eventually consistent without hurting anyone."
 
-### Where is the service in the request path?
+###### Where is the service in the request path?
 
 Related section · [Diagram 1: System context](#diagram-1-system-context)
 
 > "It isn't, and that's deliberate. It's in the edit path. Traveler requests hit the conversation runtime, routing or messaging, and those read configuration from their own in-process cache. The service is only called at startup for a snapshot, or for a cache miss on a large document."
 
-### Why not just use a feature-flag tool, a key-value store like Consul, or a CMS?
+###### Why not just use a feature-flag tool, a key-value store like Consul, or a CMS?
 
 Related section · [Key trade-offs at a glance](#key-trade-offs-at-a-glance)
 
 > "Those are great for flags and small values. Our data was large structured documents with relationships: skills reference connectors, routing rules reference queues and schedules. We needed schemas with compatibility rules, cross-resource validation, immutable history, multi-environment promotion with approvals, and change events. Flag tools don't model references or promotion, key-value stores give you no schema or history, and a CMS would have meant putting a vendor in our critical path. We did keep using a flag tool for actual feature flags."
 
-### If you started again today, what would you change?
+###### If you started again today, what would you change?
 
 Related section · [Key trade-offs at a glance](#key-trade-offs-at-a-glance)
 
@@ -330,25 +330,25 @@ Related section · [Resource model and namespaces](#resource-model-and-namespace
 
 > "A reference is a typed field in the schema, like connectorRef with a namespace, type and name. On write, we check the target exists in the same environment. On delete, we refuse if a live resource still references it. We keep a reverse index in PostgreSQL, so we can answer 'what uses this connector' instantly, which also powers impact analysis in Studio before someone edits a shared connector."
 
-### Do references pin a version or follow live?
+#### Do references pin a version or follow live?
 
 Related section · [Versioning, pointers and changesets](#versioning-pointers-and-changesets)
 
 > "They follow the environment by default, so a skill in live uses the connector that's live. For risky shared resources, you could pin a version explicitly. Changesets cover the common case where two things need to move together."
 
-### How do you version the schema itself?
+##### How do you version the schema itself?
 
 Related section · [Schema registry and compatibility](#schema-registry-and-compatibility)
 
 > "Each type has major and minor schema versions. Minor changes are additive and optional. Majors run side by side, the resource records which schema version it was written against, and the SDK can upgrade old documents on read with a registered migration function. We deprecate a major only when the registry shows no live resources and no consumers using it."
 
-### How do you handle very large resources?
+###### How do you handle very large resources?
 
 Related section · [Storage split](#storage-split)
 
 > "Some skills were up to two megabytes of JSON. We set size limits per type, compressed documents in Cassandra, kept events thin with a fetch by ID and version, and made those fetches cacheable forever because versions are immutable. We also offered a field projection on reads, so a consumer that only needs a template's SMS body doesn't download every channel."
 
-### How would you support querying, like "find every template that mentions a refund policy"?
+###### How would you support querying, like "find every template that mentions a refund policy"?
 
 Related section · [API design](#api-design)
 
@@ -362,37 +362,37 @@ Related section · [Event contract](#event-contract)
 
 > "Writes are strongly consistent per resource, because the pointer move is a PostgreSQL transaction with optimistic concurrency. Reads through the API are read-your-writes for the editor, because we read pointers from the primary. Consumers are eventually consistent, typically under five seconds, with per-resource ordering from Kafka partitioning and a measured staleness bound."
 
-### How do you guarantee an event is published for every change?
+#### How do you guarantee an event is published for every change?
 
 Related section · [Diagram 3: Write path with transactional outbox](#diagram-3-write-path-with-transactional-outbox)
 
 > "The transactional outbox. The pointer move and the outbox row commit in the same transaction, so either both happen or neither does. A relay reads unsent rows in order, publishes them, and marks them sent. If it crashes after publishing but before marking, it publishes again, which is fine because consumers ignore events that aren't newer."
 
-### Why not change data capture with Debezium instead of a polling relay?
+##### Why not change data capture with Debezium instead of a polling relay?
 
 Related section · [Key trade-offs at a glance](#key-trade-offs-at-a-glance)
 
 > "That's a valid alternative, and I'd consider it today. CDC on the outbox table removes the polling and gives lower latency. We started with a polling relay because it was simple, our write rate was a few per second, and it didn't need another piece of infrastructure the team had to learn. The outbox table is the contract either way, so switching later is cheap."
 
-### How do you handle ordering?
+###### How do you handle ordering?
 
 Related section · [Event contract](#event-contract)
 
 > "Per resource, Kafka gives us order because the topic is keyed by resource ID. Across resources we don't promise order, and we don't need it except for related changes, which is what changesets are for. And because every event carries a version, even an out-of-order event can't move a consumer backwards."
 
-### Exactly-once?
+###### Exactly-once?
 
 Related section · [Event contract](#event-contract)
 
 > "We don't try for exactly-once delivery. We do at-least-once delivery with idempotent consumers, which gives exactly-once effect. Version numbers make applying the same event twice a no-op."
 
-### How do in-flight conversations handle a change mid-conversation?
+###### How do in-flight conversations handle a change mid-conversation?
 
 Related section · [Client SDK](#client-sdk)
 
 > "A conversation is pinned to the version of the agent and skills it started with. New conversations get the new version. That's why the SDK keeps a few recent versions in memory, not just the latest. It avoids a traveler seeing a flow change halfway through."
 
-### How do you know a consumer is up to date?
+###### How do you know a consumer is up to date?
 
 Related section · [Diagram 5: Consumer bootstrap without a gap](#diagram-5-consumer-bootstrap-without-a-gap)
 
@@ -406,19 +406,19 @@ Related section · [Requirements and back-of-the-envelope numbers](#requirements
 
 > "Reads already scale with consumers, not with us, because they're served from local caches. Snapshot load would grow, so I'd make snapshots incremental, a base plus deltas, and serve them from a CDN-style cache. Writes are tiny, but bulk imports would grow, so I'd keep them as rate-limited background jobs. The real pressure is Cassandra history and event fan-out, so I'd add compaction for old versions, keeping every version for ninety days and then only promoted versions, move cold history to S3, and partition topics by domain."
 
-### Where's the bottleneck today?
+#### Where's the bottleneck today?
 
 Related section · [Failure modes and how the design handles them](#failure-modes-and-how-the-design-handles-them)
 
 > "Deploy storms. When a big consumer fleet redeploys, hundreds of pods ask for snapshots at once, which is where the 1,500 per second peak comes from. We handled it with per-namespace snapshot caching in Redis, jittered startup, and the disk cache, which lets pods start without calling us at all."
 
-### How did you get p99 under 20 milliseconds?
+##### How did you get p99 under 20 milliseconds?
 
 Related section · [Observability and SLOs](#observability-and-slos)
 
 > "Most reads hit Redis with a precomputed live document. Versions are immutable, so a cache entry for a specific version never needs invalidation, only the pointer does, and the pointer is tiny. Uncached reads were a PostgreSQL pointer lookup plus one Cassandra key read, which was under 80 milliseconds at p99."
 
-### How did you size the Cassandra cluster?
+###### How did you size the Cassandra cluster?
 
 Related section · [Requirements and back-of-the-envelope numbers](#requirements-and-back-of-the-envelope-numbers)
 
@@ -432,19 +432,19 @@ Related section · [Deployment and disaster recovery](#deployment-and-disaster-r
 
 > "Runtime traffic doesn't notice. Consumers keep serving from their in-process cache, and new pods start from the last-known-good copy on disk. Only editing and promotion are unavailable until we recover. That property was the single most important requirement."
 
-### What if someone promotes a bad configuration?
+#### What if someone promotes a bad configuration?
 
 Related section · [Diagram 4: Promotion and rollback are pointer moves](#diagram-4-promotion-and-rollback-are-pointer-moves)
 
 > "Prevention first: schema validation, reference checks, saved conversation tests in Studio that block promotion, and two-person approval for live. Then blast radius: we could promote to a canary namespace first. And recovery: rollback is moving the live pointer back, which takes seconds and propagates like any other change."
 
-### How did you test it?
+##### How did you test it?
 
 Related section · [The hardest problem: the stale-routing bug](#the-hardest-problem-the-stale-routing-bug)
 
 > "Unit and contract tests on the API from the OpenAPI spec. Integration tests with real PostgreSQL, Cassandra and Kafka in containers. Chaos tests where we killed the relay, Kafka and the service during writes and checked consumers converged with no missed versions. And a nightly reconciliation job that compared every consumer's view to live and reported any drift."
 
-### What did you monitor?
+###### What did you monitor?
 
 Related section · [Observability and SLOs](#observability-and-slos)
 
@@ -458,13 +458,13 @@ Related section · [Diagram 7: Migration and bulk ingestion](#diagram-7-migratio
 
 > "One resource type at a time. For each type, we extracted from the old store into S3, transformed it into the resource model, validated it with the same schemas as the API, and wrote it through the API so every rule applied. Anything invalid went into a reconciliation report for the owning team. Then we ran shadow reads, where the consumer read both old and new and logged differences, and only cut over when differences were zero for a week. The old store went read-only, then away."
 
-### How did you get domain teams to adopt it?
+#### How did you get domain teams to adopt it?
 
 Related section · [Diagram 7: Migration and bulk ingestion](#diagram-7-migration-and-bulk-ingestion)
 
 > "By making the first type a win for them. We started with message templates, where changes needed deploys and the communication team felt the pain most. Once they could change a template in seconds with history and rollback, the other teams asked for it. We also did the integration work for the first consumer in each domain ourselves, and the SDK made it a dependency plus a few lines of code."
 
-### What pushback did you get?
+##### What pushback did you get?
 
 Related section · [Key trade-offs at a glance](#key-trade-offs-at-a-glance)
 
@@ -478,7 +478,7 @@ Related section · [Configuration Service ownership](Expedia%20Configuration%20S
 
 > "I owned the architecture: the resource and versioning model, API standards, the event contract, the storage split and the migration approach. I wrote the core write path and the event publisher myself, and later the snapshot-offset fix in the SDK. The team owned the SDK's caching, the per-domain import pipelines, the admin UI and operations. Domain teams owned their schemas and moving their services over."
 
-### How did you make the big decisions?
+#### How did you make the big decisions?
 
 Related section · [Key trade-offs at a glance](#key-trade-offs-at-a-glance)
 
@@ -492,19 +492,19 @@ Related section · [Storage split](#storage-split)
 
 > "For the request rate, yes. But the request rate wasn't the driver, the data volume and the access patterns were. Ten terabytes of append-only history and a few gigabytes of transactional pointers want different stores. If the history had been a hundred gigabytes, I'd have kept everything in PostgreSQL."
 
-### Why not store configuration in Git, GitOps-style?
+#### Why not store configuration in Git, GitOps-style?
 
 Related section · [Key trade-offs at a glance](#key-trade-offs-at-a-glance)
 
 > "One domain already did, and it was part of the problem. Git gives you history and review, but no schema enforcement across repos, no references, no runtime change events, and non-engineers using Studio can't open pull requests. We did support config as code: teams could keep resources in a repo and a CI step applied them through the API, so Git became one producer, not the store."
 
-### How is this different from a service registry or a secret manager?
+##### How is this different from a service registry or a secret manager?
 
 Related section · [The system on one page](#the-system-on-one-page)
 
 > "A service registry is about where things are, and a secret manager is about protecting credentials. This is about how things should behave. We integrated with both: connectors reference endpoints and secrets by name, and the runtime resolves them, so we never stored a secret."
 
-### How would you design this for AI agents today?
+###### How would you design this for AI agents today?
 
 Related section · [Key trade-offs at a glance](#key-trade-offs-at-a-glance)
 

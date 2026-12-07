@@ -1,4 +1,4 @@
-# OpenAI Application: Motivation Answer
+# OpenAI Application Motivation Answer
 
 Form question: "Please share anything else you want us to know, such as your motivation to apply or additional context for your application to OpenAI."
 

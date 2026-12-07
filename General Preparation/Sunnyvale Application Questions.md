@@ -1,4 +1,4 @@
-# Sunnyvale Application Answers
+# Sunnyvale Application Questions
 
 Vinit Asher • November 26, 2026 • Written answers for a Sunnyvale, CA role's application questions (company not named). Each answer is ready to paste; use the Copy button. Details marked in the note under an answer were filled in to make the story complete, so check them before you submit.
 

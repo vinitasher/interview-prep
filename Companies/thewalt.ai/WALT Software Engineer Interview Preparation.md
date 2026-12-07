@@ -1,4 +1,4 @@
-# WALT Software Engineer Interview Prep
+# WALT Software Engineer Interview Preparation
 
 Vinit Asher • Prepared November 24, 2026 • Company: WALT AI Inc. ([thewalt.ai](https://www.thewalt.ai/)), "a crew of AI agents that builds, operates, and evolves your entire data platform." Round type not stated, so this guide covers a mix of coding, system design, project deep dive, behavioral and a founder conversation. Anything marked ASSUMPTION is an educated guess, not a fact from WALT. **Contents**
 
@@ -78,7 +78,7 @@ Beyond customer-facing products, a big part of my role was building reusable fou
 
 What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's why WALT caught my attention: you've designed the product so the model never gets to be wrong about the SQL.
 
-### Why WALT?
+#### Why WALT?
 
 Two reasons: the problem and the architecture.
 
@@ -88,13 +88,13 @@ The architecture is what convinced me. Most text-to-SQL products let the model w
 
 Likely follow-up: "What do you know about our product?" Say: five agents, Ingestor, Transformer, Reasoner, Operator and Governor; ReasonBase is the data context graph; the Reasoner is exposed over MCP; nightly evaluation improves accuracy without retraining. "The part I'd want to understand first is where the 5% of wrong answers come from today."
 
-### Why leave Expedia for a small startup?
+##### Why leave Expedia for a small startup?
 
 Expedia gave me scale and a lot of production lessons, but at a large company the AI system is one feature among many and decisions move slowly. At WALT the AI system is the product, and one engineer's decisions show up in a customer's numbers the same week. I've built the foundation I set out to build at Expedia, the agent patterns and the evaluation platform are running and owned by other teams now, so this is the right time to bring those lessons somewhere they matter more.
 
 Follow-up: "Are you OK with no process and a lot of ambiguity?" Say: "Yes. My best work at Expedia started without a spec: nobody asked for a shared evaluation platform, I saw five teams solving the same problem badly and built it. I'd rather have ambiguity and ownership than a clear ticket I don't own."
 
-### What are you looking for?
+###### What are you looking for?
 
 Hands-on ownership of a hard, product-critical AI problem, close to customers. I want to write the core code, not just review designs, and I want a short line between what I ship and a number a customer cares about, like accuracy of answers or time to a report. WALT checks both.
 
@@ -126,7 +126,7 @@ Hands-on ownership of a hard, product-critical AI problem, close to customers. I
 
 Follow-ups: "How do you trust an LLM judge?" Calibrate on a few hundred human-labelled cases, measure agreement, pin the judge model and prompt version, and rerun calibration when either changes. "Why a library?" Adoption: teams adopt what runs in their own pipeline today; a service can come later for the shared state.
 
-### Trip-planning agents: how did you make tool use reliable? (about 2 minutes)
+#### Trip-planning agents: how did you make tool use reliable? (about 2 minutes)
 
 When I joined, the original design was mostly deterministic routing. I implemented the move to a **model-centred tool-selection workflow**: the model sees typed tool descriptions and chooses which tool to call and with what arguments. But the model never executes anything directly. The runtime validates arguments against a schema, checks business rules, like the dates being in the future and the destination being one we can book, and only then calls the service. If validation fails, the error goes back to the model as an observation so it can correct itself, with a step limit so it can't loop.
 
@@ -134,7 +134,7 @@ To decide whether the new workflow was actually better, I built a **comparison p
 
 The WALT parallel is direct. Your LLM fills in intent; the context graph and AST compiler are the validation and execution layer. The model can be wrong about wording, but it can't be wrong about a join.
 
-### Oracle Digital Assistant: entity resolution (about 90 seconds)
+##### Oracle Digital Assistant: entity resolution (about 90 seconds)
 
 At Oracle, I was an architect on Oracle Digital Assistant, an enterprise chatbot platform. Every conversation came down to two things: what does the user want, the intent, and which specific things are they talking about, the entities. Users never type values the way the database stores them, so we had value lists with synonyms, fuzzy matching, and a rule that when two values were close we asked the user instead of guessing. Guessing a wrong filter value is worse than asking, because the answer looks confident and is wrong.
 
@@ -150,19 +150,19 @@ With a deterministic engine, the model only has to get the intent right: which m
 
 The trade-off is coverage: a question the logic models don't support can't be answered. I'd handle that with a clear "I can't answer that yet" plus logging, so those questions drive which logic model to build next.
 
-### What is a semantic layer, and what goes into the context graph?
+#### What is a semantic layer, and what goes into the context graph?
 
 A semantic layer is the agreed meaning of the data, separate from its physical layout. For each **entity**, like customer or order, it records the table, the primary key and the grain. For each **metric**, like net revenue, the expression, the table it lives in, the filters that are always applied, and who owns the definition. For each **dimension**, the column, the allowed values and synonyms. And for each **relationship**, the join keys and the cardinality, one-to-many or many-to-one, which is what lets the compiler avoid fanout.
 
 WALT goes further with an ontology and knowledge graph: business vocabulary per department, so "visibility" maps to a different metric for a CFO than for marketing. I'd version the whole graph, so every answer can say which version of each definition it used, and a change to a definition invalidates cached answers.
 
-### What's a fanout, and how do you prevent it?
+##### What's a fanout, and how do you prevent it?
 
 A fanout happens when you join a table to another table that has many rows per key, and then aggregate a measure from the first table. Orders joined to order items repeats each order's amount once per item, so SUM of amount is inflated. The query runs, and the number is wrong.
 
 You prevent it by knowing the cardinality of every join, which the context graph stores, and by aggregating each measure at its own grain before joining. In practice the compiler detects that a measure's table sits on the "one" side of a one-to-many join in the query and rewrites it: aggregate in a CTE first, then join the aggregates. I wrote that check as a [coding problem below](#c-fanout).
 
-### How do you measure "95% accuracy" honestly?
+###### How do you measure "95% accuracy" honestly?
 
 First, define accuracy as **result accuracy**, not SQL match: run the generated query and the reference query and compare the result sets, with tolerance for floating point and ordering. Two different SQL strings can both be right.
 
@@ -170,23 +170,23 @@ Second, the golden set has to look like real traffic. I'd seed it with the custo
 
 Third, track the "I don't know" rate separately. A system that refuses half the questions can be 99% accurate on the rest. The metric that matters is correct answers out of questions asked, with wrong answers weighted more heavily than refusals.
 
-### Your site says accuracy improves nightly "not through retraining." How would you build that?
+###### Your site says accuracy improves nightly "not through retraining." How would you build that?
 
 I'd treat it as learning in the context, not the weights. Every night, run the evaluation set and the day's real questions that got negative feedback. For each failure, classify the cause: entity not resolved, synonym missing, wrong metric chosen, unsupported logic model, or a data issue. Then the fix goes into the context graph or the prompt's examples: add the synonym, add a few-shot example of the right intent for that phrasing, or add a metric alias. Each change is a candidate that has to pass the full evaluation set before it's promoted, so fixing one question doesn't break ten others. That's the same baseline-versus-candidate gate I built at Expedia, applied to context instead of code.
 
-### How would you design the MCP interface for the Reasoner?
+###### How would you design the MCP interface for the Reasoner?
 
 I'd expose a small number of coarse tools, not raw SQL. Something like `ask_question`, which takes natural language and returns an answer with the metric definitions used, the SQL that ran, and a confidence; `list_metrics` and `describe_metric` so a calling agent can discover what's available; and `get_query_result` for paging large results. Every call carries the end user's identity, so the Governor's row-level security applies to agents the same way it applies to people. I'd also make answers cite a context-graph version, so a downstream agent can tell if two answers are comparable.
 
-### Multi-tenancy and security: customers in financial services won't send you their data.
+###### Multi-tenancy and security: customers in financial services won't send you their data.
 
 That's why WALT's design keeps data in the customer's warehouse. The context graph holds metadata, not rows. Queries are pushed down to the customer's Snowflake under a service role that the customer controls and can scope to read-only on specific schemas. For the LLM, I'd send schema metadata and the question, never raw rows, unless the customer opts in for things like summarizing results, and even then mask PII columns the Governor has tagged. For the strictest customers, run the whole engine in their VPC with their choice of model endpoint. Tenant isolation inside WALT's own systems is enforced by a tenant ID on every key, every cache entry and every vector index partition, tested with cross-tenant leak tests in CI.
 
-### An answer was wrong in a customer's executive meeting. Walk me through what you do.
+###### An answer was wrong in a customer's executive meeting. Walk me through what you do.
 
 First, contain it: tell the customer quickly and plainly what was wrong and what the correct number is, and if it's a definition problem, pin the affected metric so the agent flags it rather than answering. Second, reproduce: every answer should be traceable, the question, the resolved intent, the context-graph version, the compiled SQL and the result, so I can replay it exactly. Third, find the layer that failed: intent, entity resolution, definition, logic model, or the data itself. Fourth, fix it at the right layer and add the question to the golden set so it can never silently regress. Fifth, look for siblings: which other questions used the same definition or join path, and were they wrong too. The Expedia version of this was the lost feedback writes, where the fix wasn't just the bug but making that class of silent loss visible.
 
-### How should the Operator agent decide what it can fix on its own?
+###### How should the Operator agent decide what it can fix on its own?
 
 By risk tier. Read-only actions, like profiling a table or checking freshness, run freely. Reversible actions, like retrying a failed task or rerunning a dbt model, run automatically within limits. Actions that change data or cost real money, like a backfill, dropping a table or changing a schema, require a human approval with the proposed change, the expected impact and the rollback written out. Every action is logged with its reason. Over time, when a type of fix has been approved many times with no rollbacks, it can be promoted to automatic for that customer. That's how you earn trust with an agent that touches production.
 
@@ -221,30 +221,32 @@ Prompt to practise
 
 ### 4. The key interface
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    // The contract between the LLM and the deterministic engine. The LLM fills this via structured output;
-    // every field is checked against the tenant's context graph before anything touches the warehouse.
-    record AnalyticsIntent(
-        String metricId,                 // must exist in the context graph, e.g. "net_revenue"
-        List<String> dimensionIds,       // e.g. ["region"]
-        List<Filter> filters,            // values resolved to exact stored values first
-        TimeWindow window,               // "last quarter" -> concrete dates using the tenant's fiscal calendar
-        String logicModel,               // "simple_agg" | "period_over_period" | "cohort" | ...
-        double confidence) {             // below a threshold -> ask a clarifying question instead
-    }
-    record Filter(String dimensionId, String op, String resolvedValue) {}
-    record TimeWindow(String startDate, String endDateExclusive, String grain) {}
+// The contract between the LLM and the deterministic engine. The LLM fills this via structured output;
+// every field is checked against the tenant's context graph before anything touches the warehouse.
+record AnalyticsIntent(
+    String metricId,                 // must exist in the context graph, e.g. "net_revenue"
+    List<String> dimensionIds,       // e.g. ["region"]
+    List<Filter> filters,            // values resolved to exact stored values first
+    TimeWindow window,               // "last quarter" -> concrete dates using the tenant's fiscal calendar
+    String logicModel,               // "simple_agg" | "period_over_period" | "cohort" | ...
+    double confidence) {             // below a threshold -> ask a clarifying question instead
+}
+record Filter(String dimensionId, String op, String resolvedValue) {}
+record TimeWindow(String startDate, String endDateExclusive, String grain) {}
 
-    interface ReasonerPipeline {
-        AnalyticsIntent parse(String question, UserContext user);        // LLM, temperature 0, schema-constrained
-        AnalyticsIntent resolveEntities(AnalyticsIntent raw);            // embedding index of low-cardinality values
-        CompiledQuery compile(AnalyticsIntent intent, ContextGraph g);   // logic model + AST compiler, fanout-safe
-        CompiledQuery applyPolicy(CompiledQuery q, UserContext user);    // row-level security, PII masking (Governor)
-        ResultSet execute(CompiledQuery q);                              // customer's warehouse, timeout + cost guard
-        Answer explain(ResultSet rs, AnalyticsIntent intent);            // LLM narrates; numbers come from rs only
-    }
-    // (UserContext, ContextGraph, CompiledQuery, ResultSet, Answer are domain types left out for brevity.)
+interface ReasonerPipeline {
+    AnalyticsIntent parse(String question, UserContext user);        // LLM, temperature 0, schema-constrained
+    AnalyticsIntent resolveEntities(AnalyticsIntent raw);            // embedding index of low-cardinality values
+    CompiledQuery compile(AnalyticsIntent intent, ContextGraph g);   // logic model + AST compiler, fanout-safe
+    CompiledQuery applyPolicy(CompiledQuery q, UserContext user);    // row-level security, PII masking (Governor)
+    ResultSet execute(CompiledQuery q);                              // customer's warehouse, timeout + cost guard
+    Answer explain(ResultSet rs, AnalyticsIntent intent);            // LLM narrates; numbers come from rs only
+}
+// (UserContext, ContextGraph, CompiledQuery, ResultSet, Answer are domain types left out for brevity.)
+```
 
 ### 5. Deep dives they will push on
 
@@ -273,416 +275,430 @@ These are picked for WALT's domain. Each one is a realistic 30 to 45 minute prob
 
 **Say this:** "I'll model the query as a small AST of records, render it recursively, bind every literal as a parameter, allow-list functions and operators, and validate the GROUP BY. The LLM can only fill the AST; it can't inject SQL." Complexity: linear in the size of the AST.
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    // WALT says the LLM never writes SQL. The LLM fills in a structured intent,
-    // and a deterministic compiler turns an AST into SQL. This is that compiler, small.
-    // Java 21: sealed interfaces + pattern-matching switch.
-    sealed interface Expr permits Col, Lit, Agg, Cmp, And {}
-    record Col(String table, String column) implements Expr {}          // "orders"."amount"
-    record Lit(Object value) implements Expr {}                         // becomes a bind parameter, never inlined
-    record Agg(String fn, Col arg) implements Expr {}                   // SUM("orders"."amount")
-    record Cmp(String op, Col left, Lit right) implements Expr {}       // "orders"."region" = ?
-    record And(List<Expr> parts) implements Expr {}                     // a AND b AND c
+// WALT says the LLM never writes SQL. The LLM fills in a structured intent,
+// and a deterministic compiler turns an AST into SQL. This is that compiler, small.
+// Java 21: sealed interfaces + pattern-matching switch.
+sealed interface Expr permits Col, Lit, Agg, Cmp, And {}
+record Col(String table, String column) implements Expr {}          // "orders"."amount"
+record Lit(Object value) implements Expr {}                         // becomes a bind parameter, never inlined
+record Agg(String fn, Col arg) implements Expr {}                   // SUM("orders"."amount")
+record Cmp(String op, Col left, Lit right) implements Expr {}       // "orders"."region" = ?
+record And(List<Expr> parts) implements Expr {}                     // a AND b AND c
 
-    record Join(String table, Col leftKey, Col rightKey) {}             // INNER JOIN t ON l = r
-    record Query(List<Expr> select, String from, List<Join> joins,
-                 Expr where, List<Col> groupBy, int limit) {}
+record Join(String table, Col leftKey, Col rightKey) {}             // INNER JOIN t ON l = r
+record Query(List<Expr> select, String from, List<Join> joins,
+             Expr where, List<Col> groupBy, int limit) {}
 
-    final class SqlCompiler {
-        // Allow-lists: anything the model proposes outside these is rejected, not "fixed".
-        private static final Set<String> AGGS = Set.of("SUM", "COUNT", "AVG", "MIN", "MAX");
-        private static final Set<String> OPS  = Set.of("=", "<>", "<", ">", "<=", ">=");
-        private static final int MAX_LIMIT = 10_000;                     // cost guard on every query
+final class SqlCompiler {
+    // Allow-lists: anything the model proposes outside these is rejected, not "fixed".
+    private static final Set<String> AGGS = Set.of("SUM", "COUNT", "AVG", "MIN", "MAX");
+    private static final Set<String> OPS  = Set.of("=", "<>", "<", ">", "<=", ">=");
+    private static final int MAX_LIMIT = 10_000;                     // cost guard on every query
 
-        private final List<Object> params = new ArrayList<>();           // bind values, in order
+    private final List<Object> params = new ArrayList<>();           // bind values, in order
 
-        String compile(Query q) {
-            validateGrouping(q);                                         // catch "SELECT region, SUM(x)" without GROUP BY
-            StringBuilder sql = new StringBuilder("SELECT ");
-            StringJoiner cols = new StringJoiner(", ");
-            for (Expr e : q.select()) cols.add(render(e));
-            sql.append(cols).append(" FROM ").append(ident(q.from()));
-            for (Join j : q.joins()) {                                   // joins come from the context graph, not the LLM
-                sql.append(" JOIN ").append(ident(j.table()))
-                   .append(" ON ").append(render(j.leftKey())).append(" = ").append(render(j.rightKey()));
-            }
-            if (q.where() != null) sql.append(" WHERE ").append(render(q.where()));
-            if (!q.groupBy().isEmpty()) {
-                StringJoiner g = new StringJoiner(", ");
-                for (Col c : q.groupBy()) g.add(render(c));
-                sql.append(" GROUP BY ").append(g);
-            }
-            int limit = Math.min(Math.max(q.limit(), 1), MAX_LIMIT);     // clamp, so a bad intent can't scan forever
-            return sql.append(" LIMIT ").append(limit).toString();
+    String compile(Query q) {
+        validateGrouping(q);                                         // catch "SELECT region, SUM(x)" without GROUP BY
+        StringBuilder sql = new StringBuilder("SELECT ");
+        StringJoiner cols = new StringJoiner(", ");
+        for (Expr e : q.select()) cols.add(render(e));
+        sql.append(cols).append(" FROM ").append(ident(q.from()));
+        for (Join j : q.joins()) {                                   // joins come from the context graph, not the LLM
+            sql.append(" JOIN ").append(ident(j.table()))
+               .append(" ON ").append(render(j.leftKey())).append(" = ").append(render(j.rightKey()));
         }
-
-        List<Object> params() { return List.copyOf(params); }            // hand these to a PreparedStatement
-
-        private String render(Expr e) {
-            return switch (e) {
-                case Col c -> ident(c.table()) + "." + ident(c.column());
-                case Lit l -> { params.add(l.value()); yield "?"; }      // values are bound, so no injection
-                case Agg a -> {
-                    String fn = a.fn().toUpperCase(Locale.ROOT);
-                    if (!AGGS.contains(fn)) throw new IllegalArgumentException("aggregate not allowed: " + fn);
-                    yield fn + "(" + render(a.arg()) + ")";
-                }
-                case Cmp c -> {
-                    if (!OPS.contains(c.op())) throw new IllegalArgumentException("operator not allowed: " + c.op());
-                    yield render(c.left()) + " " + c.op() + " " + render(c.right());
-                }
-                case And a -> {
-                    StringJoiner s = new StringJoiner(" AND ", "(", ")");
-                    for (Expr p : a.parts()) s.add(render(p));
-                    yield s.toString();
-                }
-            };
+        if (q.where() != null) sql.append(" WHERE ").append(render(q.where()));
+        if (!q.groupBy().isEmpty()) {
+            StringJoiner g = new StringJoiner(", ");
+            for (Col c : q.groupBy()) g.add(render(c));
+            sql.append(" GROUP BY ").append(g);
         }
+        int limit = Math.min(Math.max(q.limit(), 1), MAX_LIMIT);     // clamp, so a bad intent can't scan forever
+        return sql.append(" LIMIT ").append(limit).toString();
+    }
 
-        // Every non-aggregated SELECT column must be in GROUP BY, otherwise the SQL is wrong or ambiguous.
-        private static void validateGrouping(Query q) {
-            boolean hasAgg = q.select().stream().anyMatch(e -> e instanceof Agg);
-            if (!hasAgg) return;
-            Set<Col> grouped = new HashSet<>(q.groupBy());               // records give us equals/hashCode for free
-            for (Expr e : q.select()) {
-                if (e instanceof Col c && !grouped.contains(c))
-                    throw new IllegalArgumentException("column must be grouped: " + c);
+    List<Object> params() { return List.copyOf(params); }            // hand these to a PreparedStatement
+
+    private String render(Expr e) {
+        return switch (e) {
+            case Col c -> ident(c.table()) + "." + ident(c.column());
+            case Lit l -> { params.add(l.value()); yield "?"; }      // values are bound, so no injection
+            case Agg a -> {
+                String fn = a.fn().toUpperCase(Locale.ROOT);
+                if (!AGGS.contains(fn)) throw new IllegalArgumentException("aggregate not allowed: " + fn);
+                yield fn + "(" + render(a.arg()) + ")";
             }
-        }
+            case Cmp c -> {
+                if (!OPS.contains(c.op())) throw new IllegalArgumentException("operator not allowed: " + c.op());
+                yield render(c.left()) + " " + c.op() + " " + render(c.right());
+            }
+            case And a -> {
+                StringJoiner s = new StringJoiner(" AND ", "(", ")");
+                for (Expr p : a.parts()) s.add(render(p));
+                yield s.toString();
+            }
+        };
+    }
 
-        // Identifiers can't be bound as parameters, so we validate and quote them.
-        private static String ident(String name) {
-            if (!name.matches("[A-Za-z_][A-Za-z0-9_]{0,127}"))
-                throw new IllegalArgumentException("bad identifier: " + name);
-            return "\"" + name + "\"";
+    // Every non-aggregated SELECT column must be in GROUP BY, otherwise the SQL is wrong or ambiguous.
+    private static void validateGrouping(Query q) {
+        boolean hasAgg = q.select().stream().anyMatch(e -> e instanceof Agg);
+        if (!hasAgg) return;
+        Set<Col> grouped = new HashSet<>(q.groupBy());               // records give us equals/hashCode for free
+        for (Expr e : q.select()) {
+            if (e instanceof Col c && !grouped.contains(c))
+                throw new IllegalArgumentException("column must be grouped: " + c);
         }
     }
 
-    // Usage: revenue by region for EMEA, last step before execution.
-    // Query q = new Query(
-    //     List.of(new Col("orders", "region"), new Agg("SUM", new Col("orders", "amount"))),
-    //     "orders", List.of(),
-    //     new Cmp("=", new Col("orders", "region"), new Lit("EMEA")),
-    //     List.of(new Col("orders", "region")), 100);
-    // -> SELECT "orders"."region", SUM("orders"."amount") FROM "orders"
-    //    WHERE "orders"."region" = ? GROUP BY "orders"."region" LIMIT 100   params=[EMEA]
+    // Identifiers can't be bound as parameters, so we validate and quote them.
+    private static String ident(String name) {
+        if (!name.matches("[A-Za-z_][A-Za-z0-9_]{0,127}"))
+            throw new IllegalArgumentException("bad identifier: " + name);
+        return "\"" + name + "\"";
+    }
+}
+
+// Usage: revenue by region for EMEA, last step before execution.
+// Query q = new Query(
+//     List.of(new Col("orders", "region"), new Agg("SUM", new Col("orders", "amount"))),
+//     "orders", List.of(),
+//     new Cmp("=", new Col("orders", "region"), new Lit("EMEA")),
+//     List.of(new Col("orders", "region")), 100);
+// -> SELECT "orders"."region", SUM("orders"."amount") FROM "orders"
+//    WHERE "orders"."region" = ? GROUP BY "orders"."region" LIMIT 100   params=[EMEA]
+```
 
 ### 2. Detect join fanout before aggregating Most likely
 
 **Say this:** "Joins form a graph with a cardinality on each edge. I'll BFS out from the measure's table over the tables in the query; once a path crosses a one-to-many edge, everything beyond it multiplies the measure." Complexity: O(V + E) over the joined tables.
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    // Fanout: SUM(orders.amount) joined to order_items (one order -> many items) double counts revenue.
-    // WALT calls out "fanout-protected joins" as a logic model. This finds which joins fan out a measure.
-    enum Rel { MANY_TO_ONE, ONE_TO_ONE, ONE_TO_MANY }       // relationship as seen from the "from" side
+// Fanout: SUM(orders.amount) joined to order_items (one order -> many items) double counts revenue.
+// WALT calls out "fanout-protected joins" as a logic model. This finds which joins fan out a measure.
+enum Rel { MANY_TO_ONE, ONE_TO_ONE, ONE_TO_MANY }       // relationship as seen from the "from" side
 
-    record Edge(String from, String to, Rel rel) {}
+record Edge(String from, String to, Rel rel) {}
 
-    final class FanoutChecker {
-        private final Map<String, List<Edge>> graph = new HashMap<>();
+final class FanoutChecker {
+    private final Map<String, List<Edge>> graph = new HashMap<>();
 
-        void addJoin(String a, String b, Rel relFromA) {
-            // Store both directions; the reverse of ONE_TO_MANY is MANY_TO_ONE and vice versa.
-            graph.computeIfAbsent(a, k -> new ArrayList<>()).add(new Edge(a, b, relFromA));
-            graph.computeIfAbsent(b, k -> new ArrayList<>()).add(new Edge(b, a, reverse(relFromA)));
-        }
-
-        // Returns the tables in the query that would multiply rows of the measure's table.
-        // Walk outward from the measure table over only the tables the query uses.
-        // Once any edge on the path is ONE_TO_MANY, every table beyond it is "fanned".
-        Set<String> fannedTables(String measureTable, Set<String> queryTables) {
-            Set<String> fanned = new LinkedHashSet<>();
-            Deque<String[]> queue = new ArrayDeque<>();          // [table, "1" if path already fanned]
-            Set<String> seen = new HashSet<>(Set.of(measureTable));
-            queue.add(new String[]{measureTable, "0"});
-            while (!queue.isEmpty()) {
-                String[] cur = queue.poll();
-                boolean pathFanned = cur[1].equals("1");
-                for (Edge e : graph.getOrDefault(cur[0], List.of())) {
-                    if (!queryTables.contains(e.to()) || !seen.add(e.to())) continue;  // only joined tables, once each
-                    boolean fans = pathFanned || e.rel() == Rel.ONE_TO_MANY;
-                    if (fans) fanned.add(e.to());
-                    queue.add(new String[]{e.to(), fans ? "1" : "0"});
-                }
-            }
-            return fanned;                                       // empty = safe to SUM directly
-        }
-
-        private static Rel reverse(Rel r) {
-            return switch (r) {
-                case MANY_TO_ONE -> Rel.ONE_TO_MANY;
-                case ONE_TO_MANY -> Rel.MANY_TO_ONE;
-                case ONE_TO_ONE -> Rel.ONE_TO_ONE;
-            };
-        }
+    void addJoin(String a, String b, Rel relFromA) {
+        // Store both directions; the reverse of ONE_TO_MANY is MANY_TO_ONE and vice versa.
+        graph.computeIfAbsent(a, k -> new ArrayList<>()).add(new Edge(a, b, relFromA));
+        graph.computeIfAbsent(b, k -> new ArrayList<>()).add(new Edge(b, a, reverse(relFromA)));
     }
 
-    // Fix when the set is non-empty: pre-aggregate the measure at its own grain in a CTE,
-    // then join the CTE. Say this out loud: "aggregate before you fan out".
-    // orders -> customers is MANY_TO_ONE (safe); orders -> order_items is ONE_TO_MANY (fans out).
+    // Returns the tables in the query that would multiply rows of the measure's table.
+    // Walk outward from the measure table over only the tables the query uses.
+    // Once any edge on the path is ONE_TO_MANY, every table beyond it is "fanned".
+    Set<String> fannedTables(String measureTable, Set<String> queryTables) {
+        Set<String> fanned = new LinkedHashSet<>();
+        Deque<String[]> queue = new ArrayDeque<>();          // [table, "1" if path already fanned]
+        Set<String> seen = new HashSet<>(Set.of(measureTable));
+        queue.add(new String[]{measureTable, "0"});
+        while (!queue.isEmpty()) {
+            String[] cur = queue.poll();
+            boolean pathFanned = cur[1].equals("1");
+            for (Edge e : graph.getOrDefault(cur[0], List.of())) {
+                if (!queryTables.contains(e.to()) || !seen.add(e.to())) continue;  // only joined tables, once each
+                boolean fans = pathFanned || e.rel() == Rel.ONE_TO_MANY;
+                if (fans) fanned.add(e.to());
+                queue.add(new String[]{e.to(), fans ? "1" : "0"});
+            }
+        }
+        return fanned;                                       // empty = safe to SUM directly
+    }
+
+    private static Rel reverse(Rel r) {
+        return switch (r) {
+            case MANY_TO_ONE -> Rel.ONE_TO_MANY;
+            case ONE_TO_MANY -> Rel.MANY_TO_ONE;
+            case ONE_TO_ONE -> Rel.ONE_TO_ONE;
+        };
+    }
+}
+
+// Fix when the set is non-empty: pre-aggregate the measure at its own grain in a CTE,
+// then join the CTE. Say this out loud: "aggregate before you fan out".
+// orders -> customers is MANY_TO_ONE (safe); orders -> order_items is ONE_TO_MANY (fans out).
+```
 
 ### 3. Resolve fuzzy user values to exact stored values
 
 **Say this:** "Normalize both sides, try exact, then edit distance scaled by length. If the best match is too weak, or the top two are too close, return nothing so the caller asks a clarifying question." Complexity: O(k · n · m) for k candidate values. Follow-up: for large value sets, prefilter with trigrams or an embedding index, then rerank with edit distance.
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    // Entity resolution: the user types "Boondocs", the column holds "Boondocks".
-    // WALT uses embeddings over low-cardinality values; in a coding round, edit distance is the version you write.
-    final class ValueResolver {
-        record Match(String value, double score) {}
+// Entity resolution: the user types "Boondocs", the column holds "Boondocks".
+// WALT uses embeddings over low-cardinality values; in a coding round, edit distance is the version you write.
+final class ValueResolver {
+    record Match(String value, double score) {}
 
-        private final Map<String, List<String>> valuesByColumn = new HashMap<>();   // "stores.name" -> distinct values
+    private final Map<String, List<String>> valuesByColumn = new HashMap<>();   // "stores.name" -> distinct values
 
-        void index(String column, Collection<String> distinctValues) {
-            valuesByColumn.put(column, List.copyOf(distinctValues));                 // only low-cardinality columns are indexed
-        }
-
-        // Returns the best match, or empty if nothing is close enough or two candidates tie (ask the user instead).
-        Optional<Match> resolve(String column, String userText, double minScore) {
-            String q = normalize(userText);
-            Match best = null, second = null;
-            for (String v : valuesByColumn.getOrDefault(column, List.of())) {
-                String n = normalize(v);
-                if (n.equals(q)) return Optional.of(new Match(v, 1.0));             // exact after normalization: done
-                double s = 1.0 - (double) levenshtein(q, n) / Math.max(q.length(), n.length());
-                if (best == null || s > best.score()) { second = best; best = new Match(v, s); }
-                else if (second == null || s > second.score()) second = new Match(v, s);
-            }
-            if (best == null || best.score() < minScore) return Optional.empty();    // too far: don't guess a filter
-            if (second != null && best.score() - second.score() < 0.05) return Optional.empty();  // ambiguous: clarify
-            return Optional.of(best);                                                // then applied as an EXACT filter
-        }
-
-        private static String normalize(String s) {
-            return s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");          // case and punctuation don't matter
-        }
-
-        // Classic DP with two rows: O(n*m) time, O(m) space.
-        static int levenshtein(String a, String b) {
-            int[] prev = new int[b.length() + 1], cur = new int[b.length() + 1];
-            for (int j = 0; j <= b.length(); j++) prev[j] = j;                       // "" -> b[0..j] costs j inserts
-            for (int i = 1; i <= a.length(); i++) {
-                cur[0] = i;                                                          // a[0..i] -> "" costs i deletes
-                for (int j = 1; j <= b.length(); j++) {
-                    int sub = prev[j - 1] + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1);
-                    cur[j] = Math.min(sub, Math.min(prev[j] + 1, cur[j - 1] + 1));   // substitute, delete, insert
-                }
-                int[] t = prev; prev = cur; cur = t;                                 // reuse arrays
-            }
-            return prev[b.length()];
-        }
+    void index(String column, Collection<String> distinctValues) {
+        valuesByColumn.put(column, List.copyOf(distinctValues));                 // only low-cardinality columns are indexed
     }
+
+    // Returns the best match, or empty if nothing is close enough or two candidates tie (ask the user instead).
+    Optional<Match> resolve(String column, String userText, double minScore) {
+        String q = normalize(userText);
+        Match best = null, second = null;
+        for (String v : valuesByColumn.getOrDefault(column, List.of())) {
+            String n = normalize(v);
+            if (n.equals(q)) return Optional.of(new Match(v, 1.0));             // exact after normalization: done
+            double s = 1.0 - (double) levenshtein(q, n) / Math.max(q.length(), n.length());
+            if (best == null || s > best.score()) { second = best; best = new Match(v, s); }
+            else if (second == null || s > second.score()) second = new Match(v, s);
+        }
+        if (best == null || best.score() < minScore) return Optional.empty();    // too far: don't guess a filter
+        if (second != null && best.score() - second.score() < 0.05) return Optional.empty();  // ambiguous: clarify
+        return Optional.of(best);                                                // then applied as an EXACT filter
+    }
+
+    private static String normalize(String s) {
+        return s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");          // case and punctuation don't matter
+    }
+
+    // Classic DP with two rows: O(n*m) time, O(m) space.
+    static int levenshtein(String a, String b) {
+        int[] prev = new int[b.length() + 1], cur = new int[b.length() + 1];
+        for (int j = 0; j <= b.length(); j++) prev[j] = j;                       // "" -> b[0..j] costs j inserts
+        for (int i = 1; i <= a.length(); i++) {
+            cur[0] = i;                                                          // a[0..i] -> "" costs i deletes
+            for (int j = 1; j <= b.length(); j++) {
+                int sub = prev[j - 1] + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1);
+                cur[j] = Math.min(sub, Math.min(prev[j] + 1, cur[j - 1] + 1));   // substitute, delete, insert
+            }
+            int[] t = prev; prev = cur; cur = t;                                 // reuse arrays
+        }
+        return prev[b.length()];
+    }
+}
+```
 
 ### 4. LRU answer cache with TTL keyed on canonical intent
 
 **Say this:** "Raw text is a bad cache key, so I'll key on the canonical intent with sorted dimensions and filters, plus tenant and context-graph version. LinkedHashMap in access order gives me LRU in a few lines; TTL handles stale data." Complexity: O(1) get and put. Follow-up: true semantic similarity means a vector lookup before this exact-key cache.
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    // Semantic cache: "revenue by region last quarter" and "last quarter's revenue per region"
-    // should hit the same entry. Key on the canonical intent, not on the raw text.
-    record Intent(String metric, List<String> dimensions, Map<String, String> filters, String timeRange) {
-        String canonicalKey(String tenantId, long contextGraphVersion) {
-            // Sort dimensions and filters so word order in the question doesn't matter.
-            List<String> dims = new ArrayList<>(dimensions);
-            Collections.sort(dims);
-            return tenantId + "|v" + contextGraphVersion + "|" + metric + "|" + dims
-                   + "|" + new TreeMap<>(filters) + "|" + timeRange;   // TreeMap = sorted filter keys
-        }
+// Semantic cache: "revenue by region last quarter" and "last quarter's revenue per region"
+// should hit the same entry. Key on the canonical intent, not on the raw text.
+record Intent(String metric, List<String> dimensions, Map<String, String> filters, String timeRange) {
+    String canonicalKey(String tenantId, long contextGraphVersion) {
+        // Sort dimensions and filters so word order in the question doesn't matter.
+        List<String> dims = new ArrayList<>(dimensions);
+        Collections.sort(dims);
+        return tenantId + "|v" + contextGraphVersion + "|" + metric + "|" + dims
+               + "|" + new TreeMap<>(filters) + "|" + timeRange;   // TreeMap = sorted filter keys
     }
+}
 
-    final class AnswerCache<V> {
-        private record Entry<V>(V value, long expiresAtMillis) {}
+final class AnswerCache<V> {
+    private record Entry<V>(V value, long expiresAtMillis) {}
 
-        private final int capacity;
-        private final long ttlMillis;
-        private final LinkedHashMap<String, Entry<V>> map;
+    private final int capacity;
+    private final long ttlMillis;
+    private final LinkedHashMap<String, Entry<V>> map;
 
-        AnswerCache(int capacity, long ttlMillis) {
-            this.capacity = capacity;
-            this.ttlMillis = ttlMillis;
-            // accessOrder=true turns LinkedHashMap into an LRU list; removeEldestEntry evicts when full.
-            this.map = new LinkedHashMap<>(16, 0.75f, true) {
-                @Override protected boolean removeEldestEntry(Map.Entry<String, Entry<V>> eldest) {
-                    return size() > AnswerCache.this.capacity;
-                }
-            };
-        }
-
-        synchronized Optional<V> get(String key, long nowMillis) {
-            Entry<V> e = map.get(key);                       // get() also moves the entry to most-recent
-            if (e == null) return Optional.empty();
-            if (nowMillis >= e.expiresAtMillis()) {          // stale: data in the warehouse may have changed
-                map.remove(key);
-                return Optional.empty();
+    AnswerCache(int capacity, long ttlMillis) {
+        this.capacity = capacity;
+        this.ttlMillis = ttlMillis;
+        // accessOrder=true turns LinkedHashMap into an LRU list; removeEldestEntry evicts when full.
+        this.map = new LinkedHashMap<>(16, 0.75f, true) {
+            @Override protected boolean removeEldestEntry(Map.Entry<String, Entry<V>> eldest) {
+                return size() > AnswerCache.this.capacity;
             }
-            return Optional.of(e.value());
-        }
-
-        synchronized void put(String key, V value, long nowMillis) {
-            map.put(key, new Entry<>(value, nowMillis + ttlMillis));
-        }
+        };
     }
 
-    // Why the context-graph version is in the key: when someone redefines "active customer",
-    // every cached answer that used the old definition must miss. Versioning beats hunting for keys to delete.
+    synchronized Optional<V> get(String key, long nowMillis) {
+        Entry<V> e = map.get(key);                       // get() also moves the entry to most-recent
+        if (e == null) return Optional.empty();
+        if (nowMillis >= e.expiresAtMillis()) {          // stale: data in the warehouse may have changed
+            map.remove(key);
+            return Optional.empty();
+        }
+        return Optional.of(e.value());
+    }
+
+    synchronized void put(String key, V value, long nowMillis) {
+        map.put(key, new Entry<>(value, nowMillis + ttlMillis));
+    }
+}
+
+// Why the context-graph version is in the key: when someone redefines "active customer",
+// every cached answer that used the old definition must miss. Versioning beats hunting for keys to delete.
+```
 
 ### 5. Schedule a pipeline DAG and find the blast radius
 
 **Say this:** "Kahn's algorithm, processed level by level so each level can run in parallel. If I process fewer nodes than exist, there's a cycle. Blast radius is just reachability downstream." Complexity: O(V + E), plus sorting each wave for deterministic output.
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    // Pipeline scheduling (think Airflow / dbt DAG): run models in dependency order,
-    // in parallel "waves", and refuse to run if there is a cycle.
-    final class PipelineDag {
-        private final Map<String, Set<String>> downstream = new HashMap<>();  // model -> models that depend on it
-        private final Map<String, Integer> inDegree = new HashMap<>();        // model -> number of unmet upstreams
+// Pipeline scheduling (think Airflow / dbt DAG): run models in dependency order,
+// in parallel "waves", and refuse to run if there is a cycle.
+final class PipelineDag {
+    private final Map<String, Set<String>> downstream = new HashMap<>();  // model -> models that depend on it
+    private final Map<String, Integer> inDegree = new HashMap<>();        // model -> number of unmet upstreams
 
-        void addModel(String m) {
-            downstream.putIfAbsent(m, new LinkedHashSet<>());
-            inDegree.putIfAbsent(m, 0);
-        }
-
-        void addDependency(String upstream, String model) {                   // model reads from upstream
-            addModel(upstream); addModel(model);
-            if (downstream.get(upstream).add(model)) inDegree.merge(model, 1, Integer::sum);  // ignore duplicate edges
-        }
-
-        // Kahn's algorithm, level by level. Each inner list can run in parallel.
-        List<List<String>> waves() {
-            Map<String, Integer> deg = new HashMap<>(inDegree);               // copy so the DAG is reusable
-            List<String> ready = new ArrayList<>();
-            deg.forEach((m, d) -> { if (d == 0) ready.add(m); });
-            List<List<String>> waves = new ArrayList<>();
-            int done = 0;
-            while (!ready.isEmpty()) {
-                Collections.sort(ready);                                      // deterministic output for tests
-                waves.add(List.copyOf(ready));
-                done += ready.size();
-                List<String> next = new ArrayList<>();
-                for (String m : ready)
-                    for (String d : downstream.get(m))
-                        if (deg.merge(d, -1, Integer::sum) == 0) next.add(d); // all upstreams finished
-                ready.clear(); ready.addAll(next);
-            }
-            if (done != inDegree.size()) throw new IllegalStateException("cycle detected in pipeline");
-            return waves;
-        }
-
-        // Lineage / blast radius: if a source breaks, which models (and dashboards) are affected?
-        Set<String> impactedBy(String broken) {
-            Set<String> seen = new LinkedHashSet<>();
-            Deque<String> stack = new ArrayDeque<>(List.of(broken));
-            while (!stack.isEmpty())
-                for (String d : downstream.getOrDefault(stack.pop(), Set.of()))
-                    if (seen.add(d)) stack.push(d);                           // visit each model once
-            return seen;
-        }
+    void addModel(String m) {
+        downstream.putIfAbsent(m, new LinkedHashSet<>());
+        inDegree.putIfAbsent(m, 0);
     }
+
+    void addDependency(String upstream, String model) {                   // model reads from upstream
+        addModel(upstream); addModel(model);
+        if (downstream.get(upstream).add(model)) inDegree.merge(model, 1, Integer::sum);  // ignore duplicate edges
+    }
+
+    // Kahn's algorithm, level by level. Each inner list can run in parallel.
+    List<List<String>> waves() {
+        Map<String, Integer> deg = new HashMap<>(inDegree);               // copy so the DAG is reusable
+        List<String> ready = new ArrayList<>();
+        deg.forEach((m, d) -> { if (d == 0) ready.add(m); });
+        List<List<String>> waves = new ArrayList<>();
+        int done = 0;
+        while (!ready.isEmpty()) {
+            Collections.sort(ready);                                      // deterministic output for tests
+            waves.add(List.copyOf(ready));
+            done += ready.size();
+            List<String> next = new ArrayList<>();
+            for (String m : ready)
+                for (String d : downstream.get(m))
+                    if (deg.merge(d, -1, Integer::sum) == 0) next.add(d); // all upstreams finished
+            ready.clear(); ready.addAll(next);
+        }
+        if (done != inDegree.size()) throw new IllegalStateException("cycle detected in pipeline");
+        return waves;
+    }
+
+    // Lineage / blast radius: if a source breaks, which models (and dashboards) are affected?
+    Set<String> impactedBy(String broken) {
+        Set<String> seen = new LinkedHashSet<>();
+        Deque<String> stack = new ArrayDeque<>(List.of(broken));
+        while (!stack.isEmpty())
+            for (String d : downstream.getOrDefault(stack.pop(), Set.of()))
+                if (seen.add(d)) stack.push(d);                           // visit each model once
+        return seen;
+    }
+}
+```
 
 ### 6. Row-count anomaly detection on a stream of loads
 
 **Say this:** "A rolling window with running sum and sum of squares gives O(1) mean and standard deviation per load. I flag anything beyond a z-score threshold, and I don't add anomalies to the baseline so one bad load doesn't hide the next." Complexity: O(1) per observation, O(window) memory.
 
-    import java.util.*;
+```java
+import java.util.*;
 
-    // Data quality check (WALT's "Operator" agent): flag a table load whose row count is far from normal.
-    // Rolling window of the last N loads; z-score against that window.
-    final class RowCountMonitor {
-        private final int window;
-        private final double zThreshold;
-        private final Deque<Long> recent = new ArrayDeque<>();
-        private double sum = 0, sumSq = 0;               // running sums make each check O(1)
+// Data quality check (WALT's "Operator" agent): flag a table load whose row count is far from normal.
+// Rolling window of the last N loads; z-score against that window.
+final class RowCountMonitor {
+    private final int window;
+    private final double zThreshold;
+    private final Deque<Long> recent = new ArrayDeque<>();
+    private double sum = 0, sumSq = 0;               // running sums make each check O(1)
 
-        RowCountMonitor(int window, double zThreshold) {
-            this.window = window;
-            this.zThreshold = zThreshold;
-        }
-
-        enum Verdict { WARMING_UP, OK, ANOMALY }
-
-        Verdict observe(long rowCount) {
-            Verdict v = Verdict.WARMING_UP;
-            if (recent.size() == window) {               // only judge once we have a full baseline
-                double mean = sum / window;
-                double var = Math.max(0, sumSq / window - mean * mean);  // clamp tiny negative float error
-                double std = Math.sqrt(var);
-                if (std == 0) {
-                    v = rowCount == (long) mean ? Verdict.OK : Verdict.ANOMALY;  // perfectly stable table
-                } else {
-                    v = Math.abs(rowCount - mean) / std > zThreshold ? Verdict.ANOMALY : Verdict.OK;
-                }
-            }
-            if (v != Verdict.ANOMALY) add(rowCount);     // don't let a bad load poison the baseline
-            return v;
-        }
-
-        private void add(long x) {
-            recent.addLast(x); sum += x; sumSq += (double) x * x;
-            if (recent.size() > window) {                // slide the window
-                long old = recent.removeFirst();
-                sum -= old; sumSq -= (double) old * old;
-            }
-        }
+    RowCountMonitor(int window, double zThreshold) {
+        this.window = window;
+        this.zThreshold = zThreshold;
     }
 
-    // Follow-ups to expect: weekly seasonality (compare to the same weekday), zero-row loads
-    // (always an anomaly), and freshness (a load that never arrived is the most common failure).
+    enum Verdict { WARMING_UP, OK, ANOMALY }
+
+    Verdict observe(long rowCount) {
+        Verdict v = Verdict.WARMING_UP;
+        if (recent.size() == window) {               // only judge once we have a full baseline
+            double mean = sum / window;
+            double var = Math.max(0, sumSq / window - mean * mean);  // clamp tiny negative float error
+            double std = Math.sqrt(var);
+            if (std == 0) {
+                v = rowCount == (long) mean ? Verdict.OK : Verdict.ANOMALY;  // perfectly stable table
+            } else {
+                v = Math.abs(rowCount - mean) / std > zThreshold ? Verdict.ANOMALY : Verdict.OK;
+            }
+        }
+        if (v != Verdict.ANOMALY) add(rowCount);     // don't let a bad load poison the baseline
+        return v;
+    }
+
+    private void add(long x) {
+        recent.addLast(x); sum += x; sumSq += (double) x * x;
+        if (recent.size() > window) {                // slide the window
+            long old = recent.removeFirst();
+            sum -= old; sumSq -= (double) old * old;
+        }
+    }
+}
+
+// Follow-ups to expect: weekly seasonality (compare to the same weekday), zero-row loads
+// (always an anomaly), and freshness (a load that never arrived is the most common failure).
+```
 
 ### 7. A bounded agent loop with tool validation and approval
 
 **Say this:** "The planner is the LLM. The runtime owns the step limit, unknown-tool handling, error-as-observation, and human approval for risky tools. That's how I'd make an Operator agent safe to point at production." This is a design-in-code question; they care about the guard rails more than the algorithm.
 
-    import java.util.*;
-    import java.util.function.Function;
+```java
+import java.util.*;
+import java.util.function.Function;
 
-    // A bounded agent loop: the model proposes a tool call, the runtime validates and executes it.
-    // The point to make: the model decides WHAT to do; deterministic code decides IF it's allowed and HOW.
-    record ToolCall(String tool, Map<String, String> args) {}
-    record Step(ToolCall call, String observation) {}
+// A bounded agent loop: the model proposes a tool call, the runtime validates and executes it.
+// The point to make: the model decides WHAT to do; deterministic code decides IF it's allowed and HOW.
+record ToolCall(String tool, Map<String, String> args) {}
+record Step(ToolCall call, String observation) {}
 
-    interface Planner {                                   // wraps the LLM; returns a call or a final answer
-        Optional<ToolCall> next(String goal, List<Step> history);
-        String finalAnswer(String goal, List<Step> history);
+interface Planner {                                   // wraps the LLM; returns a call or a final answer
+    Optional<ToolCall> next(String goal, List<Step> history);
+    String finalAnswer(String goal, List<Step> history);
+}
+
+final class AgentRuntime {
+    private final Map<String, Function<Map<String, String>, String>> tools = new HashMap<>();
+    private final Set<String> needsApproval = new HashSet<>();   // e.g. "drop_table", "backfill"
+    private final int maxSteps;
+
+    AgentRuntime(int maxSteps) { this.maxSteps = maxSteps; }
+
+    void register(String name, Function<Map<String, String>, String> fn, boolean risky) {
+        tools.put(name, fn);
+        if (risky) needsApproval.add(name);
     }
 
-    final class AgentRuntime {
-        private final Map<String, Function<Map<String, String>, String>> tools = new HashMap<>();
-        private final Set<String> needsApproval = new HashSet<>();   // e.g. "drop_table", "backfill"
-        private final int maxSteps;
-
-        AgentRuntime(int maxSteps) { this.maxSteps = maxSteps; }
-
-        void register(String name, Function<Map<String, String>, String> fn, boolean risky) {
-            tools.put(name, fn);
-            if (risky) needsApproval.add(name);
-        }
-
-        String run(String goal, Planner planner, java.util.function.Predicate<ToolCall> humanApproves) {
-            List<Step> history = new ArrayList<>();
-            for (int i = 0; i < maxSteps; i++) {                     // hard cap: no infinite loops, bounded cost
-                Optional<ToolCall> call = planner.next(goal, history);
-                if (call.isEmpty()) return planner.finalAnswer(goal, history);  // model says it's done
-                ToolCall c = call.get();
-                String obs;
-                var fn = tools.get(c.tool());
-                if (fn == null) {
-                    obs = "ERROR: unknown tool " + c.tool();         // feed the error back; let the model recover
-                } else if (needsApproval.contains(c.tool()) && !humanApproves.test(c)) {
-                    obs = "DENIED: a human declined " + c.tool();    // risky actions are gated, not silent
-                } else {
-                    try { obs = fn.apply(c.args()); }
-                    catch (RuntimeException e) { obs = "ERROR: " + e.getMessage(); }  // tool failures are observations
-                }
-                history.add(new Step(c, obs));
+    String run(String goal, Planner planner, java.util.function.Predicate<ToolCall> humanApproves) {
+        List<Step> history = new ArrayList<>();
+        for (int i = 0; i < maxSteps; i++) {                     // hard cap: no infinite loops, bounded cost
+            Optional<ToolCall> call = planner.next(goal, history);
+            if (call.isEmpty()) return planner.finalAnswer(goal, history);  // model says it's done
+            ToolCall c = call.get();
+            String obs;
+            var fn = tools.get(c.tool());
+            if (fn == null) {
+                obs = "ERROR: unknown tool " + c.tool();         // feed the error back; let the model recover
+            } else if (needsApproval.contains(c.tool()) && !humanApproves.test(c)) {
+                obs = "DENIED: a human declined " + c.tool();    // risky actions are gated, not silent
+            } else {
+                try { obs = fn.apply(c.args()); }
+                catch (RuntimeException e) { obs = "ERROR: " + e.getMessage(); }  // tool failures are observations
             }
-            return "Stopped after " + maxSteps + " steps; escalating to a human with the trace.";
+            history.add(new Step(c, obs));
         }
+        return "Stopped after " + maxSteps + " steps; escalating to a human with the trace.";
     }
+}
+```
 
 ### Java patterns to have at your fingertips
 
@@ -698,48 +714,54 @@ A data-platform company may hand you a SQL question even in a software engineeri
 
 ### Latest row per key
 
-    -- Latest record per customer (CDC / slowly changing data): ROW_NUMBER, then keep row 1.
-    WITH ranked AS (
-      SELECT c.*,
-             ROW_NUMBER() OVER (PARTITION BY customer_id      -- one group per customer
-                                ORDER BY updated_at DESC,       -- newest first
-                                         ingest_id DESC) AS rn  -- tie-breaker so the result is deterministic
-      FROM raw_customers c
-    )
-    SELECT * FROM ranked WHERE rn = 1;
-    -- Snowflake shorthand: SELECT * FROM raw_customers QUALIFY ROW_NUMBER() OVER (...) = 1;
+```sql
+-- Latest record per customer (CDC / slowly changing data): ROW_NUMBER, then keep row 1.
+WITH ranked AS (
+  SELECT c.*,
+         ROW_NUMBER() OVER (PARTITION BY customer_id      -- one group per customer
+                            ORDER BY updated_at DESC,       -- newest first
+                                     ingest_id DESC) AS rn  -- tie-breaker so the result is deterministic
+  FROM raw_customers c
+)
+SELECT * FROM ranked WHERE rn = 1;
+-- Snowflake shorthand: SELECT * FROM raw_customers QUALIFY ROW_NUMBER() OVER (...) = 1;
+```
 
 ### Period-over-period change
 
-    -- Month-over-month revenue change: aggregate first, then LAG over the aggregated rows.
-    WITH monthly AS (
-      SELECT DATE_TRUNC('month', order_date) AS month,
-             SUM(amount) AS revenue
-      FROM orders
-      GROUP BY 1
-    )
-    SELECT month,
-           revenue,
-           LAG(revenue) OVER (ORDER BY month) AS prev_revenue,
-           (revenue - LAG(revenue) OVER (ORDER BY month))
-             / NULLIF(LAG(revenue) OVER (ORDER BY month), 0) AS pct_change   -- NULLIF avoids divide-by-zero
-    FROM monthly
-    ORDER BY month;
-    -- Trap to mention: a month with no orders is missing, not zero. Join to a date spine if gaps matter.
+```sql
+-- Month-over-month revenue change: aggregate first, then LAG over the aggregated rows.
+WITH monthly AS (
+  SELECT DATE_TRUNC('month', order_date) AS month,
+         SUM(amount) AS revenue
+  FROM orders
+  GROUP BY 1
+)
+SELECT month,
+       revenue,
+       LAG(revenue) OVER (ORDER BY month) AS prev_revenue,
+       (revenue - LAG(revenue) OVER (ORDER BY month))
+         / NULLIF(LAG(revenue) OVER (ORDER BY month), 0) AS pct_change   -- NULLIF avoids divide-by-zero
+FROM monthly
+ORDER BY month;
+-- Trap to mention: a month with no orders is missing, not zero. Join to a date spine if gaps matter.
+```
 
 ### Fanout: wrong and right
 
-    -- WRONG: revenue is repeated once per order item, so SUM is inflated.
-    SELECT o.region, SUM(o.amount) FROM orders o JOIN order_items i ON i.order_id = o.order_id GROUP BY 1;
+```sql
+-- WRONG: revenue is repeated once per order item, so SUM is inflated.
+SELECT o.region, SUM(o.amount) FROM orders o JOIN order_items i ON i.order_id = o.order_id GROUP BY 1;
 
-    -- RIGHT: aggregate each fact at its own grain, then join the aggregates.
-    WITH rev AS (SELECT order_id, region, amount FROM orders),
-         items AS (SELECT order_id, COUNT(*) AS item_count FROM order_items GROUP BY order_id)
-    SELECT rev.region,
-           SUM(rev.amount)          AS revenue,       -- one row per order: no fanout
-           SUM(items.item_count)    AS items_sold
-    FROM rev LEFT JOIN items ON items.order_id = rev.order_id   -- LEFT so orders with no items still count
-    GROUP BY rev.region;
+-- RIGHT: aggregate each fact at its own grain, then join the aggregates.
+WITH rev AS (SELECT order_id, region, amount FROM orders),
+     items AS (SELECT order_id, COUNT(*) AS item_count FROM order_items GROUP BY order_id)
+SELECT rev.region,
+       SUM(rev.amount)          AS revenue,       -- one row per order: no fanout
+       SUM(items.item_count)    AS items_sold
+FROM rev LEFT JOIN items ON items.order_id = rev.order_id   -- LEFT so orders with no items still count
+GROUP BY rev.region;
+```
 
 Other traps to mention when relevant: `COUNT(col)` skips nulls while `COUNT(*)` doesn't; `NOT IN` with a null in the subquery returns nothing; time zones on date truncation; and averages of averages are wrong when group sizes differ.
 
@@ -749,19 +771,19 @@ Other traps to mention when relevant: `COUNT(col)` skips nulls while `COUNT(*)` 
 
 **Situation.** At Expedia, several agent teams were each building their own way to test quality, and nobody had asked for a shared solution. **Task.** I believed one shared evaluation approach would save every team time and make releases safer, but there was no spec and no mandate. **Action.** I interviewed the teams to find the common needs, built the smallest version as a library, and migrated one production agent myself to prove it worked before asking anyone else to adopt it. **Result.** More than ten agents now use it. **Learning.** In ambiguity, the fastest path to alignment is a working example, not a document.
 
-### Tell me about a production issue you owned
+#### Tell me about a production issue you owned
 
 **Situation.** We discovered that some user feedback writes from our agents were being lost: the user clicked thumbs-down, the UI showed success, and the record never landed. **Task.** Find out why, fix it, and make sure we'd know next time. **Action.** I traced a sample of feedback events end to end and found writes failing silently on a path that swallowed the error. PERSONALIZE the exact cause. I fixed the error handling, added a reconciliation count between events sent and records stored, and an alert when they diverged. **Result.** The loss stopped, and the reconciliation check caught a later, unrelated drop within a day. **Learning.** Silent data loss is the worst kind of failure, which is why I care so much about the Operator side of a product like WALT.
 
-### Tell me about a disagreement with a senior person
+##### Tell me about a disagreement with a senior person
 
 **Situation.** A platform team proposed a gateway change that would have let one heavy agent starve others of capacity. **Task.** I thought it was the wrong design, and they were senior to me. **Action.** Instead of arguing in the meeting, I wrote up the failure scenario with numbers from our traffic and proposed per-tenant fairness limits as an alternative, and asked for a short review together. **Result.** We adopted fairness limits. **Learning.** Disagree with data and an alternative, not an opinion.
 
-### Tell me about working directly with a customer or a non-technical stakeholder
+###### Tell me about working directly with a customer or a non-technical stakeholder
 
 On the WhatsApp travel assistant, I worked directly with product and business partners who wanted the assistant to handle more trip changes. I sat in on conversations, turned their asks into concrete scenarios we could test, and pushed back where the risk was too high for an automated action, offering a human handoff instead. PERSONALIZE one scenario. The lesson I'd bring to WALT, where forward deployment matters, is to translate a business ask into an acceptance test before writing code.
 
-### How do you move fast without breaking things?
+###### How do you move fast without breaking things?
 
 I separate what's reversible from what isn't. Reversible changes, behind a flag with a quick rollback, I ship quickly and learn from. Irreversible ones, data migrations, customer-visible definitions, deletes, get a written plan, a dry run and a review. And I invest early in the safety net, evaluation and tracing, because that's what lets a small team ship daily without fear.
 
@@ -771,15 +793,15 @@ I separate what's reversible from what isn't. Reversible changes, behind a flag 
 
 Because WALT's hard problem isn't building one pipeline; it's making AI agents that build and run pipelines correctly for many customers. That needs three things together: production agent architecture, evaluation that proves correctness, and enterprise platform experience. I've done all three. I'll learn your customers' dbt and Snowflake specifics quickly, but the agent reliability and evaluation discipline is the part that's hard to hire for, and that's what I bring on day one.
 
-### What would you do in your first 90 days?
+#### What would you do in your first 90 days?
 
 First month, learn: ship a small fix in each layer of the Reasoner, read a few weeks of failed questions, and sit in on two customer deployments. Second month, own one measurable problem, probably the biggest category of wrong or refused answers, and move its number. Third month, make the evaluation loop something every engineer runs before merging, so accuracy improves every week and never regresses quietly. ASSUMPTION adjust once they tell you what the role owns.
 
-### Where do you see this product in three years?
+##### Where do you see this product in three years?
 
 I think the Reasoner over MCP becomes the most important surface: other companies' agents asking WALT for trusted numbers, the way apps call a payments API. The context graph becomes the moat, because it encodes a company's definitions and tribal knowledge, and that compounds with every question answered. The risk is the big warehouse vendors building something similar, and the answer to that is being vendor-neutral and more accurate, which is exactly what your "no lock-in" value says.
 
-### Compensation, location and pace
+###### Compensation, location and pace
 
 Have your number ready and ask about equity range, location expectations (listed in Santa Clara; engineering roles seen in Bangalore are in-office), and on-call. Say you're comfortable working across US and India time zones for overlap. ASSUMPTION that the role is US-based; confirm with the recruiter.
 

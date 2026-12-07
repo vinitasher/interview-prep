@@ -2,7 +2,7 @@
 
 Vinit Asher • Standard intro, updated December 6, 2026 • Use this in every interview unless a company doc tailors the last line.
 
-## Standard version Read aloud • about 90 seconds
+## Standard version • about 90 seconds
 
 Most recently, I was a **Principal Software Engineer at Expedia**, where I led architecture and development across our **agentic AI and engineering platforms**.
 

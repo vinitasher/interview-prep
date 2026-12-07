@@ -1,4 +1,4 @@
-# Replit Recruiter Screen
+# Replit Recruiter Screen Preparation
 
 Vinit Asher • Prepared November 25, 2026 • Assumed role: **Staff Software Engineer, Agent Platform** (the team that builds the backend Replit Agent runs on), with Staff Engineer on agent evaluation / AI, or Staff Engineer, Agentic Ads, as close alternatives. Foster City, CA, hybrid (Monday, Wednesday, Friday in office). **Confirm the exact title, team, level, and location on the call.**
 

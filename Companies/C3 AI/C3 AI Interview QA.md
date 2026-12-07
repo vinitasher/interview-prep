@@ -1,6 +1,6 @@
-# C3 AI — Likely Questions and Your Answers
+# C3 AI Interview QA
 
-### Contents
+## Contents
 
 - [C3 AI — Likely Questions and Your Answers](#c3-ai-likely-questions-and-your-answers)
   - [0. Ground rules (read before every round)](#ground-rules-read-before-every-round)
@@ -400,7 +400,7 @@ Practice compiling and running `main` with your own asserts. Always state comple
 | Daily temperatures                     | Monotonic decreasing stack of indices.                                                                                                         | O(n)        |
 | Valid / min-remove parentheses         | Stack of indices.                                                                                                                              | O(n)        |
 
-``` sourceCode
+```java
 class BrowserHistory {
     private final List<String> pages = new ArrayList<>();
     private int cur = 0, last = 0;
@@ -415,7 +415,7 @@ class BrowserHistory {
 }
 ```
 
-``` sourceCode
+```java
 static String removeKdigits(String num, int k) {   // smallest result
     Deque<Character> st = new ArrayDeque<>();
     for (char c : num.toCharArray()) {
@@ -429,7 +429,7 @@ static String removeKdigits(String num, int k) {   // smallest result
 }
 ```
 
-``` sourceCode
+```java
 static boolean reachingPoints(int sx, int sy, int tx, int ty) {
     while (tx >= sx && ty >= sy) {
         if (tx == sx && ty == sy) return true;

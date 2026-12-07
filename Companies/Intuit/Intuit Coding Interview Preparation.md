@@ -1,6 +1,6 @@
-# Intuit Coding Interview Prep
+# Intuit Coding Interview Preparation
 
-### Contents
+## Contents
 
 - [The short version](#the-short-version)
 - [What the coding rounds look like](#what-the-coding-rounds-look-like)
@@ -348,42 +348,44 @@ Every recent Intuit loop with details has a craft round, and it carries the most
 
 ### Spring Boot skeleton worth having ready
 
-    @RestController
-    @RequestMapping("/api/v1/invoices")
-    @Validated
-    class InvoiceController {
-        private final InvoiceService service;
-        InvoiceController(InvoiceService service) { this.service = service; }
+```java
+@RestController
+@RequestMapping("/api/v1/invoices")
+@Validated
+class InvoiceController {
+    private final InvoiceService service;
+    InvoiceController(InvoiceService service) { this.service = service; }
 
-        @GetMapping
-        Page<InvoiceDto> list(@RequestParam(defaultValue = "0") @Min(0) int page,
-                              @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
-                              @RequestParam(required = false) InvoiceStatus status) {
-            return service.list(status, PageRequest.of(page, size, Sort.by("createdAt").descending()));
-        }
-
-        @PostMapping
-        ResponseEntity<InvoiceDto> create(@Valid @RequestBody CreateInvoiceRequest req) {
-            InvoiceDto created = service.create(req);
-            return ResponseEntity.created(URI.create("/api/v1/invoices/" + created.id())).body(created);
-        }
+    @GetMapping
+    Page<InvoiceDto> list(@RequestParam(defaultValue = "0") @Min(0) int page,
+                          @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
+                          @RequestParam(required = false) InvoiceStatus status) {
+        return service.list(status, PageRequest.of(page, size, Sort.by("createdAt").descending()));
     }
 
-    @RestControllerAdvice
-    class ApiErrors {
-        @ExceptionHandler(MethodArgumentNotValidException.class)
-        ResponseEntity<Map<String, Object>> invalid(MethodArgumentNotValidException e) {
-            List<String> fields = e.getBindingResult().getFieldErrors().stream()
-                .map(f -> f.getField() + ": " + f.getDefaultMessage()).toList();
-            return ResponseEntity.badRequest().body(Map.of("error", "VALIDATION_FAILED", "fields", fields));
-        }
-
-        @ExceptionHandler(NotFoundException.class)
-        ResponseEntity<Map<String, Object>> notFound(NotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(Map.of("error", "NOT_FOUND", "message", e.getMessage()));
-        }
+    @PostMapping
+    ResponseEntity<InvoiceDto> create(@Valid @RequestBody CreateInvoiceRequest req) {
+        InvoiceDto created = service.create(req);
+        return ResponseEntity.created(URI.create("/api/v1/invoices/" + created.id())).body(created);
     }
+}
+
+@RestControllerAdvice
+class ApiErrors {
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<Map<String, Object>> invalid(MethodArgumentNotValidException e) {
+        List<String> fields = e.getBindingResult().getFieldErrors().stream()
+            .map(f -> f.getField() + ": " + f.getDefaultMessage()).toList();
+        return ResponseEntity.badRequest().body(Map.of("error", "VALIDATION_FAILED", "fields", fields));
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    ResponseEntity<Map<String, Object>> notFound(NotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+            .body(Map.of("error", "NOT_FOUND", "message", e.getMessage()));
+    }
+}
+```
 
 ### AI round: the JSON-only prompt
 
@@ -397,114 +399,122 @@ Then say what you would do in code, because prompts alone are not a guarantee: u
 
 Java versions of the problems most worth having in muscle memory. Intuit interviewers run your code against their own test cases, so practise writing a `main` with checks, as in I6.
 
-    // I2. Calculator with + - * / and parentheses (recursive descent)
-    class Calculator {
-        private String s;
-        private int i;
+```java
+// I2. Calculator with + - * / and parentheses (recursive descent)
+class Calculator {
+    private String s;
+    private int i;
 
-        public int calculate(String s) { this.s = s; this.i = 0; return parseExpr(); }
+    public int calculate(String s) { this.s = s; this.i = 0; return parseExpr(); }
 
-        private int parseExpr() {                       // expr := term (('+' | '-') term)*
-            int value = parseTerm();
-            while (true) {
-                skipSpaces();
-                if (i < s.length() && (s.charAt(i) == '+' || s.charAt(i) == '-')) {
-                    char op = s.charAt(i++);
-                    int rhs = parseTerm();
-                    value = op == '+' ? value + rhs : value - rhs;
-                } else return value;
-            }
-        }
-
-        private int parseTerm() {                       // term := factor (('*' | '/') factor)*
-            int value = parseFactor();
-            while (true) {
-                skipSpaces();
-                if (i < s.length() && (s.charAt(i) == '*' || s.charAt(i) == '/')) {
-                    char op = s.charAt(i++);
-                    int rhs = parseFactor();
-                    value = op == '*' ? value * rhs : value / rhs;
-                } else return value;
-            }
-        }
-
-        private int parseFactor() {                     // factor := number | '(' expr ')' | '-' factor
+    private int parseExpr() {                       // expr := term (('+' | '-') term)*
+        int value = parseTerm();
+        while (true) {
             skipSpaces();
-            char c = s.charAt(i);
-            if (c == '(') { i++; int v = parseExpr(); skipSpaces(); i++; return v; }
-            if (c == '-') { i++; return -parseFactor(); }
-            int v = 0;
-            while (i < s.length() && Character.isDigit(s.charAt(i))) v = v * 10 + (s.charAt(i++) - '0');
-            return v;
+            if (i < s.length() && (s.charAt(i) == '+' || s.charAt(i) == '-')) {
+                char op = s.charAt(i++);
+                int rhs = parseTerm();
+                value = op == '+' ? value + rhs : value - rhs;
+            } else return value;
         }
-
-        private void skipSpaces() { while (i < s.length() && s.charAt(i) == ' ') i++; }
     }
 
-    // I3. Plus One, and the "add two digit arrays" variation
-    int[] plusOne(int[] digits) {
-        for (int i = digits.length - 1; i >= 0; i--) {
-            if (digits[i] < 9) { digits[i]++; return digits; }
-            digits[i] = 0;                              // 9 rolls over, carry continues
+    private int parseTerm() {                       // term := factor (('*' | '/') factor)*
+        int value = parseFactor();
+        while (true) {
+            skipSpaces();
+            if (i < s.length() && (s.charAt(i) == '*' || s.charAt(i) == '/')) {
+                char op = s.charAt(i++);
+                int rhs = parseFactor();
+                value = op == '*' ? value * rhs : value / rhs;
+            } else return value;
         }
-        int[] result = new int[digits.length + 1];      // all nines: 999 -> 1000
-        result[0] = 1;
-        return result;
     }
 
-    List<Integer> addDigitArrays(int[] a, int[] b) {
-        LinkedList<Integer> out = new LinkedList<>();
-        int i = a.length - 1, j = b.length - 1, carry = 0;
-        while (i >= 0 || j >= 0 || carry > 0) {
-            int sum = carry + (i >= 0 ? a[i--] : 0) + (j >= 0 ? b[j--] : 0);
-            out.addFirst(sum % 10);
-            carry = sum / 10;
-        }
-        return out;
+    private int parseFactor() {                     // factor := number | '(' expr ')' | '-' factor
+        skipSpaces();
+        char c = s.charAt(i);
+        if (c == '(') { i++; int v = parseExpr(); skipSpaces(); i++; return v; }
+        if (c == '-') { i++; return -parseFactor(); }
+        int v = 0;
+        while (i < s.length() && Character.isDigit(s.charAt(i))) v = v * 10 + (s.charAt(i++) - '0');
+        return v;
     }
 
-    // I5. Edit Distance, two rolling rows
-    int minDistance(String a, String b) {
-        int m = a.length(), n = b.length();
-        int[] prev = new int[n + 1], cur = new int[n + 1];
-        for (int j = 0; j <= n; j++) prev[j] = j;       // "" -> b[0..j): j inserts
-        for (int i = 1; i <= m; i++) {
-            cur[0] = i;                                 // a[0..i) -> "": i deletes
-            for (int j = 1; j <= n; j++) {
-                if (a.charAt(i - 1) == b.charAt(j - 1)) cur[j] = prev[j - 1];
-                else cur[j] = 1 + Math.min(prev[j - 1],             // replace
-                                  Math.min(prev[j], cur[j - 1]));   // delete, insert
+    private void skipSpaces() { while (i < s.length() && s.charAt(i) == ' ') i++; }
+}
+```
+
+```text
+// I3. Plus One, and the "add two digit arrays" variation
+int[] plusOne(int[] digits) {
+    for (int i = digits.length - 1; i >= 0; i--) {
+        if (digits[i] < 9) { digits[i]++; return digits; }
+        digits[i] = 0;                              // 9 rolls over, carry continues
+    }
+    int[] result = new int[digits.length + 1];      // all nines: 999 -> 1000
+    result[0] = 1;
+    return result;
+}
+
+List<Integer> addDigitArrays(int[] a, int[] b) {
+    LinkedList<Integer> out = new LinkedList<>();
+    int i = a.length - 1, j = b.length - 1, carry = 0;
+    while (i >= 0 || j >= 0 || carry > 0) {
+        int sum = carry + (i >= 0 ? a[i--] : 0) + (j >= 0 ? b[j--] : 0);
+        out.addFirst(sum % 10);
+        carry = sum / 10;
+    }
+    return out;
+}
+```
+
+```text
+// I5. Edit Distance, two rolling rows
+int minDistance(String a, String b) {
+    int m = a.length(), n = b.length();
+    int[] prev = new int[n + 1], cur = new int[n + 1];
+    for (int j = 0; j <= n; j++) prev[j] = j;       // "" -> b[0..j): j inserts
+    for (int i = 1; i <= m; i++) {
+        cur[0] = i;                                 // a[0..i) -> "": i deletes
+        for (int j = 1; j <= n; j++) {
+            if (a.charAt(i - 1) == b.charAt(j - 1)) cur[j] = prev[j - 1];
+            else cur[j] = 1 + Math.min(prev[j - 1],             // replace
+                              Math.min(prev[j], cur[j - 1]));   // delete, insert
+        }
+        int[] t = prev; prev = cur; cur = t;
+    }
+    return prev[n];
+}
+```
+
+```java
+// I6. Count right/down paths through cells equal to 1, as a full program
+public class GridPaths {
+    static long countPaths(int[][] g) {
+        int m = g.length, n = g[0].length;
+        long[] dp = new long[n];
+        dp[0] = g[0][0] == 1 ? 1 : 0;
+        for (int r = 0; r < m; r++)
+            for (int c = 0; c < n; c++) {
+                if (g[r][c] == 0) dp[c] = 0;         // blocked cell
+                else if (c > 0) dp[c] += dp[c - 1];  // from above (dp[c]) + from left
             }
-            int[] t = prev; prev = cur; cur = t;
-        }
-        return prev[n];
+        return dp[n - 1];
     }
 
-    // I6. Count right/down paths through cells equal to 1, as a full program
-    public class GridPaths {
-        static long countPaths(int[][] g) {
-            int m = g.length, n = g[0].length;
-            long[] dp = new long[n];
-            dp[0] = g[0][0] == 1 ? 1 : 0;
-            for (int r = 0; r < m; r++)
-                for (int c = 0; c < n; c++) {
-                    if (g[r][c] == 0) dp[c] = 0;         // blocked cell
-                    else if (c > 0) dp[c] += dp[c - 1];  // from above (dp[c]) + from left
-                }
-            return dp[n - 1];
-        }
-
-        public static void main(String[] args) {
-            check(countPaths(new int[][]{{1, 1}, {1, 1}}), 2);
-            check(countPaths(new int[][]{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}}), 2);
-            check(countPaths(new int[][]{{0, 1}, {1, 1}}), 0);
-            check(countPaths(new int[][]{{1}}), 1);
-            System.out.println("all tests passed");
-        }
-        static void check(long got, long want) {
-            if (got != want) throw new AssertionError("got " + got + ", want " + want);
-        }
+    public static void main(String[] args) {
+        check(countPaths(new int[][]{{1, 1}, {1, 1}}), 2);
+        check(countPaths(new int[][]{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}}), 2);
+        check(countPaths(new int[][]{{0, 1}, {1, 1}}), 0);
+        check(countPaths(new int[][]{{1}}), 1);
+        System.out.println("all tests passed");
     }
+    static void check(long got, long want) {
+        if (got != want) throw new AssertionError("got " + got + ", want " + want);
+    }
+}
+```
 
 ## 7-day practice plan
 

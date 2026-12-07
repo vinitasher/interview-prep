@@ -1,6 +1,6 @@
-# Adobe Coding Interview Prep
+# Adobe Coding Interview Preparation
 
-### Contents
+## Contents
 
 - [The short version](#the-short-version)
 - [What the coding rounds look like](#what-the-coding-rounds-look-like)
@@ -380,90 +380,98 @@ Only for frontend roles.
 
 Java versions of the problems most worth having in muscle memory. Say the complexity out loud after each one.
 
-    // A1. LRU Cache: hash map + doubly linked list, O(1) get and put
-    class LRUCache {
-        private static final class Node {
-            int key, val; Node prev, next;
-            Node(int k, int v) { key = k; val = v; }
-        }
-        private final int capacity;
-        private final Map<Integer, Node> map = new HashMap<>();
-        private final Node head = new Node(0, 0), tail = new Node(0, 0); // sentinels
+```java
+// A1. LRU Cache: hash map + doubly linked list, O(1) get and put
+class LRUCache {
+    private static final class Node {
+        int key, val; Node prev, next;
+        Node(int k, int v) { key = k; val = v; }
+    }
+    private final int capacity;
+    private final Map<Integer, Node> map = new HashMap<>();
+    private final Node head = new Node(0, 0), tail = new Node(0, 0); // sentinels
 
-        LRUCache(int capacity) { this.capacity = capacity; head.next = tail; tail.prev = head; }
+    LRUCache(int capacity) { this.capacity = capacity; head.next = tail; tail.prev = head; }
 
-        public int get(int key) {
-            Node n = map.get(key);
-            if (n == null) return -1;
-            unlink(n); addFront(n);
-            return n.val;
-        }
-
-        public void put(int key, int value) {
-            Node n = map.get(key);
-            if (n != null) { n.val = value; unlink(n); addFront(n); return; }
-            if (map.size() == capacity) { Node lru = tail.prev; unlink(lru); map.remove(lru.key); }
-            n = new Node(key, value);
-            map.put(key, n); addFront(n);
-        }
-
-        private void unlink(Node n) { n.prev.next = n.next; n.next.prev = n.prev; }
-        private void addFront(Node n) { n.next = head.next; n.prev = head; head.next.prev = n; head.next = n; }
+    public int get(int key) {
+        Node n = map.get(key);
+        if (n == null) return -1;
+        unlink(n); addFront(n);
+        return n.val;
     }
 
-    // A3. Reverse Nodes in k-Group: iterative, O(1) extra space
-    ListNode reverseKGroup(ListNode head, int k) {
-        ListNode dummy = new ListNode(0, head), groupPrev = dummy;
-        while (true) {
-            ListNode kth = groupPrev;
-            for (int i = 0; i < k && kth != null; i++) kth = kth.next;
-            if (kth == null) return dummy.next;          // fewer than k left: done
-
-            ListNode groupNext = kth.next;
-            ListNode prev = groupNext, cur = groupPrev.next;
-            while (cur != groupNext) {                    // reverse this group
-                ListNode nxt = cur.next; cur.next = prev; prev = cur; cur = nxt;
-            }
-            ListNode oldFirst = groupPrev.next;           // becomes the group's tail
-            groupPrev.next = kth;
-            groupPrev = oldFirst;
-        }
+    public void put(int key, int value) {
+        Node n = map.get(key);
+        if (n != null) { n.val = value; unlink(n); addFront(n); return; }
+        if (map.size() == capacity) { Node lru = tail.prev; unlink(lru); map.remove(lru.key); }
+        n = new Node(key, value);
+        map.put(key, n); addFront(n);
     }
 
-    // A10. Minimise the array sum after k ceil-halving operations
-    long minSumAfterK(int[] nums, int k) {
-        PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.reverseOrder());
-        long sum = 0;
-        for (int x : nums) { pq.add(x); sum += x; }
-        while (k-- > 0 && !pq.isEmpty()) {
-            int top = pq.poll();
-            int half = (top + 1) / 2;                     // ceil(top / 2)
-            sum -= top - half;
-            pq.add(half);
-        }
-        return sum;
-    }
+    private void unlink(Node n) { n.prev.next = n.next; n.next.prev = n.prev; }
+    private void addFront(Node n) { n.next = head.next; n.prev = head; head.next.prev = n; head.next = n; }
+}
+```
 
-    // A12. Most Stones Removed: union rows with columns, answer = stones - components
-    class StoneRemover {
-        private final Map<Integer, Integer> parent = new HashMap<>();
-        private int components = 0;
+```java
+// A3. Reverse Nodes in k-Group: iterative, O(1) extra space
+ListNode reverseKGroup(ListNode head, int k) {
+    ListNode dummy = new ListNode(0, head), groupPrev = dummy;
+    while (true) {
+        ListNode kth = groupPrev;
+        for (int i = 0; i < k && kth != null; i++) kth = kth.next;
+        if (kth == null) return dummy.next;          // fewer than k left: done
 
-        public int removeStones(int[][] stones) {
-            for (int[] s : stones) union(s[0], ~s[1]);   // ~col keeps column ids apart from row ids
-            return stones.length - components;
+        ListNode groupNext = kth.next;
+        ListNode prev = groupNext, cur = groupPrev.next;
+        while (cur != groupNext) {                    // reverse this group
+            ListNode nxt = cur.next; cur.next = prev; prev = cur; cur = nxt;
         }
-        private int find(int x) {
-            if (!parent.containsKey(x)) { parent.put(x, x); components++; }
-            int p = parent.get(x);
-            if (p != x) { p = find(p); parent.put(x, p); }  // path compression
-            return p;
-        }
-        private void union(int a, int b) {
-            int ra = find(a), rb = find(b);
-            if (ra != rb) { parent.put(ra, rb); components--; }
-        }
+        ListNode oldFirst = groupPrev.next;           // becomes the group's tail
+        groupPrev.next = kth;
+        groupPrev = oldFirst;
     }
+}
+```
+
+```text
+// A10. Minimise the array sum after k ceil-halving operations
+long minSumAfterK(int[] nums, int k) {
+    PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.reverseOrder());
+    long sum = 0;
+    for (int x : nums) { pq.add(x); sum += x; }
+    while (k-- > 0 && !pq.isEmpty()) {
+        int top = pq.poll();
+        int half = (top + 1) / 2;                     // ceil(top / 2)
+        sum -= top - half;
+        pq.add(half);
+    }
+    return sum;
+}
+```
+
+```java
+// A12. Most Stones Removed: union rows with columns, answer = stones - components
+class StoneRemover {
+    private final Map<Integer, Integer> parent = new HashMap<>();
+    private int components = 0;
+
+    public int removeStones(int[][] stones) {
+        for (int[] s : stones) union(s[0], ~s[1]);   // ~col keeps column ids apart from row ids
+        return stones.length - components;
+    }
+    private int find(int x) {
+        if (!parent.containsKey(x)) { parent.put(x, x); components++; }
+        int p = parent.get(x);
+        if (p != x) { p = find(p); parent.put(x, p); }  // path compression
+        return p;
+    }
+    private void union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra != rb) { parent.put(ra, rb); components--; }
+    }
+}
+```
 
 ## 7-day practice plan
 

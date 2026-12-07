@@ -1,6 +1,6 @@
-[← All projects](Project%20Documents%20Index.md)
-
 # Oracle Service Bus Tooling
+
+[← All projects](Project%20Documents%20Index.md)
 
 Vinit Asher · Project deep dive · Oracle · 2010 to 2013
 
@@ -159,19 +159,19 @@ Change sessions already existed; I added a **mandatory validation and impact ste
 - **Ownership and adoption**
   - [How did you grow in this role?](#how-did-you-grow-in-this-role)
 
-### What did you learn from this job that you still use?
+#### What did you learn from this job that you still use?
 
 Related section · [What I'd do differently](#what-id-do-differently)
 
 Three things. **Java and Spring depth** that I've used at every job since. That **integration failures are about contracts**: schemas and endpoints that change underneath you. And that good tooling is **visibility plus safe change**, which is the same thing my debugger and evaluation platform do.
 
-### What's an enterprise service bus, simply?
+##### What's an enterprise service bus, simply?
 
 Related section · [The problem](#the-problem)
 
 A **middle layer** that connects enterprise systems, so they don't talk to each other directly. It **routes** messages, **transforms** formats, enforces **security**, and handles **retries and errors** in one place.
 
-### How did you grow in this role?
+###### How did you grow in this role?
 
 Related section · [What I owned and what the team owned](#what-i-owned-and-what-the-team-owned)
 

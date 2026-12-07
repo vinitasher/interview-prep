@@ -1,4 +1,4 @@
-# Evals interview guide: hand-picked answers
+# Tern Evals Interview Guide Hand-Picked Answers
 
 _Hand-picked evals stories for the questions interviewers ask most. The live, editable version is a Claude Doc; this copy is kept with the code._
 

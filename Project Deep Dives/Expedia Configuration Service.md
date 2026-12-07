@@ -1,6 +1,6 @@
-[← All projects](Project%20Documents%20Index.md)
-
 # Expedia Configuration Service
+
+[← All projects](Project%20Documents%20Index.md)
 
 Vinit Asher · Project deep dive · Expedia Group · 2020 to 2022
 
@@ -8,7 +8,7 @@ Use this project for **backend and distributed systems**, **API design**, **data
 
 [Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
 
-[Architecture interview prep](Expedia%20Configuration%20Service%20Architecture%20Prep.md)
+[Architecture interview prep](Expedia%20Configuration%20Service%20Architecture%20Preparation.md)
 
 **Contents**
 
@@ -184,31 +184,31 @@ Each resource type has a **JSON Schema** with **compatibility rules**: new versi
   - [How do you guarantee an event is published for every change?](#how-do-you-guarantee-an-event-is-published-for-every-change)
   - [What happens if the service goes down?](#what-happens-if-the-service-goes-down)
 
-### Why not just use a feature-flag or key-value config tool?
+#### Why not just use a feature-flag or key-value config tool?
 
 Related section · [The problem](#the-problem)
 
 Those are great for **flags and simple values**. Our data was **large, structured and related**: skills reference connectors, routing rules reference queues. We needed **schemas, versioned history, cross-resource validation and audit**, which flag tools don't model.
 
-### How do you guarantee an event is published for every change?
+##### How do you guarantee an event is published for every change?
 
 Related section · [Transactional outbox, not dual writes](#2-transactional-outbox-not-dual-writes)
 
 The **transactional outbox**. The version and the outbox row commit together, and a relay publishes from the outbox with **at-least-once** delivery. Consumers are **idempotent** because events carry the **version number**, so a duplicate or older event is simply ignored.
 
-### What happens if the service goes down?
+###### What happens if the service goes down?
 
 Related section · [Push via events, with local caches](#1-push-via-events-with-local-caches)
 
 Runtime traffic doesn't notice. Consumers serve from their **local cache** and keep **last-known-good** configuration. Only **editing** is unavailable until the service recovers.
 
-### How do you handle two people editing the same resource?
+###### How do you handle two people editing the same resource?
 
 Related section · [Diagram 4: Data model](#diagram-4-data-model)
 
 **Optimistic concurrency.** Each write says which version it's based on. If the live version has moved, the write returns a **conflict**, and the editor sees a **diff** to merge.
 
-### How would you scale it ten times?
+###### How would you scale it ten times?
 
 Related section · [PostgreSQL plus Cassandra](#3-postgresql-plus-cassandra)
 

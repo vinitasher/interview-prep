@@ -1,6 +1,6 @@
-# C3 AI — Agent Architecture Deep-Dive Prep
+# C3 AI Agent Architecture Preparation
 
-### Contents
+## Contents
 
 - [C3 AI — Agent Architecture Deep-Dive Prep](#c3-ai-agent-architecture-deep-dive-prep)
   - [1. Multi-agent orchestration](#multi-agent-orchestration)
@@ -32,7 +32,7 @@
 
 ## 1. Multi-agent orchestration
 
-![](c3-ai-agent-architecture-prep-assets/image-1.png)
+![](c3-ai-agent-architecture-preparation-assets/image-1.png)
 
 Host agent: deterministic outer graph, model-driven agent loop, middleware, and its dependencies
 
@@ -65,7 +65,7 @@ Host agent: deterministic outer graph, model-driven agent loop, middleware, and 
 
 ## 2. Agent-to-agent (A2A) handoffs
 
-![](c3-ai-agent-architecture-prep-assets/image-2.png)
+![](c3-ai-agent-architecture-preparation-assets/image-2.png)
 
 A2A handoff: discovery, session reuse, identity forwarding, UI events re-hosted, data returned to the model
 
@@ -99,7 +99,7 @@ A2A handoff: discovery, session reuse, identity forwarding, UI events re-hosted,
 
 ## 3. Real-time streaming
 
-![](c3-ai-agent-architecture-prep-assets/image-3.png)
+![](c3-ai-agent-architecture-preparation-assets/image-3.png)
 
 Streaming: progressive tool execution, partial-JSON emission, ID validation before cards
 
@@ -126,7 +126,7 @@ Streaming: progressive tool execution, partial-JSON emission, ID validation befo
 
 ## 4. Multi-turn elicitation
 
-![](c3-ai-agent-architecture-prep-assets/image-4.png)
+![](c3-ai-agent-architecture-preparation-assets/image-4.png)
 
 Elicitation as interrupt, checkpoint and resume (the same pattern as human approval)
 
@@ -153,7 +153,7 @@ Elicitation as interrupt, checkpoint and resume (the same pattern as human appro
 
 ## 5. Persistent memory
 
-![](c3-ai-agent-architecture-prep-assets/image-5.png)
+![](c3-ai-agent-architecture-preparation-assets/image-5.png)
 
 Three memory classes, parallel init with a barrier, and fail-open long-term memory
 
@@ -179,7 +179,7 @@ Three memory classes, parallel init with a barrier, and fail-open long-term memo
 
 ## 6. Whiteboard: “Design a multi-agent assistant for \[enterprise use case\]”
 
-![](c3-ai-agent-architecture-prep-assets/image-6.png)
+![](c3-ai-agent-architecture-preparation-assets/image-6.png)
 
 Enterprise reference architecture to draw on the whiteboard
 

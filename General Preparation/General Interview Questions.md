@@ -1,6 +1,6 @@
-# General Interview Questions and Answers
+# General Interview Questions
 
-### Contents
+## Contents
 
 - [General Interview Questions and Answers](#general-interview-questions-and-answers)
   - [How to use this document](#how-to-use-this-document)

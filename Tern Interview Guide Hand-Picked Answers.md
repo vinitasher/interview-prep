@@ -1,4 +1,4 @@
-# Interview guide: hand-picked answers
+# Tern Interview Guide Hand-Picked Answers
 
 _Hand-picked stories for the questions interviewers ask most. The live, editable version is a Claude Doc; this copy is kept with the code._
 
@@ -47,7 +47,7 @@ The two pair well. A bounds time and C bounds context. If someone asks what prin
 
 ## Tell me something about yourself
 
-Most recently, I am a Principal Software Engineer at Expedia, where I led architecture and development initiatives across our Agentic AI and engineering platforms.
+Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development initiatives across our Agentic AI and engineering platforms.
 
 My responsibilities spanned defining technical strategy, designing scalable distributed systems, hands-on development, and driving alignment across multiple engineering and product teams.
 

@@ -1,6 +1,6 @@
-[← All projects](Project%20Documents%20Index.md)
+# Oracle Mobile Backend as a Service
 
-# Oracle Mobile Backend as a Service (MBaaS)
+[← All projects](Project%20Documents%20Index.md)
 
 Vinit Asher · Project deep dive · Oracle · 2013 to 2016
 
@@ -171,25 +171,25 @@ Instead of each API calling enterprise systems directly, **connectors** owned **
 - **Reflection**
   - [What carried over to your later work?](#what-carried-over-to-your-later-work)
 
-### What did "strategic planning and positioning" mean for an engineer?
+#### What did "strategic planning and positioning" mean for an engineer?
 
 Related section · [What I owned and what the team owned](#what-i-owned-and-what-the-team-owned)
 
 I joined **customer interviews**, turned them into **requirements** for the API and connector features, and helped write the **positioning** against mobile backend startups. Our message was simple: they were great for consumer apps, but we were the only one with **secure, governed access to your enterprise systems**.
 
-### How did you secure mobile access to enterprise data?
+##### How did you secure mobile access to enterprise data?
 
 Related section · [Architecture](#architecture)
 
 **OAuth** for users, a **mobile backend ID** per app, **roles** on each API, and the **gateway** enforcing all of it. Connectors held **backend credentials** server-side, so phones never saw them, and on-premise systems were reached through a **secure tunnel**.
 
-### How did offline sync handle conflicts?
+###### How did offline sync handle conflicts?
 
 Related section · [Diagram 3: Idempotent writes to a slow backend](#diagram-3-idempotent-writes-to-a-slow-backend)
 
 The sync layer kept a **local store** on the device with **versions** per object. On reconnect, it pushed changes with the version they were based on, and conflicts were resolved by a **policy per resource**: server wins, client wins, or **ask the user**.
 
-### What carried over to your later work?
+###### What carried over to your later work?
 
 Related section · [What I'd do differently](#what-id-do-differently)
 

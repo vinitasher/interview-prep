@@ -1,4 +1,4 @@
-# Rivian Recruiter Screen
+# Rivian Recruiter Screen Preparation
 
 Vinit Asher • Prepared November 16, 2026 • Assumed role: Staff / Principal AI Engineer or AI engineering leader in Rivian's software org (Palo Alto), most likely on Rivian Assistant, the agentic framework, or Enterprise Applied AI. **Confirm the exact title, team, and level on the call.**
 
