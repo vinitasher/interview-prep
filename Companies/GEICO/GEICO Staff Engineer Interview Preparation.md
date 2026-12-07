@@ -111,7 +111,7 @@ The library-versus-service disagreement previously drafted was hypothetical. It 
 
 ### 16. How do you mentor engineers?
 
-> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
+> **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
 Prepare one genuine example. State what the engineer needed, how you supported them, and what they could do independently afterward. Useful examples can involve design reasoning, debugging, code review, or production ownership.
 

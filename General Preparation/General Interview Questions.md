@@ -301,13 +301,13 @@ Some interviewers walk through your career and ask how you and others would rate
 
 ### How do you mentor engineers?
 
-> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
+> **Standard answer:** use [Mentorship](Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
 > I **transfer decision-making, not just tasks**. I start with **a bounded piece of ownership**, explain **constraints and alternatives**, pair early, then move **from author to reviewer**. Growth means they can **make and explain the next decision independently**.
 >
-> **\[Add one real example: who, what they needed to learn, what you did, and what they now own.\]**
+> For example, on the evaluation platform I gave a mid-level engineer ownership of releases, paired on their first evaluator and moved from author to reviewer; within about three months they ran releases and judge calibration reviews on their own.
 
-**This is your largest gap.** It comes up often at staff level, so fill it in before relying on this document.
+The full answers, including the time it didn't go well, are in [Mentorship](Mentorship.md).
 
 ### Tell me about giving difficult feedback.
 

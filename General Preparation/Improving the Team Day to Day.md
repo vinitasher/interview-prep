@@ -2,7 +2,7 @@
 
 Vinit Asher · Hiring manager answer · December 7, 2026 · For "Beyond mentoring, what do you do to make the team better?", "How do you improve team productivity?", "How do you raise the bar?" and "What do you do outside your own deliverables?"
 
-Mentoring individual engineers is its own answer: see the story in [Behavioral Questions](Behavioral%20Questions.md#24-how-do-you-mentor-and-grow-engineers). This answer is about everything else you do to improve the day-to-day life of the team: fewer pages and faster debugging, less toil, shared tools, and standards that make the right choice the default. At a **Staff or Principal Engineer level**, that's the stronger signal: you raise the engineering maturity, operational excellence and productivity of the whole organization, not just one engineer.
+Mentoring individual engineers is its own answer: see [Mentorship](Mentorship.md). This answer is about everything else you do to improve the day-to-day life of the team: fewer pages and faster debugging, less toil, shared tools, and standards that make the right choice the default. At a **Staff or Principal Engineer level**, that's the stronger signal: you raise the engineering maturity, operational excellence and productivity of the whole organization, not just one engineer.
 
 ```mermaid
 flowchart LR

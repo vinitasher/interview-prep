@@ -141,7 +141,7 @@ Before the screen, add any verified counts, dates, baseline, measurement method,
 
 #### 15 · How do you mentor and grow engineers?
 
-> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
+> **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
 Approach · personal story neededMy approach is to transfer decision-making, not just tasks. I start with a bounded piece of ownership, explain the constraints and alternatives, pair on an early implementation, then move from author to reviewer. The signal of growth is whether the engineer can make and explain the next decision independently. \[Add your real example before you say this: who you supported, what they needed to learn, what you did, and what they later owned without you.\]
 

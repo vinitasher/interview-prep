@@ -141,7 +141,7 @@ For each job: **why you joined → what you owned → hardest decision → outco
 
 ### E. Mentoring / raising the bar
 
-> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
+> **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
 > I raised review standards from syntax to semantics, concurrency, data integrity and failure isolation. On one architecture review, half my findings were confirmed real defects. I made standards adoptable through tutorials, scaffolding and reference implementations.
 
