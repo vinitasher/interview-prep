@@ -6,7 +6,7 @@ Vinit Asher · Project deep dive · Expedia Group, Agentic AI · 2024 to present
 
 Every answer below is written to be read aloud. Story answers use **Situation, Task, Action, Result, Learning**. Key terms are in bold. This is your strongest project: use it for "proudest project", "technical leadership", "influence without authority" and "staff-level scope".
 
-[Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
+[Details to verify](#details-to-verify) lists assumptions in the draft. Check those details before using them in an interview.
 
 [Agent project interview guide](Expedia%20Agent%20Guide/Expedia%20Agent%20Project%20Interview%20Guide.md) · [Application response](Shared%20Evaluation%20SDK%20Project%20Application%20Response.md)
 
@@ -24,8 +24,8 @@ Every answer below is written to be read aloud. Story answers use **Situation, T
 10. [Results and how we measured them](#results-and-how-we-measured-them)
 11. [What I'd do differently](#what-id-do-differently)
 12. [Interviewer follow-up questions](#interviewer-follow-up-questions)
-13. [Details to verify](#details-filled-in)
-14. [Updates](#project-guide-updates)
+13. [Details to verify](#details-to-verify)
+14. [Updates](#updates)
 
 ------------------------------------------------------------------------
 
@@ -237,7 +237,7 @@ The **privileged pull-request workflow** that posts results on PRs needed a **se
   - [How do you detect a judge that rewards persuasive text over correct answers?](#how-do-you-detect-a-judge-that-rewards-persuasive-text-over-correct-answers)
   - [How do production traces become regression tests?](#how-do-production-traces-become-regression-tests)
   - [What does "safe to release" mean, concretely?](#what-does-safe-to-release-mean-concretely)
-  - [Walk me through one blocked regression. What did the evaluator catch, and why did it block the release?](#walk-me-through-a-blocked-regression)
+  - [Walk me through one blocked regression. What did the evaluator catch, and why did it block the release?](#walk-me-through-one-blocked-regression-what-did-the-evaluator-catch-and-why-did-it-block-the-release)
 - **Ownership and adoption**
   - [What did you personally build versus the team?](#what-did-you-personally-build-versus-the-team)
   - [How did you get adoption without authority?](#how-did-you-get-adoption-without-authority)
@@ -328,7 +328,7 @@ Judges run on a **sample** of production traffic, not all of it. Offline suites 
 
 These are reasonable assumptions written into the answers above. Adjust any that differ from reality: the 2024 start, the team size (you plus three engineers), the 0.6 and 0.82 judge agreement figures, the roughly 400-conversation labeled set, about 15 blocked regressions, three days to under an hour, and four hours to 25 minutes.
 
-**Blocked regression example.** Confirm the metric, agent or workflow, example claim and reference, affected cases, the rule that triggered the block, and what happened before the next release. Add scores only if you can recall or verify them. [Return to the practice answer](#walk-me-through-a-blocked-regression).
+**Blocked regression example.** Confirm the metric, agent or workflow, example claim and reference, affected cases, the rule that triggered the block, and what happened before the next release. Add scores only if you can recall or verify them. [Return to the practice answer](#walk-me-through-one-blocked-regression-what-did-the-evaluator-catch-and-why-did-it-block-the-release).
 
 ## Updates
 

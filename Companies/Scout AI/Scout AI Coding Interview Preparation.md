@@ -3,14 +3,14 @@
 ## Contents
 
 - [The short version](#the-short-version)
-- [Which Scout AI, and which role](#which-scout)
-- [What the coding rounds probably look like](#rounds)
-- [How to read the evidence](#evidence)
+- [Which Scout AI, and which role](#which-scout-ai-and-which-role)
+- [What the coding rounds probably look like](#what-the-coding-rounds-probably-look-like)
+- [How to read the evidence](#how-to-read-the-evidence)
 - [Priority index](#priority-index)
 - [Problems by topic](#problems-by-topic)
-- [How to open the round](#opening)
+- [How to open the round](#how-to-open-the-round)
 - [Java patterns](#java-patterns)
-- [7-day practice plan](#plan)
+- [7-day practice plan](#7-day-practice-plan)
 - [Sources](#sources)
 
 Likely coding questions for Scout AI, with worked Java solutions, a short spoken line for each, spoken answers to every follow-up question, and a 7-day plan. Research checked November 10, 2026.
@@ -64,28 +64,28 @@ Priority 1 = practise until you can write it cold. Priority 2 = solve once and k
 
 | Priority | Problem                                                                                  | Topic                             | Evidence       |
 |----------|------------------------------------------------------------------------------------------|-----------------------------------|----------------|
-| P1       | [Build a minimal agent loop with a tool registry](#p-agent-loop)                         | Agent harness and tool calling    | Role-inferred  |
-| P1       | [Call a flaky tool with retries, backoff and jitter](#p-retry)                           | Agent harness and tool calling    | Role-inferred  |
-| P1       | [Run several tools in parallel with per-tool timeouts](#p-async-tools)                   | Agent harness and tool calling    | Role-inferred  |
-| P1       | [Sliding window maximum, and a time-based moving average](#p-sliding)                    | Real-time streams and telemetry   | Common pattern |
-| P1       | [Merge k time-sorted sensor streams](#p-merge)                                           | Real-time streams and telemetry   | Common pattern |
-| P1       | [Shortest path on an occupancy grid (BFS) and reconstruct the path](#p-bfs)              | Grids, graphs and planning        | Common pattern |
-| P1       | [A\* on a weighted terrain grid](#p-astar)                                               | Grids, graphs and planning        | Role-inferred  |
-| P2       | [Token-bucket rate limiter](#p-token-bucket)                                             | Agent harness and tool calling    | Common pattern |
-| P2       | [Frame a byte stream into JSON messages](#p-framing)                                     | Agent harness and tool calling    | Role-inferred  |
-| P2       | [Reorder out-of-order messages by sequence number](#p-reorder)                           | Real-time streams and telemetry   | Role-inferred  |
-| P2       | [Network Delay Time (Dijkstra)](#p-dijkstra)                                             | Grids, graphs and planning        | Common pattern |
-| P2       | [Number of Islands](#p-islands)                                                          | Grids, graphs and planning        | Common pattern |
-| P2       | [Order mission tasks with dependencies (topological sort)](#p-topo)                      | Grids, graphs and planning        | Common pattern |
-| P2       | [Merge coverage windows, and the fewest vehicles for overlapping missions](#p-intervals) | Intervals and scheduling          | Common pattern |
-| P2       | [Priority command queue with cancel](#p-scheduler)                                       | Intervals and scheduling          | Role-inferred  |
-| P2       | [K closest points (nearest threats or targets)](#p-kclosest)                             | Geometry and coordinate frames    | Common pattern |
-| P2       | [Point in polygon (geofence check)](#p-geofence)                                         | Geometry and coordinate frames    | Role-inferred  |
-| P2       | [Robot frame to world frame, and angle wrapping](#p-frames)                              | Geometry and coordinate frames    | Role-inferred  |
-| P2       | [LRU cache](#p-lru)                                                                      | Object-oriented and design coding | Common pattern |
-| P2       | [Topic-based pub/sub bus with wildcards and bounded queues](#p-pubsub)                   | Object-oriented and design coding | Role-inferred  |
-| P3       | [Assign robots to targets with minimum total distance](#p-assign)                        | Grids, graphs and planning        | Role-inferred  |
-| P3       | [IoU and non-max suppression](#p-nms)                                                    | Geometry and coordinate frames    | Role-inferred  |
+| P1       | [Build a minimal agent loop with a tool registry](#build-a-minimal-agent-loop-with-a-tool-registry)                         | Agent harness and tool calling    | Role-inferred  |
+| P1       | [Call a flaky tool with retries, backoff and jitter](#call-a-flaky-tool-with-retries-backoff-and-jitter)                           | Agent harness and tool calling    | Role-inferred  |
+| P1       | [Run several tools in parallel with per-tool timeouts](#run-several-tools-in-parallel-with-per-tool-timeouts)                   | Agent harness and tool calling    | Role-inferred  |
+| P1       | [Sliding window maximum, and a time-based moving average](#sliding-window-maximum-and-a-time-based-moving-average)                    | Real-time streams and telemetry   | Common pattern |
+| P1       | [Merge k time-sorted sensor streams](#merge-k-time-sorted-sensor-streams)                                           | Real-time streams and telemetry   | Common pattern |
+| P1       | [Shortest path on an occupancy grid (BFS) and reconstruct the path](#shortest-path-on-an-occupancy-grid-bfs-and-reconstruct-the-path)              | Grids, graphs and planning        | Common pattern |
+| P1       | [A\* on a weighted terrain grid](#a-on-a-weighted-terrain-grid)                                               | Grids, graphs and planning        | Role-inferred  |
+| P2       | [Token-bucket rate limiter](#token-bucket-rate-limiter)                                             | Agent harness and tool calling    | Common pattern |
+| P2       | [Frame a byte stream into JSON messages](#frame-a-byte-stream-into-json-messages)                                     | Agent harness and tool calling    | Role-inferred  |
+| P2       | [Reorder out-of-order messages by sequence number](#reorder-out-of-order-messages-by-sequence-number)                           | Real-time streams and telemetry   | Role-inferred  |
+| P2       | [Network Delay Time (Dijkstra)](#network-delay-time-dijkstra)                                             | Grids, graphs and planning        | Common pattern |
+| P2       | [Number of Islands](#number-of-islands)                                                          | Grids, graphs and planning        | Common pattern |
+| P2       | [Order mission tasks with dependencies (topological sort)](#order-mission-tasks-with-dependencies-topological-sort)                      | Grids, graphs and planning        | Common pattern |
+| P2       | [Merge coverage windows, and the fewest vehicles for overlapping missions](#merge-coverage-windows-and-the-fewest-vehicles-for-overlapping-missions) | Intervals and scheduling          | Common pattern |
+| P2       | [Priority command queue with cancel](#priority-command-queue-with-cancel)                                       | Intervals and scheduling          | Role-inferred  |
+| P2       | [K closest points (nearest threats or targets)](#k-closest-points-nearest-threats-or-targets)                             | Geometry and coordinate frames    | Common pattern |
+| P2       | [Point in polygon (geofence check)](#point-in-polygon-geofence-check)                                         | Geometry and coordinate frames    | Role-inferred  |
+| P2       | [Robot frame to world frame, and angle wrapping](#robot-frame-to-world-frame-and-angle-wrapping)                              | Geometry and coordinate frames    | Role-inferred  |
+| P2       | [LRU cache](#lru-cache)                                                                      | Object-oriented and design coding | Common pattern |
+| P2       | [Topic-based pub/sub bus with wildcards and bounded queues](#topic-based-pubsub-bus-with-wildcards-and-bounded-queues)                   | Object-oriented and design coding | Role-inferred  |
+| P3       | [Assign robots to targets with minimum total distance](#assign-robots-to-targets-with-minimum-total-distance)                        | Grids, graphs and planning        | Role-inferred  |
+| P3       | [IoU and non-max suppression](#iou-and-non-max-suppression)                                                    | Geometry and coordinate frames    | Role-inferred  |
 
 ## Problems by topic
 

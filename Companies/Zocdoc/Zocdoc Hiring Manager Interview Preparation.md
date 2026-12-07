@@ -7,7 +7,7 @@ Prepared November 2, 2026. Rehearse two projects deeply; use the design material
 
 Ready
 
-[Interview brief](#brief)[Story map and evidence](#stories)[Questions to ask Elizabeth](#ask)[Final rehearsal checklist](#checklist)[Sources](#sources)
+[Interview brief](#interview-brief)[Story map and evidence](#story-map-and-evidence)[Questions to ask Elizabeth](#questions-to-ask-elizabeth)[Final rehearsal checklist](#final-rehearsal-checklist)[Sources](#sources-and-scope)
 
 ## Interview brief
 
@@ -37,7 +37,7 @@ Experience drafts come from your Adyen notebook; they are not an independent aud
 
 ### 01 · Tell me about yourself — 60 seconds
 
-Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms. My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams. One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings. Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence. What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. I'd bring that to scheduling: reliable state, clear service contracts, and deliberate failure handling. I'd learn the appointment domain first rather than assume the agent architecture transfers.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
 
 ### 02 · Why Zocdoc and Appointment Management?
 
@@ -53,19 +53,11 @@ Rehearsal planFirst: the evaluation-platform redesign from Kubernetes jobs and S
 
 ### 04 · Tell me about a technical decision you got wrong
 
-Experience draft · carried overI chose Kubernetes jobs and Spark for our evaluation platform because it was the familiar processing pattern at Expedia. That was my call, and it was wrong for how the platform ended up being used. It worked for an early adopter, but I underestimated setup friction and local development once more squads worked in parallel. So I revisited the requirements and designed a Python-native pipeline and SDK that teams integrate into their own repositories. The platform provides common capabilities and guidance; teams own their evaluation composition. The lesson I carry: validate familiar infrastructure against the actual adopter experience, and treat an initial architecture as a decision to revisit as usage changes, not a permanent commitment.
-
-Explain the problem, your decision, implementation, adoption evidence, and limitations. Do not substitute unsupported percentages for evidence.
-
-**Be ready for:** Which developer-experience signals were available at the original decision, and which details in this hindsight account still need confirmation?
+> **Answer:** use the general answer, [31. Tell me about a mistake you made](../../General%20Preparation/Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made).
 
 ### 05 · How do you build shared infrastructure without taking ownership away from teams
 
-Experience draft · carried overMultiple agent teams needed similar evaluation infrastructure, but with different targets, datasets and definitions of quality. A mandatory central service would have become a bottleneck and forced everyone into one runtime. So I chose shared contracts over a shared service. I designed the Python-native SDK and implemented reusable evaluators and runners, typed configuration, comparison, and traceability. Teams kept their product-specific criteria and composed pipelines in their own repositories. The proof point: another team got its entire evaluation suite running from the documentation, without help from my team. I don't have numbers yet for adoption breadth, ongoing maintenance or engineering time saved, and those are what I'd measure next.
-
-Explain the problem, your decision, implementation, adoption evidence, and limitations. Do not substitute unsupported percentages for evidence.
-
-**Be ready for:** What evidence shows another team could run and maintain its suite without your team, and what ongoing ownership remains unproven?
+> **Answer:** use the general answer, [50. How do you build shared infrastructure without taking ownership away from teams?](../../General%20Preparation/Behavioral%20Questions.md#50-how-do-you-build-shared-infrastructure-without-taking-ownership-away-from-teams).
 
 ### 06 · What proves that teams adopted the evaluation SDK independently
 
@@ -111,11 +103,7 @@ Connect the lesson to scheduling only after describing what actually happened at
 
 ### 11 · Describe a production failure you investigated
 
-Experience draft · carried overRecommendations were using an earlier hotel after the traveler had changed their selection. Slow adjustments were reported too, but the correctness problem we confirmed was stale context. I investigated agent traces, dependency behavior and API failures to find where the old hotel was being reused. The team corrected context handling to use the latest confirmed selection and added a regression case for that transition. The outcome that matters: a real failure became an explicit transition test, validated through a gradual rollout. My part was the investigation; teammates owned the fix and rollout steps.
-
-Connect the lesson to scheduling only after describing what actually happened at Expedia.
-
-**Be ready for:** Which context assembly detail did you verify in traces, and which fix and rollout steps did you personally own?
+> **Answer:** use the general answer, [35. Walk me through a production incident you handled](../../General%20Preparation/Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
 
 ### 12 · Tell me about a disagreement and aligning teams without authority
 
@@ -157,9 +145,7 @@ Do not invent who made the final decision, exact refresh intervals, or measured 
 
 ### 17 · How do you balance delivery speed and engineering quality?
 
-Proposed approachI separate the correctness properties we must protect from the improvements we can stage. On a booking path, that means handling authorization, conflicting writes and unknown outcomes before expanding the feature set. Then I look for a smaller release that preserves those properties. For example, a narrow appointment-change workflow with clear eligibility and a recoverable failure path beats a broad workflow with ambiguous state. I'd agree on rollout criteria, operational ownership and stop conditions with product and engineering before launch.
-
-Use a verified delivery example if asked for a past event; this is an approach, not a historical deadline story.
+> **Answer:** use the general answer, [45. How do you balance delivery speed and quality?](../../General%20Preparation/Behavioral%20Questions.md#45-how-do-you-balance-delivery-speed-and-quality).
 
 ### 18 · How would you work with product and operations?
 
@@ -257,13 +243,11 @@ Proposed approachI'd first learn the organization's data classification, access 
 
 ### 36 · What would your first 90 days look like?
 
-Proposed approachFirst month: learn the domain, trace one booking end to end, study incident and support patterns, and ship a small change with the team. I'd identify source-of-truth and integration boundaries before proposing any redesign. Second month: pick one recurring correctness or delivery problem with product and engineering, establish a baseline, and agree on a bounded improvement. By day 90: ship it with operational ownership, and have helped another engineer own part of it. I'd adapt to the team's actual priorities rather than promise a migration before understanding the system.
+> **Answer:** use the general answer, [52. What would you do in your first 90 days?](../../General%20Preparation/Behavioral%20Questions.md#52-what-would-you-do-in-your-first-90-days).
 
 ### 37 · Why are you leaving, and what are you looking for?
 
-Partial draft · personal facts neededI'm looking for a hands-on Staff role where I can own a complex backend problem, influence technical direction across teams, and help other engineers take ownership. Appointment Management is a concrete place to do that. \[Add your truthful reason for leaving in one or two sentences, before the sentence above. It isn't in your materials, so I haven't written one.\]
-
-Confirm departure reason, location preferences, availability, and any compensation discussion yourself.
+> **Answer:** use the general answers, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave) and [4. What are you looking for in your next role?](../../General%20Preparation/Behavioral%20Questions.md#4-what-are-you-looking-for-in-your-next-role).
 
 ## Reported online
 
@@ -279,11 +263,7 @@ Reported on Glassdoor for a senior role. Report wording is brief, so the exact s
 
 ### 39 · What are your strengths and weaknesses?
 
-Reported onlineStrength: I build shared platforms that other teams can own. The proof is another team running our evaluation SDK from the documentation, without my team's help. Weakness: I can lean on familiar infrastructure. I chose Kubernetes and Spark for our evaluation platform and underweighted developer friction. Now I validate early choices against the adopter experience, and revisit them as usage changes.
-
-Reported on Glassdoor. Have a second example ready for each; follow-ups are likely.
-
-**Be ready for:** When did that weakness last show up, and what did it cost?
+> **Answer:** use the general answers, [11. What is your biggest weakness?](../../General%20Preparation/Behavioral%20Questions.md#11-what-is-your-biggest-weakness) and [10. What is your biggest strength?](../../General%20Preparation/Behavioral%20Questions.md#10-what-is-your-biggest-strength).
 
 ### 40 · Tell me about working in a team and handling conflict.
 

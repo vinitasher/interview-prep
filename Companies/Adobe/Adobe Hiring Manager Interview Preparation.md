@@ -2,7 +2,7 @@
 
 Vinit Asher · Prepared November 6, 2026 · 37 read-aloud answers, Adobe context, and questions to ask
 
-[Interview brief](#brief) [Adobe in two minutes](#adobe) [Fit and gaps](#fit) [Story map](#stories) [Agent design to remember](#model) [Opening and motivation](#open)[Leadership and people](#lead)[Execution, strategy and product partnership](#exec)[Technical depth: agentic AI at Adobe](#tech)[Closing questions](#close) [Questions to ask](#ask) [Night-before checklist](#checklist) [Details filled in](#filled) [Sources](#sources)
+[Interview brief](#interview-brief) [Adobe in two minutes](#adobe-in-two-minutes) [Fit and gaps](#fit-and-gaps) [Story map](#story-map) [Agent design to remember](#agent-design-to-remember) [Opening and motivation](#opening-and-motivation)[Leadership and people](#leadership-and-people)[Execution, strategy and product partnership](#execution-strategy-and-product-partnership)[Technical depth: agentic AI at Adobe](#technical-depth-agentic-ai-at-adobe)[Closing questions](#closing-questions) [Questions to ask](#questions-to-ask) [Night-before checklist](#night-before-checklist) [Details filled in](#details-filled-in) [Sources](#sources)
 
 ## Interview brief
 
@@ -108,9 +108,7 @@ What I want next is a place where the AI system is the product, where the scale 
 
 ### 04 What are you looking for in your next role, and in your next manager?
 
-In the role, I'm looking for ownership of a product-critical AI problem, scope across teams, and a clear line from engineering decisions to a customer or business outcome.
-
-In a manager, I do best with someone who gives me a clear goal and real ownership, expects me to bring problems with a recommendation, and is direct when something isn't working. I like a regular one-on-one that's about decisions and risks rather than status, because the status should already be visible in our dashboards and docs. And I appreciate a manager who pushes me on growing other leaders, because that's where I want to keep getting better.
+> **Answer:** use the general answers, [4. What are you looking for in your next role?](../../General%20Preparation/Behavioral%20Questions.md#4-what-are-you-looking-for-in-your-next-role) and [9. Where do you see yourself in three to five years? What are your short-term and long-term goals?](../../General%20Preparation/Behavioral%20Questions.md#9-where-do-you-see-yourself-in-three-to-five-years-what-are-your-short-term-and-long-term-goals).
 
 ### 05 Why should we hire you over other candidates?
 
@@ -124,101 +122,35 @@ Directors spend the most time here. Every answer should show how you grow people
 
 ### 06 How would you describe your leadership style?
 
-I'd describe it as high clarity, high ownership, and evidence over opinion.
-
-Clarity means the team always knows the goal, the constraints and how we'll know we've succeeded. I write that down early, usually as a one-page decision note, so people can make good calls without me.
-
-Ownership means I give engineers real problems, not tasks. I'll pair closely at the start, then step back to reviewer, and then step out. My test of whether I've done it well is whether the work keeps moving when I'm on vacation.
-
-Evidence means we settle disagreements with data, an evaluation run or a prototype, not with seniority. That matters even more in AI, where intuition about model behavior is often wrong.
-
-And I stay close to the technical work, because in agentic AI the important decisions are often hidden in the details, like how memory is scoped or what a judge is actually measuring.
-
-Likely follow-up: How does that change under pressure?
-
-I get more directive on priorities and less directive on how. In an incident or a hard deadline, I'll make the call on what we drop, and say it clearly, but I still let the owners decide how to solve their part.
+> **Answer:** use the general answer, [81. How would you describe your leadership style?](../../General%20Preparation/Behavioral%20Questions.md#81-how-would-you-describe-your-leadership-style).
 
 ### 07 Tell me about a team you built or grew STAR story
 
-Situation When we started the shared evaluation platform, it was me and two engineers, and more than ten agent teams were each building their own evaluation scripts with different definitions of quality.
-
-Task I needed to turn that into a small, strong team that other teams trusted, and into a platform that didn't depend on me.
-
-Action I grew the core group to six engineers over about a year, plus two embedded contributors from agent teams. I hired for judgment over familiarity with a framework: in interviews, I asked people to critique an evaluation, not just write code. I gave each engineer a clear area: runners and replay, judges and calibration, CI gates, and tracing integration. We set a few team norms: every decision gets a short written note, every metric has an owner, and a "could not score" result is never silently treated as a pass.
-
-Result The platform is used by more than ten agents, two of the engineers now lead their own areas and run design reviews without me, and another team got its whole evaluation suite running from our documentation without our help.
-
-Learning The team scales when the reasoning is written down, not when the lead works harder.
+> **Answer:** use the general answer, [82. Tell me about a team you built or grew](../../General%20Preparation/Behavioral%20Questions.md#82-tell-me-about-a-team-you-built-or-grew).
 
 ### 08 How do you hire? What's your bar?
 
-I look for three things: judgment, ownership and learning speed. In agentic AI, the tools change every few months, so I care less about whether someone knows a specific framework and more about whether they can reason about failure modes and trade-offs.
-
-I make the interview look like the job. For senior engineers, I give them a real but anonymized agent trace that went wrong and ask them to diagnose it and propose how they'd catch it next time. That shows debugging skill, product thinking and evaluation sense in forty-five minutes.
-
-I keep the bar consistent with a written rubric, calibrated debriefs where people write their feedback before they hear others, and I'm willing to leave a role open rather than hire someone who's only "fine". Over the last couple of years I've interviewed more than forty senior and principal candidates at Expedia, and the biggest lesson is that a bad hire costs far more than a slow hire.
-
-I also hire for the team, not just the role: if the team is all builders, I'll look for someone strong at reliability or evaluation, and I actively look for different backgrounds, because a team that thinks alike misses the same failure modes.
+> **Answer:** use the general answer, [53. How do you hire and assess engineers?](../../General%20Preparation/Behavioral%20Questions.md#53-how-do-you-hire-and-assess-engineers).
 
 ### 09 How do you mentor and grow engineers? STAR story
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
-Situation On the evaluation platform, I'd become the bottleneck: every release and most design questions came through me. A mid-level engineer on the itinerary agent team was using the toolkit and clearly wanted to go deeper.
-
-Task Turn them from a consumer of the platform into an owner of part of it.
-
-Action We paired on their first evaluator. In code review I focused on the why, not the what: why a "could not score" result has to be explicit, and why a metric's identity is separate from its threshold. I walked them through our decision log, including the options we rejected. Once they were comfortable, I handed them the release process, with me as reviewer, not author.
-
-Result Over about three months, they took over versioned releases, wrote the migration notes for adopting teams and ran a judge calibration review on their own. They were promoted to senior the following cycle.
-
-Learning Mentoring works when you hand over the reasoning, not just the code.
-
 ### 10 How do you handle an underperformer? STAR story
 
-My first assumption is that something is in the way, and my second is that it's my job to find out quickly, because waiting is unfair to both the person and the team.
-
-Situation An engineer working on our evaluation integrations kept missing milestones, and it was blocking the rollout to two agent teams.
-
-Task Get the work back on track without damaging trust, and be honest if it didn't improve.
-
-Action I talked with them privately and asked what was getting in the way before I talked about dates. Two things came out: the expectations were vague, and they were carrying a heavy on-call load. I made the expectations concrete, with smaller pieces and clear acceptance checks, paired on the hardest part, and worked with their manager to rebalance on-call. I also told them plainly what "on track" would look like in four weeks, so there were no surprises.
-
-Result Their next milestones landed on time, and they delivered the following two without help, which told me it was real ownership.
-
-Learning Start with clarity and support, and be explicit about the bar. If it hadn't improved, I'd have moved to a written performance plan with the manager and HR, with specific examples, because being kind also means being clear.
+> **Answer:** use the general answer, [30. How do you handle a teammate who is underperforming?](../../General%20Preparation/Behavioral%20Questions.md#30-how-do-you-handle-a-teammate-who-is-underperforming).
 
 ### 11 Tell me about giving someone difficult feedback STAR story
 
-Situation A strong senior engineer on my team was technically excellent but was dominating design reviews. Two junior engineers told me privately they'd stopped raising concerns.
-
-Task Give feedback that changed the behavior without losing the engineer's energy, which the team needed.
-
-Action I gave the feedback within a day, one-to-one, and used a specific example: in the last review, two concerns were dismissed before they were explained, and one of them turned out to be a real bug later. I described the impact, not their intent. Then I asked how they saw it. They hadn't noticed, and they were a bit defensive at first. We agreed on a concrete change: in reviews they would ask questions first and give their own view last, and I asked them to co-run the next review with one of the junior engineers.
-
-Result Within a few weeks the reviews were noticeably more balanced, the junior engineers were raising issues again, and the senior engineer told me later that co-running the review was the most useful thing I'd asked of them that year.
-
-Learning Feedback lands when it's fast, specific and about impact, and when it comes with a way to grow, not just a correction.
+> **Answer:** use the general answer, [34. Tell me about difficult feedback you gave](../../General%20Preparation/Behavioral%20Questions.md#34-tell-me-about-difficult-feedback-you-gave).
 
 ### 12 How do you handle conflict between engineers or teams? STAR story
 
-Situation A senior engineer on a partner team pushed back hard on every change we proposed to a shared tracing schema. Our evaluation platform needed new fields on the traces, and meetings were getting tense. We were close to escalating it to our managers.
-
-Task Get the schema change done in a way that kept the relationship and didn't break the partner team.
-
-Action Instead of arguing the design again in a group meeting, I set up a one-to-one and asked what they were actually worried about. It turned out their team had been burned by a schema change that broke their dashboards without warning, and they'd spent a weekend fixing it. So the real problem was trust, not the design. I proposed a compatibility window, where old and new fields both work for one release, and a contract test their team owned in our CI, so any change that broke their dashboards would fail our build, not their weekend.
-
-Result The change shipped a week later with no breakage, and they became one of the strongest reviewers of our schema changes.
-
-Learning Hard pushback usually has a reasonable concern behind it. Finding that concern is faster than winning the argument.
+> **Answer:** use the general answer, [29. Tell me about a conflict with a teammate or a difficult colleague. How did you resolve it?](../../General%20Preparation/Behavioral%20Questions.md#29-tell-me-about-a-conflict-with-a-teammate-or-a-difficult-colleague-how-did-you-resolve-it).
 
 ### 13 Do you want to manage people, or stay technical?
 
-Honestly, I want both, and I think this kind of role needs both. Over the last few years I've led through a mix of direct leadership and influence: I've run a core platform team, set direction for engineers across several agent teams, hired, mentored and handled the hard conversations.
-
-What I won't do is lose touch with the technical decisions. In agentic AI, the most important calls, like how an agent's memory is scoped or whether an evaluation actually measures what customers care about, are technical calls with product consequences. A leader who can't engage with them ends up managing by schedule.
-
-So if this role is a people-management role, I'm ready to own the team's outcomes, its growth and its health, and I'd still spend part of my time in design reviews and code. If it's a senior technical leadership role, I'd still invest heavily in growing people. I'd love to hear how you see the balance for this position.
+> **Answer:** use the general answer, [8. Do you want to stay an individual contributor or move into management?](../../General%20Preparation/Behavioral%20Questions.md#8-do-you-want-to-stay-an-individual-contributor-or-move-into-management).
 
 ### 14 How do you build a healthy, high-performing team culture?
 
@@ -244,15 +176,7 @@ Expect a product or business leader to probe how you choose, cut and measure. Na
 
 ### 16 How do you prioritize when everything is important? STAR story
 
-I start from the outcome we committed to and ask which work moves it and which work protects it. Then I sort into three buckets: things that are irreversible or risky if we get them wrong, which get attention first; things that move the main metric; and everything else, which waits or gets cut.
-
-Situation At one point I had platform adoption work, the lost feedback writes incident and new feature requests all at once.
-
-Action Data integrity came first, because every evaluation decision depended on those scores being right. Adoption came second, because that was our quarterly goal. I told the requesting teams plainly that new features would move by two sprints, and why.
-
-Result We fixed and backfilled the data within the week, hit the adoption goal, and most of the feature requests turned out to be solvable with configuration we already had.
-
-Learning Say no early and in writing. People handle a clear no much better than a vague yes.
+> **Answer:** use the general answer, [40. How do you prioritize when everything is urgent?](../../General%20Preparation/Behavioral%20Questions.md#40-how-do-you-prioritize-when-everything-is-urgent).
 
 ### 17 How do you balance new features with tech debt and reliability? STAR story
 
@@ -276,65 +200,23 @@ At Expedia that's how we handled personalization in the trip planner. Product wa
 
 ### 19 How do you measure your team's success?
 
-At three levels.
-
-Customer and business outcomes first: for an agent, task success rate, how often users accept or edit what the agent did, retention, conversion or support contacts avoided, depending on the product.
-
-Quality and reliability second: evaluation scores on a calibrated golden set, regression rate per release, latency to first token and to a complete answer, cost per successful task, and incident time to detect and resolve.
-
-Team health third: delivery predictability, on-call load, and whether people are growing and staying.
-
-I'm careful with one trap in AI: offline scores can look great while users struggle. So I always tie the offline evaluation back to production traces and real user behavior, and if the two disagree, I trust production.
+> **Answer:** use the general answer, [86. How do you measure your team’s success?](../../General%20Preparation/Behavioral%20Questions.md#86-how-do-you-measure-your-teams-success).
 
 ### 20 Tell me about a decision you made with incomplete information STAR story
 
-Situation Midway through building our evaluation SDK, Expedia's ML platform switched its default GenAI observability platform from Langfuse to LangSmith. We had teams onboarding in parallel, and we didn't know yet how complete the new platform's APIs would be.
-
-Task Keep teams moving without betting the SDK on a platform we didn't fully understand.
-
-Action I made a reversible decision: I put tracing and feedback behind a small adapter interface, shipped the Langfuse path we knew, and built the LangSmith path behind a flag. I also added reconciliation counts on every write, so we'd know immediately if scores weren't landing.
-
-Result The migration happened without stopping any team, and that reconciliation is what caught about half of one window's feedback writes going missing right after cutover. We fixed it with deterministic IDs and backfilled before anyone made a decision on bad data.
-
-Learning When information is incomplete, make the decision cheap to reverse and loud when it's wrong.
+> **Answer:** use the general answer, [43. Tell me about a decision you made with incomplete information](../../General%20Preparation/Behavioral%20Questions.md#43-tell-me-about-a-decision-you-made-with-incomplete-information).
 
 ### 21 Tell me about a time you failed STAR story
 
-Situation I chose Kubernetes jobs and Spark for our first evaluation platform, because it was the familiar pattern at Expedia for heavy processing.
-
-Task The platform had to work for many agent teams iterating quickly.
-
-Action It worked for the first adopter, but I underestimated the setup friction and how hard local development was once more teams joined. Engineers were waiting on cluster jobs to test a prompt change. I owned that, revisited the requirements with the adopting teams, and redesigned it as a Python-native SDK that teams run in their own repositories, with the heavy infrastructure only where it was truly needed.
-
-Result Onboarding became self-service: another team got its whole evaluation suite running from the documentation without our help, and the platform grew to more than ten agents.
-
-Learning Validate familiar infrastructure against the adopter's actual experience, and treat the first architecture as a decision to revisit, not a monument.
+> **Answer:** use the general answer, [32. Tell me about a project that failed or didn’t ship](../../General%20Preparation/Behavioral%20Questions.md#32-tell-me-about-a-project-that-failed-or-didnt-ship).
 
 ### 22 Tell me about your most impactful project STAR story
 
-Situation Expedia was launching AI agents for trip planning and lodging recommendations, but every team was measuring quality differently, releases were decided by a few people reading transcripts, and we'd had regressions reach customers.
-
-Task I set out to make agent quality measurable and release-gating across the company.
-
-Action I architected the shared evaluation platform: deterministic and LLM-based judges, judge calibration against human labels, multi-turn replay of real conversations, evaluation of production traces, and automated CI quality gates. I designed it as an SDK teams own, with shared contracts for metrics and traces, rather than a central service that would become a bottleneck.
-
-Result More than ten agents use it, with over a hundred metrics covering quality, safety, provenance and reliability. Release decisions moved from opinion to evidence, and it's one of the reasons our agent work could scale to the business results we've seen, more than fifty million dollars in incremental revenue across the agent portfolio.
-
-Learning In AI, the evaluation system is the product's steering wheel. Build it early.
-
-Likely follow-up: What was your personal contribution versus the team's?
-
-I owned the architecture and the core contracts, I wrote the first runner, the replay engine and the CI gate, and I led the design reviews and the adoption plan. The team built out the evaluator library, the calibration tooling and the dashboards. The revenue number is a portfolio result that many teams contributed to; my part was making it safe to ship and improve the agents quickly.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
 
 ### 23 What would you do in your first 90 days?
 
-In the first thirty days, I'd listen and learn. I'd meet every engineer one-to-one, sit with product, research and design, and read the last few incident reviews and evaluation results. I'd want to understand three things: what users actually struggle with, where the agents fail today, and how the team knows. I'd also ship something small myself, to learn the codebase and the release path.
-
-In days thirty to sixty, I'd agree on a short list of priorities with you and the product lead, written down with metrics. Often that's a quality bar and evaluation set everyone trusts, the top reliability or latency issue, and one gap in the team.
-
-In days sixty to ninety, I'd deliver a visible improvement against one of those metrics, put the operating rhythm in place, like design reviews, release gates and dashboards, and have a plan for hiring and growth.
-
-What I wouldn't do is arrive with a reorganization or a rewrite. I'd earn the right to change things by understanding them first.
+> **Answer:** use the general answer, [52. What would you do in your first 90 days?](../../General%20Preparation/Behavioral%20Questions.md#52-what-would-you-do-in-your-first-90-days).
 
 ### 24 How do you make build-versus-buy decisions, for example on models or agent frameworks?
 
@@ -406,11 +288,7 @@ With freemium funnels bringing in a hundred million new creative users, cost per
 
 ### 30 How do multi-agent systems fail, and how do you debug them?
 
-They fail in the seams: a handoff that loses context, state that isn't invalidated when the user changes their mind, an agent that loops between tools, a tool result that silently truncates, or a judge that rewards the wrong thing.
-
-To debug them you need to see the whole conversation, not just one call. At Expedia I built a conversation debugger that showed live conversations step by step: each agent decision, the prompt and tool calls, state changes and timings, all joined by one correlation ID. That reduced our time to detect and resolve issues by about seventy percent.
-
-Then every bug becomes a replayable test. When we found the stale hotel context bug, we didn't just fix it, we added conversations with mid-stream intent changes to the replay suite. Over time that suite is the team's memory of everything that ever went wrong.
+> **Answer:** use the general answer, [87. How do multi-agent systems fail, and how do you debug them?](../../General%20Preparation/Behavioral%20Questions.md#87-how-do-multi-agent-systems-fail-and-how-do-you-debug-them).
 
 ### 31 What's your view on open protocols like MCP and agent-to-agent communication?
 
@@ -422,9 +300,7 @@ The risks are security and quality. Every external tool or agent is an injection
 
 ### 32 How do you stay current in AI, and how do you decide what's worth adopting?
 
-I read papers and release notes every week, but the habit that matters most is trying things on our own evaluation set. Every new model or technique gets a small, time-boxed comparison against our golden tasks before anyone argues about it.
-
-I adopt when it's measurably better on something we care about, like quality, latency or cost, and when we can roll it back. I'm skeptical of anything that only looks good on public benchmarks. For example, we tried using synthetic conversations to grow our test sets, and the agents scored noticeably higher on them than on real traffic, so it overstated quality. We kept synthetic data only for generating variations of real scenarios, with human review.
+> **Answer:** use the general answer, [47. How do you stay current in a field that changes as fast as AI?](../../General%20Preparation/Behavioral%20Questions.md#47-how-do-you-stay-current-in-a-field-that-changes-as-fast-as-ai).
 
 ## Closing questions
 
@@ -432,9 +308,7 @@ Short, honest, and forward-looking. Practise the last one as your closing statem
 
 ### 33 What are your strengths and your biggest weakness?
 
-My biggest strength is turning an ambiguous, cross-team AI problem into a system other teams can rely on, with the reasoning written down so it scales beyond me. A second is rigor: I don't claim a result I can't support.
-
-My biggest weakness has been an instinct to build the reference implementation myself. It's fast in the moment, but it can make me a bottleneck. During the evaluation platform rollout, I reviewed every team's integration personally, and within a few weeks teams were waiting on me. I wrote the checklist down, turned the common issues into automated contract tests and shared reviews with an engineer I was mentoring. Now I review only the unusual cases, and more of my impact comes through other people, which is the shift I keep investing in as a leader.
+> **Answer:** use the general answers, [11. What is your biggest weakness?](../../General%20Preparation/Behavioral%20Questions.md#11-what-is-your-biggest-weakness) and [10. What is your biggest strength?](../../General%20Preparation/Behavioral%20Questions.md#10-what-is-your-biggest-strength).
 
 ### 34 Where do you see yourself in three to five years?
 
@@ -442,7 +316,7 @@ I'd like to be the leader people at Adobe trust for how agentic products get bui
 
 ### 35 What are your compensation expectations?
 
-I'm focused on finding the right role first, and I'm confident we can get to a fair number if it's the right match. I'd like to understand the level and the full package for this position. If it helps, I can share that I'm looking at senior leadership roles in AI, and I'd expect the offer to be competitive with that market, including equity.
+> **Answer:** use the general answer, [13. What are your compensation expectations?](../../General%20Preparation/Behavioral%20Questions.md#13-what-are-your-compensation-expectations).
 
 ### 36 Logistics: location, work authorization and start date
 

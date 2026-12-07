@@ -1,6 +1,6 @@
 # Shared Evaluation SDK Project Application Response
 
-[Evaluation Platform project deep dive](Expedia%20AI%20Evaluation%20Platform.md) · [Details to verify](Expedia%20AI%20Evaluation%20Platform.md#details-filled-in)
+[Evaluation Platform project deep dive](Expedia%20AI%20Evaluation%20Platform.md) · [Details to verify](Expedia%20AI%20Evaluation%20Platform.md#details-to-verify)
 
 ## Contents
 

@@ -2,13 +2,13 @@
 
 Vinit Asher • Prepared November 23, 2026 • For the back-to-back coding and hiring manager rounds. Assumed role: Staff / Principal AI engineer or AI engineering leader in Palo Alto (Rivian Assistant, agentic framework, or Enterprise AI). Companion: [Rivian Hiring Manager Interview Preparation](Rivian%20Hiring%20Manager%20Interview%20Preparation.md). **Contents**
 
-1.  [The short version](#short)
-2.  [What Rivian's coding round looks like](#format)
-3.  [How to run the 45 minutes](#run)
-4.  [Problems with Java solutions](#problems)
-5.  [Java patterns to have at your fingertips](#patterns)
-6.  [AI and vehicle questions that may come up](#domain)
-7.  [Back-to-back day plan](#day)
+1.  [The short version](#the-short-version)
+2.  [What Rivian's coding round looks like](#what-rivians-coding-round-looks-like)
+3.  [How to run the 45 minutes](#how-to-run-the-45-minutes)
+4.  [Problems with Java solutions](#problems-with-java-solutions)
+5.  [Java patterns to have at your fingertips](#java-patterns-to-have-at-your-fingertips)
+6.  [AI and vehicle questions that may come up](#ai-and-vehicle-questions-that-may-come-up)
+7.  [Back-to-back day plan](#back-to-back-day-plan)
 8.  [Sources](#sources)
 
 ## The short version
@@ -16,7 +16,7 @@ Vinit Asher • Prepared November 23, 2026 • For the back-to-back coding and h
 - Rivian's coding round is reported as **live, about 45 minutes, LeetCode easy to medium**, sometimes on HackerRank, with friendly interviewers who give hints.
 - They grade **communication and working code** together. One candidate was turned down for getting stuck and going quiet; another because some test cases failed. So: talk the whole time, and test your code out loud before you say "done".
 - Reported topics: **binary search, dynamic programming, basic API parsing, a "memory" question (think LRU cache), an object-oriented problem tied to the team's code, reading existing code and optimizing it, and sorting from scratch.**
-- If you only have an hour: do [LRU cache](#p1), [telemetry parsing](#p3), [merge intervals](#p4), [charging stops](#p7), and [the tool router](#p12). Read the "say this" lines aloud.
+- If you only have an hour: do [LRU cache](#lru-cache-must-know-hash-map--doubly-linked-list), [telemetry parsing](#parse-telemetry-and-report-per-vehicle-stats-must-know-parsing-hash-map-defensive-input), [merge intervals](#merge-intervals-and-find-free-calendar-slots-must-know-sorting--sweep), [charging stops](#minimum-charging-stops-on-a-road-trip-likely-dp-greedy--heap-or-dp), and [the tool router](#design-style-in-car-assistant-tool-router-must-know-for-an-ai-role-oop-validation-safety-policy-timeouts). Read the "say this" lines aloud.
 
 ## What Rivian's coding round looks like
 
@@ -25,7 +25,7 @@ Vinit Asher • Prepared November 23, 2026 • For the back-to-back coding and h
 | Format               | Live coding over video, sometimes HackerRank; around 45 minutes                                         | Ask at the start which language and whether code must run. Java is fine.                                                 |
 | Difficulty           | Easy to medium; one Senior SWE report said the bar was high and failing test cases counted against them | Get a correct simple solution first, then optimize.                                                                      |
 | Style                | Practical: API parsing, OOP tied to the team's codebase, reading code and optimizing it                 | Treat it like a code review with a colleague. Name edge cases and bad input.                                             |
-| Domain surprises     | A CAN-protocol question with no warning; ML roles got CNN or CUDA coding                                | For an AI-assistant role, the domain question is more likely tool calling, evaluation, or latency. See [below](#domain). |
+| Domain surprises     | A CAN-protocol question with no warning; ML roles got CNN or CUDA coding                                | For an AI-assistant role, the domain question is more likely tool calling, evaluation, or latency. See [below](#ai-and-vehicle-questions-that-may-come-up). |
 | Hiring manager round | Mostly behavioral plus light technical; one report had a coding problem inside the HM round             | Keep this page open between rounds; skim the top five again.                                                             |
 
 ## How to run the 45 minutes
@@ -44,20 +44,20 @@ Vinit Asher • Prepared November 23, 2026 • For the back-to-back coding and h
 
 Every solution below was compiled and run with its test in `main`. Click a problem to expand it. Priority: Must know top priority, Likely next, Warm-up five-minute problems.
 
-1.  [LRU cache](#p1) Must know
-2.  [First bad OTA build, and search a rotated array](#p2) Must know
-3.  [Parse telemetry and report per-vehicle stats](#p3) Must know
-4.  [Merge intervals and find free calendar slots](#p4) Must know
-5.  [Rate limiter for assistant tool calls (token bucket)](#p5) Must know
-6.  [Top K most frequent diagnostic codes](#p6) Likely
-7.  [Minimum charging stops on a road trip](#p7) Likely (DP)
-8.  [Order OTA module updates by dependency](#p8) Likely
-9.  [Shortest drive time between two places](#p9) Likely
-10. [Sliding window: longest unique substring, and window max](#p10) Likely
-11. [Time-based key-value store for vehicle signals](#p11) Likely
-12. [Design-style: in-car assistant tool router](#p12) Must know for an AI role
-13. [Valid brackets](#p13) Warm-up
-14. [Implement a sort from scratch (merge sort)](#p14) Warm-up
+1.  [LRU cache](#lru-cache-must-know-hash-map--doubly-linked-list) Must know
+2.  [First bad OTA build, and search a rotated array](#first-bad-ota-build-and-search-a-rotated-array-must-know-binary-search) Must know
+3.  [Parse telemetry and report per-vehicle stats](#parse-telemetry-and-report-per-vehicle-stats-must-know-parsing-hash-map-defensive-input) Must know
+4.  [Merge intervals and find free calendar slots](#merge-intervals-and-find-free-calendar-slots-must-know-sorting--sweep) Must know
+5.  [Rate limiter for assistant tool calls (token bucket)](#rate-limiter-for-assistant-tool-calls-token-bucket-must-know-concurrency-design-style) Must know
+6.  [Top K most frequent diagnostic codes](#top-k-most-frequent-diagnostic-codes-likely-hash-map--heap) Likely
+7.  [Minimum charging stops on a road trip](#minimum-charging-stops-on-a-road-trip-likely-dp-greedy--heap-or-dp) Likely (DP)
+8.  [Order OTA module updates by dependency](#order-ota-module-updates-by-dependency-likely-graph-topological-sort) Likely
+9.  [Shortest drive time between two places](#shortest-drive-time-between-two-places-likely-graph-dijkstra) Likely
+10. [Sliding window: longest unique substring, and window max](#sliding-window-longest-unique-substring-and-window-max-likely-two-pointers-monotonic-deque) Likely
+11. [Time-based key-value store for vehicle signals](#time-based-key-value-store-for-vehicle-signals-likely-treemap-floor-lookup) Likely
+12. [Design-style: in-car assistant tool router](#design-style-in-car-assistant-tool-router-must-know-for-an-ai-role-oop-validation-safety-policy-timeouts) Must know for an AI role
+13. [Valid brackets](#valid-brackets-warm-up-stack) Warm-up
+14. [Implement a sort from scratch (merge sort)](#implement-a-sort-from-scratch-merge-sort-warm-up-divide-and-conquer) Warm-up
 
 ### LRU cache Must know Hash map + doubly linked list
 

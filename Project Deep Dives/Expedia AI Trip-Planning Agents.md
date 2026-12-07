@@ -6,7 +6,7 @@ Vinit Asher · Project deep dive · Expedia Group, Agentic AI · 2023 to present
 
 Every answer below is written to be read aloud. Story answers use **Situation, Task, Action, Result, Learning**. Key terms are in bold so you can glance at them mid-answer. For the module-level code walkthrough and diagrams, see the Expedia Agent Project Interview Guide in Project Deep Dives.
 
-[Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
+[Details to verify](#details-to-verify) lists assumptions in the draft. Check those details before using them in an interview.
 
 [Agent project interview guide](Expedia%20Agent%20Guide/Expedia%20Agent%20Project%20Interview%20Guide.md)
 
@@ -24,8 +24,8 @@ Every answer below is written to be read aloud. Story answers use **Situation, T
 10. [Results and how we measured them](#results-and-how-we-measured-them)
 11. [What I'd do differently](#what-id-do-differently)
 12. [Interviewer follow-up questions](#interviewer-follow-up-questions)
-13. [Details to verify](#details-filled-in)
-14. [Updates](#project-guide-updates)
+13. [Details to verify](#details-to-verify)
+14. [Updates](#updates)
 
 ------------------------------------------------------------------------
 

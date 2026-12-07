@@ -14,7 +14,7 @@ Aizaaz’s preparation email specifies a collaborative practical problem involvi
 
 Verified from the preparation email and latest reminder on November 3. The role listing is linked on the final page; its current page requires JavaScript, so the recruiter’s email is the primary format evidence here.
 
-[Stack mock](#stack)[Partitioner mock](#partitioner)[Tomorrow](#tomorrow)[Interview pacing](#pacing)[Ready when](#ready)
+[Stack mock](#stack-interpreter-mock-45-min)[Partitioner mock](#message-partitioner-mock-45-min)[Tomorrow](#wednesday-follow-through)[Interview pacing](#flexible-pacing-for-45-minutes)[Ready when](#ready-when)
 
 ## Tonight · three hours
 

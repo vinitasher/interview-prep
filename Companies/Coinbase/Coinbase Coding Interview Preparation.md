@@ -2,14 +2,14 @@
 
 ## Contents
 
-- [Coinbase Coding Interview Prep](#coinbase-coding-interview-prep)
+- [Coinbase Coding Interview Prep](#coinbase-coding-interview-preparation)
   - [The short version](#the-short-version)
   - [What the coding rounds look like](#what-the-coding-rounds-look-like)
   - [How to read the evidence](#how-to-read-the-evidence)
   - [Part 1: Coinbase-reported problems](#part-1-coinbase-reported-problems)
   - [Part 2: General practice problems (not reported as asked by Coinbase)](#part-2-general-practice-problems-not-reported-as-asked-by-coinbase)
   - [Java patterns](#java-patterns)
-  - [10-day practice plan](#day-practice-plan)
+  - [10-day practice plan](#10-day-practice-plan)
   - [Sources](#sources)
 
 Candidate reports, LeetCode practice links and a 10-day plan. Research checked October 24, 2026.

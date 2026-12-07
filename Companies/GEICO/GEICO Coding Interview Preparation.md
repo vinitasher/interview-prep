@@ -3,21 +3,21 @@
 ## Contents
 
 - [The short version](#the-short-version)
-- [What the coding rounds look like](#rounds)
-- [How to read the evidence](#evidence)
-- [Topic frequency](#frequency)
+- [What the coding rounds look like](#what-the-coding-rounds-look-like)
+- [How to read the evidence](#how-to-read-the-evidence)
+- [Topic frequency](#topic-frequency)
 - [Priority index](#priority-index)
 - [Problems by topic](#problems-by-topic)
-  - [A. Problems reported from GEICO live rounds](#reported)
-  - [B. GEICO-tagged greedy and string problems](#greedy)
-  - [C. Dynamic programming](#dp)
-  - [D. Grids and simulation](#grid)
-  - [E. Arrays, intervals, hashing and heaps](#arrays)
-  - [F. Design-style coding for a Staff loop](#design)
-- [How to run the round](#opening)
-- [Codility and CodeSignal screens](#codility)
+  - [A. Problems reported from GEICO live rounds](#a-problems-reported-from-geico-live-rounds)
+  - [B. GEICO-tagged greedy and string problems](#b-geico-tagged-greedy-and-string-problems)
+  - [C. Dynamic programming](#c-dynamic-programming)
+  - [D. Grids and simulation](#d-grids-and-simulation)
+  - [E. Arrays, intervals, hashing and heaps](#e-arrays-intervals-hashing-and-heaps)
+  - [F. Design-style coding for a Staff loop](#f-design-style-coding-for-a-staff-loop)
+- [How to run the round](#how-to-run-the-round)
+- [Codility and CodeSignal screens](#codility-and-codesignal-screens)
 - [Java patterns](#java-patterns)
-- [7-day practice plan](#plan)
+- [7-day practice plan](#7-day-practice-plan)
 - [Sources](#sources)
 
 The coding questions GEICO candidates report, and the problems on GEICO's tagged list, with worked Java solutions, a short line to say for each, and spoken answers to the follow-up questions. Research checked November 11, 2026. Role: Staff Software Engineer, Digital Experience (R0065182), from your recruiter-screen notes.
@@ -27,7 +27,7 @@ The coding questions GEICO candidates report, and the problems on GEICO's tagged
 ## The short version
 
 - **Expect LeetCode mediums, not a practical build.** Staff and Senior candidates in 2025 and 2026 describe a coding screen, then a loop with one or two coding rounds, one or two system design rounds, and a behavioral or hiring-manager round. The coding is consistently called “LC medium” \[S1, S2, S4, S5\].
-- **The coding may be on Codility or CodeSignal.** Two Senior candidates said the “LeetCode” rounds actually ran on Codility or CodeSignal \[S2, S3\]. That means hidden tests and performance tests, so edge cases and complexity count as much as the idea. See [the screen section](#codility).
+- **The coding may be on Codility or CodeSignal.** Two Senior candidates said the “LeetCode” rounds actually ran on Codility or CodeSignal \[S2, S3\]. That means hidden tests and performance tests, so edge cases and complexity count as much as the idea. See [the screen section](#codility-and-codesignal-screens).
 - **Greedy and DP dominate.** Most of GEICO's tagged list is greedy, and a 2025 Senior candidate said rounds were mostly greedy and DP, with knapsack-style problems common \[S5, S9, S10\]. Sections B and C cover these.
 - **Five problems have been named by real candidates.** Largest Palindromic Number (more than once), Valid Sudoku, Top K Frequent Words, “one edit away” including a move, and N unique integers summing to zero \[S7, S8\]. Do those first.
 - **The hiring manager also codes.** In one reported loop, the hiring-manager round included a short coding exercise with a “make it random” follow-up \[S7\]. Be ready to code in any round.
@@ -74,33 +74,33 @@ How the problems in this guide spread across topics. Greedy is the largest becau
 
 | Priority | Problem                                                                                            | Topic                                    | Evidence                      |
 |----------|----------------------------------------------------------------------------------------------------|------------------------------------------|-------------------------------|
-| P1       | [Can one string become another with at most one edit (add, remove, replace or move)?](#p-one-edit) | Problems reported from GEICO live rounds | Reported                      |
-| P1       | [Grid Game: two robots on a 2-row grid](#p-grid-game)                                              | Problems reported from GEICO live rounds | Reported (likely match)       |
-| P1       | [Valid Sudoku](#p-sudoku)                                                                          | Problems reported from GEICO live rounds | Reported                      |
-| P1       | [Largest palindromic number](#p-palindrome)                                                        | GEICO-tagged greedy and string problems  | Reported + GEICO-tagged       |
-| P1       | [Maximum number of potholes that can be fixed](#p-potholes)                                        | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
-| P1       | [Cinema seat allocation](#p-cinema)                                                                | GEICO-tagged greedy and string problems  | GEICO-tagged (recent)         |
-| P1       | [Minimum food buckets to feed the hamsters](#p-hamsters)                                           | GEICO-tagged greedy and string problems  | GEICO-tagged (recent)         |
-| P1       | [Coin change (fewest coins)](#p-coin)                                                              | Dynamic programming                      | GEICO-tagged + reported topic |
-| P1       | [Best time to buy and sell stock with cooldown](#p-stock-cool)                                     | Dynamic programming                      | GEICO-tagged                  |
-| P1       | [Merge intervals](#p-merge)                                                                        | Arrays, intervals, hashing and heaps     | GEICO-tagged                  |
-| P2       | [Find N unique integers that sum to zero](#p-sum-zero)                                             | Problems reported from GEICO live rounds | Reported                      |
-| P2       | [Top K frequent words](#p-topk-words)                                                              | Problems reported from GEICO live rounds | Reported                      |
-| P2       | [Steps to reduce a binary number to one](#p-binary-steps)                                          | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
-| P2       | [Longest happy string](#p-happy)                                                                   | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
-| P2       | [Remove all occurrences of a substring](#p-remove-occ)                                             | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
-| P2       | [Best time to buy and sell stock II](#p-stock2)                                                    | Dynamic programming                      | GEICO-tagged                  |
-| P2       | [Spaces cleaned by a cleaning robot](#p-robot)                                                     | Grids and simulation                     | GEICO-tagged                  |
-| P2       | [Path with maximum minimum value](#p-maxmin)                                                       | Grids and simulation                     | GEICO-tagged                  |
-| P2       | [Minimum moves to spread stones over a grid](#p-stones)                                            | Grids and simulation                     | GEICO-tagged                  |
-| P2       | [First missing positive](#p-first-missing)                                                         | Arrays, intervals, hashing and heaps     | GEICO-tagged (the one Hard)   |
-| P2       | [Autocomplete: trie with top-k suggestions and a minimum prefix length](#p-autocomplete)           | Design-style coding for a Staff loop     | Reported prompt               |
-| P2       | [LRU cache](#p-lru)                                                                                | Design-style coding for a Staff loop     | Common pattern                |
-| P3       | [Integer to Roman](#p-roman)                                                                       | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
-| P3       | [Find all duplicates in an array](#p-dups)                                                         | Arrays, intervals, hashing and heaps     | Reported (warm-up)            |
-| P3       | [Rectangle overlap](#p-rect)                                                                       | Arrays, intervals, hashing and heaps     | Reported (warm-up)            |
-| P3       | [Target indices after sorting](#p-target)                                                          | Arrays, intervals, hashing and heaps     | Reported (warm-up)            |
-| P3       | [Remove all adjacent duplicates in a string](#p-adjdup)                                            | Arrays, intervals, hashing and heaps     | GEICO-tagged (the one Easy)   |
+| P1       | [Can one string become another with at most one edit (add, remove, replace or move)?](#can-one-string-become-another-with-at-most-one-edit-add-remove-replace-or-move) | Problems reported from GEICO live rounds | Reported                      |
+| P1       | [Grid Game: two robots on a 2-row grid](#grid-game-two-robots-on-a-2-row-grid)                                              | Problems reported from GEICO live rounds | Reported (likely match)       |
+| P1       | [Valid Sudoku](#valid-sudoku)                                                                          | Problems reported from GEICO live rounds | Reported                      |
+| P1       | [Largest palindromic number](#largest-palindromic-number)                                                        | GEICO-tagged greedy and string problems  | Reported + GEICO-tagged       |
+| P1       | [Maximum number of potholes that can be fixed](#maximum-number-of-potholes-that-can-be-fixed)                                        | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
+| P1       | [Cinema seat allocation](#cinema-seat-allocation)                                                                | GEICO-tagged greedy and string problems  | GEICO-tagged (recent)         |
+| P1       | [Minimum food buckets to feed the hamsters](#minimum-food-buckets-to-feed-the-hamsters)                                           | GEICO-tagged greedy and string problems  | GEICO-tagged (recent)         |
+| P1       | [Coin change (fewest coins)](#coin-change-fewest-coins)                                                              | Dynamic programming                      | GEICO-tagged + reported topic |
+| P1       | [Best time to buy and sell stock with cooldown](#best-time-to-buy-and-sell-stock-with-cooldown)                                     | Dynamic programming                      | GEICO-tagged                  |
+| P1       | [Merge intervals](#merge-intervals)                                                                        | Arrays, intervals, hashing and heaps     | GEICO-tagged                  |
+| P2       | [Find N unique integers that sum to zero](#find-n-unique-integers-that-sum-to-zero)                                             | Problems reported from GEICO live rounds | Reported                      |
+| P2       | [Top K frequent words](#top-k-frequent-words)                                                              | Problems reported from GEICO live rounds | Reported                      |
+| P2       | [Steps to reduce a binary number to one](#steps-to-reduce-a-binary-number-to-one)                                          | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
+| P2       | [Longest happy string](#longest-happy-string)                                                                   | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
+| P2       | [Remove all occurrences of a substring](#remove-all-occurrences-of-a-substring)                                             | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
+| P2       | [Best time to buy and sell stock II](#best-time-to-buy-and-sell-stock-ii)                                                    | Dynamic programming                      | GEICO-tagged                  |
+| P2       | [Spaces cleaned by a cleaning robot](#spaces-cleaned-by-a-cleaning-robot)                                                     | Grids and simulation                     | GEICO-tagged                  |
+| P2       | [Path with maximum minimum value](#path-with-maximum-minimum-value)                                                       | Grids and simulation                     | GEICO-tagged                  |
+| P2       | [Minimum moves to spread stones over a grid](#minimum-moves-to-spread-stones-over-a-grid)                                            | Grids and simulation                     | GEICO-tagged                  |
+| P2       | [First missing positive](#first-missing-positive)                                                         | Arrays, intervals, hashing and heaps     | GEICO-tagged (the one Hard)   |
+| P2       | [Autocomplete: trie with top-k suggestions and a minimum prefix length](#autocomplete-trie-with-top-k-suggestions-and-a-minimum-prefix-length)           | Design-style coding for a Staff loop     | Reported prompt               |
+| P2       | [LRU cache](#lru-cache)                                                                                | Design-style coding for a Staff loop     | Common pattern                |
+| P3       | [Integer to Roman](#integer-to-roman)                                                                       | GEICO-tagged greedy and string problems  | GEICO-tagged                  |
+| P3       | [Find all duplicates in an array](#find-all-duplicates-in-an-array)                                                         | Arrays, intervals, hashing and heaps     | Reported (warm-up)            |
+| P3       | [Rectangle overlap](#rectangle-overlap)                                                                       | Arrays, intervals, hashing and heaps     | Reported (warm-up)            |
+| P3       | [Target indices after sorting](#target-indices-after-sorting)                                                          | Arrays, intervals, hashing and heaps     | Reported (warm-up)            |
+| P3       | [Remove all adjacent duplicates in a string](#remove-all-adjacent-duplicates-in-a-string)                                            | Arrays, intervals, hashing and heaps     | GEICO-tagged (the one Easy)   |
 
 ## Problems by topic
 

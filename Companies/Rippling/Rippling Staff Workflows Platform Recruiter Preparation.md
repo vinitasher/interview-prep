@@ -32,7 +32,7 @@ What I enjoy most is spotting problems that several teams are solving on their o
 
 **Be ready for:** Which code and decisions were yours, and which outcomes belonged to the wider team?
 
-**Practice index**[Q1 Tell me about yourself](#q1)[Q2 Why Rippling](#q2)[Q3 Why the Workflows Platform role](#q3)[Q4 Which project best demonstrates your end-to-end ownership](#q4)[Q5 What makes your experience Staff-level](#q5)[Q6 How do you influence teams without authority](#q6)[Q7 Tell me about a technical decision you changed](#q7)[Q8 How do you know your platform or workflow change improved things](#q8)[Q9 Your recent work is AI-focused. How does it transfer to business workflows](#q9)[Q10 How closely does your background match the stack](#q10)[Q11 Why are you exploring a move, and what are you looking for next](#q11)[Q12 What are your compensation, location, authorization and start-date requirements](#q12)
+**Practice index**[Q1 Tell me about yourself](#q1-tell-me-about-yourself)[Q2 Why Rippling](#q2-why-rippling)[Q3 Why the Workflows Platform role](#q3-why-the-workflows-platform-role)[Q4 Which project best demonstrates your end-to-end ownership](#q4-which-project-best-demonstrates-your-end-to-end-ownership)[Q5 What makes your experience Staff-level](#q5-what-makes-your-experience-staff-level)[Q6 How do you influence teams without authority](#q6-how-do-you-influence-teams-without-authority)[Q7 Tell me about a technical decision you changed](#q7-tell-me-about-a-technical-decision-you-changed)[Q8 How do you know your platform or workflow change improved things](#q8-how-do-you-know-your-platform-or-workflow-change-improved-things)[Q9 Your recent work is AI-focused. How does it transfer to business workflows](#q9-your-recent-work-is-ai-focused-how-does-it-transfer-to-business-workflows)[Q10 How closely does your background match the stack](#q10-how-closely-does-your-background-match-the-stack)[Q11 Why are you exploring a move, and what are you looking for next](#q11-why-are-you-exploring-a-move-and-what-are-you-looking-for-next)[Q12 What are your compensation, location, authorization and start-date requirements](#q12-what-are-your-compensation-location-authorization-and-start-date-requirements)
 
 02 / Company and role
 
@@ -128,29 +128,15 @@ I’d use the evaluation platform redesign. I initially chose Kubernetes jobs an
 
 ### Q5 What makes your experience Staff-level
 
-Experience-based draft · add verified title and total experience when asked
-
-The strongest evidence is the combination of implementation and decisions that helped other teams deliver. I built reusable evaluation components and integrated them into a production itinerary-planning agent. I also changed the platform approach when the adopter experience showed that the original infrastructure was the wrong fit. In a separate personalization decision, I helped teams align on the traveler outcome rather than debate implementation preferences. I’d describe my scope through those examples rather than rely on a title alone.
-
-**Be ready for:** What changed for teams outside your immediate project because of your work?
+> **Answer:** use the general answer, [48. What makes your work Staff or Principal level?](../../General%20Preparation/Behavioral%20Questions.md#48-what-makes-your-work-staff-or-principal-level).
 
 ### Q6 How do you influence teams without authority
 
-Experience-based draft · no numeric freshness SLA supplied
-
-The data and ML teams disagreed on whether to retrieve personalization every turn or load it at conversation start. I centered the discussion on a traveler who usually likes museums but asks for outdoor activities today. Current intent must guide that turn; freshness of stored preferences is a separate requirement. We aligned on a freshness target and chose conversation-start loading with periodic refresh. That helped us ship without retrieving preferences on every turn. I’d be precise about my role in alignment and the implementation work owned by others.
-
-**Be ready for:** Who made the final decision, what was the freshness target, and what did you personally implement?
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
 
 ### Q7 Tell me about a technical decision you changed
 
-Experience-based draft
-
-I changed my evaluation-platform choice from Kubernetes jobs and Spark to a Python-native SDK approach. I’d optimized for an established processing pattern and underestimated how teams would set up, run and debug their evaluations locally. As adoption expanded, that mismatch became clear. I revisited the requirements around the developer’s workflow and designed a lighter integration that let teams own their pipelines. The lesson was to validate the adopter journey early, not assume familiar infrastructure is automatically the right abstraction.
-
-**Be ready for:** What evidence should you have gathered before making the first choice?
-
-05 / Evidence and fit
+> **Answer:** use the general answer, [44. Tell me about a time you changed your mind on a design](../../General%20Preparation/Behavioral%20Questions.md#44-tell-me-about-a-time-you-changed-your-mind-on-a-design).
 
 ## Explain the transfer honestly
 
@@ -188,21 +174,11 @@ Ask how the team divides deterministic orchestration, AI-assisted workflow creat
 
 ### Q11 Why are you exploring a move, and what are you looking for next
 
-Personal facts required · do not invent dissatisfaction, a planned departure or a career goal
-
-I’ve valued the opportunity to work on agent systems and shared infrastructure at Expedia. I’m exploring because \[your actual reason\]. What I want next is \[your genuine priority: scope, product ownership, platform work, team environment or another reason\]. The experience I’d like to build on is hands-on engineering combined with technical decisions that help other teams deliver. I’d like to understand how that fits the work this team needs done.
-
-**Be ready for:** What would make you leave, and what would make you stay?
+> **Answer:** use the general answers, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave) and [4. What are you looking for in your next role?](../../General%20Preparation/Behavioral%20Questions.md#4-what-are-you-looking-for-in-your-next-role).
 
 ### Q12 What are your compensation, location, authorization and start-date requirements
 
-Personal facts required · fill in before using aloud
-
-I’m based in \[city/state\], and my office or remote constraints are \[facts\]. My work authorization is \[status\], and I \[do/do not\] need sponsorship \[now or later\]. My earliest realistic start is \[date or notice period\]. For compensation, I’d like to understand the level, location band and package structure. My own target is \[range and whether base or total compensation\], with \[actual flexibility\].
-
-**Be ready for:** Are the office expectations and location-specific cash/equity package compatible with your real constraints?
-
-The posting lists New York and San Francisco, a US salary range of \$180,000–\$315,000 plus benefits/equity, and at least three office days for office-based employees under current policy. Confirm the applicable location band and office expectations with Logan. [Posting pay and location details](https://ats.rippling.com/rippling/jobs/cdf1b3f4-e746-4f35-986a-b1eb2a70a628)
+> **Answer:** use the general answers, [13. What are your compensation expectations?](../../General%20Preparation/Behavioral%20Questions.md#13-what-are-your-compensation-expectations) and [14. Logistics: location, work authorization, notice period, start date](../../General%20Preparation/Behavioral%20Questions.md#14-logistics-location-work-authorization-notice-period-start-date).
 
 ### Questions to ask Logan
 

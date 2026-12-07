@@ -6,7 +6,7 @@ Vinit Asher · Project deep dive · Oracle · 2016 to 2020
 
 Use this project for **career depth**, **conversational AI before LLMs**, **testing non-trivial systems**, **platform architecture** and **"why are you good at AI evaluation?"**.
 
-[Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
+[Details to verify](#details-to-verify) lists assumptions in the draft. Check those details before using them in an interview.
 
 **Contents**
 
@@ -21,8 +21,8 @@ Use this project for **career depth**, **conversational AI before LLMs**, **test
 9.  [Results and how we measured them](#results-and-how-we-measured-them)
 10. [What I'd do differently](#what-id-do-differently)
 11. [Interviewer follow-up questions](#interviewer-follow-up-questions)
-12. [Details to verify](#details-filled-in)
-13. [Updates](#project-guide-updates)
+12. [Details to verify](#details-to-verify)
+13. [Updates](#updates)
 
 ------------------------------------------------------------------------
 

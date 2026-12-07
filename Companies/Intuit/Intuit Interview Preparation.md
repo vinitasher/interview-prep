@@ -2,28 +2,28 @@
 
 Vinit Asher • Prepared November 30, 2026 for Tuesday, December 1 • First round: design discussion and whiteboard, then 25 minutes of live coding, no AI. Also covers hiring manager, values, AI and craft demo for later rounds • Read-aloud answers **Contents**
 
-1.  [Quick read (10 minutes)](#quick)
-2.  [Tomorrow's round: design, whiteboard, 25-minute coding](#tomorrow) (time box, IDE setup, scripts, reported questions, 10 designs with code)
-3.  [Which round is it? What to read](#rounds)
-4.  [Intuit in two minutes](#intuit)
-5.  [Story map](#stories)
-6.  [Opening and motivation](#open)
-7.  [Intuit values and behavioral](#values)
-8.  [Hiring manager: Staff scope](#hm)
-9.  [AI round](#ai)
-10. [System design](#design)
-11. [Craft demo](#craft)
-12. [Coding refresh](#coding)
-13. [Questions to ask](#ask)
-14. [Night-before checklist](#checklist)
-15. [Details filled in](#filled)
+1.  [Quick read (10 minutes)](#quick-read-10-minutes)
+2.  [Tomorrow's round: design, whiteboard, 25-minute coding](#tomorrows-round-design-whiteboard-then-25-minutes-of-coding) (time box, IDE setup, scripts, reported questions, 10 designs with code)
+3.  [Which round is it? What to read](#which-round-is-it-what-to-read)
+4.  [Intuit in two minutes](#intuit-in-two-minutes)
+5.  [Story map](#story-map)
+6.  [Opening and motivation](#opening-and-motivation)
+7.  [Intuit values and behavioral](#intuit-values-and-behavioral)
+8.  [Hiring manager: Staff scope](#hiring-manager-staff-scope)
+9.  [AI round](#ai-round)
+10. [System design](#system-design)
+11. [Craft demo](#craft-demo)
+12. [Coding refresh](#coding-refresh)
+13. [Questions to ask](#questions-to-ask)
+14. [Night-before checklist](#night-before-checklist)
+15. [Details filled in](#details-filled-in)
 16. [Sources](#sources)
 
 ## Quick read (10 minutes)
 
 Tomorrow
 
-**Design + whiteboard, then the last 25 minutes coding one component of your design, no AI.** Read [Tomorrow's round](#tomorrow) first. The most reported Intuit prompt is a [highly available tax refund status service](#d1). Disable AI completion in your IDE tonight.
+**Design + whiteboard, then the last 25 minutes coding one component of your design, no AI.** Read [Tomorrow's round](#tomorrows-round-design-whiteboard-then-25-minutes-of-coding) first. The most reported Intuit prompt is a [highly available tax refund status service](#d1-design-a-highly-available-service-to-check-tax-refund-status-most-reported). Disable AI completion in your IDE tonight.
 
 The six things to land, whatever the round
 
@@ -140,15 +140,15 @@ If time runs out
 
 | Prompt                                                                                                                                                 | Evidence                                                                                                                                                             | Component to code                         |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
-| **High-availability service to check tax refund status**                                                                                               | Two first-hand Glassdoor reports: Feb 2025 (Builder Catalyst) and Jul 2025 (Principal SWE, Mountain View, paired with a balanced-parentheses coding question) \[S6\] | [Refund status tracker](#d1)              |
-| Recurring payment system for vendors with flexible schedules                                                                                           | First-hand Glassdoor, Staff SWE (older, 2020) \[S6\]                                                                                                                 | [Recurring schedule](#d4)                 |
-| Build an AI-based service; design with AI integration                                                                                                  | First-hand Glassdoor, Principal Jan 2025; Senior Staff Jan 2026; Principal Nov 2025 (system design including AI/ML) \[S6\]                                           | [AI request router and validator](#d10)   |
-| Create a cache on a Spring API; extend a Spring app                                                                                                    | First-hand Glassdoor, Staff SWE, Mar 2026 \[S6\]                                                                                                                     | [LRU cache with TTL](#d7)                 |
-| Rate limiter; VIP-aware rate limiter                                                                                                                   | Question banks, Aug–Nov 2026 (not first-hand; signature `rateLimit(key, intervalSeconds, maxLimit)`) \[S7, S8\]                                                      | [Rate limiters](#d5)                      |
-| Thread-safe key generation service with base-62 keys                                                                                                   | Question bank, Nov 2026; also in your earlier coding guide \[S7\]                                                                                                    | [Key generator](#d9)                      |
-| Payment processing for small businesses; banking transaction and ledger system                                                                         | Vendor guides (not first-hand) \[S9\]                                                                                                                                | [Idempotent payments](#d2), [Ledger](#d3) |
-| Tax calculation engine with filing statuses                                                                                                            | Vendor guides \[S9\]                                                                                                                                                 | [Tax calculator](#d8)                     |
-| Notification system for overdue invoices                                                                                                               | Vendor guide \[S9\]                                                                                                                                                  | [Reminder scheduler](#d6)                 |
+| **High-availability service to check tax refund status**                                                                                               | Two first-hand Glassdoor reports: Feb 2025 (Builder Catalyst) and Jul 2025 (Principal SWE, Mountain View, paired with a balanced-parentheses coding question) \[S6\] | [Refund status tracker](#d1-design-a-highly-available-service-to-check-tax-refund-status-most-reported)              |
+| Recurring payment system for vendors with flexible schedules                                                                                           | First-hand Glassdoor, Staff SWE (older, 2020) \[S6\]                                                                                                                 | [Recurring schedule](#d4-design-a-recurring-payment-system-with-flexible-schedules-bill-pay-subscriptions)                 |
+| Build an AI-based service; design with AI integration                                                                                                  | First-hand Glassdoor, Principal Jan 2025; Senior Staff Jan 2026; Principal Nov 2025 (system design including AI/ML) \[S6\]                                           | [AI request router and validator](#d10-build-an-ai-based-service-ai-integration-in-the-design)   |
+| Create a cache on a Spring API; extend a Spring app                                                                                                    | First-hand Glassdoor, Staff SWE, Mar 2026 \[S6\]                                                                                                                     | [LRU cache with TTL](#d7-add-a-caching-layer-to-a-spring-api-reported-staff-march-2026)                 |
+| Rate limiter; VIP-aware rate limiter                                                                                                                   | Question banks, Aug–Nov 2026 (not first-hand; signature `rateLimit(key, intervalSeconds, maxLimit)`) \[S7, S8\]                                                      | [Rate limiters](#d5-design-a-rate-limiter-including-vip-tiers)                      |
+| Thread-safe key generation service with base-62 keys                                                                                                   | Question bank, Nov 2026; also in your earlier coding guide \[S7\]                                                                                                    | [Key generator](#d9-design-a-key-generation-service-unique-base-62-keys)                      |
+| Payment processing for small businesses; banking transaction and ledger system                                                                         | Vendor guides (not first-hand) \[S9\]                                                                                                                                | [Idempotent payments](#d2-design-a-payment-processing-system-for-small-businesses), [Ledger](#d3-design-a-banking-transaction-and-ledger-system-money-movement) |
+| Tax calculation engine with filing statuses                                                                                                            | Vendor guides \[S9\]                                                                                                                                                 | [Tax calculator](#d8-design-a-tax-calculation-engine-filing-statuses-many-rules)                     |
+| Notification system for overdue invoices                                                                                                               | Vendor guide \[S9\]                                                                                                                                                  | [Reminder scheduler](#d6-design-a-notification-system-for-overdue-invoices-quickbooks)                 |
 | Also seen: role-aware user views, running median over a sliding window, parking lot (LLD), vehicle telematics backend, phone contacts, movie ticketing | Mixed; older or question banks \[S6, S7\]                                                                                                                            | Prepare by talking, not coding            |
 
 No public report describes this exact first-round format (design, then 25 minutes of coding), so the pairing of prompt and component is my best guess. The coding in reports is LeetCode-medium or "extend a Spring app", so the components below are sized for 25 minutes.
@@ -1174,13 +1174,13 @@ public class Base62KeyGenerator {
 
 #### D10. Build an AI-based service (AI integration in the design)
 
-Reported in several Staff and Principal loops, and in the AI round. Reuse [the invoice-agent design](#design) and say this structure:
+Reported in several Staff and Principal loops, and in the AI round. Reuse [the invoice-agent design](#system-design) and say this structure:
 
 - An **AI request router**: the LLM classifies the user's request into one of a fixed set of intents or tools (refund status, invoice, payment) with typed arguments, at temperature 0, with structured output.
 - Code validates the arguments, checks permissions with the user's identity, then calls the microservice. The **response payload** is validated against its schema before the LLM turns it into words.
 - Guardrails: allow-list of tools, approval for money-moving actions, prompt-injection defense, PII masking, audit log.
 - Evaluation: a labeled set of requests for routing accuracy, LLM judge for answer quality, production trace sampling, quality gates in CI.
-- Code to offer: the JSON validation and retry component in the [AI round](#ai) section, or the policy layer in the invoice-agent design. Both are tested.
+- Code to offer: the JSON validation and retry component in the [AI round](#ai-round) section, or the policy layer in the invoice-agent design. Both are tested.
 
 ## Which round is it? What to read
 
@@ -1271,89 +1271,53 @@ Mean time to detect and resolve issues dropped by about seventy percent, and it 
 
 ### 06. Courage: tell me about a time you challenged the direction or changed your own mind
 
-Evaluation platform
-
-When I started the evaluation platform, my first design was a central service: Kubernetes jobs and Spark to run evaluations at scale, with a UI on top. It was technically solid and I'd already pitched it.
-
-About six weeks in, I looked at how agent teams actually worked. They iterated on prompts many times a day in notebooks and in CI. A central service meant a ticket, a queue and a context switch. Adoption in the pilot was poor. So I went back to my director and said I wanted to change my own design: ship evaluation as a Python SDK that runs where engineers already work, with the central service only for large batch runs and dashboards.
-
-That took some courage because it meant admitting the first plan was wrong. But adoption went from two pilot teams to more than ten agent teams, and evaluations started running on every pull request. The lesson: be loyal to the outcome, not to your first design.
+> **Answer:** use the general answer, [44. Tell me about a time you changed your mind on a design](../../General%20Preparation/Behavioral%20Questions.md#44-tell-me-about-a-time-you-changed-your-mind-on-a-design).
 
 ### 07. Integrity Without Compromise: tell me about a mistake you owned
 
-Lost feedback writes
-
-We migrated our tracing and feedback store from Langfuse to LangSmith. After the switch, a small share of user feedback writes, the thumbs up and down that fed our evaluation datasets, were silently dropped because of a batching and retry difference in the new client. Nobody had noticed; the dashboards still looked healthy.
-
-I found it when an evaluation dataset came out smaller than expected. It was my team's migration, so I raised it the same day with the teams using the data, rather than quietly patching it. We said exactly which date range was affected, re-built the affected datasets from the raw event logs, and added a reconciliation check that compares the events we send with what the store confirms.
-
-No decisions had shipped on the bad data, and the reconciliation check has since caught one more problem early. In a finance setting this matters even more: when data is wrong, you say so first and fix it second.
+> **Answer:** use the general answer, [31. Tell me about a mistake you made](../../General%20Preparation/Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made).
 
 ### 08. Stronger Together: influence without authority
 
-Tracing schema conflict
-
-Two teams, the agent runtime team and the observability team, were each defining their own trace schema for agent calls. The result was that evaluation couldn't join traces across agents, and both teams thought the other should change.
-
-I didn't own either team. I wrote a one-page proposal for a shared schema with just the fields both actually needed, showed a concrete example of a broken evaluation caused by the mismatch, and offered to write the contract test myself. That made it a small, safe change for both sides instead of a turf argument.
-
-Both teams adopted it within a sprint, and the contract test runs in both pipelines, so the schema can't drift again. My lesson: make the right thing the easy thing, and do the unglamorous part yourself.
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
 
 ### 09. We Care and Give Back: how you grow others
 
-Mentee and SDK releases
-
-When the evaluation SDK took off, I was the bottleneck for releases. One engineer on the team, two years out of school, was interested in owning it. Instead of handing over a checklist, I paired with her on two releases, then she ran the third with me shadowing, then she owned it.
-
-We wrote the release runbook together, and she added automated compatibility tests that I hadn't thought of. Within a quarter she was the person other teams went to for the SDK, and she presented it at our internal engineering forum. For me the measure of a Staff engineer is how many things keep going well when you're not in the room.
+> **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
 ### 10. Disagreement with a senior leader
 
-Gateway fairness
-
-A director wanted our shared LLM gateway to serve requests first come, first served, because it was simplest. I was worried that one team's batch evaluation jobs would starve live customer traffic at peak.
-
-Rather than argue opinion, I replayed a week of real traffic through both policies in a simulation. First come, first served pushed p99 latency for live chat traffic past our budget during batch runs. I proposed per-tenant quotas with priority for interactive traffic, which was only a little more work. The director agreed once the data was on the table, and we shipped it. We disagreed and decided with evidence, and the relationship was better for it.
+> **Answer:** use the general answer, [28. Tell me about a disagreement with your manager](../../General%20Preparation/Behavioral%20Questions.md#28-tell-me-about-a-disagreement-with-your-manager).
 
 ### 11. Biggest failure
 
-Configuration service rollout
-
-Early on the configuration service, we pushed a config change that was valid by schema but wrong in meaning, and it rolled out to all regions at once. Several virtual agents started routing to the wrong skill for about forty minutes.
-
-The root cause was mine: I'd designed rollout as all-at-once because config felt low risk. We fixed the immediate issue with a rollback, and then I changed the design: staged rollout by region with automatic health checks, semantic validation rules owners could define, and one-click rollback. We never had a fleet-wide config incident after that. The lesson I carry: anything that changes production behavior, whether code, config or a prompt, deserves progressive delivery.
+> **Answer:** use the general answer, [32. Tell me about a project that failed or didn’t ship](../../General%20Preparation/Behavioral%20Questions.md#32-tell-me-about-a-project-that-failed-or-didnt-ship).
 
 ### 12. Ambiguity: a project with no clear requirements
 
-Trip-planning agents
-
-When I joined the trip-planning agent work, the original design was a deterministic flow with fixed steps. Product wanted "more natural conversations" but couldn't say what that meant in requirements.
-
-I turned the ambiguity into an experiment. I built a model-centered tool-selection workflow beside the existing one and a comparison pipeline that ran both on the same simulated conversations, scored by our evaluators. That turned an opinion debate into numbers: task completion, turns to completion, and error rates. The model-centered design won on completion for open-ended requests, and kept deterministic guardrails for booking. Making the decision measurable is how I handle ambiguity.
+> **Answer:** use the general answer, [41. Tell me about handling ambiguity](../../General%20Preparation/Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
 
 ## Hiring manager: Staff scope
 
 ### 13. What makes you Staff level? (the downleveling question)
 
-Three things. First, my work changes what other teams do: the evaluation platform is used by more than ten agent teams, the micro-frontend platform by more than fifty. Second, I set direction across teams: the shared trace schema, the gateway fairness policy, the move to evaluation in CI. Those were decisions for the organization, not for my backlog. Third, I still ship the hardest parts myself, and I grow people who can own them after me. A senior engineer delivers a great system. A Staff engineer makes several teams better at delivering theirs. That's what I've been doing for the past several years.
+> **Answer:** use the general answer, [48. What makes your work Staff or Principal level?](../../General%20Preparation/Behavioral%20Questions.md#48-what-makes-your-work-staff-or-principal-level).
 
 ### 14. Walk me through your most complex project
 
-The trip-planning agents. A traveler talks to a supervisor agent that understands the goal, then hands off to specialist agents, for flights, lodging and activities, using agent-to-agent handoffs. Each specialist chooses its own tools, like search, pricing and availability, and we stream partial results back so the traveler isn't staring at a spinner.
-
-Three hard parts. One, **memory**: short-term memory for the conversation and long-term memory for preferences, kept separate so a single conversation can't corrupt a traveler's profile. Two, **elicitation**: knowing when to ask a clarifying question instead of guessing dates or budget. Three, **trust**: anything with money, like holding a price or booking, goes through deterministic checks and explicit confirmation, never the model alone. Every change is gated by the evaluation platform, so we know before launch whether quality went up or down.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
 
 ### 15. How do you work with product and design?
 
-I like to be in the problem early. I join customer research or watch session replays, I turn fuzzy goals into something we can measure, and I bring options with costs rather than a single answer. For AI features specifically, I push to define the evaluation together with product before we build: what does "good" look like, what's unacceptable. That turns a lot of late debates into an early, cheap conversation.
+> **Answer:** use the general answer, [51. How do you work with product managers?](../../General%20Preparation/Behavioral%20Questions.md#51-how-do-you-work-with-product-managers).
 
 ### 16. How do you use AI tools in your own engineering?
 
-Every day. I use a coding agent for implementation drafts, tests, refactors and first-pass reviews, and for reading unfamiliar code. But I own every line that ships. I review AI output the way I'd review a new team member's code: I check edge cases, concurrency and error handling, and I make the agent write tests first so I can see what it thinks the behavior is. Once it proposed a retry that would have double-written a record, which a test caught. So for my team the rule is: AI makes us faster, tests and review keep us correct.
+> **Answer:** use the general answer, [84. How do you use AI in your own engineering work?](../../General%20Preparation/Behavioral%20Questions.md#84-how-do-you-use-ai-in-your-own-engineering-work).
 
 ### 17. What would your first 90 days look like?
 
-The first month is learning: the customers, the systems, the on-call pain, and the current agent quality metrics. I'd ship a small fix in the first two weeks to learn the path to production. The second month I'd pick one high-leverage problem with the team, for example evaluation coverage for an agent or a reliability gap in a money-movement flow, and write a short design. By the third month, I'd want that delivered and a clear technical roadmap for the next two quarters that the team and my manager both believe in.
+> **Answer:** use the general answer, [52. What would you do in your first 90 days?](../../General%20Preparation/Behavioral%20Questions.md#52-what-would-you-do-in-your-first-90-days).
 
 ## AI round
 
@@ -1484,9 +1448,7 @@ Meanwhile, I'd mitigate: roll back to the last good version or route to a fallba
 
 ### 22. How do you evaluate an AI agent?
 
-At three levels. **Component**: did it pick the right tool with the right arguments, did retrieval find the right documents. These are mostly deterministic checks. **Conversation**: did it complete the task, how many turns, did it ask when it should have, was it grounded, was it safe. That uses LLM judges, and I calibrate them against human labels before I trust them. **Production**: sample real traces, score them with the same evaluators, and watch business metrics like completion and escalation rate.
-
-The key is that the same evaluators run in a developer's notebook, in CI as a quality gate, and on production traces. That's what I built at Expedia, and it's the same idea as your GenOS evaluation service.
+> **Answer:** use the general answer, [60. How do you evaluate an AI agent?](../../General%20Preparation/Behavioral%20Questions.md#60-how-do-you-evaluate-an-ai-agent).
 
 ### 23. How do you validate AI-generated code and keep it reviewable?
 

@@ -2,7 +2,7 @@
 
 Vinit Asher • Prepared November 25, 2026 • Assumed role: **Staff Software Engineer, Agent Platform** (the team that builds the backend Replit Agent runs on), with Staff Engineer on agent evaluation / AI, or Staff Engineer, Agentic Ads, as close alternatives. Foster City, CA, hybrid (Monday, Wednesday, Friday in office). **Confirm the exact title, team, level, and location on the call.**
 
-[Replit brief](#brief)[Tell me about yourself](#q1)[Why Replit](#q2)[What you know](#q4)[Agent experience](#q6)[Agent safety](#q8)[Comp](#comp)[Logistics](#logistics)[Questions to ask](#ask)
+[Replit brief](#replit-in-2-minutes-read-before-the-call)[Tell me about yourself](#1-tell-me-about-yourself-60-seconds)[Why Replit](#2-why-replit)[What you know](#4-what-do-you-know-about-replit)[Agent experience](#6-whats-your-ai--agentic-experience)[Agent safety](#8-how-do-you-think-about-agent-safety-the-database-incident)[Comp](#13-compensation)[Logistics](#14-logistics)[Questions to ask](#15-questions-to-ask)
 
 ## Replit in 2 minutes (read before the call)
 

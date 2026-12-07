@@ -2,20 +2,20 @@
 
 Vinit Asher · Customer Experience (CX) Staff Engineer · Prepared 24 Nov 2026 from the recruiter's interviewer guide. Everything inside a shaded quote block is written to be read aloud. Purple blocks are the places to bring up AI before the interviewer has to ask. Related: [Director prep](Adyen%20Engineering%20Director%20Interview%20Preparation.md) · [System Design Master Template](../../General%20Preparation/System%20Design%20Master%20Template.md) · [Evaluation Platform deep dive](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md) · [Trip-Planning Agents deep dive](../../Project%20Deep%20Dives/Expedia%20AI%20Trip-Planning%20Agents.md) **Contents**
 
-1.  [How the round runs, and what they score](#flow)
-2.  [Your opening and how you'll run the 45 minutes](#open)
-3.  [Scenario A: System Design, Customer Area](#ca)
-4.  [Scenario B: System Design, Customer Onboarding](#ob)
-5.  [Follow-up 1: AI for terminal fleet health alerts](#f1)
-6.  [Follow-up 2: Authorization-rate visibility](#f2)
-7.  [Follow-up 3: Making auth-rate features discoverable and safe](#f3)
-8.  [Follow-up 4: Scoped ops access to the terminal fleet, and AI agents](#f4)
-9.  [The AI milestone: where and how to raise it](#aimap)
-10. [Expedia proof points, mapped to Adyen](#proof)
-11. [Questions to ask in the Q&A](#qa)
-12. [Five-minute cheat sheet](#cheat)
-13. [Research: candidate reports and how Adyen builds](#research)
-14. [Assumptions to check](#verify)
+1.  [How the round runs, and what they score](#1-how-the-round-runs-and-what-they-score)
+2.  [Your opening and how you'll run the 45 minutes](#2-your-opening-and-how-youll-run-the-45-minutes)
+3.  [Scenario A: System Design, Customer Area](#3-scenario-a-system-design-customer-area)
+4.  [Scenario B: System Design, Customer Onboarding](#4-scenario-b-system-design-customer-onboarding)
+5.  [Follow-up 1: AI for terminal fleet health alerts](#5-follow-up-1-ai-for-terminal-fleet-health-alerts-and-configuration-issues)
+6.  [Follow-up 2: Authorization-rate visibility](#6-follow-up-2-authorization-rate-visibility-for-merchants)
+7.  [Follow-up 3: Making auth-rate features discoverable and safe](#7-follow-up-3-making-auth-rate-features-discoverable-easy-and-safe-to-enable)
+8.  [Follow-up 4: Scoped ops access to the terminal fleet, and AI agents](#8-follow-up-4-scoped-ops-access-to-the-terminal-fleet-and-ai-agents-acting-for-the-merchant)
+9.  [The AI milestone: where and how to raise it](#9-the-ai-milestone-where-and-how-to-raise-it)
+10. [Expedia proof points, mapped to Adyen](#10-expedia-proof-points-mapped-to-adyen)
+11. [Questions to ask in the Q&A](#11-questions-to-ask-in-the-qa-pick-three)
+12. [Five-minute cheat sheet](#12-five-minute-cheat-sheet)
+13. [Research: candidate reports and how Adyen builds](#13-research-what-candidates-report-and-how-adyen-actually-builds)
+14. [Assumptions to check](#14-assumptions-to-check)
 
 ## 1. How the round runs, and what they score
 

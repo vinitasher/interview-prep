@@ -2,20 +2,20 @@
 
 Vinit Asher • Prepared November 30, 2026 • Staff Software Engineer, AI-Accelerated Digital Commerce (JR-202614244) • Read-aloud answers, commerce design, AI-assisted engineering, and questions to ask **Contents**
 
-1.  [Interview brief](#brief)
-2.  [The role, decoded](#jd)
-3.  [GM in two minutes](#gm)
-4.  [Fit and gaps](#fit)
-5.  [Story map](#stories)
-6.  [Opening and motivation](#open)
-7.  [AI-accelerated engineering](#ai)
-8.  [Digital commerce architecture](#commerce)
-9.  [Staff-level leadership and engineering excellence](#lead)
-10. [Closing and logistics](#close)
-11. [First 90 days](#plan)
-12. [Questions to ask](#ask)
-13. [Night-before checklist](#checklist)
-14. [Details filled in](#filled)
+1.  [Interview brief](#interview-brief)
+2.  [The role, decoded](#the-role-decoded)
+3.  [GM in two minutes](#gm-in-two-minutes)
+4.  [Fit and gaps](#fit-and-gaps)
+5.  [Story map](#story-map)
+6.  [Opening and motivation](#opening-and-motivation)
+7.  [AI-accelerated engineering](#ai-accelerated-engineering)
+8.  [Digital commerce architecture](#digital-commerce-architecture)
+9.  [Staff-level leadership and engineering excellence](#staff-level-leadership-and-engineering-excellence)
+10. [Closing and logistics](#closing-and-logistics)
+11. [First 90 days](#first-90-days-if-asked)
+12. [Questions to ask](#questions-to-ask)
+13. [Night-before checklist](#night-before-checklist)
+14. [Details filled in](#details-filled-in)
 15. [Sources](#sources)
 
 ## Interview brief
@@ -79,7 +79,7 @@ Vinit Asher • Prepared November 30, 2026 • Staff Software Engineer, AI-Accel
 | Mentee who took over SDK releases                           | Coaching, growing others                                           |
 | Micro-frontend platform for 50+ teams                       | Front-end architecture, paved roads, Next.js discussion            |
 
-Numbers in these stories (50+ teams, 10+ agents, adoption and cycle-time figures) come from your earlier prep or are filled in; see [Details filled in](#filled). Say only what you're comfortable defending.
+Numbers in these stories (50+ teams, 10+ agents, adoption and cycle-time figures) come from your earlier prep or are filled in; see [Details filled in](#details-filled-in). Say only what you're comfortable defending.
 
 ## Opening and motivation
 
@@ -87,21 +87,7 @@ Keep each answer under ninety seconds and end on GM.
 
 ### 01. Tell me about yourself
 
-> Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
->
-> My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
->
-> One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
->
-> Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
->
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's exactly what this posting describes: owning the commerce journeys where customers buy and subscribe, and using AI as a force multiplier without lowering the bar. That's what I want to do next.
-
-Likely follow-up
-
-*What's your day like today?*
-
-> About half my time is hands-on: architecture, code and reviews, mostly with a coding agent next to me. The other half is technical leadership: design reviews, setting standards with other teams, unblocking engineers and planning with product.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
 
 ### 02. Why GM?
 
@@ -370,37 +356,23 @@ Likely follow-up
 
 ### 20. How do you raise engineering standards across a team you don't manage?
 
-> By making the right way the easy way. At Expedia I didn't have authority over the agent teams, so instead of mandating standards I built them into tools: the evaluation SDK, a tracing library with our schema baked in, and templates for new services. Then I wrote short decision records explaining why, and ran design reviews that were about helping teams ship, not gatekeeping.
->
-> When a team pushed back, for example on our tracing schema, I didn't escalate. I sat with them, found that their need was real, changed the schema, and added a contract test so it couldn't silently break again. Influence comes from being useful and from being willing to change your own mind.
+> **Answer:** use the general answer, [49. How do you set engineering standards across many teams?](../../General%20Preparation/Behavioral%20Questions.md#49-how-do-you-set-engineering-standards-across-many-teams).
 
 ### 21. Tell me about a production incident you led
 
-> At Expedia, after we migrated our feedback tracking from Langfuse to LangSmith, we discovered that a fraction of user feedback events were being silently lost. No errors, no alerts; the dashboards just looked slightly quiet.
->
-> I led the investigation. The new client was batching writes and dropping a batch when a request timed out, and our retries weren't safe to replay. We fixed it in three steps: stopped the loss with a durable local queue, made writes idempotent so retries were safe, and backfilled what we could from logs. Then we added a reconciliation check that compares event counts at the source and the destination every hour.
->
-> The lesson is directly relevant to commerce: silent data loss is worse than an outage, so you need reconciliation, idempotency and alerts on business counts, not just on errors.
+> **Answer:** use the general answer, [35. Walk me through a production incident you handled](../../General%20Preparation/Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
 
 ### 22. How do you handle disagreement with a product partner or your manager?
 
-> I separate the goal from the solution. Usually we agree on the goal and disagree on the path, so I bring data and a recommendation with options.
->
-> One example: my manager wanted the next quarter focused on new agent features. I believed we couldn't safely ship more features without better observability, because we were debugging production issues by reading raw logs. I showed how much time we'd lost to three recent incidents, proposed a smaller observability investment of about four weeks, and offered to cut one feature to fund it. We agreed, and the next incident took an hour to diagnose instead of two days. I've found that when you frame tech debt in terms of customer impact and speed, it stops being a debate.
+> **Answer:** use the general answer, [28. Tell me about a disagreement with your manager](../../General%20Preparation/Behavioral%20Questions.md#28-tell-me-about-a-disagreement-with-your-manager).
 
 ### 23. How do you mentor and coach engineers, including on AI-assisted workflows?
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
-> I coach by giving people real ownership with a safety net. At Expedia I had a mid-level engineer take over releases of the evaluation SDK. I paired with them for the first two, then reviewed, then stepped back. Within a quarter they owned the roadmap.
->
-> For AI workflows specifically, I've found pairing is the fastest way to teach. Engineers who struggle with AI tools usually prompt too vaguely or accept output too quickly. So I pair with them on a real ticket: write the spec together, let the agent draft tests, review the diff out loud, and show them where I push back. I also coach senior engineers to review AI-written code differently: start with the tests and the error paths, not the happy path.
-
 ### 24. Tell me about a time you had to deliver under pressure while keeping quality
 
-> Our trip-planning agent had a launch date tied to a marketing moment, and three weeks out our evaluation scores on multi-turn conversations were below the bar. Instead of slipping or shipping something risky, I narrowed scope: we launched the destinations and lodging flows that passed, put flights behind a flag, and used the remaining time on the failure cases the evals had found.
->
-> We hit the date, and flights followed two weeks later, once it passed the same gate. The point is that a clear quality bar lets you negotiate scope instead of quality.
+> **Answer:** use the general answer, [37. Tell me about a hard or tight deadline](../../General%20Preparation/Behavioral%20Questions.md#37-tell-me-about-a-hard-or-tight-deadline).
 
 ## Closing and logistics
 

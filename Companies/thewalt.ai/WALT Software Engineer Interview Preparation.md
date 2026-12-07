@@ -2,20 +2,20 @@
 
 Vinit Asher • Prepared November 24, 2026 • Company: WALT AI Inc. ([thewalt.ai](https://www.thewalt.ai/)), "a crew of AI agents that builds, operates, and evolves your entire data platform." Round type not stated, so this guide covers a mix of coding, system design, project deep dive, behavioral and a founder conversation. Anything marked ASSUMPTION is an educated guess, not a fact from WALT. **Contents**
 
-1.  [The short version](#short)
-2.  [What WALT is and how it works](#company)
-3.  [What the interviews probably look like](#format)
-4.  [Opening answers (read aloud)](#opening)
-5.  [How your experience maps to WALT](#map)
-6.  [Project deep dive answers](#deep)
-7.  [WALT technical questions with answers](#tech)
-8.  [System design: the Reasoner agent](#design)
-9.  [Coding problems with Java solutions](#coding)
-10. [SQL you should be able to write cold](#sql)
-11. [Behavioral and startup-fit answers](#behav)
-12. [Founder round](#founder)
-13. [Questions to ask](#ask)
-14. [Day-of plan](#day)
+1.  [The short version](#the-short-version)
+2.  [What WALT is and how it works](#what-walt-is-and-how-it-works)
+3.  [What the interviews probably look like](#what-the-interviews-probably-look-like)
+4.  [Opening answers (read aloud)](#opening-answers-read-aloud)
+5.  [How your experience maps to WALT](#how-your-experience-maps-to-walt)
+6.  [Project deep dive answers](#project-deep-dive-answers)
+7.  [WALT technical questions with answers](#walt-technical-questions-with-answers)
+8.  [System design: the Reasoner agent](#system-design-the-reasoner-agent)
+9.  [Coding problems with Java solutions](#coding-problems-with-java-solutions)
+10. [SQL you should be able to write cold](#sql-you-should-be-able-to-write-cold)
+11. [Behavioral and startup-fit answers](#behavioral-and-startup-fit-answers)
+12. [Founder round](#founder-round)
+13. [Questions to ask](#questions-to-ask)
+14. [Day-of plan](#day-of-plan)
 15. [Sources](#sources)
 
 ## The short version
@@ -24,7 +24,7 @@ Vinit Asher • Prepared November 24, 2026 • Company: WALT AI Inc. ([thewalt.a
 - **Their core technical bet is neuro-symbolic:** "We don't use LLMs to generate SQL." The LLM interprets the question; a deterministic engine (a **data context graph** called ReasonBase, **logic models**, and an **AST SQL compiler**) builds the query. Answers are graded nightly against business logic. Learn these words and use them.
 - **Your pitch in one line:** "I've spent the last few years making LLM systems correct, not just impressive: a model-centred tool-selection workflow for Expedia's trip-planning agents, and an evaluation platform that gates releases for more than ten agents. WALT's architecture, where the model decides intent and deterministic code does the rest, is exactly how I build."
 - **Interview process (from WALT's own job post for a sister role):** resume deep dive plus system design, then a technical deep dive with the India and US teams, then a founder round. Expect a coding round too for a software engineer title. ASSUMPTION
-- **If you only have an hour:** read [how WALT works](#company), say the [opening answers](#opening) aloud, practise the [Reasoner design](#design), and write [the AST compiler](#c-ast) and [fanout check](#c-fanout) once from memory.
+- **If you only have an hour:** read [how WALT works](#what-walt-is-and-how-it-works), say the [opening answers](#opening-answers-read-aloud) aloud, practise the [Reasoner design](#system-design-the-reasoner-agent), and write [the AST compiler](#1-compile-a-query-ast-into-safe-sql-most-likely) and [fanout check](#2-detect-join-fanout-before-aggregating-most-likely) once from memory.
 - **Language:** WALT's posts ask for **Python and SQL**. Ask the recruiter if Java is fine for coding. If it must be Python, the solutions below translate line for line. ASSUMPTION that the SWE role uses Python on the backend.
 
 ## What WALT is and how it works
@@ -60,7 +60,7 @@ Vinit Asher • Prepared November 24, 2026 • Company: WALT AI Inc. ([thewalt.a
 | Round 1: resume deep dive + system design      | WALT FDE job post           | One project end to end, then a design. Most likely design prompts: "Design a natural-language-to-analytics system," "Design a data quality monitor," "Design an agent that builds a dbt model from a request." Lead with correctness and evaluation. |
 | Coding                                         | ASSUMPTION for an SWE title | 45 to 60 minutes, practical rather than puzzle: parsing, graphs (DAGs, lineage), caching, string matching, maybe SQL. Talk through tests out loud.                                                                                                   |
 | Round 2: technical deep dive (India + US team) | WALT FDE job post           | Grilling on LLM reliability, evaluation, semantic layers, SQL correctness traps (fanout, grain, nulls, time zones), and production debugging.                                                                                                        |
-| Round 3: founder round                         | WALT FDE job post           | Motivation, ownership, comfort with ambiguity and customers, startup pace, why leave a big company. See [founder round](#founder).                                                                                                                   |
+| Round 3: founder round                         | WALT FDE job post           | Motivation, ownership, comfort with ambiguity and customers, startup pace, why leave a big company. See [founder round](#founder-round).                                                                                                                   |
 
 ASSUMPTION on level: at a 11 to 50 person company the "Senior Software Engineer" title is the top IC rung, so your Principal background fits, but say "I want to build" more than "I want to lead."
 
@@ -160,7 +160,7 @@ WALT goes further with an ontology and knowledge graph: business vocabulary per 
 
 A fanout happens when you join a table to another table that has many rows per key, and then aggregate a measure from the first table. Orders joined to order items repeats each order's amount once per item, so SUM of amount is inflated. The query runs, and the number is wrong.
 
-You prevent it by knowing the cardinality of every join, which the context graph stores, and by aggregating each measure at its own grain before joining. In practice the compiler detects that a measure's table sits on the "one" side of a one-to-many join in the query and rewrites it: aggregate in a CTE first, then join the aggregates. I wrote that check as a [coding problem below](#c-fanout).
+You prevent it by knowing the cardinality of every join, which the context graph stores, and by aggregating each measure at its own grain before joining. In practice the compiler detects that a measure's table sits on the "one" side of a one-to-many join in the query and rewrites it: aggregate in a CTE first, then join the aggregates. I wrote that check as a [coding problem below](#2-detect-join-fanout-before-aggregating-most-likely).
 
 ### How do you measure "95% accuracy" honestly?
 
@@ -265,7 +265,7 @@ interface ReasonerPipeline {
 
 ### Second design to have ready: the Operator (data quality agent)
 
-"Monitor every pipeline for freshness, volume, schema changes and distribution drift; detect issues before dashboards break; diagnose with lineage; propose or apply fixes." Components: metadata collectors from Airflow, dbt and Snowflake's information schema; a checks engine (freshness SLA, row-count anomaly as in [the coding problem](#c-anomaly), null-rate and schema diff); lineage graph for blast radius ([DAG problem](#c-dag)); an agent that reads the failing check, logs and recent commits and writes a diagnosis; and the risk-tiered action policy from the [technical answers](#tech). Alerts go to the owner of the first broken upstream, not to everyone downstream.
+"Monitor every pipeline for freshness, volume, schema changes and distribution drift; detect issues before dashboards break; diagnose with lineage; propose or apply fixes." Components: metadata collectors from Airflow, dbt and Snowflake's information schema; a checks engine (freshness SLA, row-count anomaly as in [the coding problem](#6-row-count-anomaly-detection-on-a-stream-of-loads), null-rate and schema diff); lineage graph for blast radius ([DAG problem](#5-schedule-a-pipeline-dag-and-find-the-blast-radius)); an agent that reads the failing check, logs and recent commits and writes a diagnosis; and the risk-tiered action policy from the [technical answers](#walt-technical-questions-with-answers). Alerts go to the owner of the first broken upstream, not to everyone downstream.
 
 ## Coding problems with Java solutions
 
@@ -769,7 +769,7 @@ Other traps to mention when relevant: `COUNT(col)` skips nulls while `COUNT(*)` 
 
 ### Tell me about a time you worked through ambiguity
 
-**Situation.** At Expedia, several agent teams were each building their own way to test quality, and nobody had asked for a shared solution. **Task.** I believed one shared evaluation approach would save every team time and make releases safer, but there was no spec and no mandate. **Action.** I interviewed the teams to find the common needs, built the smallest version as a library, and migrated one production agent myself to prove it worked before asking anyone else to adopt it. **Result.** More than ten agents now use it. **Learning.** In ambiguity, the fastest path to alignment is a working example, not a document.
+> **Answer:** use the general answer, [41. Tell me about handling ambiguity](../../General%20Preparation/Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
 
 ### Tell me about a production issue you owned
 
@@ -785,7 +785,7 @@ On the WhatsApp travel assistant, I worked directly with product and business pa
 
 ### How do you move fast without breaking things?
 
-I separate what's reversible from what isn't. Reversible changes, behind a flag with a quick rollback, I ship quickly and learn from. Irreversible ones, data migrations, customer-visible definitions, deletes, get a written plan, a dry run and a review. And I invest early in the safety net, evaluation and tracing, because that's what lets a small team ship daily without fear.
+> **Answer:** use the general answer, [45. How do you balance delivery speed and quality?](../../General%20Preparation/Behavioral%20Questions.md#45-how-do-you-balance-delivery-speed-and-quality).
 
 ## Founder round
 
@@ -795,7 +795,7 @@ Because WALT's hard problem isn't building one pipeline; it's making AI agents t
 
 ### What would you do in your first 90 days?
 
-First month, learn: ship a small fix in each layer of the Reasoner, read a few weeks of failed questions, and sit in on two customer deployments. Second month, own one measurable problem, probably the biggest category of wrong or refused answers, and move its number. Third month, make the evaluation loop something every engineer runs before merging, so accuracy improves every week and never regresses quietly. ASSUMPTION adjust once they tell you what the role owns.
+> **Answer:** use the general answer, [52. What would you do in your first 90 days?](../../General%20Preparation/Behavioral%20Questions.md#52-what-would-you-do-in-your-first-90-days).
 
 ### Where do you see this product in three years?
 
@@ -817,9 +817,9 @@ Have your number ready and ask about equity range, location expectations (listed
 
 ## Day-of plan
 
-1.  Thirty minutes before: read the [short version](#short) and the [company table](#company), and say "neuro-symbolic, context graph, logic models, AST compiler" aloud once.
+1.  Thirty minutes before: read the [short version](#the-short-version) and the [company table](#what-walt-is-and-how-it-works), and say "neuro-symbolic, context graph, logic models, AST compiler" aloud once.
 2.  Say the 60-second intro and "Why WALT" out loud twice.
-3.  Write the [fanout check](#c-fanout) on paper from memory; it's short and shows you understand their domain.
+3.  Write the [fanout check](#2-detect-join-fanout-before-aggregating-most-likely) on paper from memory; it's short and shows you understand their domain.
 4.  Check the founders' names and backgrounds on LinkedIn and the WALT blog for anything recent (the October Gartner IT Symposium booth, any funding news).
 5.  Have the [Evaluation Platform deep dive](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md) and [Trip-Planning Agents deep dive](../../Project%20Deep%20Dives/Expedia%20AI%20Trip-Planning%20Agents.md) open in a tab.
 

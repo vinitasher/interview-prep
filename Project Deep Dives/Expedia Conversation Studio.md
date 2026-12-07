@@ -6,7 +6,7 @@ Vinit Asher · Project deep dive · Expedia Group, Conversation Platform · 2020
 
 Use this project for **developer productivity**, **low-code platform design**, **"something you built from scratch"** and **conversational AI before LLMs**.
 
-[Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
+[Details to verify](#details-to-verify) lists assumptions in the draft. Check those details before using them in an interview.
 
 **Contents**
 
@@ -22,8 +22,8 @@ Use this project for **developer productivity**, **low-code platform design**, *
 10. [Results and how we measured them](#results-and-how-we-measured-them)
 11. [What I'd do differently](#what-id-do-differently)
 12. [Interviewer follow-up questions](#interviewer-follow-up-questions)
-13. [Details to verify](#details-filled-in)
-14. [Updates](#project-guide-updates)
+13. [Details to verify](#details-to-verify)
+14. [Updates](#updates)
 
 ------------------------------------------------------------------------
 

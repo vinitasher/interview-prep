@@ -2,23 +2,23 @@
 
 ## Contents
 
-- [C3 AI — Answers to the Hard Follow-up Questions](#c3-ai-answers-to-the-hard-follow-up-questions)
+- [C3 AI — Answers to the Hard Follow-up Questions](#c3-ai-grill-answers)
   - [Assumptions to verify or replace](#assumptions-to-verify-or-replace)
-  - [🔴 Q1. “Which parts of the trip-planning agent did you personally write? Give me a decision that was yours.”](#q1.-which-parts-of-the-trip-planning-agent-did-you-personally-write-give-me-a-decision-that-was-yours.)
-  - [🔴 Q2. “Why leave with initiatives still in flight?”](#q2.-why-leave-with-initiatives-still-in-flight)
-  - [🔴 Q3. “Tell me about a time you disagreed with someone.”](#q3.-tell-me-about-a-time-you-disagreed-with-someone.)
-  - [🔴 Q4. “What specifically caused the feedback writes to drop?”](#q4.-what-specifically-caused-the-feedback-writes-to-drop)
-  - [🔴 Q5. “Tell me about someone you grew.” \[A7\]](#q5.-tell-me-about-someone-you-grew.-a7)
-  - [🟠 Q6. “How many agents actually run their evaluations on your platform in production?”](#q6.-how-many-agents-actually-run-their-evaluations-on-your-platform-in-production)
-  - [🟠 Q7. “What do you know about how C3 builds applications?” \[A11: check before the interview\]](#q7.-what-do-you-know-about-how-c3-builds-applications-a11-check-before-the-interview)
-  - [🟠 Q8. “Was the 0% tool-selection result real, or a broken judge?” \[A3\]](#q8.-was-the-0-tool-selection-result-real-or-a-broken-judge-a3)
-  - [🟠 Q9. “Give me a time your thoroughness cost something.” \[A10\]](#q9.-give-me-a-time-your-thoroughness-cost-something.-a10)
-  - [🟠 Q10. “Did the CI gate ever block a bad PR? Did onboarding get faster?”](#q10.-did-the-ci-gate-ever-block-a-bad-pr-did-onboarding-get-faster)
-  - [🟠 Q11. “How good was the judge? Is 166 labels enough?” \[A4\]](#q11.-how-good-was-the-judge-is-166-labels-enough-a4)
-  - [🟠 Q12. “Have you built an approval workflow?” \[A9\]](#q12.-have-you-built-an-approval-workflow-a9)
-  - [🟡 Q13. Seat booking: the hard follow-ups](#q13.-seat-booking-the-hard-follow-ups)
-  - [🟡 Q14. Two Sum with constant space](#q14.-two-sum-with-constant-space)
-  - [🟡 Q15. Remove k digits: maximize vs. minimize](#q15.-remove-k-digits-maximize-vs.-minimize)
+  - [🔴 Q1. “Which parts of the trip-planning agent did you personally write? Give me a decision that was yours.”](#-q1-which-parts-of-the-trip-planning-agent-did-you-personally-write-give-me-a-decision-that-was-yours)
+  - [🔴 Q2. “Why leave with initiatives still in flight?”](#-q2-why-leave-with-initiatives-still-in-flight)
+  - [🔴 Q3. “Tell me about a time you disagreed with someone.”](#-q3-tell-me-about-a-time-you-disagreed-with-someone)
+  - [🔴 Q4. “What specifically caused the feedback writes to drop?”](#-q4-what-specifically-caused-the-feedback-writes-to-drop)
+  - [🔴 Q5. “Tell me about someone you grew.” \[A7\]](#-q5-tell-me-about-someone-you-grew-a7)
+  - [🟠 Q6. “How many agents actually run their evaluations on your platform in production?”](#-q6-how-many-agents-actually-run-their-evaluations-on-your-platform-in-production)
+  - [🟠 Q7. “What do you know about how C3 builds applications?” \[A11: check before the interview\]](#-q7-what-do-you-know-about-how-c3-builds-applications-a11-check-before-the-interview)
+  - [🟠 Q8. “Was the 0% tool-selection result real, or a broken judge?” \[A3\]](#-q8-was-the-0-tool-selection-result-real-or-a-broken-judge-a3)
+  - [🟠 Q9. “Give me a time your thoroughness cost something.” \[A10\]](#-q9-give-me-a-time-your-thoroughness-cost-something-a10)
+  - [🟠 Q10. “Did the CI gate ever block a bad PR? Did onboarding get faster?”](#-q10-did-the-ci-gate-ever-block-a-bad-pr-did-onboarding-get-faster)
+  - [🟠 Q11. “How good was the judge? Is 166 labels enough?” \[A4\]](#-q11-how-good-was-the-judge-is-166-labels-enough-a4)
+  - [🟠 Q12. “Have you built an approval workflow?” \[A9\]](#-q12-have-you-built-an-approval-workflow-a9)
+  - [🟡 Q13. Seat booking: the hard follow-ups](#-q13-seat-booking-the-hard-follow-ups)
+  - [🟡 Q14. Two Sum with constant space](#-q14-two-sum-with-constant-space)
+  - [🟡 Q15. Remove k digits: maximize vs. minimize](#-q15-remove-k-digits-maximize-vsminimize)
   - [Public product references](#public-product-references)
 
 > Companion to `C3_AI_Interview_QA.md`. These answers assume **you built the features discussed**. Where your Expedia folder had no evidence, I filled the gap with a plausible detail and tagged it **\[A#\]**. Every \[A#\] is listed in the table below.
@@ -89,13 +89,7 @@
 
 ## 🔴 Q5. “Tell me about someone you grew.” \[A7\]
 
-> **Why they’re asking:** The roles are senior and lead, and the guide lists mentoring among its six recommended story types. At this level, part of your value is multiplying other engineers. The interviewer wants a specific person, a specific change in what they could do, and evidence that ownership transferred. Tutorials and docs show leverage, but they don’t count as developing a person.
-
-**Answer:** \> \[Engineer A\] was a mid-level engineer on an agent team who started out consuming the \> evaluation toolkit. I paired with them on their first evaluator. In review I focused \> on *why*: why “could-not-score” must be explicit, and why metric identity is separate \> from threshold. Then I gave them ownership of the shared-evaluators release process, \> with me as reviewer rather than author. \> \> Over about three months they took over versioned releases, wrote the migration notes \> for adopters, and led one calibration review on their own. They now review \> evaluator PRs from other teams. The signal I watched for was when their review \> comments started catching the same classes of bug mine did, like population \> mismatches and silent passes.
-
-**Follow-up: “What did you do differently with them than with others?”** \> I gave them the decision log, not just the code: the rejected alternatives and why. \> That’s what lets someone make the next decision without me.
-
-------------------------------------------------------------------------
+> **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
 ## 🟠 Q6. “How many agents actually run their evaluations on your platform in production?”
 

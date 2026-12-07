@@ -4,7 +4,7 @@ Vinit Asher · November 3, 2026 · Works for any company, for Staff, Principal a
 
 ### How to use this document
 
-Every answer below is written to be read aloud as it is. Almost none of them name a target company, so they work in any loop. The exceptions are the worked examples for Airbnb and Netflix, which show how to fill in “Why this company”. Where a company matters, such as “Why this company”, the answer has one short sentence in \[square brackets\] to swap for that company’s details.
+Every answer below is written to be read aloud as it is. Almost none of them name a target company, so they work in any loop. The worked examples for Airbnb and Netflix, which show how to fill in “Why this company”, live in their company folders. Where a company matters, such as “Why this company”, the answer has one short sentence in \[square brackets\] to swap for that company’s details.
 
 The answers rest on the same handful of true stories: the shared evaluation platform, the multi-agent trip-planning runtime, the lost feedback writes, the gateway fairness pushback, the portfolio health audit, Conversation Studio and the debugger, the WhatsApp assistant, and Oracle Digital Assistant. Rehearse those stories well and every question below becomes a variation of one of them.
 
@@ -16,13 +16,14 @@ Some details here, like timelines, team sizes and the mentoring example, are fil
 
 ### Contents
 
-1.  [Opening and motivation (questions 1 to 14)](#opening-and-motivation)
-2.  [Experience and ownership (15 to 21)](#experience-and-ownership)
-3.  [Behavioral (22 to 47)](#behavioral)
-4.  [Technical leadership (48 to 55)](#technical-leadership)
-5.  [Agentic AI technical (56 to 73)](#agentic-ai-technical)
-6.  [System design and distributed systems (74 to 80)](#system-design-and-distributed-systems)
-7.  [Questions to ask the interviewer](#questions-to-ask-the-interviewer)
+1.  [Opening and motivation (questions 1 to 14)](#1-opening-and-motivation)
+2.  [Experience and ownership (15 to 21)](#2-experience-and-ownership)
+3.  [Behavioral (22 to 47)](#3-behavioral)
+4.  [Technical leadership (48 to 55)](#4-technical-leadership)
+5.  [Agentic AI technical (56 to 73)](#5-agentic-ai-technical)
+6.  [System design and distributed systems (74 to 80)](#6-system-design-and-distributed-systems)
+7.  [Leadership and AI follow-ups (81 to 87)](#7-leadership-and-ai-follow-ups)
+8.  [Questions to ask the interviewer](#8-questions-to-ask-the-interviewer)
 
 ------------------------------------------------------------------------
 
@@ -76,6 +77,10 @@ So in one sentence: I’m looking for a role where I can **scale my impact beyon
 
 **My answer:** Ownership of a product-critical problem. If the problem matters to customers and I own it end to end, the cross-team scope and the business impact usually follow.
 
+**Likely follow-up:** And what are you looking for in your next manager?
+
+**My answer:** Someone who **sets a clear goal and gives real ownership**, expects me to bring problems with a recommendation, and is **direct when something isn’t working**. I like one-on-ones that are about **decisions and risks rather than status**, because status should already be visible in our dashboards. And I appreciate a manager who pushes me on **growing other leaders**.
+
 ### 5. Why this company?
 
 There are two reasons. The first is the **problem**. \[Name one concrete product or customer problem from the job post, in one sentence.\] That’s the kind of problem where an AI system has to be **correct, not just impressive**, which is exactly the problem I’ve been working on.
@@ -92,33 +97,11 @@ The second is **fit**. I’ve built the pieces this kind of product needs in pro
 
 ### 6. Why do you want to join Airbnb?
 
-Three reasons.
-
-First, the **mission**. Airbnb’s idea that **anyone can belong anywhere** is about trust between strangers, and **trust** is exactly what makes AI in travel hard. I’ve spent the last several years at Expedia building **AI agents for trip planning and customer service**, so I know this domain’s failure modes: a wrong date, a wrong price, or a wrong policy answer isn’t a small bug, it’s a traveler stranded somewhere.
-
-Second, the **technology direction**. Airbnb is putting **AI into customer service** and into the core guest and host experience, and it’s doing it as a **product-led company**, with a strong design culture, not as a side feature. That’s the combination I’m looking for: a **customer-experience focus** with real engineering depth underneath it. \[Swap in one recent launch or earnings-call point, such as the AI customer service agent or the latest app release.\]
-
-Third, **fit**. What I’d bring is the part that makes an AI product trustworthy at scale: **multi-agent orchestration**, **evaluation that gates every release**, **human handoff** for the moments that need a person, and **observability** so we know when something goes wrong before a guest does.
-
-And on a personal level, I’m drawn to Airbnb’s **collaborative and transparent culture**. I want to work with people who care about the craft and about the guest and host on the other side.
-
-**Likely follow-up:** What would you want to work on first?
-
-**My answer:** I’d want to understand where the customer service or trip experience fails today, and how the team measures it. Usually the first high-leverage move is a **shared evaluation and quality bar**, so teams can ship AI changes quickly without guessing whether they made things worse.
+This answer is company-specific, so it lives in [Airbnb Interview Preparation](../Companies/Airbnb/Airbnb%20Interview%20Preparation.md#why-do-you-want-to-join-airbnb). Use it as a worked example of question 5.
 
 ### 7. Why do you want to work at Netflix?
 
-Two things stand out for me.
-
-The first is the **culture of freedom and responsibility**, or as Netflix puts it, **context, not control**. That’s how I already like to work. I do my best work when I’m given the context and the **ownership of a hard problem**, and then trusted to make the call and **own the outcome**, including when it doesn’t work.
-
-The second is the **engineering problems**. Netflix operates at a scale where **distributed systems**, **high availability** and **personalization** aren’t theoretical. Every decision touches millions of members. And Netflix has one of the strongest **experimentation cultures** in the industry: you **A/B test** decisions instead of arguing about them. That’s very close to how I built our evaluation platform at Expedia, where a release only ships if it **beats the baseline on measured quality**.
-
-So the fit is this: I bring **production AI and platform experience**, I care about **evidence over opinion**, and I want to be in a place with a **very high talent bar** where I’ll learn from the people around me. \[Swap in the team’s area, such as personalization, ads, live, games or the internal developer platform, and one sentence on why it interests you.\]
-
-**Likely follow-up:** Netflix gives a lot of freedom. How do you use it responsibly?
-
-**My answer:** I write down the decision, the options I rejected, and what would make me revisit it, and I share it with the people it affects before I act. Freedom works when your **reasoning is visible** and you’re the first to say when a call was wrong.
+This answer is company-specific, so it lives in [Netflix Interview Preparation](../Companies/Netflix/Netflix%20Interview%20Preparation.md#why-do-you-want-to-work-at-netflix). Use it as a worked example of question 5.
 
 ### 8. Do you want to stay an individual contributor or move into management?
 
@@ -754,7 +737,77 @@ I’d use Kafka for work that **doesn’t need to happen in the user’s request
 
 ------------------------------------------------------------------------
 
-## 7. Questions to ask the interviewer
+## 7. Leadership and AI follow-ups
+
+### 81. How would you describe your leadership style?
+
+**High clarity, high ownership, and evidence over opinion.**
+
+**Clarity:** the team always knows the goal, the constraints and how we’ll know we’ve succeeded, usually in a **one-page decision note**, so people can make good calls without me.
+
+**Ownership:** I give engineers **real problems, not tasks**. I pair closely at the start, then step back to reviewer, then step out. My test is whether the work **keeps moving when I’m on vacation**.
+
+**Evidence:** we settle disagreements with data, an **evaluation run or a prototype**, not seniority. That matters even more in AI, where intuition about model behavior is often wrong. And I **stay close to the technical work**, because in agentic AI the important decisions hide in the details.
+
+**Likely follow-up:** Isn’t staying in the details a sign you don’t delegate?
+
+**My answer:** I stay in the details of the decisions, not the tasks. I review the design notes and the evaluation results; the engineers own the code and the call.
+
+### 82. Tell me about a team you built or grew
+
+**Situation:** When we started the **shared evaluation platform** it was me and two engineers, and more than ten agent teams were each building their own evaluation scripts with different definitions of quality.
+
+**Task:** Turn that into a small, strong team other teams trusted, and a platform that **didn’t depend on me**.
+
+**Action:** I grew the core group to **six engineers** over about a year, plus two embedded contributors from agent teams. I **hired for judgment** over framework familiarity: in interviews I asked people to critique an evaluation, not just write code. Each engineer **owned a clear area**: runners and replay, judges and calibration, CI gates, and tracing. We set a few norms: every decision gets a short written note, every metric has an owner, and a “could not score” result is **never silently treated as a pass**.
+
+**Result:** More than ten agents use the platform, **two engineers now lead their own areas** and run design reviews without me, and another team got its whole evaluation suite running from our documentation without our help.
+
+**Learning:** A team scales when the **reasoning is written down**, not when the lead works harder.
+
+### 83. How do you decide what not to do?
+
+I ask **what fails if we don’t do it, and for whom**. On a platform team, requests come from everywhere, so I keep a **visible list ranked by customer impact** and by how many product teams it unblocks, and I **say no out loud with a reason and an alternative**, like “not this quarter, but here’s a workaround.”
+
+And I look for the **one primitive that solves three requests at once**, which is usually the real platform work.
+
+### 84. How do you use AI in your own engineering work?
+
+I treat the coding agent like a **fast, capable teammate**, and I keep the judgment for myself. My loop is: **spec first**, a short design note with the contract, edge cases and failure modes. **Tests next**, which the agent drafts and I review carefully, because tests define correct. Then **implementation in small slices** against those tests, with a repository context file describing our conventions. Then **review**: I read every diff, plus an AI reviewer pass. Then the agent drafts docs and I edit.
+
+I also use it a lot to **understand unfamiliar code**. On well-specified work that’s made me roughly **thirty to forty percent faster**, and close to nothing on genuinely new design, which is where I want to spend my own time anyway. \[In a regulated domain, add one rule: no sensitive or production data in prompts, only approved tools, and extra review on anything touching safety logic.\]
+
+**Likely follow-up:** Give me an example where AI got it wrong.
+
+**My answer:** An agent added retries to a client that wrote feedback events. Clean code, tests passed, but it **retried on timeout for a non-idempotent write**, so a slow response could create duplicate records. I caught it because I always check retry logic against idempotency. We added an **idempotency key** and a test that simulates a timeout after the server commits. **The author owns the code, no matter who typed it.**
+
+### 85. How do you work in a remote-first team?
+
+I **default to writing**. Design docs, decision records and short weekly updates mean people in different time zones can **disagree asynchronously** and nothing depends on who was in the meeting. I keep meetings for things that need real-time discussion, like a hard trade-off or a tense incident, and I make sure **decisions get written down afterwards**. I’m also happy to travel when the team gets together, because a few days in person **builds trust** that makes the remote work smoother.
+
+### 86. How do you measure your team’s success?
+
+At **three levels**.
+
+**Customer and business outcomes first:** for an agent, task success rate, how often users accept or edit what the agent did, retention, conversion or support contacts avoided, depending on the product.
+
+**Quality and reliability second:** evaluation scores on a calibrated golden set, regression rate per release, latency to first token and to a complete answer, cost per successful task, and incident time to detect and resolve.
+
+**Team health third:** delivery predictability, on-call load, and whether people are growing and staying.
+
+I’m careful with one trap in AI: **offline scores can look great while users struggle**. So I always tie the offline evaluation back to production traces and real user behavior, and if the two disagree, **I trust production**.
+
+### 87. How do multi-agent systems fail, and how do you debug them?
+
+They **fail in the seams**: a handoff that loses context, state that isn’t invalidated when the user changes their mind, an agent that loops between tools, a tool result that silently truncates, or a judge that rewards the wrong thing.
+
+To debug them you need to **see the whole conversation, not just one call**. At Expedia I built a **conversation debugger** that showed live conversations step by step: each agent decision, the prompt and tool calls, state changes and timings, all joined by **one correlation ID**. That reduced our time to detect and resolve issues by about seventy percent.
+
+Then **every bug becomes a replayable test**. When we found the stale hotel context bug, we didn’t just fix it, we added conversations with mid-stream intent changes to the replay suite. Over time that suite is **the team’s memory of everything that ever went wrong**.
+
+------------------------------------------------------------------------
+
+## 8. Questions to ask the interviewer
 
 Pick two or three based on who you’re talking to.
 

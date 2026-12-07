@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [Core Interview Prep: Vinit Asher](#core-interview-prep-vinit-asher)
+- [Core Interview Prep: Vinit Asher](#core-interview-preparation)
   - [How to use this doc](#how-to-use-this-doc)
   - [Positioning](#positioning)
   - [Core story bank](#core-story-bank)

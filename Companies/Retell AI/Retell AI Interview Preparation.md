@@ -4,16 +4,16 @@
 
 - [Retell AI \| Interview Preparation](#retell-ai-interview-preparation)
   - [Core message](#core-message)
-  - [1. Tell me about yourself](#tell-me-about-yourself)
-  - [2. What have you built recently?](#what-have-you-built-recently)
-  - [3. Why Retell?](#why-retell)
-  - [4. Why a startup, and why leave Expedia?](#why-a-startup-and-why-leave-expedia)
-  - [5. What are your strongest technologies?](#what-are-your-strongest-technologies)
-  - [6. Have you worked on real-time voice systems?](#have-you-worked-on-real-time-voice-systems)
-  - [7. Explain a complex concept to a nontechnical person](#explain-a-complex-concept-to-a-nontechnical-person)
-  - [8. What is a database index?](#what-is-a-database-index)
-  - [9. Logistics](#logistics)
-  - [10. Questions to ask](#questions-to-ask)
+  - [1. Tell me about yourself](#1-tell-me-about-yourself)
+  - [2. What have you built recently?](#2-what-have-you-built-recently)
+  - [3. Why Retell?](#3-why-retell)
+  - [4. Why a startup, and why leave Expedia?](#4-why-a-startup-and-why-leave-expedia)
+  - [5. What are your strongest technologies?](#5-what-are-your-strongest-technologies)
+  - [6. Have you worked on real-time voice systems?](#6-have-you-worked-on-real-time-voice-systems)
+  - [7. Explain a complex concept to a nontechnical person](#7-explain-a-complex-concept-to-a-nontechnical-person)
+  - [8. What is a database index?](#8-what-is-a-database-index)
+  - [9. Logistics](#9-logistics)
+  - [10. Questions to ask](#10-questions-to-ask)
   - [Final rehearsal notes](#final-rehearsal-notes)
   - [Sources and preparation basis](#sources-and-preparation-basis)
 
@@ -27,17 +27,7 @@ These are spoken-answer drafts based on documented Expedia contributions. Adapt 
 
 ## 1. Tell me about yourself
 
-*Target: about 90 seconds*
-
-Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
-
-My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
-
-One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
-
-Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
-
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. I’m interested in bringing that experience to real-time voice, where responsiveness and reliability are immediately visible to the customer.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
 
 ## 2. What have you built recently?
 
@@ -53,7 +43,7 @@ The concrete outcome was a working production adopter using shared infrastructur
 
 ### Follow-up: What did you personally own?
 
-I implemented the shared evaluation plumbing, reusable evaluator behavior, and the itinerary-planner integration. Other teams owned their agents and specialized quality improvements.
+> **Answer:** use the general answer, [16. What did you personally own, versus your team?](../../General%20Preparation/Behavioral%20Questions.md#16-what-did-you-personally-own-versus-your-team).
 
 ## 3. Why Retell?
 
@@ -89,9 +79,7 @@ My recent experience is in conversational AI and its supporting platform infrast
 
 ## 7. Explain a complex concept to a nontechnical person
 
-Testing an AI assistant is like training a customer-service representative. Checking whether they speak clearly isn’t enough—you also need to know whether they understood the request, used the right information, and completed the task.
-
-I built infrastructure that runs those checks consistently and lets us replay the interaction when something goes wrong. That helps engineers understand what to fix before making the assistant available more broadly.
+> **Answer:** use the general answer, [18. Explain your work to a non-technical person](../../General%20Preparation/Behavioral%20Questions.md#18-explain-your-work-to-a-non-technical-person).
 
 ## 8. What is a database index?
 
@@ -101,17 +89,7 @@ In a database, it can make lookups much faster by avoiding a scan of every row. 
 
 ## 9. Logistics
 
-Prepare factual, one-sentence answers for each item below.
-
-- **Current location:** \_\_\_\_\_\_\_\_\_\_\_\_
-
-- **Onsite availability / relocation:** \_\_\_\_\_\_\_\_\_\_\_\_
-
-- **Work authorization / sponsorship:** \_\_\_\_\_\_\_\_\_\_\_\_
-
-- **Notice period / earliest start date:** \_\_\_\_\_\_\_\_\_\_\_\_
-
-- **Compensation:** “I’m evaluating the scope and the overall cash-and-equity package. What range is budgeted for this role?”
+> **Answer:** use the general answer, [14. Logistics: location, work authorization, notice period, start date](../../General%20Preparation/Behavioral%20Questions.md#14-logistics-location-work-authorization-notice-period-start-date).
 
 ## 10. Questions to ask
 

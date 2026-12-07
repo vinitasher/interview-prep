@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [Answer review: what changed and why](#answer-review-what-changed-and-why)
+- [Answer review: what changed and why](#2026-11-02-answer-review-changes)
   - [Rewritten to match the new architecture section](#rewritten-to-match-the-new-architecture-section)
   - [Removed coaching notes and hedges written as if to you](#removed-coaching-notes-and-hedges-written-as-if-to-you)
   - [Fixed a contradiction](#fixed-a-contradiction)

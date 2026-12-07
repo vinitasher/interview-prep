@@ -2,18 +2,18 @@
 
 ## Contents
 
-- [C3 AI — Likely Questions and Your Answers](#c3-ai-likely-questions-and-your-answers)
-  - [0. Ground rules (read before every round)](#ground-rules-read-before-every-round)
-  - [1. Screening / recruiter / hiring manager](#screening-recruiter-hiring-manager)
-  - [2. Six behavioral stories (STAR)](#six-behavioral-stories-star)
-  - [2b. Other common behavioral questions](#b.-other-common-behavioral-questions)
-  - [3. Project deep dive \#1: Evaluation and release platform](#project-deep-dive-1-evaluation-and-release-platform)
-  - [4. Project deep dive \#2: Multi-agent trip-planning runtime](#project-deep-dive-2-multi-agent-trip-planning-runtime)
-  - [5. Agentic AI questions (Agentic AI Platform role)](#agentic-ai-questions-agentic-ai-platform-role)
-  - [6. System design (expect architecture + schema + Java classes + concurrency)](#system-design-expect-architecture-schema-java-classes-concurrency)
-  - [7. Coding (Java, blank editor, write your own tests)](#coding-java-blank-editor-write-your-own-tests)
-  - [8. Questions to ask them](#questions-to-ask-them)
-  - [9. Gaps to close before the loop](#gaps-to-close-before-the-loop)
+- [C3 AI — Likely Questions and Your Answers](#c3-ai-interview-qa)
+  - [0. Ground rules (read before every round)](#0-ground-rules-read-before-every-round)
+  - [1. Screening / recruiter / hiring manager](#1-screening--recruiter--hiring-manager)
+  - [2. Six behavioral stories (STAR)](#2-six-behavioral-stories-star)
+  - [2b. Other common behavioral questions](#2b-other-common-behavioral-questions)
+  - [3. Project deep dive \#1: Evaluation and release platform](#3-project-deep-dive-1-evaluation-and-release-platform)
+  - [4. Project deep dive \#2: Multi-agent trip-planning runtime](#4-project-deep-dive-2-multi-agent-trip-planning-runtime)
+  - [5. Agentic AI questions (Agentic AI Platform role)](#5-agentic-ai-questions-agentic-ai-platform-role)
+  - [6. System design (expect architecture + schema + Java classes + concurrency)](#6-system-design-expect-architecture--schema--java-classes--concurrency)
+  - [7. Coding (Java, blank editor, write your own tests)](#7-coding-java-blank-editor-write-your-own-tests)
+  - [8. Questions to ask them](#8-questions-to-ask-them)
+  - [9. Gaps to close before the loop](#9-gaps-to-close-before-the-loop)
   - [Public product references](#public-product-references)
 
 > Built from `Interview/C3_AI_Interview_Research_Guide.docx` and the Expedia folder (`resume-support/external/*`, `Expedia-Resume-Draft.md`, `interview-agent-impact-metrics.md`, `claim-evidence-register.md`). All wording below uses the **externally safe** versions of the claims. Don’t say internal product names, exact internal KPIs, or internal tool names (GAP, RCP, EGDL, LangSmith) out loud. Say “shared LLM gateway”, “internal CI platform”, and “governed analytics export” instead.
@@ -69,27 +69,19 @@ The revenue figures are deliberately left out of the spoken introduction. Raise 
 
 ### “Why are you leaving Expedia?”
 
-> I’ve built the evaluation and release foundation and seen it adopted. The remaining work there is incremental rollout. I want to apply the same discipline in a company where agentic AI is the core product rather than a feature inside a travel funnel, and where enterprise governance is central.
-
-(Stay forward-looking. Don’t criticize Expedia.)
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
 
 ### “What are your strengths?”
 
-1.  **Turning ambiguity into contracts.** Example: I turned “every team scores agents differently” into one versioned run-output contract, stable metric identities, and a typed evaluator protocol.
-2.  **Rigor about evidence.** Example: I found a tool-selection eval suite passing 0 of ~300 items for two days, a discrepancy no dashboard showed, by reconciling live eval data against published scorecards.
-3.  **Hands-on leadership.** I set direction *and* ship the reference implementation, so standards get adopted rather than just recommended.
+> **Answer:** use the general answer, [10. What is your biggest strength?](../../General%20Preparation/Behavioral%20Questions.md#10-what-is-your-biggest-strength).
 
 ### “What are your areas for growth?” (they may ask for several)
 
-- **I over-invest in proof before I claim a result.** It makes my narratives defensible, but early on it slowed how fast I shared progress. Now I separate “here’s what’s shipped” from “here’s what’s measured” and share both early.
-- **I default to building the reference implementation myself.** It’s fast in the moment, but it doesn’t scale. I’ve shifted to scaffolding, self-guided tutorials and contract-test fixtures, so teams adopt without me in the loop.
-- **I’m less comfortable promoting my own work.** Teammates often announced the launches of things I built. I now write short impact summaries for leadership myself. *(Don’t use “my Java is rusty”. You wrote Java for years at Oracle. See `C3_AI_Self_Evaluation_Prep.md` §2 for the consistent set of weaknesses.)*
+> **Answer:** use the general answer, [11. What is your biggest weakness?](../../General%20Preparation/Behavioral%20Questions.md#11-what-is-your-biggest-weakness).
 
 ### “How would your manager describe you?”
 
-> Someone who raises the bar on correctness. I’m the person who asks “what’s the denominator?” and “what happens on retry?”. I’m hands-on, I’m dependable on hard cross-team problems, and sometimes I’m too thorough when a quicker answer would do.
-
-*(Make sure this matches what your reference will actually say. Ask them beforehand.)*
+> **Answer:** use the general answer, [12. How would your manager and peers describe you?](../../General%20Preparation/Behavioral%20Questions.md#12-how-would-your-manager-and-peers-describe-you).
 
 ### “What kind of work would you *not* enjoy?”
 
@@ -97,11 +89,11 @@ The revenue figures are deliberately left out of the spoken introduction. Raise 
 
 ### “Where do you see yourself in a year?”
 
-> Owning a meaningful piece of the agent platform, such as evaluation, governance or tool infrastructure, end to end, with multiple product teams depending on it, and developing other engineers to own sub-areas of it.
+> **Answer:** use the general answer, [9. Where do you see yourself in three to five years? What are your short-term and long-term goals?](../../General%20Preparation/Behavioral%20Questions.md#9-where-do-you-see-yourself-in-three-to-five-years-what-are-your-short-term-and-long-term-goals).
 
 ### “Describe a time you worked with customers to build something.” (FDE-flavoured)
 
-Your “customers” were the internal agent teams: \> The agent teams were my customers. Each had its own runner, schema and judge \> prompts. I didn’t mandate a service. I built a shared library, then migrated one \> production agent myself so I could find the real friction. That produced \> configuration-driven execution, project scaffolding, an 11-lesson self-guided \> tutorial on a real agent, and deterministic tool fixtures so teams could test \> without live dependencies. The platform was launched org-wide and had versioned \> releases that adopter teams consumed.
+> **Answer:** use the general answer, [36. Tell me about a time you went above and beyond for a customer](../../General%20Preparation/Behavioral%20Questions.md#36-tell-me-about-a-time-you-went-above-and-beyond-for-a-customer).
 
 ### Career walkthrough template (prepare this for every role)
 

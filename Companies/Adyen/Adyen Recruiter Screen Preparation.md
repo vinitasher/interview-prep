@@ -8,32 +8,32 @@
   - [What the online reports add](#what-the-online-reports-add)
   - [Your quick checklist](#your-quick-checklist)
 - [Background, experience, and role fit](#background-experience-and-role-fit)
-  - [1. Tell me about yourself](#tell-me-about-yourself)
-  - [2. Tell me about a recent project you are proud of](#tell-me-about-a-recent-project-you-are-proud-of)
-  - [3. What are your strongest technologies?](#what-are-your-strongest-technologies)
-  - [4. You don’t have payments experience. Why are you a fit?](#you-dont-have-payments-experience.-why-are-you-a-fit)
+  - [1. Tell me about yourself](#1-tell-me-about-yourself)
+  - [2. Tell me about a recent project you are proud of](#2-tell-me-about-a-recent-project-you-are-proud-of)
+  - [3. What are your strongest technologies?](#3-what-are-your-strongest-technologies)
+  - [4. You don’t have payments experience. Why are you a fit?](#4-you-dont-have-payments-experience-why-are-you-a-fit)
 - [Teamwork, conflict, and stakeholder management](#teamwork-conflict-and-stakeholder-management)
-  - [10. Tell me about a disagreement with a teammate](#tell-me-about-a-disagreement-with-a-teammate)
-  - [11. How have you managed stakeholders?](#how-have-you-managed-stakeholders)
-  - [12. What was the best team you worked on?](#what-was-the-best-team-you-worked-on)
-  - [13. How do you collaborate across teams or time zones?](#how-do-you-collaborate-across-teams-or-time-zones)
-  - [14. How do you influence without authority?](#how-do-you-influence-without-authority)
+  - [10. Tell me about a disagreement with a teammate](#10-tell-me-about-a-disagreement-with-a-teammate)
+  - [11. How have you managed stakeholders?](#11-how-have-you-managed-stakeholders)
+  - [12. What was the best team you worked on?](#12-what-was-the-best-team-you-worked-on)
+  - [13. How do you collaborate across teams or time zones?](#13-how-do-you-collaborate-across-teams-or-time-zones)
+  - [14. How do you influence without authority?](#14-how-do-you-influence-without-authority)
 - [Judgment, delivery, and communication](#judgment-delivery-and-communication)
-  - [18. How do you work through ambiguity?](#how-do-you-work-through-ambiguity)
-  - [19. How do you balance speed and quality?](#how-do-you-balance-speed-and-quality)
-  - [20. How do you explain technical work to a nontechnical person?](#how-do-you-explain-technical-work-to-a-nontechnical-person)
+  - [18. How do you work through ambiguity?](#18-how-do-you-work-through-ambiguity)
+  - [19. How do you balance speed and quality?](#19-how-do-you-balance-speed-and-quality)
+  - [20. How do you explain technical work to a nontechnical person?](#20-how-do-you-explain-technical-work-to-a-nontechnical-person)
 - [Compensation and availability](#compensation-and-availability)
-  - [27. What are your compensation expectations?](#what-are-your-compensation-expectations)
-  - [28. Where are you based, and can you work onsite?](#where-are-you-based-and-can-you-work-onsite)
-  - [29. When could you start? Do you need sponsorship?](#when-could-you-start-do-you-need-sponsorship)
+  - [27. What are your compensation expectations?](#27-what-are-your-compensation-expectations)
+  - [28. Where are you based, and can you work onsite?](#28-where-are-you-based-and-can-you-work-onsite)
+  - [29. When could you start? Do you need sponsorship?](#29-when-could-you-start-do-you-need-sponsorship)
 - [Sources and confidence](#sources-and-confidence)
-  - [S1 — Official hiring process](#s1-official-hiring-process)
-  - [S2 — Official recruiter advice](#s2-official-recruiter-advice)
-  - [S3 — Official Adyen Formula](#s3-official-adyen-formula)
-  - [S4 — Official product information](#s4-official-product-information)
-  - [S5 — Candidate account: Bangalore backend L4, 2026](#s5-candidate-account-bangalore-backend-l4-2026)
-  - [S6 — Candidate account: Bangalore Java engineer](#s6-candidate-account-bangalore-java-engineer)
-  - [S7 — Candidate account: Chicago software engineer](#s7-candidate-account-chicago-software-engineer)
+  - [S1 — Official hiring process](#s1--official-hiring-process)
+  - [S2 — Official recruiter advice](#s2--official-recruiter-advice)
+  - [S3 — Official Adyen Formula](#s3--official-adyen-formula)
+  - [S4 — Official product information](#s4--official-product-information)
+  - [S5 — Candidate account: Bangalore backend L4, 2026](#s5--candidate-account-bangalore-backend-l4-2026)
+  - [S6 — Candidate account: Bangalore Java engineer](#s6--candidate-account-bangalore-java-engineer)
+  - [S7 — Candidate account: Chicago software engineer](#s7--candidate-account-chicago-software-engineer)
   - [Public product references](#public-product-references)
 
 Vinit Asher • Bay Area • Prepared October 22, 2026
@@ -78,23 +78,11 @@ What I enjoy most is spotting problems that several teams are solving on their o
 
 ### 2. Tell me about a recent project you are proud of
 
-PRIORITY • Recent project: reported in HR screen. Pride in a project: reported in a later leadership round. \[S5\]
-
-I built shared evaluation infrastructure for AI agents and integrated it into a production itinerary planner. Teams had bespoke evaluation runners and scoring paths, which made reuse and consistent reporting difficult.
-
-My contribution included reusable Python tooling, evaluator contracts, and trace linkage. A key challenge was supporting different agent implementations without requiring them to adopt the same runtime. I separated the common evaluation contract from the agent-specific integration.
-
-The result was a production adopter using shared offline and online evaluation infrastructure, with results traceable to the execution and configuration that produced them. I’m proud of taking it beyond a library into a working integration.
-
-Follow-up: What did you personally own? I implemented shared evaluation plumbing, reusable evaluator behavior, and the itinerary-planner integration. Other teams owned their agents and specialized quality improvements.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
 
 ### 3. What are your strongest technologies?
 
-CANDIDATE-REPORTED: initial HR screen. \[S6\]
-
-My strongest recent hands-on work is Python for platform infrastructure: typed libraries, evaluation runners, service integrations, and observability. I’ve used LangSmith traces and experiments to investigate agent behavior. Beyond individual tools, my strength is designing clear component contracts and making systems easier to test and debug.
-
-PERSONALIZE: Add Java, frameworks, databases, and years of experience only where accurate. Do not imply that every technology in your team’s stack is your personal specialty. Ask which technologies matter most for this particular role.
+> **Answer:** use the general answer, [20. What are your strongest technologies?](../../General%20Preparation/Behavioral%20Questions.md#20-what-are-your-strongest-technologies).
 
 ### 4. You don’t have payments experience. Why are you a fit?
 
@@ -108,13 +96,7 @@ For example, I’ve implemented deterministic feedback identities to make retrie
 
 ### 10. Tell me about a disagreement with a teammate
 
-CANDIDATE-REPORTED: follow-up during HR screen; also reported in later interviews. \[S5, S7\]
-
-Use a REAL event. Explain their reasoning fairly, your concern, how you compared options, the decision, and what you learned. A good outcome can include changing your own mind.
-
-HYPOTHETICAL PRACTICE ONLY: A teammate preferred a centralized evaluation service; I preferred a shared library. Their concern was consistent execution and updates. Mine was adding deployment and availability obligations before we needed central scheduling. We walked through one integration and separated shared contracts from execution ownership. We chose a library initially and agreed on conditions that would justify a service later.
-
-This scenario illustrates a tradeoff; it is not a verified personal disagreement. Replace it with an actual incident before using it in the interview.
+> **Answer:** use the general answer, [29. Tell me about a conflict with a teammate or a difficult colleague. How did you resolve it?](../../General%20Preparation/Behavioral%20Questions.md#29-tell-me-about-a-conflict-with-a-teammate-or-a-difficult-colleague-how-did-you-resolve-it).
 
 ### 11. How have you managed stakeholders?
 
@@ -138,35 +120,35 @@ Explain how you establish ownership, document decisions, prepare clear handoffs,
 
 ### 14. How do you influence without authority?
 
-Use a genuine adoption or design decision. Explain how you understood the other team’s constraints, made the benefit concrete, and helped with implementation. The outcome should show voluntary alignment rather than simply escalating to a manager.
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
 
 ## Judgment, delivery, and communication
 
 ### 18. How do you work through ambiguity?
 
-Suggested approach: clarify the customer problem, identify assumptions, choose the smallest useful milestone, and validate it with a real consumer. Your platform integration can support this story if you can describe the specific uncertainty and your decision.
+> **Answer:** use the general answer, [41. Tell me about handling ambiguity](../../General%20Preparation/Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
 
 ### 19. How do you balance speed and quality?
 
-I try to make scope smaller while keeping the essential correctness checks. For shared infrastructure, that means validating contracts, testing failure paths, and making outcomes observable. I prefer delivering a usable capability and iterating with a real adopter over building every future feature upfront. PERSONALIZE: Add one real example of scope you deferred and a safeguard you kept.
+> **Answer:** use the general answer, [45. How do you balance delivery speed and quality?](../../General%20Preparation/Behavioral%20Questions.md#45-how-do-you-balance-delivery-speed-and-quality).
 
 ### 20. How do you explain technical work to a nontechnical person?
 
-Testing an AI assistant is like training a customer-service representative. Clear speech is only one part: we also need to know whether it understood the request, used the right information, and completed the task. I built infrastructure that checks those behaviors consistently and helps engineers investigate an interaction when something goes wrong.
+> **Answer:** use the general answer, [18. Explain your work to a non-technical person](../../General%20Preparation/Behavioral%20Questions.md#18-explain-your-work-to-a-non-technical-person).
 
 ## Compensation and availability
 
 ### 27. What are your compensation expectations?
 
-I’m evaluating the scope and overall compensation package. Could you share the budgeted base salary range and how the equity and other components work for this level? If pressed, give a researched range you genuinely accept. Your target: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+> **Answer:** use the general answer, [13. What are your compensation expectations?](../../General%20Preparation/Behavioral%20Questions.md#13-what-are-your-compensation-expectations).
 
 ### 28. Where are you based, and can you work onsite?
 
-Give your actual location and commute or relocation constraints. The role is in the Bay Area; that alone does not establish your current location or availability. My answer: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+> **Answer:** use the general answer, [14. Logistics: location, work authorization, notice period, start date](../../General%20Preparation/Behavioral%20Questions.md#14-logistics-location-work-authorization-notice-period-start-date).
 
 ### 29. When could you start? Do you need sponsorship?
 
-Notice period / earliest realistic start: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Work authorization / sponsorship requirements: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Other interview deadlines, if relevant: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+> **Answer:** use the general answer, [14. Logistics: location, work authorization, notice period, start date](../../General%20Preparation/Behavioral%20Questions.md#14-logistics-location-work-authorization-notice-period-start-date).
 
 ## Sources and confidence
 

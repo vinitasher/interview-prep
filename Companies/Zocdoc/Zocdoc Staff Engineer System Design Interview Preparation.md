@@ -2,20 +2,20 @@
 
 Vinit Asher · Role: **Staff Software Engineer, Appointment Management** (backend scheduling services, APIs and data models; the posting lists C#/.NET, AWS DynamoDB, Lambda, SQS/SNS, Kinesis, and React/TypeScript), from your [hiring manager prep](Zocdoc%20Hiring%20Manager%20Interview%20Preparation.md) for Elizabeth Ford on 3 Nov. You told me this round is **system design**; date and length not stated, so I planned for 45 to 60 minutes. Prepared 4 Dec 2026. Built on the 8 steps in [System Design Master Template](../../General%20Preparation/System%20Design%20Master%20Template.md), in the same format as the [Rippling](../Rippling/Rippling%20Staff%20Engineer%20System%20Design%20Interview%20Preparation.md) and [Adyen](../Adyen/Adyen%20Staff%20Engineer%20System%20Design%20Interview%20Preparation.md) system design preps. Shaded quote blocks are written to be read aloud. Purple blocks are where to bring up AI agents without being asked. Code is Java (Zocdoc uses C#, and the interview is language-agnostic; say so once and move on). **Contents**
 
-1.  [Cram sheet: read this first (10 minutes)](#qr)
-2.  [How the round runs, and what a Staff answer sounds like](#round)
-3.  [Zocdoc context: facts and lines to drop](#ctx)
-4.  [Your opening and the 60-minute plan](#open)
-5.  [Design 1: Appointment availability and booking (most likely for your team)](#d1)
-6.  [Design 2: Provider and availability search ("dermatologist, in my insurance, near me, this week")](#d2)
-7.  [Design 3: Booking platform for AI agents (Care Access Network, MCP server)](#d3)
-8.  [Design 4: Reminders, cancellations and waitlist backfill](#d4)
-9.  [Shorter prompts: insurance check, provider calendar and inbox, Zo phone assistant, reviews, rate limiter](#short)
-10. [The AI layer: where agents fit, and where they must not decide](#ai)
-11. [Expedia proof points, mapped to Zocdoc](#proof)
-12. [Questions to ask](#qa)
-13. [Research: what candidates report, and sources](#research)
-14. [Assumptions to check](#verify)
+1.  [Cram sheet: read this first (10 minutes)](#1-cram-sheet)
+2.  [How the round runs, and what a Staff answer sounds like](#2-how-the-round-runs-and-what-a-staff-answer-sounds-like)
+3.  [Zocdoc context: facts and lines to drop](#3-zocdoc-context-facts-and-lines-to-drop)
+4.  [Your opening and the 60-minute plan](#4-your-opening-and-the-60-minute-plan)
+5.  [Design 1: Appointment availability and booking (most likely for your team)](#5-design-1-appointment-availability-and-booking)
+6.  [Design 2: Provider and availability search ("dermatologist, in my insurance, near me, this week")](#6-design-2-provider-and-availability-search)
+7.  [Design 3: Booking platform for AI agents (Care Access Network, MCP server)](#7-design-3-booking-platform-for-ai-agents)
+8.  [Design 4: Reminders, cancellations and waitlist backfill](#8-design-4-reminders-cancellations-and-waitlist-backfill)
+9.  [Shorter prompts: insurance check, provider calendar and inbox, Zo phone assistant, reviews, rate limiter](#9-shorter-prompts-two-minutes-each)
+10. [The AI layer: where agents fit, and where they must not decide](#10-the-ai-layer-where-agents-fit-and-where-they-must-not-decide)
+11. [Expedia proof points, mapped to Zocdoc](#11-expedia-proof-points-mapped-to-zocdoc)
+12. [Questions to ask](#12-questions-to-ask-pick-two)
+13. [Research: what candidates report, and sources](#13-research-what-candidates-report-and-sources)
+14. [Assumptions to check](#14-assumptions-to-check)
 
 ## 1. Cram sheet
 
@@ -25,10 +25,10 @@ Zocdoc shows patients slots on calendars it mostly **does not own**. More than 1
 
 | If they ask…                                  | Your core shape (30 seconds)                                                                                                                                                                                                                               | The invariant you say out loud                                                                                                   |
 |-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| [**Appointment booking (most likely)**](#d1)  | Read path: precomputed availability per provider-day. Write path: short hold with a conditional write, then commit to the source of truth (Zocdoc calendar or EHR adapter), with an idempotency key, a PENDING state and reconciliation. Outbox to events. | One slot, at most one confirmed patient (or at most its capacity). A timeout is "unknown", never "failed" and never "confirmed". |
-| [**Provider search**](#d2)                    | Search index for provider attributes (specialty, geo, insurance, language) plus a separate, fast availability store joined at query time. Rank, then hydrate the top 20 with "next available" slots.                                                       | Search can be a little stale; booking always rechecks. Never filter out a provider because of a cache miss.                      |
-| [**Agents booking for patients**](#d3)        | Agent registry, OAuth with patient consent, MCP tools (search, availability, hold, book) over the same booking service, quotas per agent and per patient, audit log.                                                                                       | An agent never books without a fresh, scoped patient consent, and agents get no path the patient app doesn't.                    |
-| [**Reminders, cancellations, waitlist**](#d4) | Appointment events from the outbox, a durable scheduler (time-bucketed), per-channel senders with dedup keys. A cancellation releases capacity and offers it to the waitlist with a short exclusive hold.                                                  | No reminder for a cancelled appointment; no slot offered to two waitlisted patients at once.                                     |
+| [**Appointment booking (most likely)**](#5-design-1-appointment-availability-and-booking)  | Read path: precomputed availability per provider-day. Write path: short hold with a conditional write, then commit to the source of truth (Zocdoc calendar or EHR adapter), with an idempotency key, a PENDING state and reconciliation. Outbox to events. | One slot, at most one confirmed patient (or at most its capacity). A timeout is "unknown", never "failed" and never "confirmed". |
+| [**Provider search**](#6-design-2-provider-and-availability-search)                    | Search index for provider attributes (specialty, geo, insurance, language) plus a separate, fast availability store joined at query time. Rank, then hydrate the top 20 with "next available" slots.                                                       | Search can be a little stale; booking always rechecks. Never filter out a provider because of a cache miss.                      |
+| [**Agents booking for patients**](#7-design-3-booking-platform-for-ai-agents)        | Agent registry, OAuth with patient consent, MCP tools (search, availability, hold, book) over the same booking service, quotas per agent and per patient, audit log.                                                                                       | An agent never books without a fresh, scoped patient consent, and agents get no path the patient app doesn't.                    |
+| [**Reminders, cancellations, waitlist**](#8-design-4-reminders-cancellations-and-waitlist-backfill) | Appointment events from the outbox, a durable scheduler (time-bucketed), per-channel senders with dedup keys. A cancellation releases capacity and offers it to the waitlist with a short exclusive hold.                                                  | No reminder for a cancelled appointment; no slot offered to two waitlisted patients at once.                                     |
 
 Ten phrases that sound Staff
 

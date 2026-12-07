@@ -6,7 +6,7 @@ Vinit Asher · Project deep dive · Expedia Group · 2021 to 2023
 
 Use this project for **developer platform**, **frontend architecture**, **adoption at scale** and **"tell me about something you scaled"** questions.
 
-[Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
+[Details to verify](#details-to-verify) lists assumptions in the draft. Check those details before using them in an interview.
 
 **Contents**
 
@@ -21,8 +21,8 @@ Use this project for **developer platform**, **frontend architecture**, **adopti
 9.  [Results and how we measured them](#results-and-how-we-measured-them)
 10. [What I'd do differently](#what-id-do-differently)
 11. [Interviewer follow-up questions](#interviewer-follow-up-questions)
-12. [Details to verify](#details-filled-in)
-13. [Updates](#project-guide-updates)
+12. [Details to verify](#details-to-verify)
+13. [Updates](#updates)
 
 ------------------------------------------------------------------------
 

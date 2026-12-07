@@ -2,22 +2,22 @@
 
 Vinit Asher • Prepared December 2, 2026 • Assumed role: Staff-level AI engineer on Headway's Patient team (AI-assisted intake, matching, between-session support) • Read-aloud answers, AI design discussions, Java warm-up, and questions to ask **Contents**
 
-1.  [Interview brief](#brief)
-2.  [The role, decoded](#role)
-3.  [Headway in two minutes](#hw)
-4.  [Fit and gaps](#fit)
-5.  [Story map](#stories)
-6.  [Opening and motivation](#open)
-7.  [AI quality, safety and evaluation](#aiq)
-8.  [Patient-experience design discussions](#design)
-9.  [AI-augmented engineering](#eng)
-10. [Staff-level leadership and behavioral](#lead)
-11. [Closing and logistics](#close)
-12. [First 90 days](#plan)
-13. [Java warm-up for the coding round](#code)
-14. [Questions to ask](#ask)
-15. [Night-before checklist](#checklist)
-16. [Details filled in](#filled)
+1.  [Interview brief](#interview-brief)
+2.  [The role, decoded](#the-role-decoded)
+3.  [Headway in two minutes](#headway-in-two-minutes)
+4.  [Fit and gaps](#fit-and-gaps)
+5.  [Story map](#story-map)
+6.  [Opening and motivation](#opening-and-motivation)
+7.  [AI quality, safety and evaluation](#ai-quality-safety-and-evaluation)
+8.  [Patient-experience design discussions](#patient-experience-design-discussions)
+9.  [AI-augmented engineering](#ai-augmented-engineering)
+10. [Staff-level leadership and behavioral](#staff-level-leadership-and-behavioral)
+11. [Closing and logistics](#closing-and-logistics)
+12. [First 90 days](#first-90-days-if-asked)
+13. [Java warm-up for the coding round](#java-warm-up-for-the-coding-round)
+14. [Questions to ask](#questions-to-ask)
+15. [Night-before checklist](#night-before-checklist)
+16. [Details filled in](#details-filled-in)
 17. [Sources](#sources)
 
 ## Interview brief
@@ -74,7 +74,7 @@ Context from Headway's July 2026 Director, Engineering (Patient) posting: the Pa
 | AI-generated retry code that would have double-written      | Judging AI-written code, review standards                                     |
 | Mentee who took over SDK releases                           | Coaching, growing others                                                      |
 
-Numbers in these stories (10+ agent teams, 50+ teams, adoption and timing figures) come from your earlier prep or are filled in. See [Details filled in](#filled). Say only what you can defend.
+Numbers in these stories (10+ agent teams, 50+ teams, adoption and timing figures) come from your earlier prep or are filled in. See [Details filled in](#details-filled-in). Say only what you can defend.
 
 ## Opening and motivation
 
@@ -112,11 +112,7 @@ Likely follow-up
 
 ### 03. Why are you leaving Expedia, and why now?
 
-> I've had a great run at Expedia. The agent runtime patterns and the evaluation platform I set out to build are in production and owned by the teams that use them, so they don't depend on me anymore. That's the right moment to move.
->
-> What I want next is a domain where AI quality really matters to people's lives, and where I can own a meaningful part of the system early. Healthcare raises the bar on safety, privacy and evaluation, and that's the challenge I'm looking for.
-
-Use only if it matches your real reason. Add one factual sentence if something specific is driving the move.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
 
 ### 04. Do you have a personal connection to mental health?
 
@@ -312,17 +308,7 @@ Headway's Patient org says it uses Claude Code and Cursor. Expect "how do you ac
 
 ### 17. How do you use AI in your own engineering work?
 
-> I treat the coding agent like a fast, capable teammate, and I keep the judgment for myself. My loop is: **spec first**, a short design note with the contract, edge cases and failure modes. **Tests next**, which the agent drafts and I review carefully, because tests define correct. Then **implementation in small slices** against those tests, with a repository context file describing our conventions. Then **review**: I read every diff, plus an AI reviewer pass. Then the agent drafts docs and I edit.
->
-> I also use it a lot to understand unfamiliar code. On well-specified work that's made me roughly thirty to forty percent faster, and close to nothing on genuinely new design, which is where I want to spend my own time anyway.
->
-> In a healthcare codebase I'd add one rule: no PHI or production data in prompts, only approved tools, and extra review on anything touching patient data or safety logic.
-
-Likely follow-up
-
-*Give me an example where AI got it wrong.*
-
-> An agent added retries to a client that wrote feedback events. Clean code, tests passed, but it retried on timeout for a non-idempotent write, so a slow response could create duplicate records. I caught it because I always check retry logic against idempotency. We added an idempotency key and a test that simulates a timeout after the server commits. The author owns the code, no matter who typed it.
+> **Answer:** use the general answer, [84. How do you use AI in your own engineering work?](../../General%20Preparation/Behavioral%20Questions.md#84-how-do-you-use-ai-in-your-own-engineering-work).
 
 ### 18. How should AI change how a team works and hires?
 
@@ -358,17 +344,11 @@ Likely follow-up
 
 ### 23. Tell me about delivering under pressure without lowering quality
 
-> Our trip-planning agent had a launch date tied to a marketing moment, and three weeks out our multi-turn evaluation scores were below the bar. Instead of slipping or shipping something risky, I narrowed scope: we launched the destination and lodging flows that passed, put flights behind a flag, and spent the remaining time on the failures the evaluation had found. We hit the date, and flights followed two weeks later after passing the same gate.
->
-> A clear quality bar lets you **negotiate scope instead of quality**. In mental health that matters even more.
+> **Answer:** use the general answer, [37. Tell me about a hard or tight deadline](../../General%20Preparation/Behavioral%20Questions.md#37-tell-me-about-a-hard-or-tight-deadline).
 
 ### 24. How do you mentor engineers?
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
-
-> By giving real ownership with a safety net. A mid-level engineer on my team took over releases of the evaluation SDK. I paired on the first two, then reviewed, then stepped back, and within a quarter they owned the roadmap.
->
-> For AI work specifically, I pair on real tickets: write the spec together, let the agent draft tests, and review the diff out loud so they see where I push back. Most people who struggle with AI tools either prompt too vaguely or accept output too quickly.
 
 ### 25. You haven't worked in healthcare. Why would you succeed here?
 
@@ -378,13 +358,13 @@ Likely follow-up
 
 ### 26. How do you work in a remote-first team?
 
-> I default to writing. Design docs, decision records and short weekly updates mean people in different time zones can disagree asynchronously and nothing depends on who was in the meeting. I keep meetings for things that need real-time discussion, like a hard trade-off or a tense incident, and I make sure decisions get written down afterwards. I'm also happy to travel when the team gets together, because a few days in person builds trust that makes the remote work smoother.
+> **Answer:** use the general answer, [85. How do you work in a remote-first team?](../../General%20Preparation/Behavioral%20Questions.md#85-how-do-you-work-in-a-remote-first-team).
 
 ## Closing and logistics
 
 ### 27. What are you looking for in your next role?
 
-> A senior technical role where I set direction for an AI area and stay hands-on, on a product where quality really matters to people. I want to own something meaningful early, work closely with product and domain experts, and help build the team's practices, not just its features. This role, as I understand it, is exactly that.
+> **Answer:** use the general answer, [4. What are you looking for in your next role?](../../General%20Preparation/Behavioral%20Questions.md#4-what-are-you-looking-for-in-your-next-role).
 
 ### 28. Compensation
 

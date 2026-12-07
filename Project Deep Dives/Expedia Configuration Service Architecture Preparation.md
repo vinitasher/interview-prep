@@ -2,7 +2,7 @@
 
 [← All projects](Project%20Documents%20Index.md)
 
-[Configuration Service project deep dive](Expedia%20Configuration%20Service.md) · [Details to verify](#details-filled-in)
+[Configuration Service project deep dive](Expedia%20Configuration%20Service.md) · [Details to verify](#details-to-verify)
 
 Vinit Asher · Architecture deep dive · Expedia Group · 2020 to 2022
 
@@ -28,7 +28,7 @@ Use this document when an interviewer says "walk me through the architecture of 
 16. [Questions: leadership and ownership](#questions-leadership-and-ownership)
 17. [Questions: curveballs](#questions-curveballs)
 18. [Questions to ask the interviewer](#questions-to-ask-the-interviewer)
-19. [Details to verify](#details-filled-in)
+19. [Details to verify](#details-to-verify)
 
 ## The system on one page
 

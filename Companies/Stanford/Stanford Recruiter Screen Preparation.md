@@ -20,15 +20,15 @@ Vinit Asher • Prepared November 11, 2026 • Assumed role: senior engineering 
 
 ## 3. Why are you looking?
 
-> I've had a great run at Expedia taking agentic AI into production. I'm looking for a place where that experience serves a **bigger mission**, where the outcome is better research, learning, or care rather than conversion alone.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
 
 ## 4. Biggest accomplishment
 
-> **Situation:** At Expedia each agent team had its own ad hoc testing, so nobody could compare quality or catch regressions. **Action:** I designed shared evaluator contracts, offline test runs on simulated conversations, and online scoring linked to production traces. **Result:** The trip-planning agent adopted it first, and we could finally see quality per release and catch regressions before customers did.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
 
 ## 5. Leadership style
 
-> I lead with **clarity and ownership**. I make the goal and the quality bar explicit, give people real ownership of a component, and stay close enough to the technical details to unblock them. I care about mentoring, and I measure myself by whether the team can run without me.
+> **Answer:** use the general answer, [81. How would you describe your leadership style?](../../General%20Preparation/Behavioral%20Questions.md#81-how-would-you-describe-your-leadership-style).
 
 ## 6. Working in academia / a less commercial environment
 
@@ -46,7 +46,7 @@ Fill in your number. Stanford usually posts a range on the job listing; ask the 
 
 ## 8. Logistics
 
-> I'm based in the **Bay Area** and I'm **authorized to work in the US**. I'm open to **hybrid on campus**. My notice period is about **three to four weeks**. I'm actively interviewing elsewhere, so it would help to know your timeline.
+> **Answer:** use the general answer, [14. Logistics: location, work authorization, notice period, start date](../../General%20Preparation/Behavioral%20Questions.md#14-logistics-location-work-authorization-notice-period-start-date).
 
 ## 9. Questions to ask
 

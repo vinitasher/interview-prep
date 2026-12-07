@@ -6,7 +6,7 @@ Vinit Asher · Project deep dive · Expedia Group · 2020 to 2022
 
 Use this project for **backend and distributed systems**, **API design**, **data modeling**, **eventing** and **"design a configuration or metadata service"** questions.
 
-[Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
+[Details to verify](#details-to-verify) lists assumptions in the draft. Check those details before using them in an interview.
 
 [Architecture interview prep](Expedia%20Configuration%20Service%20Architecture%20Preparation.md)
 
@@ -23,8 +23,8 @@ Use this project for **backend and distributed systems**, **API design**, **data
 9.  [Results and how we measured them](#results-and-how-we-measured-them)
 10. [What I'd do differently](#what-id-do-differently)
 11. [Interviewer follow-up questions](#interviewer-follow-up-questions)
-12. [Details to verify](#details-filled-in)
-13. [Updates](#project-guide-updates)
+12. [Details to verify](#details-to-verify)
+13. [Updates](#updates)
 
 ------------------------------------------------------------------------
 

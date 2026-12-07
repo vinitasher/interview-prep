@@ -2,14 +2,14 @@
 
 ## Contents
 
-- [C3 AI — Agent Architecture Deep-Dive Prep](#c3-ai-agent-architecture-deep-dive-prep)
-  - [1. Multi-agent orchestration](#multi-agent-orchestration)
-  - [2. Agent-to-agent (A2A) handoffs](#agent-to-agent-a2a-handoffs)
-  - [3. Real-time streaming](#real-time-streaming)
-  - [4. Multi-turn elicitation](#multi-turn-elicitation)
-  - [5. Persistent memory](#persistent-memory)
-  - [6. Whiteboard: “Design a multi-agent assistant for \[enterprise use case\]”](#whiteboard-design-a-multi-agent-assistant-for-enterprise-use-case)
-  - [7. Rapid-fire questions you might get](#rapid-fire-questions-you-might-get)
+- [C3 AI — Agent Architecture Deep-Dive Prep](#c3-ai-agent-architecture-preparation)
+  - [1. Multi-agent orchestration](#1-multi-agent-orchestration)
+  - [2. Agent-to-agent (A2A) handoffs](#2-agent-to-agent-a2a-handoffs)
+  - [3. Real-time streaming](#3-real-time-streaming)
+  - [4. Multi-turn elicitation](#4-multi-turn-elicitation)
+  - [5. Persistent memory](#5-persistent-memory)
+  - [6. Whiteboard: “Design a multi-agent assistant for \[enterprise use case\]”](#6-whiteboard-design-a-multi-agent-assistant-for-enterprise-use-case)
+  - [7. Rapid-fire questions you might get](#7-rapid-fire-questions-you-might-get)
   - [Public product references](#public-product-references)
 
 > Your resume lists **multi-agent orchestration, A2A handoffs, real-time streaming, multi-turn elicitation and persistent memory**. Each one invites a “go deeper” question. This document prepares you to answer at three levels: 1. **Concept:** what it is and when to use it. 2. **Your system:** concrete design decisions with real details. 3. **Failure modes:** what went wrong and how you handled it. Interviewers learn the most here.

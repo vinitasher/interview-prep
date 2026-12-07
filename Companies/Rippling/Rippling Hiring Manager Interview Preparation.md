@@ -2,23 +2,23 @@
 
 Vinit Asher • Prepared December 3, 2026 (interview today) • Staff Software Engineer, Workflows Platform (Automation Platform team: Workflow Studio, triggers, execution infrastructure) • Read-aloud answers, project deep dive, platform judgment questions, Java warm-up and questions to ask **Contents**
 
-1.  [Ten-minute cram](#cram)
-2.  [Interview brief](#brief)
-3.  [The role, decoded](#role)
-4.  [Rippling in two minutes](#rip)
-5.  [Fit and gaps](#fit)
-6.  [Story map](#stories)
-7.  [Opening and motivation](#open)
-8.  [Project deep dive](#deep)
-9.  [Workflows platform judgment](#plat)
-10. [AI inside workflows](#ai)
-11. [Staff-level leadership and behavioral](#lead)
-12. [Closing and logistics](#close)
-13. [First 90 days](#plan)
-14. [Java warm-up](#code)
-15. [Questions to ask](#ask)
-16. [Last-hour checklist](#checklist)
-17. [Details filled in](#filled)
+1.  [Ten-minute cram](#ten-minute-cram-read-this-if-nothing-else)
+2.  [Interview brief](#interview-brief)
+3.  [The role, decoded](#the-role-decoded)
+4.  [Rippling in two minutes](#rippling-in-two-minutes)
+5.  [Fit and gaps](#fit-and-gaps)
+6.  [Story map](#story-map)
+7.  [Opening and motivation](#opening-and-motivation)
+8.  [Project deep dive](#project-deep-dive)
+9.  [Workflows platform judgment](#workflows-platform-judgment)
+10. [AI inside workflows](#ai-inside-workflows)
+11. [Staff-level leadership and behavioral](#staff-level-leadership-and-behavioral)
+12. [Closing and logistics](#closing-and-logistics)
+13. [First 90 days](#first-90-days-if-asked)
+14. [Java warm-up](#java-warm-up-validate-an-ai-drafted-workflow-before-publishing)
+15. [Questions to ask](#questions-to-ask-pick-two-or-three)
+16. [Last-hour checklist](#last-hour-checklist)
+17. [Details filled in](#details-filled-in)
 18. [Sources](#sources)
 
 ## Ten-minute cram (read this if nothing else)
@@ -91,21 +91,7 @@ Under ninety seconds each, and end on Rippling.
 
 ### 01. Tell me about yourself
 
-> Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
->
-> My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
->
-> One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
->
-> Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
->
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's why Workflows Platform caught my attention: a deterministic execution engine that many products rely on, with AI now coming into how workflows are authored and run. I'd love to help make that engine something customers trust with payroll and access.
-
-Likely follow-up
-
-*What does your week look like today?*
-
-> About half hands-on: design, code and reviews, usually with a coding agent beside me. The other half is technical leadership: design reviews, evaluation standards with other teams, unblocking engineers and planning with product.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
 
 ### 02. Why Rippling?
 
@@ -311,17 +297,11 @@ This maps directly to Rippling's go-and-see and change-your-mind principles. Don
 
 ### 19. Tell me about a time you disagreed with your manager
 
-> My manager wanted the next quarter focused on new agent features. I believed we couldn't safely ship more without better observability, because we were debugging production issues by reading raw logs. I brought the time we'd lost on three recent incidents, proposed about four weeks of observability work, and offered to cut one feature to pay for it. We agreed, and the next incident took about an hour to diagnose instead of two days.
->
-> I separate the goal from the path. We usually agree on the goal, so I bring data, options and a recommendation, and then I commit fully to whatever we decide.
+> **Answer:** use the general answer, [28. Tell me about a disagreement with your manager](../../General%20Preparation/Behavioral%20Questions.md#28-tell-me-about-a-disagreement-with-your-manager).
 
 ### 20. Tell me about a production incident you led
 
-> After we moved feedback tracking from Langfuse to LangSmith, some user feedback events were silently lost. No errors, the dashboards just looked a little quiet. I led the investigation: the new client batched writes and dropped a batch when a request timed out, and our retries weren't safe to replay.
->
-> We stopped the loss with a durable local queue, made writes idempotent, backfilled what we could from logs, and added an hourly reconciliation comparing counts at the source and destination.
->
-> The lesson I'd bring to Workflows: silent failures are the dangerous ones. A workflow that didn't fire throws no error. You have to alert on business counts, like changes that should have triggered runs versus runs started, not just on exceptions.
+> **Answer:** use the general answer, [35. Walk me through a production incident you handled](../../General%20Preparation/Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
 
 ### 21. How do you handle pace? Rippling moves very fast.
 
@@ -333,23 +313,15 @@ This maps directly to Rippling's go-and-see and change-your-mind principles. Don
 
 ### 22. How do you decide what not to do?
 
-> I ask what fails if we don't do it, and for whom. For a platform team, requests come from everywhere, so I'd keep a visible list ranked by customer impact and by how many product teams it unblocks, and say no out loud with a reason and an alternative, like "not this quarter, but here's a workaround."
->
-> And I look for the one primitive that solves three requests at once, which is usually the real platform work.
+> **Answer:** use the general answer, [83. How do you decide what not to do?](../../General%20Preparation/Behavioral%20Questions.md#83-how-do-you-decide-what-not-to-do).
 
 ### 23. How do you use AI tools in your own engineering?
 
-> Daily. I write the spec and the tests first, let a coding agent draft the implementation, and review the diff as carefully as a colleague's. It makes me noticeably faster on well-specified work, roughly a third on the tasks where it fits.
->
-> Where I'm careful is concurrency, retries and data migrations, which are exactly the things a workflow engine is made of. Once an agent-drafted retry loop looked fine but wasn't idempotent, and the test I'd written first caught it. So: AI for speed, tests and review for trust.
+> **Answer:** use the general answer, [84. How do you use AI in your own engineering work?](../../General%20Preparation/Behavioral%20Questions.md#84-how-do-you-use-ai-in-your-own-engineering-work).
 
 ### 24. How do you mentor engineers?
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
-
-> By giving real ownership with a safety net. A mid-level engineer took over releases of the evaluation SDK. I paired on the first two, then reviewed, then stepped back, and within a quarter they owned its roadmap.
->
-> I also review designs out loud with people, so they see the questions I ask: what's the invariant, what happens on retry, how do we roll back.
 
 ### 25. You haven't used Temporal at scale or worked in HR tech. Why would you succeed?
 
@@ -361,7 +333,7 @@ This maps directly to Rippling's go-and-see and change-your-mind principles. Don
 
 ### 26. What are you looking for in your next role?
 
-> A Staff role where I own a core platform end to end, stay hands-on, and set direction across teams. A place where correctness really matters to customers, and where AI is being added carefully rather than for show. As I understand this role, it's exactly that.
+> **Answer:** use the general answer, [4. What are you looking for in your next role?](../../General%20Preparation/Behavioral%20Questions.md#4-what-are-you-looking-for-in-your-next-role).
 
 ### 27. Compensation and location
 

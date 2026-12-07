@@ -2,20 +2,20 @@
 
 Vinit Asher · Role: **Staff Software Engineer, Workflows Platform** (Automation Platform team: Workflow Studio, triggers and execution infrastructure), from your [recruiter prep](Rippling%20Staff%20Workflows%20Platform%20Recruiter%20Preparation.md). Because of that, the workflow engine is design 1 here · Prepared 25 Nov 2026. Built on the 8 steps in [System Design Master Template](../../General%20Preparation/System%20Design%20Master%20Template.md), in the same format as the [Adyen Staff system design prep](../Adyen/Adyen%20Staff%20Engineer%20System%20Design%20Interview%20Preparation.md). Everything in a shaded quote block is written to be read aloud. Purple blocks are where to bring up AI and agents without being asked. **Contents**
 
-1.  [One-page quick reference (read this first)](#qr)
-2.  [How the round runs, and what they score](#round)
-3.  [Rippling context: compound startup, employee graph, one platform](#ctx)
-4.  [Your opening and the 60-minute plan](#open)
-5.  [Design 1: Workflow automation, Workflow Studio and the offboarding cascade (most likely for your team)](#d2)
-6.  [Design 2: Permissions across every app, on the employee graph](#d1)
-7.  [Design 3: Global payroll run](#d3)
-8.  [Design 4: Event aggregation and enrichment (monitoring, user activity)](#d4)
-9.  [Shorter prompts: delivery billing, rate limiter, notifications, news feed, card authorization](#short)
-10. [The AI layer: agents on the employee graph](#ai)
-11. [Expedia proof points, mapped to Rippling](#proof)
-12. [Questions to ask](#qa)
-13. [Research: what candidates report, and sources](#research)
-14. [Assumptions to check](#verify)
+1.  [One-page quick reference (read this first)](#1-one-page-quick-reference)
+2.  [How the round runs, and what they score](#2-how-the-round-runs-and-what-they-score)
+3.  [Rippling context: compound startup, employee graph, one platform](#3-rippling-context-what-to-know-and-lines-to-drop)
+4.  [Your opening and the 60-minute plan](#4-your-opening-and-the-60-minute-plan)
+5.  [Design 1: Workflow automation, Workflow Studio and the offboarding cascade (most likely for your team)](#5-design-1-workflow-automation-workflow-studio-and-the-offboarding-cascade)
+6.  [Design 2: Permissions across every app, on the employee graph](#6-design-2-permissions-across-every-app-on-the-employee-graph)
+7.  [Design 3: Global payroll run](#7-design-3-global-payroll-run)
+8.  [Design 4: Event aggregation and enrichment (monitoring, user activity)](#8-design-4-event-aggregation-and-enrichment-monitoring-user-activity)
+9.  [Shorter prompts: delivery billing, rate limiter, notifications, news feed, card authorization](#9-shorter-prompts-what-to-say-in-two-minutes-each)
+10. [The AI layer: agents on the employee graph](#10-the-ai-layer-agents-on-the-employee-graph)
+11. [Expedia proof points, mapped to Rippling](#11-expedia-proof-points-mapped-to-rippling)
+12. [Questions to ask](#12-questions-to-ask-pick-two-or-three)
+13. [Research: what candidates report, and sources](#13-research-what-candidates-report-and-sources)
+14. [Assumptions to check](#14-assumptions-to-check)
 
 ## 1. One-page quick reference
 
@@ -25,12 +25,12 @@ Rippling is **one database of employees** (the employee graph) with many product
 
 | If they ask…                                                          | Your core shape (30 seconds)                                                                                                                                                                                                                                                                      | The invariant you say out loud                                                                      |
 |-----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
-| [**Workflow automation / offboarding (your team, most likely)**](#d2) | Transactional outbox on the HR write, event bus, trigger matcher, durable workflow instances, idempotent per-connector actions with retries, approvals and compensation.                                                                                                                          | Every triggered action runs effectively once, and a terminated person loses access by the deadline. |
-| [Permissions / RBAC across apps](#d1)                                 | Policies are rules over graph attributes ("managers in Engineering can see salaries of people in their reporting chain"). Compile rules to dynamic groups, maintain membership incrementally from graph change events, check with O(1) lookups, filter lists by pushing group IDs into the query. | No one ever sees a field they lost access to, after the change is acknowledged.                     |
-| [Payroll](#d3)                                                        | Effective-dated inputs, frozen snapshot per pay run, deterministic gross-to-net calculator, double-entry ledger, funding then disbursement through a payments rail, state machine with idempotency keys.                                                                                          | Every employee is paid exactly once, the right amount, on payday, and the ledger always balances.   |
-| [Event aggregation / monitoring / user activity](#d4)                 | SDK and collectors into Kafka, stream job that dedupes, enriches from a versioned employee-graph cache, windows by event time with watermarks, writes to an OLAP store; raw events to a lake for offline recompute.                                                                               | An event is counted once, against the attributes that were true when it happened.                   |
-| [Delivery billing (in-memory, OOD)](#sh1)                             | Driver and Delivery classes, money in long cents or BigDecimal, rate times duration, running totals, thread safety with a lock per driver or atomic counters.                                                                                                                                     | Never use double for money.                                                                         |
-| [Rate limiter](#sh2)                                                  | Token bucket per tenant plus per API key, atomic in Redis with a Lua script, local fallback if Redis is down.                                                                                                                                                                                     | One noisy tenant can't starve the others.                                                           |
+| [**Workflow automation / offboarding (your team, most likely)**](#5-design-1-workflow-automation-workflow-studio-and-the-offboarding-cascade) | Transactional outbox on the HR write, event bus, trigger matcher, durable workflow instances, idempotent per-connector actions with retries, approvals and compensation.                                                                                                                          | Every triggered action runs effectively once, and a terminated person loses access by the deadline. |
+| [Permissions / RBAC across apps](#6-design-2-permissions-across-every-app-on-the-employee-graph)                                 | Policies are rules over graph attributes ("managers in Engineering can see salaries of people in their reporting chain"). Compile rules to dynamic groups, maintain membership incrementally from graph change events, check with O(1) lookups, filter lists by pushing group IDs into the query. | No one ever sees a field they lost access to, after the change is acknowledged.                     |
+| [Payroll](#7-design-3-global-payroll-run)                                                        | Effective-dated inputs, frozen snapshot per pay run, deterministic gross-to-net calculator, double-entry ledger, funding then disbursement through a payments rail, state machine with idempotency keys.                                                                                          | Every employee is paid exactly once, the right amount, on payday, and the ledger always balances.   |
+| [Event aggregation / monitoring / user activity](#8-design-4-event-aggregation-and-enrichment-monitoring-user-activity)                 | SDK and collectors into Kafka, stream job that dedupes, enriches from a versioned employee-graph cache, windows by event time with watermarks, writes to an OLAP store; raw events to a lake for offline recompute.                                                                               | An event is counted once, against the attributes that were true when it happened.                   |
+| [Delivery billing (in-memory, OOD)](#9a-delivery-billing-and-payouts-reported-onsite-in-memory-with-concurrency)                             | Driver and Delivery classes, money in long cents or BigDecimal, rate times duration, running totals, thread safety with a lock per driver or atomic counters.                                                                                                                                     | Never use double for money.                                                                         |
+| [Rate limiter](#9b-rate-limiter-for-the-public-api)                                                  | Token bucket per tenant plus per API key, atomic in Redis with a Lua script, local fallback if Redis is down.                                                                                                                                                                                     | One noisy tenant can't starve the others.                                                           |
 
 Five phrases that signal Staff
 
@@ -464,7 +464,7 @@ public final class AuthzEvaluator {
 
 **ELI5:** Payroll is a **very precise calculator with a deadline**. Every two weeks, for each person, it takes hours, salary, bonuses and benefits, subtracts the right taxes for where they live and work, and sends money so it arrives on payday. You can't pay someone twice, you can't pay late, and every dollar has to be accounted for in a ledger that always adds up to zero.
 
-Likely prompts: "Design a payroll system," "Design global payroll for a million employees across 100 countries," or a smaller slice: "Design the pay run," "Design the payroll ledger," "Design off-cycle and retroactive pay." The reported "delivery billing and payouts" prompt is a small cousin of this (see [section 9](#sh1)).
+Likely prompts: "Design a payroll system," "Design global payroll for a million employees across 100 countries," or a smaller slice: "Design the pay run," "Design the payroll ledger," "Design off-cycle and retroactive pay." The reported "delivery billing and payouts" prompt is a small cousin of this (see [section 9](#9a-delivery-billing-and-payouts-reported-onsite-in-memory-with-concurrency)).
 
 ### 3a. Clarifying questions
 
@@ -947,10 +947,10 @@ Keep "I" versus "we" honest, as in your other prep: say what you personally desi
 
 | Reported prompt                                                                                           | Round, level        | Source                                                                                                | Covered in                       |
 |-----------------------------------------------------------------------------------------------------------|---------------------|-------------------------------------------------------------------------------------------------------|----------------------------------|
-| Monitoring system with real-time and offline data processing                                              | Onsite, SWE         | 1Point3Acres thread 1158885 (summary only, body is login-gated)                                       | [Design 4](#d4)                  |
-| User behavior data collection system                                                                      | Phone screen, Staff | 1Point3Acres thread 1003893                                                                           | [Design 4](#d4)                  |
-| Event aggregation and enrichment                                                                          | Phone screen, SWE   | 1Point3Acres thread 1153452                                                                           | [Design 4](#d4)                  |
-| Delivery billing, payouts, concurrency analytics                                                          | Onsite, SWE         | 1Point3Acres thread 1157149; also "Delivery Fee System OOD" (2026)                                    | [9a](#sh1)                       |
+| Monitoring system with real-time and offline data processing                                              | Onsite, SWE         | 1Point3Acres thread 1158885 (summary only, body is login-gated)                                       | [Design 4](#8-design-4-event-aggregation-and-enrichment-monitoring-user-activity)                  |
+| User behavior data collection system                                                                      | Phone screen, Staff | 1Point3Acres thread 1003893                                                                           | [Design 4](#8-design-4-event-aggregation-and-enrichment-monitoring-user-activity)                  |
+| Event aggregation and enrichment                                                                          | Phone screen, SWE   | 1Point3Acres thread 1153452                                                                           | [Design 4](#8-design-4-event-aggregation-and-enrichment-monitoring-user-activity)                  |
+| Delivery billing, payouts, concurrency analytics                                                          | Onsite, SWE         | 1Point3Acres thread 1157149; also "Delivery Fee System OOD" (2026)                                    | [9a](#9a-delivery-billing-and-payouts-reported-onsite-in-memory-with-concurrency)                       |
 | News feed: personalized homepage plus scraping sources                                                    | Senior SWE (India)  | Blind, "upcoming staff engineer interview at rippling"; 1Point3Acres "Google News Feed Design" (2026) | 9d                               |
 | Employee graph with access control; global payroll; offboarding workflow engine; spend card authorization | Not attributed      | techinterview.org Rippling guide; designgurus.io                                                      | Designs 1 to 3, 9e               |
 | "AI Coding and Task Scheduler"; "AI Coding and System Design" onsite                                      | 2026                | 1Point3Acres company index titles                                                                     | Design 1 (scheduler), section 10 |

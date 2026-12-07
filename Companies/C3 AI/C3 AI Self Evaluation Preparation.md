@@ -2,15 +2,15 @@
 
 ## Contents
 
-- [C3 AI — Self-Evaluation Round Prep](#c3-ai-self-evaluation-round-prep)
-  - [1. Your career timeline (the interviewer will walk this in order)](#your-career-timeline-the-interviewer-will-walk-this-in-order)
-  - [2. Your self-evaluation “master sheet”](#your-self-evaluation-master-sheet)
-  - [3. “How would X evaluate you?”: one answer for each perspective](#how-would-x-evaluate-you-one-answer-for-each-perspective)
-  - [4. “What did you learn from that?”: prepared for each major experience](#what-did-you-learn-from-that-prepared-for-each-major-experience)
-  - [5. Surviving the drill-down](#surviving-the-drill-down)
-  - [6. More self-evaluation questions to prepare](#more-self-evaluation-questions-to-prepare)
-  - [7. Claims in your 2024 resume that will get drilled](#claims-in-your-2024-resume-that-will-get-drilled)
-  - [8. Before the interview: fill these in](#before-the-interview-fill-these-in)
+- [C3 AI — Self-Evaluation Round Prep](#c3-ai-self-evaluation-preparation)
+  - [1. Your career timeline (the interviewer will walk this in order)](#1-your-career-timeline-the-interviewer-will-walk-this-in-order)
+  - [2. Your self-evaluation “master sheet”](#2-your-self-evaluation-master-sheet)
+  - [3. “How would X evaluate you?”: one answer for each perspective](#3-how-would-x-evaluate-you-one-answer-for-each-perspective)
+  - [4. “What did you learn from that?”: prepared for each major experience](#4-what-did-you-learn-from-that-prepared-for-each-major-experience)
+  - [5. Surviving the drill-down](#5-surviving-the-drill-down)
+  - [6. More self-evaluation questions to prepare](#6-more-self-evaluation-questions-to-prepare)
+  - [7. Claims in your 2024 resume that will get drilled](#7-claims-in-your-2024-resume-that-will-get-drilled)
+  - [8. Before the interview: fill these in](#8-before-the-interview-fill-these-in)
   - [Public product references](#public-product-references)
 
 > **Why this round is different:** the post you found describes a Topgrading / “WHO”-style interview. The interviewer walks through your career and, for each stage, asks how *you* rate yourself, how your **manager** would rate you, how your **colleagues** would, and what you **learned**. Then they drill into details.

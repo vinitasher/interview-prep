@@ -6,7 +6,7 @@ Vinit Asher · Project deep dive · Oracle · 2010 to 2013
 
 Use this project for **your early career**, **Java and Spring depth**, **developer tools for integration**, and **"walk me through your career"**.
 
-[Details to verify](#details-filled-in) lists assumptions in the draft. Check those details before using them in an interview.
+[Details to verify](#details-to-verify) lists assumptions in the draft. Check those details before using them in an interview.
 
 **Contents**
 
@@ -21,8 +21,8 @@ Use this project for **your early career**, **Java and Spring depth**, **develop
 9.  [Results and how we measured them](#results-and-how-we-measured-them)
 10. [What I'd do differently](#what-id-do-differently)
 11. [Interviewer follow-up questions](#interviewer-follow-up-questions)
-12. [Details to verify](#details-filled-in)
-13. [Updates](#project-guide-updates)
+12. [Details to verify](#details-to-verify)
+13. [Updates](#updates)
 
 ------------------------------------------------------------------------
 

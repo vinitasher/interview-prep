@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [General Interview Questions and Answers](#general-interview-questions-and-answers)
+- [General Interview Questions and Answers](#general-interview-questions)
   - [How to use this document](#how-to-use-this-document)
   - [Introduction and background](#introduction-and-background)
   - [Motivation and fit](#motivation-and-fit)

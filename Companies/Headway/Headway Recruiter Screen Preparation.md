@@ -2,7 +2,7 @@
 
 Vinit Asher • Prepared November 23, 2026 • Assumed role: Staff / Principal AI Engineer or AI engineering leader at Headway (mental health care network), most likely on the Patient team (AI-assisted intake and matching), the Provider team (AI-assisted notes in the EHR), or the internal AI platform "Eddy". **Confirm the exact title, team, level, and location on the call.**
 
-[Headway brief](#brief)[Tell me about yourself](#q1)[Why Headway](#q2)[What you know](#q4)[AI experience](#q6)[Comp](#comp)[Logistics](#logistics)[Questions to ask](#ask)
+[Headway brief](#headway-in-2-minutes-read-before-the-call)[Tell me about yourself](#1-tell-me-about-yourself-60-seconds)[Why Headway](#2-why-headway)[What you know](#4-what-do-you-know-about-headway)[AI experience](#6-whats-your-ai--agentic-experience)[Comp](#11-compensation)[Logistics](#12-logistics)[Questions to ask](#13-questions-to-ask)
 
 ## Headway in 2 minutes (read before the call)
 
@@ -28,9 +28,7 @@ For a leadership role, swap the last sentence for: "I lead by making the quality
 
 ## 3. Why are you looking?
 
-> I've had a great run at Expedia taking agentic AI from prototypes into production and building the evaluation and platform pieces around it. I'm looking for the next version of that problem, where AI quality really matters to people's lives and where I can own a meaningful part of the system. Healthcare raises the bar on safety, privacy, and evaluation, and that's the kind of challenge I want next.
-
-Use only if it matches your real reason; add one factual sentence if something specific is driving the move.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
 
 ## 4. What do you know about Headway?
 

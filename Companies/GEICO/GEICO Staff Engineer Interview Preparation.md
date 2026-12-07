@@ -2,28 +2,28 @@
 
 ## Contents
 
-- [GEICO \| Staff Software Engineer](#geico-staff-software-engineer)
+- [GEICO \| Staff Software Engineer](#geico-staff-engineer-interview-preparation)
   - [Your positioning](#your-positioning)
-  - [Role snapshot — official posting \[S1\]](#role-snapshot-official-posting-s1)
+  - [Role snapshot — official posting \[S1\]](#role-snapshot--official-posting-s1)
   - [What remains unknown](#what-remains-unknown)
   - [Categories](#categories)
   - [How to interpret these answers](#how-to-interpret-these-answers)
-- [2 \| Projects and Staff-level scope](#projects-and-staff-level-scope)
-  - [5. Tell me about a significant project](#tell-me-about-a-significant-project)
-  - [6. What did you personally own?](#what-did-you-personally-own)
-  - [7. What makes your work Staff-level?](#what-makes-your-work-staff-level)
-  - [8. Describe an architecture decision you can defend](#describe-an-architecture-decision-you-can-defend)
-- [4 \| Collaboration, mentorship, and growth](#collaboration-mentorship-and-growth)
-  - [14. How have you influenced another team?](#how-have-you-influenced-another-team)
-  - [15. Tell me about a disagreement](#tell-me-about-a-disagreement)
-  - [16. How do you mentor engineers?](#how-do-you-mentor-engineers)
-  - [17. Tell me about a mistake or difficult feedback](#tell-me-about-a-mistake-or-difficult-feedback)
-  - [18. How do you balance speed and quality?](#how-do-you-balance-speed-and-quality)
-- [6 \| Final rehearsal and sources](#final-rehearsal-and-sources)
+- [2 \| Projects and Staff-level scope](#2--projects-and-staff-level-scope)
+  - [5. Tell me about a significant project](#5-tell-me-about-a-significant-project)
+  - [6. What did you personally own?](#6-what-did-you-personally-own)
+  - [7. What makes your work Staff-level?](#7-what-makes-your-work-staff-level)
+  - [8. Describe an architecture decision you can defend](#8-describe-an-architecture-decision-you-can-defend)
+- [4 \| Collaboration, mentorship, and growth](#4--collaboration-mentorship-and-growth)
+  - [14. How have you influenced another team?](#14-how-have-you-influenced-another-team)
+  - [15. Tell me about a disagreement](#15-tell-me-about-a-disagreement)
+  - [16. How do you mentor engineers?](#16-how-do-you-mentor-engineers)
+  - [17. Tell me about a mistake or difficult feedback](#17-tell-me-about-a-mistake-or-difficult-feedback)
+  - [18. How do you balance speed and quality?](#18-how-do-you-balance-speed-and-quality)
+- [6 \| Final rehearsal and sources](#6--final-rehearsal-and-sources)
   - [Before the call](#before-the-call)
   - [Your strongest evidence](#your-strongest-evidence)
-  - [S1 — Exact GEICO job posting](#s1-exact-geico-job-posting)
-  - [S2 — GEICO technology organization](#s2-geico-technology-organization)
+  - [S1 — Exact GEICO job posting](#s1--exact-geico-job-posting)
+  - [S2 — GEICO technology organization](#s2--geico-technology-organization)
   - [Personal preparation sources](#personal-preparation-sources)
   - [Preparation boundaries](#preparation-boundaries)
   - [Public product references](#public-product-references)
@@ -65,23 +65,15 @@ Role facts come from the official posting. Interview questions are suggested pre
 
 ### 5. Tell me about a significant project
 
-I built shared evaluation infrastructure for AI agents and integrated it into a production itinerary planner. Teams had different evaluation runners and scoring paths, which made reuse and consistent reporting difficult.
-
-My contribution included shared Python tooling, evaluator contracts, and trace linkage. The main design challenge was standardizing evaluation without forcing every agent into the same runtime. I separated the common contract from the agent-specific integration.
-
-The result was a production adopter using shared offline and online evaluation infrastructure, with results traceable to their original execution and configuration. What made the project meaningful was taking it beyond reusable code into a working production integration.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
 
 ### 6. What did you personally own?
 
-I implemented shared evaluation plumbing, reusable evaluator behavior, and the itinerary-planner integration, including provenance and feedback correlation. Other teams owned their agents and specialized quality improvements.
-
-If asked for impact, lead with production adoption, reusable contracts, and traceability. Do not claim a percentage improvement in accuracy, latency, revenue, or engineering productivity without evidence tying it to your work.
+> **Answer:** use the general answer, [16. What did you personally own, versus your team?](../../General%20Preparation/Behavioral%20Questions.md#16-what-did-you-personally-own-versus-your-team).
 
 ### 7. What makes your work Staff-level?
 
-My strongest example is building shared evaluation infrastructure and taking it through production adoption. The responsibility went beyond implementing a feature: I had to define contracts that could support different agent implementations and make failures and results understandable. That is the kind of cross-team technical ownership I want to deepen.
-
-Prepare to explain the scope of a decision, who depended on it, alternatives you considered, and how adoption happened. Code volume or the number of pull requests alone does not establish Staff-level impact.
+> **Answer:** use the general answer, [48. What makes your work Staff or Principal level?](../../General%20Preparation/Behavioral%20Questions.md#48-what-makes-your-work-staff-or-principal-level).
 
 ### 8. Describe an architecture decision you can defend
 
@@ -95,41 +87,23 @@ Evidence boundary: the architecture tradeoff is supported by your evaluation-pla
 
 ### 14. How have you influenced another team?
 
-Use the itinerary-planner integration. Explain what the adopting team needed, what you standardized, what stayed flexible, and how you helped the integration reach production. Name your actual actions and the decision they enabled.
-
-Suggested opening: “A relevant example is integrating our shared evaluation platform into an itinerary-planning agent. The challenge was meeting the agent’s needs while keeping the platform contracts reusable.”
-
-PERSONALIZE: Stakeholders, their specific constraints, the decision you drove, and the resulting change.
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
 
 ### 15. Tell me about a disagreement
 
-Choose a real event. Explain the other person’s reasoning fairly, your concern, how you compared options, and the final decision. Include what you learned or changed your mind about.
-
-Practice structure: “We agreed on the goal but differed on the approach. Their concern was \_\_\_\_. Mine was \_\_\_\_. We tested the alternatives by \_\_\_\_. We decided \_\_\_\_, and the outcome was \_\_\_\_.”
-
-The library-versus-service disagreement previously drafted was hypothetical. It can help you rehearse structure, but should not be presented as something that happened.
+> **Answer:** use the general answer, [29. Tell me about a conflict with a teammate or a difficult colleague. How did you resolve it?](../../General%20Preparation/Behavioral%20Questions.md#29-tell-me-about-a-conflict-with-a-teammate-or-a-difficult-colleague-how-did-you-resolve-it).
 
 ### 16. How do you mentor engineers?
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
-Prepare one genuine example. State what the engineer needed, how you supported them, and what they could do independently afterward. Useful examples can involve design reasoning, debugging, code review, or production ownership.
-
-My example: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ What I did: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Observable outcome: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-Do not equate writing documentation with mentoring unless you can explain how someone used your guidance and developed their skills.
-
 ### 17. Tell me about a mistake or difficult feedback
 
-Choose an example you can own without blaming others. Explain the impact, what you changed, and how you checked whether the change helped.
-
-Situation: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Correction or behavior change: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Lesson and result: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+> **Answer:** use the general answer, [31. Tell me about a mistake you made](../../General%20Preparation/Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made).
 
 ### 18. How do you balance speed and quality?
 
-I try to reduce scope while preserving the essential correctness checks. For shared infrastructure, that means validating contracts, testing failure paths, and making outcomes observable. I prefer delivering a usable capability and learning from a real adopter rather than implementing every future feature upfront.
-
-PERSONALIZE: Add one actual feature you deferred and one safeguard you kept.
+> **Answer:** use the general answer, [45. How do you balance delivery speed and quality?](../../General%20Preparation/Behavioral%20Questions.md#45-how-do-you-balance-delivery-speed-and-quality).
 
 ## 6 \| Final rehearsal and sources
 

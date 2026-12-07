@@ -7,7 +7,7 @@ Prepared November 4, 2026. Lead with backend ownership and customer judgment; ke
 
 Ready
 
-[Interview brief](#brief)[About Austen](#austen)[Hover in two minutes](#hover)[Fit and gaps](#fit)[Story map and evidence](#stories)[Design model](#design)[Questions to ask Austen](#ask)[Tonight’s checklist](#checklist)[Sources](#sources)
+[Interview brief](#interview-brief)[About Austen](#about-austen)[Hover in two minutes](#hover-in-two-minutes)[Fit and gaps](#fit-and-gaps)[Story map and evidence](#story-map-and-evidence)[Design model](#design-model-to-remember)[Questions to ask Austen](#questions-to-ask-austen)[Tonight’s checklist](#tonights-checklist)[Sources](#sources-and-scope)
 
 ## Interview brief
 
@@ -85,9 +85,7 @@ Your proposed model to sketch in Figma if asked. It is not Hover's architecture.
 
 ### 01 · Tell me about yourself — 60 seconds
 
-Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms. My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams. One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings. Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence. What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's why Property Scope caught my attention: an estimate has to be right, explainable and usable by very different customers, and you're adding AI on top of that.
-
-Stop here and let Austen pull. Don't open with AI: this is a product-area ownership role with LLM experience as a nice-to-have.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
 
 ### 02 · Why Hover and Property Scope?
 
@@ -131,11 +129,7 @@ The posting asks you to help define shared surfaces for restoration and retail. 
 
 ### 07 · Tell me about a production failure
 
-Experience draftDuring a platform transition, about half of one window's production evaluation feedback writes silently went missing. The root cause was that writes had no deterministic ownership or exact accounting. I redesigned the write path: allowlisted publication, deterministic IDs so retries replace only what the platform owns, bounded retry, and intended, written, failed and skipped counts that must reconcile. A partial batch can't report success. We backfilled through reconciliation. The habit it left me with: the hard part of distributed systems is knowing what actually happened.
-
-Keep saying 'about half' unless you've verified the primary figures. This maps directly onto exports and orders, where a partner call can have an unknown outcome.
-
-**Be ready for:** What did the on-call or user see while this was happening, and how was it detected?
+> **Answer:** use the general answer, [35. Walk me through a production incident you handled](../../General%20Preparation/Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
 
 ### 08 · Tell me about a data-staleness or correctness bug
 
@@ -189,29 +183,15 @@ Don't invent the refresh interval or who made the final decision.
 
 ### 14 · Tell me about making progress when direction was still forming
 
-Experience draftWe had seven-plus team dashboards with different denominators, filters and latency stats, and no agreed answer to whether the agent portfolio was healthy. Nobody asked me to fix it specifically. I defined the layer, scope, window, unit, aggregation and denominator for each number, reconciled dashboards against the emitting code, and treated no data as unknown rather than fine. It surfaced a tool-selection suite scoring zero of about three hundred for two days and an exhausted error budget, ahead of alerting.
-
-The posting asks for comfort making progress while direction is forming. Before using 'nobody asked me', confirm that's how it started.
-
-**Be ready for:** How did you get teams to accept your definitions?
+> **Answer:** use the general answer, [41. Tell me about handling ambiguity](../../General%20Preparation/Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
 
 ### 15 · How do you mentor engineers?
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
-Approach · verify your exampleI try to transfer decision-making, not just tasks. I start with bounded ownership, explain the constraints and alternatives, pair on an early piece, then move from author to reviewer. \[Add your real example: who, what they needed to learn, what you did, and what they later owned without you.\] The signal of growth is whether they can make and explain the next decision without me.
-
-Your Behavioral notes contain a three-month story about a mid-level engineer taking over evaluator releases, but that file says some mentoring details were filled in. Use it only if it matches what happened.
-
-**Be ready for:** Did they ever make a call you disagreed with?
-
 ### 16 · How have you worked directly with customers?
 
-Honest position · personalizeMy users have mostly been developers and internal teams. I designed Conversation Studio and a live conversation debugger for people building virtual agents. On the travel agents, I learned about customers mainly through traces, evaluations and feedback. So I want to be straightforward: I haven't spent much time on-site with an end customer, and that's part of what appeals to me here. My habit is to turn real failures into explicit test cases, and I'd do the same with what I saw from an adjuster or contractor. \[If you have a direct customer example, such as a partner conversation at Oracle or Expedia, use it here instead.\]
-
-This is one of the role's listed requirements and a likely weak spot. Find a concrete example tonight if one exists.
-
-**Be ready for:** When did what a user told you change your technical plan?
+> **Answer:** use the general answer, [36. Tell me about a time you went above and beyond for a customer](../../General%20Preparation/Behavioral%20Questions.md#36-tell-me-about-a-time-you-went-above-and-beyond-for-a-customer).
 
 ### 17 · You haven't used Rails. Why should we be comfortable?
 

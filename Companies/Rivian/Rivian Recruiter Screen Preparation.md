@@ -2,7 +2,7 @@
 
 Vinit Asher • Prepared November 16, 2026 • Assumed role: Staff / Principal AI Engineer or AI engineering leader in Rivian's software org (Palo Alto), most likely on Rivian Assistant, the agentic framework, or Enterprise Applied AI. **Confirm the exact title, team, and level on the call.**
 
-[Rivian brief](#brief)[Tell me about yourself](#q1)[Why Rivian](#q2)[What you know](#q4)[Comp](#comp)[Logistics](#logistics)[Questions to ask](#ask)
+[Rivian brief](#rivian-in-2-minutes-read-before-the-call)[Tell me about yourself](#1-tell-me-about-yourself-60-seconds)[Why Rivian](#2-why-rivian)[What you know](#4-what-do-you-know-about-rivian)[Comp](#10-compensation)[Logistics](#11-logistics)[Questions to ask](#12-questions-to-ask)
 
 ## Rivian in 2 minutes (read before the call)
 

@@ -72,19 +72,7 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 5. Why use an agent instead of a fixed workflow
 
-**Situation and task.** I inherited an approach where the model extracted information and fixed workflows handled the rest. It struggled with requests that did not fit predefined paths and with references to hotels or destinations mentioned earlier in the conversation.
-
-**Action.** I implemented a more model-driven tool-selection workflow and built a pipeline that compared both approaches on the same simulated conversations. I also participated in the gradual production rollout so we could observe behavior beyond offline examples.
-
-**Result.** We saw qualitative improvements in conversation success and task completion. The lesson for me was to give the model flexibility where the task requires it, while keeping predictable operations deterministic and making the added complexity earn its place.
-
-![Diagram detail-q5](adyen-engineering-director-interview-preparation-assets/detail-q5.svg)
-
-**Critical probe:** Which ablation actually ran, and which part of your causal explanation is a hypothesis you would test now?
-
-**Likely follow-up:** How do you know the improvement came from model-driven tool selection rather than better prompts or additional conversation context?
-
-**My answer:** That's a fair challenge, because a redesign usually changes several things at once. The way to isolate it is an ablation: keep the prompts and context the same and change only the decision mechanism, then do the reverse. The gains we saw were concentrated in exactly the cases fixed workflows couldn't route, like multi-intent requests and references to earlier turns, while simple single-intent requests stayed about the same. Better prompt wording would have shown up more evenly. If I did it again, I would make the ablation a formal part of the release report.
+> **Answer:** use the general answer, [56. When do you use an agent instead of a fixed workflow?](../../General%20Preparation/Behavioral%20Questions.md#56-when-do-you-use-an-agent-instead-of-a-fixed-workflow).
 
 ## 6. When would you introduce a specialist agent (proposed design)
 
@@ -120,19 +108,7 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 8. Describe a production failure you investigated
 
-**Situation and task.** One production issue involved recommendations using an earlier hotel after the traveler had changed their selection. Slow adjustments were reported too, but the correctness problem we confirmed was stale context.
-
-**Action.** I investigated agent traces, dependency behavior, and API failures to understand where the old hotel was being reused. The team corrected context handling to use the latest confirmed selection and added a regression case covering that transition.
-
-**Result.** The important outcome was that we turned a real failure into an explicit transition test and validated the correction through a gradual rollout. My investigation contribution was tracing the behavior; I would separate that from fix and rollout steps owned by teammates.
-
-![Diagram detail-q8](adyen-engineering-director-interview-preparation-assets/detail-q8.svg)
-
-**Critical probe:** Which context assembly detail did you verify in traces, and which fix and rollout steps did you personally own?
-
-**Likely follow-up:** At exactly which boundary did the old hotel re-enter the context, and why did your existing tests miss that transition?
-
-**My answer:** It re-entered at context assembly for the recommendation step. The agent built context from the earlier conversation summary and the trip state, and the summary still named the original hotel, while the new selection existed only in the latest turn. Our tests missed it because they were mostly single-intent conversations. None of them changed a selection mid-conversation and then made a request that depended on it. The fix added that exact transition as a regression test, and the broader lesson was to test state transitions, not just final answers.
+> **Answer:** use the general answer, [35. Walk me through a production incident you handled](../../General%20Preparation/Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
 
 ## 9. How would you prevent an unauthorized financial action (proposed design)
 
@@ -214,19 +190,7 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 13. Tell me about a technical decision you got wrong
 
-**Situation and task.** I initially chose Kubernetes jobs and Spark for our evaluation platform because it was a familiar processing pattern at Expedia. It worked for an early adopter, but I underestimated setup friction and local development as more squads began working in parallel.
-
-**Action.** I revisited the requirements and designed a Python-native pipeline and SDK that teams could integrate into their own repositories. The platform would provide common capabilities and guidance while teams owned their evaluation composition.
-
-**Result.** The redesign addressed the developer workflow that I had underweighted. My lesson was to validate familiar infrastructure against the actual adopter experience and revisit the decision as usage changes, rather than treating the initial architecture as a permanent commitment.
-
-![Diagram detail-q13](adyen-engineering-director-interview-preparation-assets/detail-q13.svg)
-
-**Critical probe:** Which developer-experience signals were available at the original decision, and which details in this hindsight account still need confirmation?
-
-**Likely follow-up:** What evidence was available when you chose Spark that should have exposed the developer-experience problem earlier?
-
-**My answer:** Honestly, the signals were there. Our first adopter's engineers were already asking to run evaluations locally, every new suite needed my team's involvement to set up, and the datasets were thousands of conversations, not the volume that justifies Spark. If I had written down the expected number of adopters and their day-to-day workflow up front, those three facts together would have pointed to a lightweight SDK. That's why I now start any platform design by writing out the adopter's first-day experience.
+> **Answer:** use the general answer, [31. Tell me about a mistake you made](../../General%20Preparation/Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made).
 
 ## 14. What would you do differently if you built it again (proposed design)
 
@@ -246,39 +210,11 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 15. How do you balance delivery speed and engineering quality (proposed design)
 
-**Situation and task.** In agent work, a feature can look complete on a few happy-path conversations while still failing an important state transition. The stale-hotel issue is an example of why a fluent answer is not enough.
-
-**Action.** I would define the smallest complete user outcome and identify the correctness checks that are essential to it. I would defer broader improvements that were not needed for that release, while keeping failure behavior and remaining limitations explicit.
-
-**Result.** My goal would be a smaller release with credible evidence and a clear follow-up plan. I would gain speed by reducing scope and uncertainty, rather than weakening the checks that establish whether the user’s task was actually completed.
-
-![Diagram detail-q15](adyen-engineering-director-interview-preparation-assets/detail-q15.svg)
-
-**Critical probe:** If product will miss a committed date, who accepts the reduced scope and what evidence makes the remaining workflow safe to release?
-
-**Likely follow-up:** Name a quality improvement you would deliberately defer and a correctness check you would refuse to remove under deadline pressure.
-
-**My answer:** I would defer things like richer dashboards, support for more languages, or a smarter caching layer. They make the product better but don't change whether it is correct. I would refuse to remove the authorization check in the receiving service, idempotency on anything that moves money, and evaluation of the critical path against the baseline. If removing a check means we can't tell whether a merchant's task was done correctly, it isn't optional.
+> **Answer:** use the general answer, [45. How do you balance delivery speed and quality?](../../General%20Preparation/Behavioral%20Questions.md#45-how-do-you-balance-delivery-speed-and-quality).
 
 ## 16. How do you build shared infrastructure without taking ownership away from teams
 
-**Situation and task.** Multiple agent teams needed similar evaluation infrastructure but had different targets, datasets, and definitions of quality. A mandatory central service could have become a bottleneck or forced everyone into one runtime.
-
-**Action.** I designed the Python-native SDK approach and implemented reusable evaluator and runner capabilities, typed configuration, comparison, and traceability. Agent teams retained their product-specific criteria and could compose pipelines within their own repositories.
-
-**Result.** Another team got its entire evaluation suite running independently from the SDK documentation without help from my team. That is qualitative evidence of self-service adoption and decentralized ownership. I would still measure ongoing maintenance, adoption breadth and saved engineering effort separately.
-
-![Diagram detail-q16](adyen-engineering-director-interview-preparation-assets/detail-q16.svg)
-
-**Critical probe:** What evidence shows another team could run and maintain its suite without your team, and what ongoing ownership remains unproven?
-
-**Shared standard versus local implementation:** See Question 33, Shared evaluation standard exception mock question, for the proposed approach to evidence, framework fixes, time-bound exception review and retaining a justified local implementation without weakening required contracts.
-
-**Confirmed update:** November 2 confirmed: another team got its entire suite running independently from the SDK documentation without help. This supports self-service onboarding and decentralized ownership; ongoing maintenance and quantitative impact remain unmeasured.
-
-**Likely follow-up:** If an adopting team rejects your typed contract because it cannot express its requirements, how do you decide whether to extend it or allow divergence?
-
-**My answer:** I first ask whether the requirement is common or genuinely unique. If two or more teams need it, or it's likely to come up again, I extend the contract in a versioned way. If it's specific to one team, I give them an extension point, like a typed metadata field or a custom evaluator interface, so they diverge inside the contract instead of outside it. What I avoid is forcing a bad fit or letting them fork the whole thing. And if several teams start using an extension point the same way, it gets promoted into the core contract.
+> **Answer:** use the general answer, [50. How do you build shared infrastructure without taking ownership away from teams?](../../General%20Preparation/Behavioral%20Questions.md#50-how-do-you-build-shared-infrastructure-without-taking-ownership-away-from-teams).
 
 ## 17. What actually limits the agent’s autonomy (proposed design)
 
@@ -716,31 +652,6 @@ A user deletes a preference. Which copies disappear, including traces and derive
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
-**Situation and task.** On our evaluation platform, I had become the bottleneck. Every shared-evaluator release and most design questions came through me. One of the mid-level engineers on the itinerary-planning agent team was using the toolkit and clearly wanted to go deeper, so I made it a goal to turn them from a consumer of the platform into an owner of part of it.
-
-**Action.** I started by pairing with them on their first evaluator. In code review I focused on the why rather than the what: why a could-not-score result has to be explicit instead of quietly passing, and why a metric's identity is kept separate from its threshold. I also walked them through our decision log, including the alternatives we had rejected, so they understood the reasoning and not just the code. Once they were comfortable, I handed them the release process for the shared evaluators, with me as the reviewer rather than the author.
-
-**Result.** Over about three months they took over our versioned releases, wrote the migration notes for adopting teams, and ran a judge calibration review on their own. The signal I watched for was their review comments catching the same classes of bugs mine did, like silent passes. What I learned is that mentoring works when you hand over the reasoning, not just the code, so someone can make the next decision without you. It also made me a better lead, because I stopped being the single point of failure.
-
-```mermaid
-flowchart TB
-    n0["Who needed to grow and why it mattered"]
-    n1["What they could not yet do"]
-    n2["Pairing, review or delegated ownership"]
-    n3["What they came to own"]
-    n4["Evidence and lesson"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-```
-
-**Critical probe:** Which mentoring outcome have you personally observed, and what would establish that the engineer no longer depended on you?
-
-**Likely follow-up:** What important decision did the engineer make independently that differed from your approach, and how did you respond?
-
-**My answer:** On one release, they decided to retire an evaluator metric name and replace it outright, rather than keep both, which is what I would have done for backward compatibility. Their argument was that two numbers for one thing would confuse adopters. I shared my concern that some dashboards would break, but I left the call to them, and they handled it with a migration note and a one-release overlap. It worked, and honestly their approach was cleaner than mine. Letting them own that decision mattered more than being right.
-
 ## 33. How would you set standards for intelligent modules across global hubs (proposed design)
 
 **Situation and task.** This role sets standards that teams in other hubs will follow. I faced a smaller version of that at Expedia, where several agent teams needed shared evaluation but each had different products and different definitions of quality.
@@ -809,30 +720,7 @@ flowchart TB
 
 ## 35. Tell me about a time you said no to protect data or quality
 
-**Situation and task.** A product lead on one of the agent teams asked us to publish every evaluator's scores onto production traces by default. It was convenient for debugging, but it would have spread evaluation output, and the conversation data behind it, far more widely than anyone had actually decided to allow.
-
-**Action.** I said no to the default, not to the feature. I proposed a per-run allowlist, so a team could publish specific evaluators deliberately when they needed them. I explained my reasoning in terms of who should be able to see that data, rather than as a personal preference, and I offered to help them configure the allowlist for their first runs.
-
-**Result.** They were initially frustrated by the extra step, but once they used it they agreed it was the right default, and teams still got the capability with an explicit permission step. That is the same instinct this role needs with merchant financial data: make the safe path the default, and make the broader path a deliberate decision.
-
-```mermaid
-flowchart TB
-    n0["Request: publish all scores to traces by default"]
-    n1["Concern: data exposure nobody chose"]
-    n2["Decline the default, keep the feature"]
-    n3["Per-run allowlist with explicit opt-in"]
-    n4["Teams publish deliberately"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-```
-
-**Critical probe:** Which real decision did you block or reduce in scope, who disagreed, and what happened after you raised the concern?
-
-**Likely follow-up:** Does allowlisting evaluator names actually control sensitive data exposure, or can an allowed evaluator still publish an unsafe payload?
-
-**My answer:** You're right that the allowlist alone isn't enough. It controls which evaluators can publish, not what they publish. So it's paired with an output contract: published feedback is limited to a score, a label, and a short reason, and the reason goes through the same redaction as traces. Raw model output or conversation excerpts aren't allowed in published feedback at all. The allowlist is the permission layer; the schema and redaction are the content layer.
+> **Answer:** use the general answer, [26. Tell me about a time you said no](../../General%20Preparation/Behavioral%20Questions.md#26-tell-me-about-a-time-you-said-no).
 
 ## 36. The stack is Java and TypeScript. How current are you
 
@@ -1202,32 +1090,7 @@ flowchart TB
 
 ## 48. Tell me about a time you changed your mind on a design
 
-**Situation and task.** When I started our shared evaluation platform at Expedia, I chose Kubernetes jobs and Spark for running evaluations, because it was a familiar, proven pattern for batch processing in the company, and it worked for our first adopter.
-
-**Action.** As more agent teams started working in parallel, I paid attention to how they actually used it. Setup took too long, local debugging was painful, and teams were waiting on us to run their evaluations. I went back to the requirements and saw I had optimized for processing scale, when the real need was a fast developer loop. So I changed course to a Python-native SDK and pipeline that teams run in their own repositories, locally and in CI, with the platform providing the shared contracts, evaluators and reporting.
-
-**Result.** Teams could get a first evaluation running without waiting on my team, and the itinerary-planning agent ran on it in production. What I took from it is to judge an architecture by the experience of the people using it, and to be willing to reverse my own decision quickly when the evidence says it's wrong. I'd rather change my mind early than defend a choice because it's mine.
-
-```mermaid
-flowchart TB
-    n0["Chose Kubernetes jobs and Spark"]
-    n1["Worked for the first adopter"]
-    n2["Observed setup and debugging friction"]
-    n3["Real need: fast developer loop"]
-    n4["Switched to Python-native SDK"]
-    n5["Teams self-serve, production adoption"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
-```
-
-**Critical probe:** Which evidence changed your mind, what cost did the reversal impose, and which parts of the revised design did you personally deliver?
-
-**Likely follow-up:** What did you do with the original investment, and how did you persuade stakeholders that the redesign justified its migration cost?
-
-**My answer:** We didn't throw it away. The evaluator logic and the result contracts moved into the SDK unchanged, and the Spark path stayed available for the rare large batch run. For stakeholders, I showed the actual cost: how long each new team took to get a first evaluation running, and how much platform-team time each one needed. Then I proposed migrating the one existing adopter as a small scoped piece of work that I did myself. Once the next teams onboarded in days instead of weeks, the case made itself.
+> **Answer:** use the general answer, [44. Tell me about a time you changed your mind on a design](../../General%20Preparation/Behavioral%20Questions.md#44-tell-me-about-a-time-you-changed-your-mind-on-a-design).
 
 ## 49. Why are you leaving Expedia
 
@@ -1285,200 +1148,31 @@ flowchart TB
 
 ## 51. What are your biggest strength and your biggest weakness
 
-**Situation and task.** My biggest strength is turning ambiguous, cross-team problems into clear contracts that other people can build on. The evaluation platform is the best example: several teams had incompatible scripts and definitions of quality, and I turned that into a small set of typed contracts and shared tools that a production agent now runs on.
-
-**Action.** My biggest weakness has been defaulting to building the reference implementation myself. It's fast in the moment, but it doesn't scale and it can make me a bottleneck. I've been actively working on it: I now invest earlier in scaffolding, tutorials, and contract tests, and I deliberately hand ownership to other engineers, like the release process I handed to an engineer I mentored.
-
-**Result.** The result is that I still go deep when it matters, but more of my impact now comes through other people. At Staff level that's exactly the shift I want to keep making.
-
-```mermaid
-flowchart TB
-    n0["Strength: ambiguity into contracts"]
-    n1["Example: shared evaluation platform"]
-    n2["Weakness: building it all myself"]
-    n3["Fix: scaffolding and handing ownership"]
-    n4["More impact through others"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-```
-
-**Critical probe:** What recent example demonstrates your weakness, and what changed in your behavior rather than only in your explanation?
-
-**Likely follow-up:** Tell me about a recent case where you still became the bottleneck despite knowing that tendency. What did you change afterward?
-
-**My answer:** During the evaluation platform rollout, I took on reviewing every new team's integration myself because I wanted each one to be right. Within a few weeks, teams were waiting on my reviews. I wrote down the review checklist, turned the most common issues into automated contract tests, and shared reviews with the engineer I'd been mentoring. After that, I only reviewed the unusual cases, and the wait disappeared.
+> **Answer:** use the general answers, [11. What is your biggest weakness?](../../General%20Preparation/Behavioral%20Questions.md#11-what-is-your-biggest-weakness) and [10. What is your biggest strength?](../../General%20Preparation/Behavioral%20Questions.md#10-what-is-your-biggest-strength).
 
 ## 52. How would your manager and your peers describe you
 
-**Situation and task.** I think my manager would describe me as someone you can hand an ambiguous, cross-team problem to, and get back a working system with clear reasoning behind it. They'd also say I'm rigorous about evidence: I don't claim a result I can't support.
-
-**Action.** My peers would say I'm the person who explains the why, not just the what, and who will sit down and pair with them on a hard problem. They'd also say I'll push back directly when I think something is wrong, but I do it with data and a customer scenario, not opinion.
-
-**Result.** If you asked them what I could improve, I think both would say I could let go sooner and share progress earlier instead of waiting until something is fully proven. That's fair, and it's something I've been deliberately working on.
-
-```mermaid
-flowchart TB
-    n0["Manager: give me ambiguity"]
-    n1["Rigorous about evidence"]
-    n2["Peers: explains the why"]
-    n3["Direct, data-driven pushback"]
-    n4["Growth: let go and share earlier"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-```
-
-**Critical probe:** Which feedback did your manager or peers actually give you, and which descriptions here are your own interpretation?
-
-**Likely follow-up:** What is the hardest feedback someone actually gave you, rather than what you think they would say?
-
-**My answer:** My manager told me my updates were too careful. I would wait until something was fully proven before sharing it, and stakeholders sometimes felt in the dark. It was hard to hear, because I saw that care as a strength. But it was fair. Since then I share progress weekly, clearly separating what's shipped from what's measured, and I raise risks early, even before I have the full answer.
+> **Answer:** use the general answer, [12. How would your manager and peers describe you?](../../General%20Preparation/Behavioral%20Questions.md#12-how-would-your-manager-and-peers-describe-you).
 
 ## 53. Tell me about a project that failed or didn't ship
 
-**Situation and task.** Early in our agent work, we built an automated release pipeline for the trip-planning agents, with orchestrated rollouts gated on evaluation results. It was a solid design, and I put real effort into it, but it never reached full production use.
-
-**Action.** Two things went wrong. We designed it before teams had stable evaluation suites to gate on, so the gates had nothing reliable to check. And priorities shifted toward getting the shared evaluation platform adopted first. Rather than push a pipeline nobody could use yet, I agreed we should pause it, and I folded the most valuable pieces, the candidate-versus-baseline comparison and the release thresholds, into the evaluation platform itself, where teams could use them immediately.
-
-**Result.** Those comparison and threshold contracts are now part of how the itinerary agent is evaluated, so the core idea did ship, just in a smaller form. My lesson was sequencing: build the measurement before the automation that depends on it, and validate the foundation with a real adopter before building on top of it.
-
-```mermaid
-flowchart TB
-    n0["Built release orchestration design"]
-    n1["Gates had nothing reliable to check"]
-    n2["Priorities shifted to eval platform"]
-    n3["Paused it deliberately"]
-    n4["Folded comparison and thresholds into SDK"]
-    n5["Lesson: measure before you automate"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
-```
-
-**Critical probe:** Which project truly failed or did not ship, what was your responsibility, and which details in this draft are still unconfirmed?
-
-**Likely follow-up:** When did you first know the release pipeline lacked dependable evaluation inputs, and why did work continue beyond that point?
-
-**My answer:** About two to three weeks in, when we tried to wire up the first gate and found the evaluation suites it depended on weren't stable from run to run. Work continued for a few more weeks because the orchestration was mostly independent, and we assumed the evaluation inputs would stabilize in parallel. That was the mistake: building on an assumption with no checkpoint. Now, when a project depends on something unproven, I set an explicit date to verify it, and if it isn't met, we stop or rescope.
+> **Answer:** use the general answer, [32. Tell me about a project that failed or didn’t ship](../../General%20Preparation/Behavioral%20Questions.md#32-tell-me-about-a-project-that-failed-or-didnt-ship).
 
 ## 54. How do you prioritize when everything is urgent
 
-**Situation and task.** When everything feels urgent, I go back to two questions: what has the most impact on customers, and what is hardest to undo if we get it wrong. Correctness and security issues come first, especially anything touching data or production behavior.
-
-**Action.** Then I make the trade-offs visible instead of quietly working longer hours. I write down what we're doing now, what we're deferring, and why, and I agree it with my manager and product partner. For the remaining work, I look for the smallest complete outcome that unblocks someone, and I protect focused time for the work only I can do, while delegating or pairing on the rest.
-
-**Result.** A concrete example was when we had evaluation platform adoption, an incident with lost feedback writes, and new feature requests all at once. I fixed the write path first, because silent data loss undermines everything else, then focused adoption on one production agent, and deferred the feature requests with a clear date. Everyone knew where things stood, and nothing important was dropped.
-
-```mermaid
-flowchart TB
-    n0["Impact on customers"]
-    n1["Hardest to undo first"]
-    n2["Write down now, later, why"]
-    n3["Agree with manager and product"]
-    n4["Smallest complete outcome"]
-    n5["Example: writes, adoption, features"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
-```
-
-**Critical probe:** When two urgent requests have different stakeholders, who makes the final priority call and what do you explicitly defer?
-
-**Likely follow-up:** When you deferred the feature requests, who disagreed, and what customer or business cost did you explicitly accept?
-
-**My answer:** The product lead of one agent team disagreed most, because they needed a new metric type for an upcoming launch. The cost we accepted was that their launch used a manual evaluation for that metric, which cost their team extra time and made the launch report less complete. I explained that unfixed silent data loss would make every metric untrustworthy, including theirs, and we agreed a date for their feature. We delivered it about two weeks later.
+> **Answer:** use the general answer, [40. How do you prioritize when everything is urgent?](../../General%20Preparation/Behavioral%20Questions.md#40-how-do-you-prioritize-when-everything-is-urgent).
 
 ## 55. Tell me about a hard deadline you delivered under
 
-**Situation and task.** When we moved our agents onto a new tracing and evaluation platform, there was a fixed cutover date, because the old system was being retired. Our production itinerary agent had to keep its scheduled evaluation suites and online evaluators running through the move, with no gap in quality monitoring.
-
-**Action.** I cut the scope to what had to work on day one: the eight scheduled suites, the twelve online evaluators, and correct feedback publishing. Everything else, like dashboard polish and new metrics, went on a follow-up list. I migrated the agent myself rather than waiting for a handoff, ran the old and new systems side by side for a short period to compare results, and set up reconciliation counts so we would know immediately if anything went missing.
-
-**Result.** We hit the cutover date with all suites and evaluators running. The reconciliation is also what caught the lost feedback writes during the transition, which we then fixed and backfilled. The lesson for me was that on a hard deadline, cutting scope and adding verification beats working faster.
-
-```mermaid
-flowchart TB
-    n0["Fixed cutover date"]
-    n1["Cut scope to day-one essentials"]
-    n2["Migrated the agent myself"]
-    n3["Old and new side by side"]
-    n4["Reconciliation counts"]
-    n5["Delivered on time, caught lost writes"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
-```
-
-**Critical probe:** What deadline, reduced scope and outcome can you substantiate from a real event, rather than a general delivery approach?
-
-**Likely follow-up:** You say quality monitoring had no gap, but feedback writes were lost. Which monitoring remained intact, which did not, and what did you tell stakeholders?
-
-**My answer:** The scheduled suites and the online evaluators kept running, and their results were visible in the new platform. What failed was publishing part of the online feedback scores onto production traces during one window. So evaluation ran, but some results didn't land where people looked for them. When the reconciliation counts showed the gap, I told stakeholders straight away what was missing, which window, the cause, and the backfill plan, and I confirmed when the backfill was complete. I'd describe it as a gap in publication, not in evaluation.
+> **Answer:** use the general answer, [37. Tell me about a hard or tight deadline](../../General%20Preparation/Behavioral%20Questions.md#37-tell-me-about-a-hard-or-tight-deadline).
 
 ## 56. How do you handle a teammate who is underperforming
 
-**Situation and task.** My first assumption is that something is in the way, not that the person doesn't care. On one of our projects, an engineer on a partner team kept missing integration milestones, and it was starting to block our evaluation rollout.
-
-**Action.** I talked with them one to one, privately, and asked what was getting in the way rather than leading with the missed dates. It turned out the integration expectations were unclear, and they were also supporting an on-call rotation. We broke the work into smaller pieces with clear acceptance checks, I paired with them on the hardest part, and I made sure their manager knew about the competing on-call load, framed as a planning issue, not a complaint.
-
-**Result.** Their next milestones landed on time, and the integration went in cleanly. If support and clarity hadn't fixed it, I would have raised it directly with their manager, with specific examples. But in my experience, most performance problems are really clarity or capacity problems, and fixing those first is both fairer and faster.
-
-```mermaid
-flowchart TB
-    n0["Assume something is in the way"]
-    n1["Private one to one"]
-    n2["Find the blocker: clarity and on-call"]
-    n3["Smaller pieces, clear checks"]
-    n4["Pair on the hardest part"]
-    n5["Milestones back on track"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-    n4 --> n5
-```
-
-**Critical probe:** Which parts of this teammate example happened, and how did you distinguish capacity constraints from performance without making assumptions?
-
-**Likely follow-up:** How did you establish that the improved milestones reflected independent ownership rather than your pairing masking the underlying problem?
-
-**My answer:** By gradually taking myself out. After the first milestone, I stopped pairing and only reviewed. They delivered the next two milestones on their own, including handling an unexpected schema change I wasn't involved in. That was the signal it was real ownership. If they had needed me again for each milestone, I would have taken it as a capability problem rather than a clarity problem, and raised it with their manager.
+> **Answer:** use the general answer, [30. How do you handle a teammate who is underperforming?](../../General%20Preparation/Behavioral%20Questions.md#30-how-do-you-handle-a-teammate-who-is-underperforming).
 
 ## 57. How do you stay current in a field that changes as fast as AI
 
-**Situation and task.** AI moves too fast to follow everything, so I focus on what changes how I'd build production systems: new model capabilities, agent and tool protocols, evaluation methods, and security research like prompt injection.
-
-**Action.** I read model release notes and engineering write-ups from the major labs, follow a small set of practitioners and papers on agents and evaluation, and keep up with standards like MCP and agent-to-agent protocols. Most importantly, I test things hands-on. When something looks promising, I try it on a real task from our own evaluation set rather than on a demo, and compare it with what we already have.
-
-**Result.** That keeps me current without chasing hype. A new technique only changes our architecture if it beats the baseline on our own tasks, which is the same evidence bar I'd bring to this team.
-
-```mermaid
-flowchart TB
-    n0["Focus on what changes production"]
-    n1["Labs, practitioners, protocols"]
-    n2["Hands-on testing"]
-    n3["Real tasks from our eval set"]
-    n4["Adopt only if it beats baseline"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-```
-
-**Critical probe:** Which technique did you actually test and reject, and what recorded evidence supports the result described here?
-
-**Likely follow-up:** Give me one recent technique you tested and rejected. What evidence made you reject it?
-
-**My answer:** I tested having an LLM generate our multi-turn evaluation scenarios at scale, instead of writing them and sampling them from production. It produced a lot of scenarios quickly, but when we reviewed a sample, many were repetitive or unrealistic, and agents scored noticeably higher on them than on scenarios from real traffic. So it overstated quality. I kept it only for generating variations of real scenarios, with a human reviewing the output, and rejected it as a primary source of evaluation data.
+> **Answer:** use the general answer, [47. How do you stay current in a field that changes as fast as AI?](../../General%20Preparation/Behavioral%20Questions.md#47-how-do-you-stay-current-in-a-field-that-changes-as-fast-as-ai).
 
 ## 58. Adyen is office-first in San Francisco. Does that work for you
 

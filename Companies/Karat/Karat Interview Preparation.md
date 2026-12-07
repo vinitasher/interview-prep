@@ -2,13 +2,13 @@
 
 Made 30 Nov 2026 for a Karat round the same morning. Company unknown. All code is Java 21, compiled and run with the sample inputs shown in each `main`.
 
-1.  [The last five minutes](#last5)
-2.  [Format and how to behave](#format)
-3.  [Scripts for each stage](#scripts)
-4.  [Rapid-fire design answers](#rapid)
-5.  [Pattern cheat sheet](#patterns)
-6.  [10 known Karat problems in Java](#problems)
-7.  [Java gotchas](#java)
+1.  [The last five minutes](#the-last-five-minutes)
+2.  [Format and how to behave](#format-and-how-to-behave)
+3.  [Scripts for each stage](#scripts-for-each-stage)
+4.  [Rapid-fire design answers](#rapid-fire-design-answers-read-aloud)
+5.  [Pattern cheat sheet](#pattern-cheat-sheet)
+6.  [10 known Karat problems in Java](#10-known-karat-problems-in-java)
+7.  [Java gotchas](#java-gotchas-to-avoid-on-the-clock)
 
 ## The last five minutes
 
