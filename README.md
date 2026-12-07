@@ -39,6 +39,7 @@ One document per project. Start with the [Project Documents Index](Project%20Dee
 
 ## Companies
 
+- **Airbnb:** [Interview Preparation](Companies/Airbnb/Airbnb%20Interview%20Preparation.md) (why Airbnb)
 - **Adyen:** [Staff Engineer System Design Interview Preparation](Companies/Adyen/Adyen%20Staff%20Engineer%20System%20Design%20Interview%20Preparation.md) (Customer Area and Customer Onboarding scenarios, all follow-ups, AI cues), [Engineering Director Interview Preparation](Companies/Adyen/Adyen%20Engineering%20Director%20Interview%20Preparation.md), [Recruiter Screen Preparation](Companies/Adyen/Adyen%20Recruiter%20Screen%20Preparation.md), plus review notes in Notes/ and Excalidraw diagrams in Diagrams/
 - **C3 AI:** [Agent Architecture Prep](Companies/C3%20AI/C3%20AI%20Agent%20Architecture%20Preparation.md), [Interview QA](Companies/C3%20AI/C3%20AI%20Interview%20QA.md), [Grill Answers](Companies/C3%20AI/C3%20AI%20Grill%20Answers.md), [Self Evaluation Prep](Companies/C3%20AI/C3%20AI%20Self%20Evaluation%20Preparation.md), [Coding Interview Questions](Companies/C3%20AI/C3%20AI%20Coding%20Interview%20Questions.md), [Interview Research Guide](Companies/C3%20AI/C3%20AI%20Interview%20Research%20Guide.md)
 - **Adobe:** [Hiring Manager Interview Preparation](Companies/Adobe/Adobe%20Hiring%20Manager%20Interview%20Preparation.md), [Coding Interview Prep](Companies/Adobe/Adobe%20Coding%20Interview%20Preparation.md)
@@ -56,6 +57,7 @@ One document per project. Start with the [Project Documents Index](Project%20Dee
 - **Rivian:** [Hiring Manager Interview Preparation](Companies/Rivian/Rivian%20Hiring%20Manager%20Interview%20Preparation.md), [Coding Interview Prep](Companies/Rivian/Rivian%20Coding%20Interview%20Preparation.md), [Recruiter Screen Preparation](Companies/Rivian/Rivian%20Recruiter%20Screen%20Preparation.md)
 - **Replit:** [Recruiter Screen Preparation](Companies/Replit/Replit%20Recruiter%20Screen%20Preparation.md)
 - **GM (General Motors):** [Hiring Manager Interview Preparation](Companies/GM/GM%20Hiring%20Manager%20Interview%20Preparation.md) (Staff SWE, AI-Accelerated Digital Commerce, JR-202614244)
+- **Netflix:** [Interview Preparation](Companies/Netflix/Netflix%20Interview%20Preparation.md) (why Netflix)
 - **WALT (thewalt.ai):** [Software Engineer Interview Prep](Companies/thewalt.ai/WALT%20Software%20Engineer%20Interview%20Preparation.md)
 
 ## Public product references
@@ -70,6 +72,7 @@ These pages provide public product context. They do not establish personal autho
 - One Markdown file per document. The file name is the document title, and the first line is that title as the only `#` heading.
 - File names end in "Preparation", not "Prep". Company documents start with the company name.
 - Company documents go in `Companies/<Company>`, project stories in `Project Deep Dives`, and reusable answers in `General Preparation`.
+- Each answer is written once. A question that any company could ask is answered in `General Preparation` (mostly [Behavioral Questions](General%20Preparation/Behavioral%20Questions.md)); a company document keeps the question heading and links to that answer. Company documents hold only answers that name or depend on that company.
 - Diagrams are Mermaid blocks, or SVG/PNG files in a `<document-name>-assets` folder next to the document. Code blocks are fenced and name their language.
 - The intro in [Tell Me About Yourself](General%20Preparation/Tell%20Me%20About%20Yourself.md) is the source of truth: Principal Software Engineer at Expedia, in the past tense, over 50 million dollars in top-line impact, 15 million dollars in cost savings, and more than 10 engineering teams on the evaluation platform.
 - Git history replaces dated backups.
