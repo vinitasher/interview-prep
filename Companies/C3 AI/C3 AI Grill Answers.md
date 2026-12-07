@@ -21,7 +21,7 @@
   - [🟡 Q15. Remove k digits: maximize vs. minimize](#-q15-remove-k-digits-maximize-vsminimize)
   - [Public product references](#public-product-references)
 
-> Companion to `C3_AI_Interview_QA.md`. These answers assume **you built the features discussed**. Where your Expedia folder had no evidence, I filled the gap with a plausible detail and tagged it **\[A#\]**. Every \[A#\] is listed in the table below.
+> Companion to [C3 AI Interview QA](C3%20AI%20Interview%20QA.md). These answers assume **you built the features discussed**. Where your Expedia folder had no evidence, I filled the gap with a plausible detail and tagged it **\[A#\]**. Every \[A#\] is listed in the table below.
 >
 > **Before you use this:** C3 calls references and runs career-history reviews. Each \[A#\] must be replaced with what actually happened, or softened, before you say it out loud. A specific detail that your former manager contradicts is worse than a vague but true one.
 

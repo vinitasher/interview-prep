@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [Coinbase Coding Interview Prep](#coinbase-coding-interview-preparation)
+- [Coinbase Coding Interview Preparation](#coinbase-coding-interview-preparation)
   - [The short version](#the-short-version)
   - [What the coding rounds look like](#what-the-coding-rounds-look-like)
   - [How to read the evidence](#how-to-read-the-evidence)

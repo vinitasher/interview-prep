@@ -26,17 +26,9 @@ Before the call, spend 15 minutes building something small with Replit Agent (fo
 
 ## 1. Tell me about yourself (60 seconds)
 
-> Most recently, I was a **Principal Software Engineer at Expedia**, where I led architecture and development across our **agentic AI and engineering platforms**.  
->   
-> My role spanned setting **technical strategy**, designing **scalable distributed systems**, staying **hands-on in the code**, and driving **alignment across multiple engineering and product teams**.  
->   
-> One of my major initiatives was building a **suite of AI agents across Expedia, Hotels.com and Vrbo**, covering trip planning, search and customer service. Together, those agents contributed **over 50 million dollars in top-line impact** and **15 million dollars in cost savings**.  
->   
-> Beyond customer-facing products, a big part of my role was building **reusable foundations**. For example, I led the **AI evaluation platform** that's now used by **more than 10 engineering teams** to test and ship agents with confidence.  
->   
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into **platform capabilities** that speed everyone up while making systems more reliable and consistent. And that's exactly the problem Replit Agent is solving at a huge scale: taking agents from an impressive demo to something people trust every day.
-
-Stop here and let the recruiter steer. If they mention the Agent Platform team, add: "And the backend side of that, streaming, state, and the sandbox the agent works in, is where I'd be most useful."
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For Replit, add:** And that's exactly the problem Replit Agent is solving at a huge scale: taking agents from an impressive demo to something people trust every day.
 
 ## 2. Why Replit?
 
@@ -46,9 +38,9 @@ If you built something with Replit Agent before the call, add one sentence here:
 
 ## 3. Why are you looking?
 
-> I've had a great run at Expedia taking agentic AI from prototypes into production and building the evaluation and platform pieces around it. In a large company, though, an agent is one feature among many. At Replit, **the agent is the product**, and the pace is set by how fast the agent gets better. I want to work where that's the core problem, with a small, intense team and direct feedback from millions of users.
-
-Use only if it matches your real reason; add one factual sentence if something specific is driving the move.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
+>
+> **For Replit, add:** At Replit, the agent is the product, and the pace is set by how fast the agent gets better.
 
 ## 4. What do you know about Replit?
 
@@ -56,13 +48,15 @@ Use only if it matches your real reason; add one factual sentence if something s
 
 ## 5. Tell me about a project you're proud of
 
-> **Situation:** At Expedia, each AI agent team tested quality its own way, so we couldn't compare agents or catch regressions consistently before release. **Task:** I owned building shared evaluation infrastructure and proving it on our production itinerary-planning agent. **Action:** I defined common evaluator contracts, built offline runs on simulated multi-turn conversations, and added online scoring linked to production traces, so every score points back to the exact model, prompt, and configuration that produced it. I kept agent-specific checks with the agent team so the platform stayed general. Then I hit adoption pain: teams found the central service too heavy. So I redesigned it into a lightweight Python SDK that teams run in their own repositories. **Result:** The itinerary agent moved onto shared offline and online evaluation, we could see quality release over release and catch tool-selection and grounding regressions before customers did, and another team onboarded on its own from the reference integration.
-
-Replit bridge: "At Replit the same idea applies to the Agent: a suite of realistic build tasks, from 'make me a CRM' to 'add Stripe checkout,' run on every model or prompt change, scored on whether the app actually works, with traces you can replay. That's how you change the default model or add routing without breaking things for millions of users." The redesign is a natural "seek pain" example: say so.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
+>
+> **For Replit, add:** Replit bridge: "At Replit the same idea applies to the Agent: a suite of realistic build tasks, from 'make me a CRM' to 'add Stripe checkout,' run on every model or prompt change, scored on whether the app actually works, with traces you can replay.
 
 ## 6. What's your AI / agentic experience?
 
-> My work is on the engineering that makes LLM agents reliable. On the trip-planning agent I implemented the **model-driven tool-selection workflow**, where the model chooses among tools like search, itinerary changes, and pricing, and a **comparison pipeline** that runs agent versions side by side on simulated conversations before a release. I worked on keeping **short-term and long-term memory** separate, so the agent remembers the conversation and the traveler's preferences without mixing them up. I built deterministic evaluators and LLM-as-judge scoring tied to traces, and the debugger that lets an engineer replay a conversation step by step. At Oracle I worked on Digital Assistant, so I've seen conversational AI go from intents and dialog flows to agents. For Replit Agent, the parts I'd bring are long-running agent state and checkpoints, streaming the agent's work to the user, tool and connector contracts including MCP, and evaluation that tells you whether a change made the agent better.
+> **Answer:** use the general answer, [19. What is your AI and LLM experience?](../../General%20Preparation/Behavioral%20Questions.md#19-what-is-your-ai-and-llm-experience).
+>
+> **For Replit, add:** For Replit Agent, the parts I'd bring are long-running agent state and checkpoints, streaming the agent's work to the user, tool and connector contracts including MCP, and evaluation that tells you whether a change made the agent better.
 
 ## 7. Why are you a fit for the Agent Platform team?
 
@@ -84,7 +78,9 @@ Backup idea: a clear "what the agent will change" preview with a one-click rollb
 
 ## 10. Leadership style / IC or manager?
 
-> I'm happiest as a **hands-on Staff-level engineer**: setting technical direction for an important area, writing a lot of the code, and making the people around me faster. That fits Replit's "single strong owner" idea well. I make the goal and the quality bar explicit, and in platform work I usually didn't have authority over the teams using my systems, so I learned to **influence with prototypes and data** and by making the other team's life easier. How does Replit think about technical leadership at the Staff level?
+> **Answer:** use the general answer, [81. How would you describe your leadership style?](../../General%20Preparation/Behavioral%20Questions.md#81-how-would-you-describe-your-leadership-style).
+>
+> **For Replit, add:** That fits Replit's "single strong owner" idea well. How does Replit think about technical leadership at the Staff level?
 
 ## 11. Pace, intensity, and in-office work
 
@@ -94,7 +90,9 @@ Confirm the commute and in-office days work for you before saying this.
 
 ## 12. How do you use AI coding tools yourself?
 
-> Every day. I use coding agents for scaffolding, tests, refactors, and exploring unfamiliar code, and I keep the design decisions, the interfaces, and the review to myself. My rule is that the agent can write the code but I own what ships, so I read every diff and I make sure there are tests. Using these tools daily is also how I find the rough edges, like losing context on long tasks or confidently doing the wrong thing, and those are exactly the problems I'd want to fix at Replit.
+> **Answer:** use the general answer, [84. How do you use AI in your own engineering work?](../../General%20Preparation/Behavioral%20Questions.md#84-how-do-you-use-ai-in-your-own-engineering-work).
+>
+> **For Replit, add:** Using these tools daily is also how I find the rough edges, like losing context on long tasks or confidently doing the wrong thing, and those are exactly the problems I'd want to fix at Replit.
 
 ## 13. Compensation
 

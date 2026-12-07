@@ -2,7 +2,7 @@
 
 *Vinit Asher · General Preparation · November 21, 2026*
 
-One repeatable framework for any system design round, with the words to say at each step, a time budget, a worked example, and an AI-system variant. Use it with the short prompts in the [Practice Interview Question Bank](Practice%20Interview%20Question%20Bank.md) and the long-form [Configuration Service Architecture Prep](../Project%20Deep%20Dives/Expedia%20Configuration%20Service%20Architecture%20Preparation.md).
+One repeatable framework for any system design round, with the words to say at each step, a time budget, a worked example, and an AI-system variant. Use it with the short prompts in the [Practice Interview Question Bank](Practice%20Interview%20Question%20Bank.md) and the long-form [Configuration Service Architecture Preparation](../Project%20Deep%20Dives/Expedia%20Configuration%20Service%20Architecture%20Preparation.md).
 
 > **About the source.** This was requested from javinpaul's Medium article ["I Tried 30+ System Design Courses: Here Are My Top 5"](https://medium.com/javarevisited/i-tried-30-system-design-courses-here-are-my-top-5-recommendations-for-2025-3c4971206a39). The full article was readable (no paywall), but it doesn't actually contain a step-by-step template. It's a ranked list of courses, and it only says that Grokking teaches "a clear, repeatable framework" without listing the steps. The template below is the standard framework those courses teach (Alex Xu's four steps and Grokking's seven, merged), tightened with the habits that already work for you: state invariants first, name the unknown-outcome failure before you're asked, and close on trade-offs. The article's course picks are summarized at the end.
 

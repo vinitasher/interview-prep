@@ -65,11 +65,9 @@ I want to stay hands-on, own a meaningful problem end to end, and get fast feedb
 
 ## 5. What are your strongest technologies?
 
-My strongest recent hands-on work is Python for AI platform infrastructure—typed libraries, evaluation runners, integrations, and observability. I’ve also worked with LangSmith traces and experiments to investigate agent behavior.
-
-Beyond individual tools, my strength is designing clear contracts between components and making systems easier to test and debug. I’d bring that foundation while learning the parts of Retell’s stack that are less familiar.
-
-> **Personalize:** Add Java and backend frameworks if they represent your strongest production experience. Retell lists TypeScript and Python for backend work and React for frontend; do not imply equal depth in all three.
+> **Answer:** use the general answer, [20. What are your strongest technologies?](../../General%20Preparation/Behavioral%20Questions.md#20-what-are-your-strongest-technologies).
+>
+> **For Retell AI, add:** I’d bring that foundation while learning the parts of Retell’s stack that are less familiar. Retell lists TypeScript and Python for backend work and React for frontend; do not imply equal depth in all three.
 
 ## 6. Have you worked on real-time voice systems?
 

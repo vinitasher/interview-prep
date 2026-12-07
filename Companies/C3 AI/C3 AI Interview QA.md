@@ -41,25 +41,9 @@ C3 reportedly runs **chronological career reviews (“WHO” interviews)** and *
 
 ### “Tell me about yourself.”
 
-> Based on `VinitAsherResume2.pdf`, and told **newest to oldest**. The order of the Expedia phases is **\[assumed\]**: platform tooling (2020–22), then the GenAI WhatsApp assistant, then agentic AI and evaluation (2024–now). Adjust if the dates differ.
-
-**Standard version (~90 seconds), for hiring managers and engineers:** Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
-
-My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
-
-One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
-
-Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
-
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That’s why C3 interests me: in enterprise agentic AI, evaluation, governance and reliability are core to the product, not extras.
-
-**Short version (~30 seconds), for the recruiter or the AI voice screen:** Most recently, I was a Principal Software Engineer at Expedia, leading architecture for our agentic AI and engineering platforms. I built a suite of AI agents across Expedia, Hotels.com and Vrbo that contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings, and I led the AI evaluation platform that's now used by more than 10 engineering teams. I want to bring that experience to enterprise agentic AI at C3.
-
-**How to tailor it:** - **Agentic AI Platform team:** spend longer on the first part: agents, evaluation and calibration. - **Platform team:** spend longer on the configuration service, the micro-frontend platform, observability, and the Oracle Java and Spring work. - **Career-history interviewer:** use the short version. They’ll walk each job in detail anyway, and that walk usually goes oldest to newest, so prepare both directions.
-
-**Every number on your resume will be drilled.** Know how each was measured: - **\$50M+ revenue, \$15M cost reduction, +10 CSAT:** what was the control group, over what period, and what was your share versus the team’s? - **\$30M from the WhatsApp assistant:** how was the revenue attributed? - **10+ agents and 100+ metrics:** name them, and say how many you onboarded yourself. - **70% faster detection and resolution, launch time from a week to a day:** what were the before and after numbers?
-
-The revenue figures are deliberately left out of the spoken introduction. Raise them only if asked.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For C3 AI, add:** That’s why C3 interests me: in enterprise agentic AI, evaluation, governance and reliability are core to the product, not extras. I want to bring that experience to enterprise agentic AI at C3.
 
 ### “Why C3 AI?” / “Why this role?”
 
@@ -127,9 +111,7 @@ For each job: **why you joined → what you owned → hardest decision → outco
 
 ### D. Ambiguity: “Is the portfolio healthy?”
 
-- **S:** There were 7+ team-built dashboards (80+ widgets) with different denominators, filters and latency statistics.
-- **A:** I built a measurement taxonomy first: layer, scope, window, unit, aggregation and denominator for every number. I reconciled dashboards against the emitting code, and I treated no-data as *unknown*, never as zero.
-- **R:** A single reference covering roughly 586K daily requests and about 1.7B tokens per day. It surfaced an unreported tool-selection eval collapse and an SLO breach whose error budget was exhausted, ahead of standard alerting. *(Externally, say “hundreds of thousands” and “billion-scale”.)*
+> **Answer:** use the general answer, [41. Tell me about handling ambiguity](../../General%20Preparation/Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
 
 ### E. Mentoring / raising the bar
 
@@ -209,7 +191,7 @@ Be ready to go three “whys” deep on any of these.
 
 **“Walk me through a production incident you handled.”** \> *Why they’re asking: calm under pressure, systematic diagnosis, communication, and follow-through after the incident.*
 
-Use the lost-feedback-writes story (`C3_AI_Grill_Answers.md` Q4), framed in phases: - **Detect:** a reconciliation showed about half the writes were missing. - **Contain:** pause the scheduled publishing **\[assumed\]**. - **Root-cause:** asynchronous writes with no acknowledgment, plus mismatched projects after the cutover. - **Fix:** acknowledged writes, strict trace correlation, deterministic IDs, exact accounting. - **Recover:** backfill through a reconciliation. - **Prevent:** tests for each rejection path.
+Use the lost-feedback-writes story ([C3 AI Grill Answers](C3%20AI%20Grill%20Answers.md) Q4), framed in phases: - **Detect:** a reconciliation showed about half the writes were missing. - **Contain:** pause the scheduled publishing **\[assumed\]**. - **Root-cause:** asynchronous writes with no acknowledgment, plus mismatched projects after the cutover. - **Fix:** acknowledged writes, strict trace correlation, deterministic IDs, exact accounting. - **Recover:** backfill through a reconciliation. - **Prevent:** tests for each rejection path.
 
 ### Judgment and decisions
 

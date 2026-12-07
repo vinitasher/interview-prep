@@ -82,23 +82,9 @@ Keep each answer under ninety seconds and end on Headway.
 
 ### 01. Tell me about yourself
 
-> Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
 >
-> My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
->
-> One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
->
-> Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
->
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent.
->
-> What draws me to Headway is that mental health is where reliability and trust matter most. An intake flow or a matching experience has to be helpful, safe and honest about its limits, and I'd love to help the Patient team build that foundation.
-
-Likely follow-up
-
-*What does your week look like today?*
-
-> About half of it is hands-on: architecture, code and reviews, usually with a coding agent next to me. The other half is technical leadership: design reviews, evaluation standards with other teams, unblocking engineers and planning with product.
+> **For Headway, add:** What draws me to Headway is that mental health is where reliability and trust matter most.
 
 ### 02. Why Headway?
 
@@ -320,27 +306,21 @@ Headway's Patient org says it uses Claude Code and Cursor. Expect "how do you ac
 
 ### 19. What does a Staff engineer do, in your view?
 
-> Three things. Set **technical direction** for an area, written down so others can disagree with it. **Write the hard parts** of the code, so the direction is grounded in reality. And **make the people around you better**, through reviews, paved roads and mentoring. For this role specifically, I'd add a fourth: be the bridge between engineering and clinical, product and legal, so the safety bar is shared rather than something engineering discovers late.
+> **Answer:** use the general answer, [48. What makes your work Staff or Principal level?](../../General%20Preparation/Behavioral%20Questions.md#48-what-makes-your-work-staff-or-principal-level).
 
 ### 20. How do you raise standards across teams you don't manage?
 
-> By making the right way the easy way. At Expedia I didn't have authority over the agent teams, so I built standards into tools: the evaluation SDK, a tracing library with our schema built in, and templates for new services. Then I wrote short decision records explaining why.
->
-> When a team pushed back on our tracing schema, I didn't escalate. I sat with them, found their need was real, changed the schema, and added a contract test so it couldn't silently break again. Influence comes from being useful and from being willing to change your own mind.
+> **Answer:** use the general answer, [49. How do you set engineering standards across many teams?](../../General%20Preparation/Behavioral%20Questions.md#49-how-do-you-set-engineering-standards-across-many-teams).
 
 ### 21. Tell me about a time you disagreed with a manager or product partner
 
-> My manager wanted the next quarter focused on new agent features. I believed we couldn't safely ship more features without better observability, because we were debugging production issues by reading raw logs. I showed the time we'd lost on three recent incidents, proposed about four weeks of observability work, and offered to cut one feature to pay for it. We agreed, and the next incident took an hour to diagnose instead of two days.
->
-> I separate the goal from the path. Usually we agree on the goal, so I bring data, options and a recommendation, and I frame it in terms of user impact.
+> **Answer:** use the general answer, [28. Tell me about a disagreement with your manager](../../General%20Preparation/Behavioral%20Questions.md#28-tell-me-about-a-disagreement-with-your-manager).
 
 ### 22. Tell me about a production incident you led
 
-> After we moved our feedback tracking from Langfuse to LangSmith, some user feedback events were being **silently lost**. No errors, the dashboards just looked a little quiet. I led the investigation: the new client batched writes and dropped a batch when a request timed out, and our retries weren't safe to replay.
+> **Answer:** use the general answer, [35. Walk me through a production incident you handled](../../General%20Preparation/Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
 >
-> We stopped the loss with a durable local queue, made writes idempotent, backfilled what we could from logs, and added an hourly reconciliation check comparing counts at the source and destination.
->
-> The lesson for Headway: silent failures are the dangerous ones. If a feedback signal or a safety escalation silently fails, nobody notices until it matters, so you alert on business counts, not just errors.
+> **For Headway, add:** The lesson for Headway: silent failures are the dangerous ones.
 
 ### 23. Tell me about delivering under pressure without lowering quality
 
@@ -374,7 +354,9 @@ Hiring managers rarely push on this. Defer to the recruiter. Fill in your own nu
 
 ### 29. Is there anything else you'd like us to know? (your close)
 
-> Just that I'm genuinely excited about this. Headway has already solved the hardest part, a network patients can actually afford. The next step is making it easier for each person to find the right care and stay in it, and doing that with AI requires exactly what I've been building: evaluation, guardrails, and systems that keep humans in control. I'd love to help build that here.
+> **Answer:** use the general answer, [97. Is there anything else we should know?](../../General%20Preparation/Behavioral%20Questions.md#97-is-there-anything-else-we-should-know).
+>
+> **For Headway, add:** Headway has already solved the hardest part, a network patients can actually afford.
 
 ## First 90 days (if asked)
 

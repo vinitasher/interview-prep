@@ -8,19 +8,9 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 1. Tell me about yourself
 
-**Situation and task.** Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms. My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
-
-**Action.** One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings. Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
-
-**Result.** What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. I’m interested in Adyen because I’d like to apply that platform experience to payments, where correctness and reliability directly affect customers.
-
-![Diagram detail-q1](adyen-engineering-director-interview-preparation-assets/detail-q1.svg)
-
-**Critical probe:** Which part did you implement yourself, and which architectural responsibilities belonged to other engineers?
-
-**Likely follow-up:** You describe broad architectural scope. Which consequential decision was yours to make, and what changed because you made it?
-
-**My answer:** The decision that was clearly mine was moving the trip-planning agent from fixed workflows to model-driven tool selection, and insisting it be proven side by side before rollout. I made the call, implemented it, and built the comparison pipeline. What changed was that the agent could handle requests that didn't fit our predefined paths, like a reference to a hotel mentioned three turns earlier. The team also got a repeatable way to judge agent changes on evidence rather than demos, and that comparison became the pattern for later releases.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For Adyen, add:** I’m interested in Adyen because I’d like to apply that platform experience to payments, where correctness and reliability directly affect customers.
 
 ## 2. Why Adyen and this role (proposed design)
 
@@ -40,19 +30,7 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 3. Walk me through a system you built and what you personally owned
 
-**Situation and task.** At Expedia, I worked on a travel-planning agent that needed to handle open-ended requests and references across multiple turns. My responsibility included improving how the agent chose its next action and establishing evidence that the change helped.
-
-**Action.** I implemented the updated model-driven tool-selection workflow, built a comparison pipeline using the same simulated conversations for both versions, and participated in gradual production rollout. My broader scope also included architecture, itinerary planning, and personalization, while other teams owned the underlying domain services.
-
-**Result.** We saw clear improvements in conversation success and task completion, and traveler feedback became more positive. The parts I can speak to in depth are the implementation, the comparison method, and the rollout work I personally drove.
-
-![Diagram detail-q3](adyen-engineering-director-interview-preparation-assets/detail-q3.svg)
-
-**Critical probe:** What were the dataset and evaluator versions, and which observed improvements can you support without attributing all production feedback to your change?
-
-**Likely follow-up:** You claim improved conversation success and task completion. How were those defined, and what evidence would you show me?
-
-**My answer:** Conversation success was a judged outcome per simulated conversation: did the traveler's goal get met without the agent giving up, looping, or giving wrong information. Task completion was narrower: did the agent finish the specific task, such as an itinerary with valid, bookable items. Both versions ran on the same conversation set with the same versioned evaluators. I would show you the side-by-side results by scenario type, including the cases that got worse, and separately the production signals from rollout, like traveler feedback. I keep the offline comparison and the production signal as two distinct pieces of evidence.
+> **Answer:** use the general answer, [What I owned and what the team owned](../../Project%20Deep%20Dives/Expedia%20AI%20Trip-Planning%20Agents.md#what-i-owned-and-what-the-team-owned).
 
 ## 4. Explain the architecture at a high level (proposed design)
 
@@ -92,19 +70,7 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 7. How did you know the agent improved and what would block release
 
-**Situation and task.** When I changed the agent’s decision flow, the main risk was improving a few visible conversations while introducing regressions elsewhere. We needed a consistent comparison rather than judging the fluency of individual responses.
-
-**Action.** I built a pipeline that ran both versions on the same simulated conversations and evaluated conversation success and task completion. In the shared evaluation platform, I also implemented contracts for absolute quality thresholds, allowed regression, and metrics that were reported without blocking.
-
-**Result.** That gave us comparable evidence to support release decisions. My release principle is that a blocking metric needs valid, complete evidence; a missing result should not become a pass. I would also inspect important failure categories before relying on an overall average.
-
-![Diagram detail-q7](adyen-engineering-director-interview-preparation-assets/detail-q7.svg)
-
-**Critical probe:** If judges disagree or cannot score a case, how does that affect the release denominator and the critical failure gate?
-
-**Likely follow-up:** If your blocking metric cannot be scored on release day, who can override the gate, and under what conditions?
-
-**My answer:** My rule is that a missing result is not a pass, so by default the release is blocked. An override is possible, but never by the person shipping the change alone. It needs the service owner plus whoever is accountable for quality, and it is recorded with a reason, an expiry, and a compensating control, such as a smaller rollout, manual review of a sample, or a tighter rollback trigger. If overrides become routine, that tells me to fix the evaluator's reliability, not to keep overriding.
+> **Answer:** use the general answer, [How did you prove a prompt or tool change didn't regress the agent?](../../Project%20Deep%20Dives/Expedia%20AI%20Trip-Planning%20Agents.md#how-did-you-prove-a-prompt-or-tool-change-didnt-regress-the-agent).
 
 ## 8. Describe a production failure you investigated
 
@@ -174,19 +140,7 @@ Converted from the interactive notebook. Original Excalidraw files are in [Diagr
 
 ## 12. Tell me about a disagreement and aligning teams without authority
 
-**Situation and task.** The data and ML teams differed on whether personalization should be retrieved every turn or loaded at conversation start and reused. We needed a decision that preserved relevance without introducing unnecessary retrieval.
-
-**Action.** I brought the discussion back to a traveler scenario: someone usually likes museums but asks for outdoor activities today. I separated the requirement to respect current intent from the freshness requirement for historical preferences, and worked with both teams to agree on that distinction.
-
-**Result.** We aligned on loading preferences at conversation start with periodic refresh and shipped without per-turn retrieval. The lesson was that a shared customer scenario can resolve a disagreement more effectively than debating implementation preferences in isolation.
-
-![Diagram detail-q12](adyen-engineering-director-interview-preparation-assets/detail-q12.svg)
-
-**Critical probe:** What freshness target did the teams actually agree to, who accepted it, and how did current intent override stored preferences?
-
-**Likely follow-up:** What did the other team concede, what did you concede, and who made the final decision?
-
-**My answer:** The data team gave up per-turn retrieval, which they had wanted for freshness. The ML team accepted that preferences could be slightly stale within a conversation, which they had resisted for relevance reasons. I gave up my preference for a single load with no refresh, and agreed to a periodic refresh. The final decision was made by the engineering manager who owned the agent roadmap, based on the scenario and comparison we presented together. My role was framing the decision and getting both teams to agree on the criteria, not making the call.
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
 
 ## 13. Tell me about a technical decision you got wrong
 
@@ -1094,57 +1048,15 @@ flowchart TB
 
 ## 49. Why are you leaving Expedia
 
-**Situation and task.** I've had a great run at Expedia. Over the last few years I helped build our production travel-planning agents and the shared evaluation platform behind them, and that foundation is now built, documented, and running in production.
-
-**Action.** What I'm looking for next is a place where the AI experience is the product itself, not a feature added on top of it, and where correctness really matters. A conversational assistant that turns a merchant's request into a secure financial operation is exactly that kind of problem. It takes everything I've learned about orchestration, evaluation, and safe execution and raises the bar.
-
-**Result.** So it's not about leaving something behind; it's about taking what I've built and applying it where the stakes and the product focus are higher. Adyen's single-platform approach, and the scope of this role across architecture, product, and mentoring, is the next step I've been looking for.
-
-```mermaid
-flowchart TB
-    n0["Built agents and eval platform"]
-    n1["Foundation in production"]
-    n2["Want AI as the core product"]
-    n3["Higher stakes: financial correctness"]
-    n4["Adyen: next step in scope"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-```
-
-**Critical probe:** What is your actual reason for leaving, and which parts of this motivation draft should you replace before using it aloud?
-
-**Likely follow-up:** If your current role offered the same technical scope tomorrow, would you stay, and what does that tell me about your actual motivation?
-
-**My answer:** Honestly, it would make the decision harder, because I like my team and the work. But I'd still be drawn here, because the same scope at Expedia isn't the same thing. Here the assistant is the core of how merchants use the product, the correctness bar of financial operations is higher, and the role includes setting standards across hubs. What it tells you is that I'm motivated by the problem and its stakes, not by getting away from something.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
+>
+> **For Adyen, add:** Adyen's single-platform approach, and the scope of this role across architecture, product, and mentoring, is the next step I've been looking for.
 
 ## 50. What are you looking for next, and where do you see yourself in three to five years
 
-**Situation and task.** In my next role, I want hands-on ownership of a hard, product-critical AI problem, close collaboration with product, and the chance to set technical direction for more than one team.
-
-**Action.** In three to five years, I see myself as the technical leader people trust for how intelligent products are built safely at Adyen: someone who has shipped the conversational assistant to merchants at scale, set the standards other hubs build on, and grown a few engineers into owners of major parts of it. I want to stay on the senior individual contributor track, as a Staff and then Principal engineer, because I do my best work close to the architecture and the code while influencing across teams.
-
-**Result.** What I'd want to look back on is a product merchants rely on every day, a platform other teams can build intelligent modules on without me in the loop, and engineers I mentored leading their own areas.
-
-```mermaid
-flowchart TB
-    n0["Own a product-critical AI problem"]
-    n1["Ship the assistant at scale"]
-    n2["Set standards across hubs"]
-    n3["Grow engineers into owners"]
-    n4["Staff to Principal IC track"]
-    n0 --> n1
-    n1 --> n2
-    n2 --> n3
-    n3 --> n4
-```
-
-**Critical probe:** Which tradeoff are you willing to make for this role, and how would you verify that the team offers the ownership you want?
-
-**Likely follow-up:** How would you measure success if you delivered strong impact but did not receive a Principal title within that period?
-
-**My answer:** By what's in production and who depends on it. Do merchants use the assistant, and does it resolve their problems? Do other teams build on the standards I set? Have the engineers I mentored become owners? If those are true, I've done the work of a principal engineer, and the title is a conversation I'd have openly with my manager. I'd be more worried about having the title without those results.
+> **Answer:** use the general answer, [9. Where do you see yourself in three to five years? What are your short-term and long-term goals?](../../General%20Preparation/Behavioral%20Questions.md#9-where-do-you-see-yourself-in-three-to-five-years-what-are-your-short-term-and-long-term-goals).
+>
+> **For Adyen, add:** In three to five years, I see myself as the technical leader people trust for how intelligent products are built safely at Adyen: someone who has shipped the conversational assistant to merchants at scale, set the standards other hubs build on, and grown a few engineers into owners of major parts of it.
 
 ## 51. What are your biggest strength and your biggest weakness
 
@@ -1203,29 +1115,11 @@ flowchart TB
 
 ## 59. What proves that teams adopted the evaluation SDK independently
 
-**Situation and task.** The goal of the SDK was to let agent teams own evaluation in their own repositories, without my team becoming the onboarding bottleneck.
-
-**Action.** The clearest proof is that another agent team got their entire evaluation suite running from the SDK documentation alone. They configured their own datasets and evaluators, ran it locally and in their CI pipeline, and never needed my team to step in. When they had questions, the documentation and the reference integration answered them.
-
-**Result.** That shows the self-service path worked. I'm careful not to overclaim from one team, though. To track it properly, I would measure how many teams adopt it, how long it takes them to get a first run, and whether they keep maintaining their suites on their own months later.
-
-![Diagram detail-q16](adyen-engineering-director-interview-preparation-assets/detail-q16.svg)
-
-**Critical probe:** What did that team configure, debug and subsequently change alone, and what evidence distinguishes initial setup from ongoing ownership?
+> **Answer:** use the general answer, [What proves that teams adopted the evaluation SDK independently?](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md#what-proves-that-teams-adopted-the-evaluation-sdk-independently).
 
 ## 60. What was the hardest SDK tradeoff and what would you change now
 
-**Situation and task.** During SDK development, Expedia’s ML platform changed its default generative-AI observability platform from Langfuse to LangSmith. The SDK already treated observability as a data source and sink.
-
-**Action.** That abstraction helped, but semantic differences still required code changes and an SDK release. I also moved evaluator definitions toward OpenEvals-compatible signatures as a compatibility choice.
-
-**Result.** What I learned is that a source-and-sink interface alone doesn't make you platform neutral. The meaning of the data, like how feedback is identified and who owns it, matters just as much. Next time I would define the adapter contract and its conformance tests up front, before promising teams that a platform switch is only a configuration change.
-
-![Diagram detail-q16](adyen-engineering-director-interview-preparation-assets/detail-q16.svg)
-
-**Target design clarification:** Target SDK contract extends beyond source/sink to typed evaluator outcomes, could-not-score semantics, trace ownership/IDs, retry and feedback identity, dataset schemas and migration equivalence. OpenEvals compatibility is a choice, not a universal standard. Existing migration work and future conformance remain distinct.
-
-**Critical probe:** Beyond source and sink, what does the contract specify for evaluator results and could-not-score, trace and feedback ownership, IDs, retries, idempotency, label and dataset schema versions, and migration equivalence?
+> **Answer:** use the general answer, [What was the hardest SDK trade-off, and what would you change now?](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md#what-was-the-hardest-sdk-trade-off-and-what-would-you-change-now).
 
 ## 61. How would you spend the first two weeks responding to another platform change (proposed design)
 
@@ -1243,17 +1137,7 @@ flowchart TB
 
 ## 62. What dependency remains on the agent runtime
 
-**Situation and task.** The SDK still has coupling to LangGraph. A runtime change can affect tool signatures and the way modules are mocked or integrated.
-
-**Action.** I would separate runtime-neutral evaluation inputs and results from the hooks that execute tools and adapt runtime events. Before claiming portability, I would identify the exact affected interfaces and test a second runtime against the contract.
-
-**Result.** So the honest position is that the observability layer is portable, but the runtime layer isn't yet. Moving off LangGraph would mean writing a runtime adapter and proving the core evaluation contract still holds, and I would size that work by running one real module on the second runtime first.
-
-![Diagram detail-q16](adyen-engineering-director-interview-preparation-assets/detail-q16.svg)
-
-**Target design clarification:** Runtime-neutral case and result schemas sit inside the SDK; LangGraph tool execution, event normalization and mocking hooks sit at its boundary. A different runtime can still require substantial integration. A second runtime implementation is needed before claiming that boundary is portable.
-
-**Critical probe:** Show one runtime-neutral input and result and one LangGraph-specific tool or mocking hook. Which change would require an adapter versus a change to the core evaluation contract?
+> **Answer:** use the general answer, [What dependency remains on the agent runtime?](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md#what-dependency-remains-on-the-agent-runtime).
 
 ## Agent architecture: the complete design
 

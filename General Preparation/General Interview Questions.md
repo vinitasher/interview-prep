@@ -85,7 +85,7 @@ This is the question bank in the wording interviewers often use. Every answer no
 
 ## Self-evaluation
 
-Some interviewers walk through your career and ask how you and others would rate you, then check the answers with references. Keep these consistent with each other. See `Companies/C3 AI/C3_AI_Self_Evaluation_Prep.md` for the longer version.
+Some interviewers walk through your career and ask how you and others would rate you, then check the answers with references. Keep these consistent with each other. See [C3 AI Self Evaluation Preparation](../Companies/C3%20AI/C3%20AI%20Self%20Evaluation%20Preparation.md) for the longer version.
 
 ### What are your strengths?
 
@@ -321,7 +321,7 @@ These usually come up as follow-ups in hiring manager and design rounds.
 
 ## AI and agent roles
 
-Use these only when the role involves AI. `Companies/C3 AI/C3_AI_Agent_Architecture_Prep.md` and your Expedia guide go much deeper.
+Use these only when the role involves AI. [C3 AI Agent Architecture Preparation](../Companies/C3%20AI/C3%20AI%20Agent%20Architecture%20Preparation.md) and the [Expedia Agent Project Interview Guide](../Project%20Deep%20Dives/Expedia%20Agent%20Guide/Expedia%20Agent%20Project%20Interview%20Guide.md) go much deeper.
 
 ### When would you use an agent instead of a workflow?
 

@@ -18,23 +18,7 @@ Latest confirmation email verified November 3. Join through the latest invite.
 
 ### Q1 Tell me about yourself
 
-Experience-based draft · about 50–60 seconds
-
-Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.  
-  
-My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.  
-  
-One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.  
-  
-Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.  
-  
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That’s exactly the kind of work I’d bring to the Workflows Platform team.
-
-**Be ready for:** Which code and decisions were yours, and which outcomes belonged to the wider team?
-
-**Practice index**[Q1 Tell me about yourself](#q1-tell-me-about-yourself)[Q2 Why Rippling](#q2-why-rippling)[Q3 Why the Workflows Platform role](#q3-why-the-workflows-platform-role)[Q4 Which project best demonstrates your end-to-end ownership](#q4-which-project-best-demonstrates-your-end-to-end-ownership)[Q5 What makes your experience Staff-level](#q5-what-makes-your-experience-staff-level)[Q6 How do you influence teams without authority](#q6-how-do-you-influence-teams-without-authority)[Q7 Tell me about a technical decision you changed](#q7-tell-me-about-a-technical-decision-you-changed)[Q8 How do you know your platform or workflow change improved things](#q8-how-do-you-know-your-platform-or-workflow-change-improved-things)[Q9 Your recent work is AI-focused. How does it transfer to business workflows](#q9-your-recent-work-is-ai-focused-how-does-it-transfer-to-business-workflows)[Q10 How closely does your background match the stack](#q10-how-closely-does-your-background-match-the-stack)[Q11 Why are you exploring a move, and what are you looking for next](#q11-why-are-you-exploring-a-move-and-what-are-you-looking-for-next)[Q12 What are your compensation, location, authorization and start-date requirements](#q12-what-are-your-compensation-location-authorization-and-start-date-requirements)
-
-02 / Company and role
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
 
 ## Know the product and the opening
 

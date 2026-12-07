@@ -10,7 +10,7 @@ Vinit Asher · Prepared November 6, 2026 · 37 read-aloud answers, Adobe context
 
 **What a hiring manager or director at Adobe is probably testing:** can you lead people and raise the bar, can you set technical direction for agents in production, do you partner well with product and research, can you connect engineering to business outcomes, and why Adobe, why now.
 
-**Format reports:** Adobe's director and engineering-manager loops usually have separate conversations on technical vision, people leadership, product and business alignment, and an executive review. Some candidates report a short coding problem even in hiring-manager rounds, so skim the top five in the [Adobe Coding Interview Prep](Adobe%20Coding%20Interview%20Preparation.md) (LRU cache, merge intervals, search a 2D matrix, reverse nodes in k-group, sliding window).
+**Format reports:** Adobe's director and engineering-manager loops usually have separate conversations on technical vision, people leadership, product and business alignment, and an executive review. Some candidates report a short coding problem even in hiring-manager rounds, so skim the top five in the [Adobe Coding Interview Preparation](Adobe%20Coding%20Interview%20Preparation.md) (LRU cache, merge intervals, search a 2D matrix, reverse nodes in k-group, sliding window).
 
 **Still needed:** the job description, the interviewer's name and title, and the date. Once you send them, the role-specific answers (Why Adobe, 90 days, the design questions) can be tuned to the exact team.
 
@@ -72,19 +72,9 @@ The first ten minutes decide the frame. Keep each answer under ninety seconds an
 
 ### 01 Tell me about yourself
 
-Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
-
-My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
-
-One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
-
-Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
-
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's exactly the shift Adobe is in right now, with Firefly AI Assistant and the CX Enterprise agents moving from impressive launches to systems that millions of people rely on every day. That's the problem I want to own next.
-
-Likely follow-up: What does your day look like today?
-
-About half my time is hands-on: architecture, code and reviews on the agent runtime and the evaluation platform. The other half is leadership work: design reviews, setting evaluation standards with agent teams, unblocking engineers, planning with product, and helping new teams adopt the shared tooling.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For Adobe, add:** That's exactly the shift Adobe is in right now, with Firefly AI Assistant and the CX Enterprise agents moving from impressive launches to systems that millions of people rely on every day.
 
 ### 02 Why Adobe?
 
@@ -102,9 +92,9 @@ Adobe's AI-first ARR grew more than 150 percent year over year last quarter, to 
 
 ### 03 Why are you leaving Expedia, and why now?
 
-I've had a great run at Expedia. What I set out to build, the agent runtime patterns and the shared evaluation platform, is in production, documented, and owned by the teams that use it. That's the right moment to move, because the platform no longer depends on me.
-
-What I want next is a place where the AI system is the product, where the scale and the stakes are bigger, and where I can lead a larger group of engineers toward one ambitious outcome. Adobe is at exactly that point, with agents moving into the core of Creative Cloud, Acrobat and the experience cloud. So it isn't about leaving something. It's about taking what I've learned to where it will have the most impact.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
+>
+> **For Adobe, add:** Adobe is at exactly that point, with agents moving into the core of Creative Cloud, Acrobat and the experience cloud.
 
 ### 04 What are you looking for in your next role, and in your next manager?
 
@@ -112,9 +102,9 @@ What I want next is a place where the AI system is the product, where the scale 
 
 ### 05 Why should we hire you over other candidates?
 
-Because I've already done the hard middle part of this journey. Plenty of people can build an agent demo, and plenty of people can run a large engineering team. I've done the part in between: taking agents into production, building the evaluation and observability that tell you whether they actually work, and turning that into shared platforms that more than ten agent teams and more than fifty product teams adopted without me in the loop.
-
-I also bring a long platform background from Oracle, where I was architect on a digital assistant platform with more than a hundred million dollars in ARR. So I understand both sides Adobe has to balance: shipping new AI experiences fast, and keeping an enterprise-grade platform trustworthy.
+> **Answer:** use the general answer, [90. Why should we hire you?](../../General%20Preparation/Behavioral%20Questions.md#90-why-should-we-hire-you).
+>
+> **For Adobe, add:** So I understand both sides Adobe has to balance: shipping new AI experiences fast, and keeping an enterprise-grade platform trustworthy.
 
 ## Leadership and people
 
@@ -166,9 +156,9 @@ Adobe's values say it well: own the outcome and raise the bar, but be genuine. I
 
 ### 15 How do you lead a team spread across locations and time zones?
 
-Adobe has big engineering centers in the US and in India, so I'd expect that. What's worked for me is to make the written record the source of truth: decisions, designs and status live in documents and dashboards, not in meetings that half the team can't attend.
-
-I give each location real ownership of complete areas rather than splitting one feature across time zones, because handoffs are where things get lost. I rotate meeting times so the same people aren't always on late calls, and I make sure people in every location get visible, high-impact work and credit, because otherwise the most interesting problems drift to whoever is closest to the leader. And I visit in person when I can, because trust builds faster face to face.
+> **Answer:** use the general answer, [85. How do you work in a remote-first team?](../../General%20Preparation/Behavioral%20Questions.md#85-how-do-you-work-in-a-remote-first-team).
+>
+> **For Adobe, add:** Adobe has big engineering centers in the US and in India, so I'd expect that.
 
 ## Execution, strategy and product partnership
 
@@ -192,11 +182,7 @@ Learning Frame reliability in business terms, bring data, and offer a bet with a
 
 ### 18 How do you partner with product management?
 
-I see product and engineering as co-owners of the outcome. Product owns the why and the what, engineering owns the how and the cost, and we both own whether customers actually got value.
-
-In practice that means three things. I get involved before the roadmap is fixed, because in AI the feasibility, the cost per request and the quality we can reach change what's worth building. I translate technical options into customer terms: not "we need a second model call", but "this makes the answer two seconds slower and catches most of the wrong bookings". And I push to agree on a quality bar up front, with an evaluation set the product manager helped write, so the launch decision isn't a debate about vibes.
-
-At Expedia that's how we handled personalization in the trip planner. Product wanted the freshest preferences on every turn, engineering worried about latency, and we settled it with a customer scenario and data: load at the start of the conversation with a periodic refresh, which met the product need at a fraction of the cost.
+> **Answer:** use the general answer, [51. How do you work with product managers?](../../General%20Preparation/Behavioral%20Questions.md#51-how-do-you-work-with-product-managers).
 
 ### 19 How do you measure your team's success?
 
@@ -232,17 +218,7 @@ A director will go one or two levels deep to check you're real. Draw the picture
 
 ### 25 Walk me through the architecture of your trip-planning agents
 
-At the top there's a supervisor agent that understands the traveler's goal and routes work to specialist agents: discovery, lodging, flights and customer service. We built it on LangGraph, with explicit state for each conversation, so every step is inspectable and resumable.
-
-Specialists call tools through typed interfaces: search, availability, pricing and booking APIs. A key design choice was to pass references instead of large payloads between agents. A specialist returns an ID and a short summary, and the next agent fetches the details it needs. That cut tokens, removed a class of stale-data bugs and reduced how much personal data moved between services.
-
-Memory is split in two: short-term memory for the conversation and long-term memory for preferences, loaded at the start of the conversation with a periodic refresh. Responses stream to the client, and when a request is ambiguous the agent elicits the missing details over several turns instead of guessing.
-
-Around all that is the reliability layer: every node, tool and model call shares a correlation ID, guardrails check actions before they're taken, and the evaluation platform replays real conversations before every release.
-
-Likely follow-up: What was the hardest bug?
-
-A stale hotel context: when a traveler changed destinations mid-conversation, one specialist kept reasoning over the previous city's hotels. I traced it to state that wasn't invalidated on an intent change. We fixed the transition, and I added a regression test that replays conversations with mid-stream changes, because that class of bug only shows up across turns.
+> **Answer:** use the general answer, [57. How do you structure a multi-agent system?](../../General%20Preparation/Behavioral%20Questions.md#57-how-do-you-structure-a-multi-agent-system).
 
 ### 26 How would you evaluate a creative agent like Firefly AI Assistant, where 'good' is subjective?
 
@@ -278,13 +254,7 @@ For Adobe specifically, I'd add IP and brand safety checks and Content Credentia
 
 ### 29 How do you manage cost and latency for LLM features at Adobe's scale?
 
-I measure two latency numbers, time to first meaningful token and time to a complete, validated result, and one cost number, cost per successful task, not cost per call, because a cheap call that fails is expensive.
-
-Then I use a standard set of levers. Route by difficulty, so simple steps go to smaller, faster models and only hard reasoning goes to the largest ones. Trim context: pass references, project large payloads and cache stable prompt prefixes. Parallelize independent tool calls and stream as soon as something is validated. Cache repeated work, like embeddings or common retrieval. And protect the platform with quotas, backpressure and shared retry budgets, so retries don't amplify an overload.
-
-One concrete example: a payload projection I wrote cut about two-thirds of the tokens on a large flight-offer response. It also taught me a lesson, because the first version changed the meaning of one field, and a reviewer caught it. Now anything that reshapes model input has golden tests, because it's behavior, not plumbing.
-
-With freemium funnels bringing in a hundred million new creative users, cost per task becomes a product decision, so I'd make it visible on the same dashboard as quality.
+> **Answer:** use the general answer, [70. How do you manage cost for an AI agent?](../../General%20Preparation/Behavioral%20Questions.md#70-how-do-you-manage-cost-for-an-ai-agent) and [69. What’s your latency budget for a streamed agent response, and where does the time go?](../../General%20Preparation/Behavioral%20Questions.md#69-whats-your-latency-budget-for-a-streamed-agent-response-and-where-does-the-time-go).
 
 ### 30 How do multi-agent systems fail, and how do you debug them?
 
@@ -312,7 +282,9 @@ Short, honest, and forward-looking. Practise the last one as your closing statem
 
 ### 34 Where do you see yourself in three to five years?
 
-I'd like to be the leader people at Adobe trust for how agentic products get built well: reliable, measurable and safe. Concretely, I'd want the team I lead to own a part of the agent platform that many product teams build on, I'd want to have grown several engineers into leaders, and I'd want our quality and evaluation practices to be the standard other teams copy. Whether that's in a larger people-leadership role or a senior technical one, the measure is the same: more impact through other people.
+> **Answer:** use the general answer, [9. Where do you see yourself in three to five years? What are your short-term and long-term goals?](../../General%20Preparation/Behavioral%20Questions.md#9-where-do-you-see-yourself-in-three-to-five-years-what-are-your-short-term-and-long-term-goals).
+>
+> **For Adobe, add:** I'd like to be the leader people at Adobe trust for how agentic products get built well: reliable, measurable and safe.
 
 ### 35 What are your compensation expectations?
 
@@ -324,9 +296,9 @@ I'm based in California. I'm authorized to work in the US and don't need visa sp
 
 ### 37 Is there anything else you'd like us to know? (closing statement)
 
-Just that I'm genuinely excited about this. Adobe is at the moment where agents move from impressive launches to something millions of creative and enterprise users depend on every day, and that's exactly the problem I've spent the last few years solving: orchestration, evaluation and safety, built as platforms other teams adopt.
-
-I'd bring that experience, a habit of making quality measurable, and real care for growing the people around me. Thank you for the time. I'd love to keep going in the process.
+> **Answer:** use the general answer, [97. Is there anything else we should know?](../../General%20Preparation/Behavioral%20Questions.md#97-is-there-anything-else-we-should-know).
+>
+> **For Adobe, add:** Adobe is at the moment where agents move from impressive launches to something millions of creative and enterprise users depend on every day, and that's exactly the problem I've spent the last few years solving: orchestration, evaluation and safety, built as platforms other teams adopt.
 
 ## Questions to ask
 
@@ -359,7 +331,7 @@ Pick three or four. Ask the last one if you have time; it surfaces doubts while 
 - Skim the MAX 2026 keynote news if it has happened, and pick one announcement to mention.
 - Try Firefly AI Assistant for ten minutes, so you can say what you liked and where it struggled.
 - Have the numbers ready: 10+ agents, 100+ metrics, 50+ teams, 3M+ monthly page views, 70% MTTD and MTTR, 100+ rps and 10+ TB.
-- Skim the five most common problems in the Adobe Coding Interview Prep in case a short coding question comes up.
+- Skim the five most common problems in the Adobe Coding Interview Preparation in case a short coding question comes up.
 - Prepare your setup: camera, quiet room, water, this page open in one window.
 
 ## Details filled in
@@ -385,4 +357,4 @@ These details make the answers complete but are reasonable assumptions, not conf
 - [Adobe: Check-in](https://www.adobe.com/check-in.html)
 - [Scale Engineer: Adobe Director / Software Engineering Manager interview process](https://scaleengineer.com/interviews/adobe/director-software-engineering-manager)
 - [RedShark News: Adobe MAX 2026 preview, Miami Beach](https://www.redsharknews.com/adobe-max-2026-preview-miami-beach)
-- Your résumé, Behavioral Questions, the Project Deep Dives and the Adobe Coding Interview Prep in this folder.
+- Your résumé, Behavioral Questions, the Project Deep Dives and the Adobe Coding Interview Preparation in this folder.

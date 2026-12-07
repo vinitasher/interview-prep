@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [Core Interview Prep: Vinit Asher](#core-interview-preparation)
+- [Core Interview Preparation: Vinit Asher](#core-interview-preparation)
   - [How to use this doc](#how-to-use-this-doc)
   - [Positioning](#positioning)
   - [Core story bank](#core-story-bank)
@@ -30,11 +30,7 @@ It pulls from your résumé, the Initial Recruiter Screen Q&A, the Expedia agent
 
 Your one-line identity: **a hands-on principal engineer who turns repeated engineering work into dependable platforms, most recently for production AI agents and their evaluation.** Everything else is evidence for that line.
 
-**60-second intro (newest to oldest):**
-
-> Most recently, I was a Principal Software Engineer at Expedia Group on the agentic AI team. I worked on production AI agents for trip planning and discovery, built on LangGraph with multi-agent orchestration, streaming, multi-turn elicitation and memory. I also built the shared evaluation platform behind them: typed evaluators, LLM judges calibrated against human labels, and candidate-versus-baseline release gates, which I proved out by migrating a production itinerary agent myself. Earlier at Expedia I built conversation-platform tooling like Conversation Studio and a live conversation debugger, and led the WhatsApp travel assistant. Before that I spent ten years at Oracle, finishing as an architect on Oracle Digital Assistant. The common thread is making AI systems testable, observable and safe to ship.
-
-Stop there and let them pull. Have a 30-second version ready for AI voice screens and recruiters.
+**Intro:** use [Tell Me About Yourself](Tell%20Me%20About%20Yourself.md), the 90-second standard version or the 30-second short version for recruiters and voice screens. Stop there and let them pull.
 
 **Tailor the emphasis to the role:**
 
@@ -172,7 +168,7 @@ Your agent and evaluation depth is strong; the biggest review payoff is timed co
 
 **Design-round differentiator:** state failure modes and the unknown-outcome case before they ask. Your Expedia reliable-writes and retry diagrams show exactly this habit.
 
-Coding practice detail, including a 10-day plan, lives in your Coinbase coding prep (Companies/Coinbase/Coinbase_Coding_Interview_Prep.md).
+Coding practice detail, including a 10-day plan, lives in [Coinbase Coding Interview Preparation](../Companies/Coinbase/Coinbase%20Coding%20Interview%20Preparation.md).
 
 ## Gaps to close and questions to ask
 

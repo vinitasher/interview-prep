@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [C3 AI — Self-Evaluation Round Prep](#c3-ai-self-evaluation-preparation)
+- [C3 AI — Self-Evaluation Round Preparation](#c3-ai-self-evaluation-preparation)
   - [1. Your career timeline (the interviewer will walk this in order)](#1-your-career-timeline-the-interviewer-will-walk-this-in-order)
   - [2. Your self-evaluation “master sheet”](#2-your-self-evaluation-master-sheet)
   - [3. “How would X evaluate you?”: one answer for each perspective](#3-how-would-x-evaluate-you-one-answer-for-each-perspective)

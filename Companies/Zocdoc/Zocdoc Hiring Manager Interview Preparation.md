@@ -61,45 +61,25 @@ Rehearsal planFirst: the evaluation-platform redesign from Kubernetes jobs and S
 
 ### 06 · What proves that teams adopted the evaluation SDK independently
 
-Experience draft · carried overThe goal was for agent teams to own evaluation in their own repositories, without my team becoming the onboarding bottleneck. My strongest evidence is concrete: another team got its entire evaluation suite running from the SDK documentation, without help from my team. That proves self-service onboarding. It doesn't yet prove an adoption count, time saved or long-term independent maintenance, so I keep those claims separate.
-
-Explain the problem, your decision, implementation, adoption evidence, and limitations. Do not substitute unsupported percentages for evidence.
-
-**Be ready for:** What did that team configure, debug and subsequently change alone, and what evidence distinguishes initial setup from ongoing ownership?
+> **Answer:** use the general answer, [What proves that teams adopted the evaluation SDK independently?](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md#what-proves-that-teams-adopted-the-evaluation-sdk-independently).
 
 ### 07 · What was the hardest SDK tradeoff and what would you change now
 
-Experience draft · carried overMidway through SDK development, Expedia's ML platform switched its default GenAI observability platform from Langfuse to LangSmith. The SDK already treated observability as a data source and sink. That abstraction helped, but semantic differences still forced code changes and an SDK release. I also moved evaluator definitions toward OpenEvals-compatible signatures for compatibility. My takeaway: an interface alone doesn't give you platform neutrality. Next time I'd make the adapter contract and its conformance tests explicit before promising a configuration-only migration.
-
-Explain the problem, your decision, implementation, adoption evidence, and limitations. Do not substitute unsupported percentages for evidence.
-
-**Be ready for:** Beyond source and sink, what does the contract specify for evaluator results and could-not-score, trace and feedback ownership, IDs, retries, idempotency, label and dataset schema versions, and migration equivalence?
+> **Answer:** use the general answer, [What was the hardest SDK trade-off, and what would you change now?](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md#what-was-the-hardest-sdk-trade-off-and-what-would-you-change-now).
 
 ### 08 · What dependency remains on the agent runtime
 
-Experience draft · carried overThe SDK is still coupled to LangGraph. A runtime change can affect tool signatures and how modules are mocked or integrated. I'd separate runtime-neutral inputs and results from the hooks that execute tools and adapt runtime events, then test a second runtime against the contract before claiming portability. So I'd call this known, bounded coupling. An observability adapter doesn't make the SDK runtime-independent, and the migration effort still has to be demonstrated.
-
-Explain the problem, your decision, implementation, adoption evidence, and limitations. Do not substitute unsupported percentages for evidence.
-
-**Be ready for:** Show one runtime-neutral input and result and one LangGraph-specific tool or mocking hook. Which change would require an adapter versus a change to the core evaluation contract?
+> **Answer:** use the general answer, [What dependency remains on the agent runtime?](../../Project%20Deep%20Dives/Expedia%20AI%20Evaluation%20Platform.md#what-dependency-remains-on-the-agent-runtime).
 
 ## Project B · agent reliability
 
 ### 09 · Walk me through a system you built and what you personally owned
 
-Experience draft · carried overAt Expedia I worked on a travel-planning agent that had to handle open-ended requests and references across multiple turns. I owned improving how the agent chose its next action, and establishing evidence that the change helped. I implemented the model-driven tool-selection workflow, built the comparison pipeline that ran both versions on the same simulated conversations, and took part in the gradual production rollout. My broader scope included architecture, itinerary planning and personalization. Other teams owned the underlying domain services. We saw clear improvements in conversation success and task completion, and traveler feedback became more positive. I can go deepest on the implementation and the comparison method.
-
-Connect the lesson to scheduling only after describing what actually happened at Expedia.
-
-**Be ready for:** What were the dataset and evaluator versions, and which observed improvements can you support without attributing all production feedback to your change?
+> **Answer:** use the general answer, [What I owned and what the team owned](../../Project%20Deep%20Dives/Expedia%20AI%20Trip-Planning%20Agents.md#what-i-owned-and-what-the-team-owned).
 
 ### 10 · How did you know the agent improved and what would block release
 
-Experience draft · carried overWhen I changed the agent's decision flow, the main risk was improving a few visible conversations while introducing regressions elsewhere. We needed a consistent comparison, not impressions of individual responses. I built a pipeline that ran both versions on the same simulated conversations and scored conversation success and task completion. In the shared platform I also implemented contracts for absolute quality thresholds, allowed regression, and report-only metrics. My release principle: a blocking metric needs valid, complete evidence, and a missing result is never a pass. I also inspect critical failure categories before trusting an overall average.
-
-Connect the lesson to scheduling only after describing what actually happened at Expedia.
-
-**Be ready for:** If judges disagree or cannot score a case, how does that affect the release denominator and the critical failure gate?
+> **Answer:** use the general answer, [How did you prove a prompt or tool change didn't regress the agent?](../../Project%20Deep%20Dives/Expedia%20AI%20Trip-Planning%20Agents.md#how-did-you-prove-a-prompt-or-tool-change-didnt-regress-the-agent).
 
 ### 11 · Describe a production failure you investigated
 
@@ -107,11 +87,7 @@ Connect the lesson to scheduling only after describing what actually happened at
 
 ### 12 · Tell me about a disagreement and aligning teams without authority
 
-Experience draft · carried overThe data and ML teams disagreed on whether to retrieve personalization every turn or load it at conversation start and reuse it. Neither team reported to me. I brought it back to a customer scenario: someone who usually likes museums but asks for outdoor activities today. That let me separate two requirements: respecting current intent and how fresh historical preferences need to be. I worked with both teams to agree on that distinction. We aligned on loading preferences at conversation start with periodic refresh, and shipped without per-turn retrieval. My lesson: a shared customer scenario resolves disagreement better than debating implementations.
-
-Connect the lesson to scheduling only after describing what actually happened at Expedia.
-
-**Be ready for:** What freshness target did the teams actually agree to, who accepted it, and how did current intent override stored preferences?
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
 
 ### 13 · Explain the architecture without making AI the whole story
 
@@ -139,9 +115,9 @@ The Adyen draft contains a specific three-month evaluator-release mentoring stor
 
 ### 16 · How do you align teams without authority?
 
-Experience + proposed applicationI start with the shared customer outcome and make the competing constraints explicit. In the personalization discussion at Expedia, I used a traveler whose historical preferences differed from what they wanted that day. That separated current intent from the freshness of stored preferences. We aligned on loading at conversation start with periodic refresh instead of retrieving every turn. My contribution was getting the teams to agree on the requirement. At Zocdoc I'd use the same method when scheduling correctness, practice flexibility and booking conversion pull in different directions.
-
-Do not invent who made the final decision, exact refresh intervals, or measured latency savings.
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
+>
+> **For Zocdoc, add:** At Zocdoc I'd use the same method when scheduling correctness, practice flexibility and booking conversion pull in different directions.
 
 ### 17 · How do you balance delivery speed and engineering quality?
 
@@ -149,7 +125,9 @@ Do not invent who made the final decision, exact refresh intervals, or measured 
 
 ### 18 · How would you work with product and operations?
 
-Proposed approachI'd start with where appointment failures actually show up: patient abandonment, practice corrections, support tickets or integration mismatches. Then I'd turn a few representative cases into explicit product and technical requirements. For a scheduling-rule change, I'd agree on the intended patient and practice behavior, the authoritative owner of each rule, rollout exposure and a measure of success. Operations helps us understand exceptions and recovery, and engineering makes the common path reliable and reduces recurring manual work.
+> **Answer:** use the general answer, [51. How do you work with product managers?](../../General%20Preparation/Behavioral%20Questions.md#51-how-do-you-work-with-product-managers).
+>
+> **For Zocdoc, add:** I'd start with where appointment failures actually show up: patient abandonment, practice corrections, support tickets or integration mismatches. For a scheduling-rule change, I'd agree on the intended patient and practice behavior, the authoritative owner of each rule, rollout exposure and a measure of success.
 
 ### 19 · How would you handle a production scheduling incident?
 
@@ -233,9 +211,7 @@ Proposed approachI'd start with the scheduling problem, not the model. AI might 
 
 ### 34 · How do you use GenAI tools in your daily engineering workflow?
 
-Personal example neededI use coding agents day to day to explore unfamiliar code, investigate failures and draft test cases. \[Confirm these match what you actually do, and name one real example.\] I treat the output as a draft I'm accountable for: I give it bounded context, run and review the result, and verify against tests before it goes anywhere. I keep sensitive data out unless the tool is approved for it, and the engineering decision stays with me.
-
-Personal tool habits are not established in the Adyen guide.
+> **Answer:** use the general answer, [84. How do you use AI in your own engineering work?](../../General%20Preparation/Behavioral%20Questions.md#84-how-do-you-use-ai-in-your-own-engineering-work).
 
 ### 35 · How would you handle patient data?
 
@@ -332,7 +308,7 @@ Based on our conversation, is there any part of my experience or technical appro
 - [Maya Pineda · interview confirmation · October 27, 2026](https://mail.google.com/mail/u/0/#all/1a17f1092985eb0f)
 - [Zocdoc · official Appointment Management role](https://www.zocdoc.com/about/careers-list/?job_id=Staff-Software-Engineer%2C-Appointment-Management-8265706) · checked November 2, 2026.
 - [Zocdoc · developer FAQs](https://api-docs.zocdoc.com/guides/faqs) · public context for availability, booking, appointment changes, and practice operations. These public APIs do not establish the team’s internal implementation.
-- Adyen Engineering Director Interview Preparation.html · user-selected source for reusable Expedia stories and document structure. Earlier draft follow-up specifics were not automatically treated as verified facts.
+- [Adyen Engineering Director Interview Preparation](../Adyen/Adyen%20Engineering%20Director%20Interview%20Preparation.md) · user-selected source for reusable Expedia stories and document structure. Earlier draft follow-up specifics were not automatically treated as verified facts.
 
 **Candidate reports (Reported online section):** [Glassdoor: Senior Software Engineer interviews](https://www.glassdoor.co.nz/Interview/Zocdoc-Senior-Software-Engineer-Interview-Questions-EI_IE250247.0,6_KO7,31.htm) · [Glassdoor: Software Engineer interviews](https://www.glassdoor.ca/Interview/Zocdoc-Software-Engineer-Interview-Questions-EI_IE250247.0,6_KO7,24.htm) · [Glassdoor: Software Engineer Intern interviews](https://www.glassdoor.ca/Interview/Zocdoc-Software-Engineer-Intern-Interview-Questions-EI_IE250247.0,6_KO7,31.htm) · [Blind: Zocdoc panel interviews](https://www.teamblind.com/post/zocdoc-panel-interviews-what-to-anticipate-71gacywf) · [Interview Query: Zocdoc Software Engineer guide](https://www.interviewquery.com/interview-guides/zocdoc-software-engineer) · [Dataford: Zocdoc interview experiences](https://dataford.io/interview-guides/zocdoc/software-engineer/experiences)
 

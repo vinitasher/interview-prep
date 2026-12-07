@@ -113,11 +113,9 @@ Résumé figures (10+ agents, 100+ metrics) are usable only if you can name the 
 
 ### 05 · Tell me about a technical decision you got wrong
 
-Experience draftI chose Kubernetes jobs and Spark for our evaluation platform because it was the familiar processing pattern at Expedia. That was my call, and it turned out wrong for how the platform was actually used. It worked for an early adopter, but I underestimated setup friction and local development once more squads worked in parallel. So I went back to the requirements and designed a Python-native pipeline and SDK that teams integrate into their own repositories. What I took from it: test familiar infrastructure against the real adopter experience, and treat an early architecture as a decision to revisit as usage changes.
-
-This also answers Hover's interview-guide prompt about a change you initiated that had a positive effect.
-
-**Be ready for:** Which signals were available at the original decision, and what would have surfaced the problem sooner?
+> **Answer:** use the general answer, [31. Tell me about a mistake you made](../../General%20Preparation/Behavioral%20Questions.md#31-tell-me-about-a-mistake-you-made).
+>
+> **For Hover, add:** This also answers Hover's interview-guide prompt about a change you initiated that had a positive effect.
 
 ### 06 · How do you build something shared across different workflows?
 
@@ -169,17 +167,13 @@ The posting says you'd give engineering managers technical feedback. Ask how tha
 
 ### 12 · How do you use AI coding tools on your own work?
 
-Personalize · must be true\[Say what you actually do: which tools, on what kinds of tasks, where they've saved time, and one case where they got something wrong.\] The principle I'd state: AI raises the output of code, so tests, review and clear contracts matter more, not less. I judge it by whether changes stay understandable and whether regressions go down, not by lines generated.
-
-Hover's Core UX and agentic postings both ask for comfort with AI-assisted tools, so expect this to come up.
+> **Answer:** use the general answer, [84. How do you use AI in your own engineering work?](../../General%20Preparation/Behavioral%20Questions.md#84-how-do-you-use-ai-in-your-own-engineering-work).
+>
+> **For Hover, add:** Hover's Core UX and agentic postings both ask for comfort with AI-assisted tools, so expect this to come up.
 
 ### 13 · Tell me about a disagreement and aligning people without authority
 
-Experience draftData and ML teams disagreed on whether to retrieve personalization every turn or load it at conversation start. Neither team reported to me. I brought it back to a customer scenario: someone who usually likes museums but asks for outdoor activities today. That separated two requirements: respecting current intent and how fresh historical preferences need to be. We aligned on loading at conversation start with periodic refresh, and shipped without per-turn retrieval. My lesson: a shared customer scenario resolves disagreement better than debating implementations.
-
-Don't invent the refresh interval or who made the final decision.
-
-**Be ready for:** What freshness target did the teams agree to, and who accepted it?
+> **Answer:** use the general answer, [23. How do you influence teams you don’t manage?](../../General%20Preparation/Behavioral%20Questions.md#23-how-do-you-influence-teams-you-dont-manage).
 
 ### 14 · Tell me about making progress when direction was still forming
 
@@ -329,7 +323,7 @@ Based on our conversation, is there anything in my background you’d like me to
 - [Principal Agentic AI Engineer posting](https://jobs.menlovc.com/companies/hover/jobs/79457358-principal-agentic-ai-engineer), closed; used only for AI direction
 - [TheOrg: Austen DeWolf](https://theorg.com/org/hover-to/org-chart/austen-dewolf) · [ZoomInfo](https://www.zoominfo.com/p/Austen-Dewolf/3648289127) · [LinkedIn](https://www.linkedin.com/in/austendewolf/) · [TheOrg: Hover engineering](https://theorg.com/org/hover-to/teams/engineering-and-development)
 - [Glassdoor: Hover interview reports](https://www.glassdoor.ca/Interview/HOVER-Interview-Questions-E511477.htm), anonymous and dated; I found no recent question lists specific to this stage
-- Your files: résumé, Core Interview Prep, Behavioral Questions, Shared Evaluation SDK response, and the Zocdoc notebook
+- Your files: résumé, Core Interview Preparation, Behavioral Questions, Shared Evaluation SDK response, and the Zocdoc notebook
 
 ## Public product references
 

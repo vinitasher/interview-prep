@@ -10,17 +10,9 @@ Vinit Asher • Prepared November 23, 2026 • Assumed role: Staff / Principal A
 
 ## 1. Tell me about yourself (60 seconds)
 
-> Most recently, I was a **Principal Software Engineer at Expedia**, where I led architecture and development across our **agentic AI and engineering platforms**.  
->   
-> My role spanned setting **technical strategy**, designing **scalable distributed systems**, staying **hands-on in the code**, and driving **alignment across multiple engineering and product teams**.  
->   
-> One of my major initiatives was building a **suite of AI agents across Expedia, Hotels.com and Vrbo**, covering trip planning, search and customer service. Together, those agents contributed **over 50 million dollars in top-line impact** and **15 million dollars in cost savings**.  
->   
-> Beyond customer-facing products, a big part of my role was building **reusable foundations**. For example, I led the **AI evaluation platform** that's now used by **more than 10 engineering teams** to test and ship agents with confidence.  
->   
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into **platform capabilities** that speed everyone up while making systems more reliable and consistent. Reliable, trustworthy AI is exactly the bar mental health care demands, which is why I was excited to talk with Headway.
-
-For a leadership role, swap the last sentence for: "I lead by making the quality bar explicit and giving engineers real ownership, and I'd love to do that for a team building AI that clinicians and patients can trust."
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For Headway, add:** Reliable, trustworthy AI is exactly the bar mental health care demands, which is why I was excited to talk with Headway. For a leadership role, swap the last sentence for: "I lead by making the quality bar explicit and giving engineers real ownership, and I'd love to do that for a team building AI that clinicians and patients can trust."
 
 ## 2. Why Headway?
 
@@ -36,13 +28,15 @@ For a leadership role, swap the last sentence for: "I lead by making the quality
 
 ## 5. Tell me about a project you're proud of
 
-> **Situation:** At Expedia, each AI agent team tested quality its own way, so we couldn't compare agents or catch regressions consistently before release. **Task:** I owned building shared evaluation infrastructure and proving it on our production itinerary-planning agent. **Action:** I defined common evaluator contracts, built offline runs on simulated multi-turn conversations, and added online scoring linked to production traces, so every score points back to the exact model, prompt, and configuration that produced it. I kept agent-specific checks with the agent team so the platform stayed general. Later I redesigned it from a heavy service into a Python-native SDK that teams run in their own repositories, which made adoption much easier. **Result:** The itinerary agent moved onto shared offline and online evaluation, we could see quality release over release and catch tool-selection and grounding regressions before customers did, and another team onboarded on its own from the reference integration.
-
-Headway bridge: "The same approach fits AI-assisted notes or intake: a test set reviewed by clinicians, checks that a note is faithful to what the provider entered and meets payer requirements, and a release gate before anything reaches a provider."
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
+>
+> **For Headway, add:** Headway bridge: "The same approach fits AI-assisted notes or intake: a test set reviewed by clinicians, checks that a note is faithful to what the provider entered and meets payer requirements, and a release gate before anything reaches a provider."
 
 ## 6. What's your AI / agentic experience?
 
-> My work is on the engineering that makes LLM agents reliable. On the trip-planning agent I implemented the **model-driven tool-selection workflow**, where the model chooses among tools like search, itinerary changes, and pricing, and a **comparison pipeline** that runs agent versions side by side on simulated conversations before a release. I worked on keeping **short-term and long-term memory** separate, so the agent remembers the conversation and the traveler's preferences without mixing them up. I built deterministic evaluators and LLM-as-judge scoring tied to traces. At Oracle I worked on Digital Assistant, so I've seen conversational AI go from intents and dialog flows to agents. At Headway I'd bring that to things like AI-assisted intake that hands off to a human whenever there's risk, provider matching that's explainable, notes that stay faithful to the provider's input, and agents that take admin work off providers' plates, all with evaluation and audit trails built in.
+> **Answer:** use the general answer, [19. What is your AI and LLM experience?](../../General%20Preparation/Behavioral%20Questions.md#19-what-is-your-ai-and-llm-experience).
+>
+> **For Headway, add:** At Headway I'd bring that to things like AI-assisted intake that hands off to a human whenever there's risk, provider matching that's explainable, notes that stay faithful to the provider's input, and agents that take admin work off providers' plates, all with evaluation and audit trails built in.
 
 ## 7. You haven't worked in healthcare. Why would you succeed?
 
@@ -54,11 +48,13 @@ Headway bridge: "The same approach fits AI-assisted notes or intake: a test set 
 
 ## 9. Leadership style / IC or manager?
 
-> I lead with **clarity and ownership**. I make the goal and the quality bar explicit, give people real ownership of a component, and stay close enough to the code to unblock them and make good trade-off calls. In platform work I usually didn't have authority over the teams using my systems, so I learned to **influence with data, prototypes, and by making the other team's life easier**. I'm most energized by a senior technical leadership role that sets direction and stays hands-on, and I'm open to leading a team if the role needs it. How does Headway split technical leadership and people management at this level?
+> **Answer:** use the general answer, [81. How would you describe your leadership style?](../../General%20Preparation/Behavioral%20Questions.md#81-how-would-you-describe-your-leadership-style).
+>
+> **For Headway, add:** How does Headway split technical leadership and people management at this level?
 
 ## 10. Pace, remote work, and ambiguity
 
-> I like moving fast with discipline. In Expedia's AI work, models and frameworks changed month to month, so I'm used to making a decision with incomplete information, measuring it, and changing course when the data says to. I've also worked across time zones and distributed teams for years, so I'm comfortable writing things down, async design reviews, and keeping a remote team aligned.
+> **Answer:** use the general answer, [41. Tell me about handling ambiguity](../../General%20Preparation/Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
 
 ## 11. Compensation
 

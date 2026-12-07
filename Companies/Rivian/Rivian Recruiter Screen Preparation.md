@@ -21,17 +21,9 @@ Vinit Asher • Prepared November 16, 2026 • Assumed role: Staff / Principal A
 
 ## 1. Tell me about yourself (60 seconds)
 
-> Most recently, I was a **Principal Software Engineer at Expedia**, where I led architecture and development across our **agentic AI and engineering platforms**.  
->   
-> My role spanned setting **technical strategy**, designing **scalable distributed systems**, staying **hands-on in the code**, and driving **alignment across multiple engineering and product teams**.  
->   
-> One of my major initiatives was building a **suite of AI agents across Expedia, Hotels.com and Vrbo**, covering trip planning, search and customer service. Together, those agents contributed **over 50 million dollars in top-line impact** and **15 million dollars in cost savings**.  
->   
-> Beyond customer-facing products, a big part of my role was building **reusable foundations**. For example, I led the **AI evaluation platform** that's now used by **more than 10 engineering teams** to test and ship agents with confidence.  
->   
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into **platform capabilities** that speed everyone up while making systems more reliable and consistent. That's exactly the problem Rivian is solving with Rivian Assistant and its agentic framework, which is why I was excited to talk.
-
-If the role is a people-manager role, swap the last sentence for: "I lead by setting a clear quality bar and giving engineers real ownership, and I'd love to do that for a team building AI that runs in the car."
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For Rivian, add:** That's exactly the problem Rivian is solving with Rivian Assistant and its agentic framework, which is why I was excited to talk.
 
 ## 2. Why Rivian?
 
@@ -39,7 +31,9 @@ If the role is a people-manager role, swap the last sentence for: "I lead by set
 
 ## 3. Why are you looking?
 
-> I've had a great run at Expedia taking agentic AI from prototypes into production and building the evaluation and platform pieces around it. I'm looking for the next, harder version of that problem: AI that's part of a physical product, where quality, latency, and safety really matter and where I can own a meaningful piece of the system. Rivian is one of very few places doing that at real scale.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
+>
+> **For Rivian, add:** Rivian is one of very few places doing that at real scale.
 
 ## 4. What do you know about Rivian?
 
@@ -47,13 +41,15 @@ If the role is a people-manager role, swap the last sentence for: "I lead by set
 
 ## 5. Tell me about a project you're proud of
 
-> **Situation:** At Expedia, each AI agent team tested quality its own way, so nobody could compare agents or catch regressions before release. **Task:** I owned building one shared evaluation platform and proving it on our production trip-planning agent. **Action:** I defined common evaluator contracts, built offline runs on simulated multi-turn conversations, and added online scoring linked to production traces, so every score points back to the exact model, prompt, and configuration that produced it. I kept agent-specific checks with the agent team so the platform stayed general. **Result:** The trip-planning agent adopted it first; we could see quality per release, catch tool-selection and grounding regressions before customers did, and other teams had a working reference to adopt.
-
-Rivian bridge, if there's time: "The same approach maps directly to an in-car assistant: simulate conversations, check that the right vehicle function was called with the right arguments, and gate releases on it before an over-the-air update ships."
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
+>
+> **For Rivian, add:** Rivian bridge, if there's time: "The same approach maps directly to an in-car assistant: simulate conversations, check that the right vehicle function was called with the right arguments, and gate releases on it before an over-the-air update ships."
 
 ## 6. What's your AI / agentic experience?
 
-> My work sits on the engineering around LLM agents. On the trip-planning agent I worked on the **model-driven tool-selection workflow**, where the model chooses among tools like search, itinerary changes, and pricing, and on how **short-term and long-term memory** are kept separate so the agent remembers the conversation and the traveler's preferences without mixing them. I built deterministic evaluators and LLM-as-judge scoring, tracing, and a pipeline that compares agent versions on simulated conversations. At Oracle I worked on Digital Assistant, which was intent, dialog, and skill routing for enterprises, so I've seen conversational AI from the rule-based era to agents. For Rivian, I'd bring that to things like reliable tool calls into vehicle systems, guardrails on what the assistant is allowed to do while driving, and evaluation that runs before every OTA release.
+> **Answer:** use the general answer, [19. What is your AI and LLM experience?](../../General%20Preparation/Behavioral%20Questions.md#19-what-is-your-ai-and-llm-experience).
+>
+> **For Rivian, add:** For Rivian, I'd bring that to things like reliable tool calls into vehicle systems, guardrails on what the assistant is allowed to do while driving, and evaluation that runs before every OTA release.
 
 ## 7. No automotive experience. Why would you succeed here?
 
@@ -61,11 +57,13 @@ Rivian bridge, if there's time: "The same approach maps directly to an in-car as
 
 ## 8. Leadership style / IC or manager?
 
-> I lead with **clarity and ownership**. I make the goal and the quality bar explicit, give people real ownership of a component, and stay close enough to the code to unblock them and make good calls on trade-offs. In platform work I usually didn't have authority over the teams using my systems, so I learned to **influence with data, prototypes, and making the other team's life easier**. I'm most energized by a senior technical leadership role that shapes direction and stays hands-on, and I'm open to leading a team if that's what this role needs. How does Rivian split technical leadership and people management at this level?
+> **Answer:** use the general answer, [81. How would you describe your leadership style?](../../General%20Preparation/Behavioral%20Questions.md#81-how-would-you-describe-your-leadership-style).
+>
+> **For Rivian, add:** How does Rivian split technical leadership and people management at this level?
 
 ## 9. Pace and ambiguity
 
-> I like it. Expedia's AI work moved fast, with models and frameworks changing month to month, so I'm used to making a decision with incomplete information, building in a way to measure it, and changing course when the data says to. A company ramping a new vehicle while shipping AI over the air needs exactly that mix of speed and discipline.
+> **Answer:** use the general answer, [41. Tell me about handling ambiguity](../../General%20Preparation/Behavioral%20Questions.md#41-tell-me-about-handling-ambiguity).
 
 ## 10. Compensation
 

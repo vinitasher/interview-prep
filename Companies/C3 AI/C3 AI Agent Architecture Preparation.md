@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [C3 AI — Agent Architecture Deep-Dive Prep](#c3-ai-agent-architecture-preparation)
+- [C3 AI — Agent Architecture Deep-Dive Preparation](#c3-ai-agent-architecture-preparation)
   - [1. Multi-agent orchestration](#1-multi-agent-orchestration)
   - [2. Agent-to-agent (A2A) handoffs](#2-agent-to-agent-a2a-handoffs)
   - [3. Real-time streaming](#3-real-time-streaming)

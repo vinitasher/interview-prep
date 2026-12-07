@@ -1190,7 +1190,7 @@ Reported in several Staff and Principal loops, and in the AI round. Reuse [the i
 | Craft demo / case study, 90 min      | Present the pre-shared problem, then extend it live with tests                             | Craft demo, then AI round (the AI panel is often attached)                                          |
 | Assessor / AI panel, 60 min          | AI judgment: RAG, prompts, evaluation, validating AI code, ML debugging                    | AI round, System design                                                                             |
 | Technical / system design, 60 min    | Design and scale a service, often with an AI feature; may include LLD or a coding question | System design, Coding refresh                                                                       |
-| Technical screen / coding, 60–90 min | 1–2 LeetCode easy/medium on Glider or CoderPad                                             | Coding refresh, plus the full [Intuit Coding Interview Prep](Intuit%20Coding%20Interview%20Preparation.md) |
+| Technical screen / coding, 60–90 min | 1–2 LeetCode easy/medium on Glider or CoderPad                                             | Coding refresh, plus the full [Intuit Coding Interview Preparation](Intuit%20Coding%20Interview%20Preparation.md) |
 | Team member, 45 min                  | Collaboration, code review, how you work day to day                                        | Values, Story map                                                                                   |
 
 Reported Staff/Staff+ final loop (Sept 2025): case study or demo on a pre-shared problem (1.5 h, "hard"), assessor round with an AI panel (1 h), team member (45 min), hiring manager (30 min). The candidate warned of heavy grilling on the case study and attempts to downlevel. \[S3\]
@@ -1225,17 +1225,9 @@ Numbers come from your resume and earlier prep. Resume revenue figures (\$50M, \
 
 ### 01. Tell me about yourself
 
-Most recently, I was a **Principal Software Engineer at Expedia**, where I led architecture and development across our **agentic AI and engineering platforms**.
-
-My role spanned setting **technical strategy**, designing **scalable distributed systems**, staying **hands-on in the code**, and driving **alignment across multiple engineering and product teams**.
-
-One of my major initiatives was building a **suite of AI agents across Expedia, Hotels.com and Vrbo**, covering trip planning, search and customer service. Together, those agents contributed **over 50 million dollars in top-line impact** and **15 million dollars in cost savings**.
-
-Beyond customer-facing products, a big part of my role was building **reusable foundations**. For example, I led the **AI evaluation platform** that's now used by **more than 10 engineering teams** to test and ship agents with confidence.
-
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into **platform capabilities** that speed everyone up while making systems more reliable and consistent.
-
-What draws me to Intuit is that you're doing the same thing for people's money: done-for-you agents in QuickBooks and TurboTax, with experts in the loop. That's where I want to spend the next part of my career.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For Intuit, add:** What draws me to Intuit is that you're doing the same thing for people's money: done-for-you agents in QuickBooks and TurboTax, with experts in the loop.
 
 ### 02. Why Intuit?
 
@@ -1730,7 +1722,7 @@ class ApiErrors {
 
 ## Coding refresh
 
-The most-reported Intuit problems, with tested Java 21. The full list of 25 problems is in [Intuit Coding Interview Prep](Intuit%20Coding%20Interview%20Preparation.md). Talk through the approach first, write tests, then handle the follow-up.
+The most-reported Intuit problems, with tested Java 21. The full list of 25 problems is in [Intuit Coding Interview Preparation](Intuit%20Coding%20Interview%20Preparation.md). Talk through the approach first, write tests, then handle the follow-up.
 
 | Problem                          | Approach in one line                  | Follow-up                         |
 |----------------------------------|---------------------------------------|-----------------------------------|
@@ -1907,4 +1899,4 @@ Not confirmed by you or a source. Change anything that doesn't match before you 
 - \[S7\] PracHub Intuit question bank (aggregator, updated Nov 2026): <https://prachub.com/companies/intuit> and <https://prachub.com/interview-guide/intuit-software-engineer-interview-questions-guide-2026>
 - \[S8\] HackerPrep, Intuit "Rate Limiter" (locked; title and signature only): <https://hackerprep.io/company/intuit/rate-limiter>
 - \[S9\] Vendor guides (not first-hand): <https://codemia.io/guides/intuit-software-engineer> , <https://dataford.io/interview-guides/intuit/software-engineer> , <https://www.systemdesignhandbook.com/guides/intuit-system-design-interview/> , <https://www.cleverprep.com/companies/intuit/software-engineer> ; Blind Staff loop thread: <https://www.teamblind.com/post/any-advice-on-how-to-prepare-for-intuit-panel-around-v3gayhs0>
-- Your earlier guide's sources (Glassdoor, LeetCode reports S1–S10) are listed in [Intuit Coding Interview Prep](Intuit%20Coding%20Interview%20Preparation.md).
+- Your earlier guide's sources (Glassdoor, LeetCode reports S1–S10) are listed in [Intuit Coding Interview Preparation](Intuit%20Coding%20Interview%20Preparation.md).

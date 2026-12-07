@@ -2,17 +2,11 @@
 
 Vinit Asher • Prepared November 11, 2026 • Assumed role: senior engineering / AI leadership (Stanford Medicine, University IT, or a lab). Confirm title and team.
 
-1\.
+## 1. Tell me about yourself
 
-> Most recently, I was a **Principal Software Engineer at Expedia**, where I led architecture and development across our **agentic AI and engineering platforms**.  
->   
-> My role spanned setting **technical strategy**, designing **scalable distributed systems**, staying **hands-on in the code**, and driving **alignment across multiple engineering and product teams**.  
->   
-> One of my major initiatives was building a **suite of AI agents across Expedia, Hotels.com and Vrbo**, covering trip planning, search and customer service. Together, those agents contributed **over 50 million dollars in top-line impact** and **15 million dollars in cost savings**.  
->   
-> Beyond customer-facing products, a big part of my role was building **reusable foundations**. For example, I led the **AI evaluation platform** that's now used by **more than 10 engineering teams** to test and ship agents with confidence.  
->   
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into **platform capabilities** that speed everyone up while making systems more reliable and consistent. That's why this role at Stanford appeals to me.
+> **Answer:** use the standard intro in [Tell Me About Yourself](../../General%20Preparation/Tell%20Me%20About%20Yourself.md).
+>
+> **For Stanford, close with:** That's why this role at Stanford appeals to me.
 
 ## 2. Why Stanford?
 

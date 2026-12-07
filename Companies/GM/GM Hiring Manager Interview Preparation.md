@@ -105,9 +105,9 @@ Keep each answer under ninety seconds and end on GM.
 
 ### 04. Why are you leaving Expedia, and why now?
 
-> I've had a great run at Expedia. What I set out to build, the agent runtime patterns and the shared evaluation platform, is in production and owned by the teams that use it, so it doesn't depend on me anymore. That's the right moment to move.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
 >
-> What I want next is a domain where engineering quality shows up directly in revenue and customer trust, and a company that is investing in AI-assisted engineering as a discipline. GM is doing both at real scale.
+> **For GM, add:** GM is doing both at real scale.
 
 ### 05. What do you know about our digital commerce work?
 
@@ -392,7 +392,9 @@ Likely follow-up
 
 ### 28. Is there anything else you'd like us to know? (Your close)
 
-> Just that I'm genuinely excited about this. GM's software and services business is becoming one of its most important profit engines, and the commerce journeys this team owns are where customers actually say yes to those services. I'd bring staff-level design for correctness-critical systems, a working, measured approach to AI-accelerated engineering, and the habit of making the whole team faster. I'd love to be part of it.
+> **Answer:** use the general answer, [97. Is there anything else we should know?](../../General%20Preparation/Behavioral%20Questions.md#97-is-there-anything-else-we-should-know).
+>
+> **For GM, add:** GM's software and services business is becoming one of its most important profit engines, and the commerce journeys this team owns are where customers actually say yes to those services.
 
 ## First 90 days (if asked)
 

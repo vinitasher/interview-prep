@@ -232,6 +232,8 @@ The **privileged pull-request workflow** that posts results on PRs needed a **se
   - [Why not a central service? Wouldn't that be easier to govern?](#why-not-a-central-service-wouldnt-that-be-easier-to-govern)
   - [How do you evaluate multi-turn conversations?](#how-do-you-evaluate-multi-turn-conversations)
   - [How do you keep evaluation costs under control?](#how-do-you-keep-evaluation-costs-under-control)
+  - [What was the hardest SDK trade-off, and what would you change now?](#what-was-the-hardest-sdk-trade-off-and-what-would-you-change-now)
+  - [What dependency remains on the agent runtime?](#what-dependency-remains-on-the-agent-runtime)
 - **Quality and reliability**
   - [How do you calibrate an LLM judge?](#how-do-you-calibrate-an-llm-judge)
   - [How do you detect a judge that rewards persuasive text over correct answers?](#how-do-you-detect-a-judge-that-rewards-persuasive-text-over-correct-answers)
@@ -241,6 +243,7 @@ The **privileged pull-request workflow** that posts results on PRs needed a **se
 - **Ownership and adoption**
   - [What did you personally build versus the team?](#what-did-you-personally-build-versus-the-team)
   - [How did you get adoption without authority?](#how-did-you-get-adoption-without-authority)
+  - [What proves that teams adopted the evaluation SDK independently?](#what-proves-that-teams-adopted-the-evaluation-sdk-independently)
 
 **Decision reversal practice.** “Tell me about a decision you reversed” and “How did you know your first design needed to change?” both draw on [Reversing my own first execution layer](#2-reversing-my-own-first-execution-layer). For the first, open with your original choice and what you changed. For the second, open with the evidence that changed your mind.
 
@@ -323,6 +326,24 @@ Related section · [Diagram 2: A release decision in CI](#diagram-2-a-release-de
 Judges run on a **sample** of production traffic, not all of it. Offline suites use **stratified datasets**, so we cover every slice without running everything. Judge calls are **batched** and use **sub-quotas** on the gateway, and cheap **deterministic checks run first**, so we only pay for a judge when the deterministic checks pass.
 
 ------------------------------------------------------------------------
+
+### What proves that teams adopted the evaluation SDK independently?
+
+The goal was for agent teams to own evaluation in their own repositories, without my team becoming the onboarding bottleneck. My strongest evidence is concrete: another team got its entire evaluation suite running from the SDK documentation, without help from my team. That proves self-service onboarding. It doesn't yet prove an adoption count, time saved or long-term independent maintenance, so I keep those claims separate.
+
+**Be ready for:** What did that team configure, debug and subsequently change alone, and what evidence distinguishes initial setup from ongoing ownership?
+
+### What was the hardest SDK trade-off, and what would you change now?
+
+Midway through SDK development, Expedia's ML platform switched its default GenAI observability platform from Langfuse to LangSmith. The SDK already treated observability as a data source and sink. That abstraction helped, but semantic differences still forced code changes and an SDK release. I also moved evaluator definitions toward OpenEvals-compatible signatures for compatibility. My takeaway: an interface alone doesn't give you platform neutrality. Next time I'd make the adapter contract and its conformance tests explicit before promising a configuration-only migration.
+
+**Be ready for:** Beyond source and sink, what does the contract specify for evaluator results and could-not-score, trace and feedback ownership, IDs, retries, idempotency, label and dataset schema versions, and migration equivalence?
+
+### What dependency remains on the agent runtime?
+
+The SDK is still coupled to LangGraph. A runtime change can affect tool signatures and how modules are mocked or integrated. I'd separate runtime-neutral inputs and results from the hooks that execute tools and adapt runtime events, then test a second runtime against the contract before claiming portability. So I'd call this known, bounded coupling. An observability adapter doesn't make the SDK runtime-independent, and the migration effort still has to be demonstrated.
+
+**Be ready for:** Show one runtime-neutral input and result and one LangGraph-specific tool or mocking hook. Which change would require an adapter versus a change to the core evaluation contract?
 
 ## Details to verify
 

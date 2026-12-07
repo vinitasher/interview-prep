@@ -113,11 +113,9 @@ Under ninety seconds each, and end on Rippling.
 
 ### 04. Why are you leaving Expedia, and why now?
 
-> I've had a great run at Expedia. The agent tooling and the evaluation platform I set out to build are in production and other teams are using them without me in the loop, which is the point where a platform builder should look for the next hard problem.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
 >
-> I'm not running away from anything. I'm looking for a place where the platform is central to the business, the pace is high, and I can own a core system end to end. Rippling's workflow engine is that kind of system.
-
-Personalize: keep it positive and true. Don't invent a reorg or dissatisfaction.
+> **For Rippling, add:** Rippling's workflow engine is that kind of system.
 
 ## Project deep dive
 
@@ -125,37 +123,7 @@ Expect one project for 20 to 30 minutes. Lead with the evaluation platform (stro
 
 ### 05. Walk me through the project you're most proud of (evaluation platform)
 
-> Context. Expedia had several teams building AI agents, and no shared way to answer "is this version better than the last one, and is it safe to ship?" Every team was hand-rolling scripts, and results weren't comparable.
->
-> My role. I designed the platform and wrote the core of it: the runner, the evaluator interfaces, and integrations for the first adopting teams.
->
-> Version one. I built it on Kubernetes jobs and Spark, because that was the established company pattern for batch processing. It ran simulated multi-turn conversations against an agent, scored them, and stored results linked to the exact model, prompt and configuration.
->
-> The hard decision. It worked well for one agent where we collaborated closely. But as more squads adopted it in parallel, setup and local runs became the bottleneck. Engineers couldn't run an evaluation on their laptop, debug a failing case, or add a custom evaluator without us. I'd optimized for processing scale, and the real constraint was developer workflow.
->
-> So I changed my own design. I rebuilt it as a Python-native pipeline and SDK: teams compose datasets, runners and evaluators in their own repositories, run locally or in CI, and results still flow to a shared store with full provenance. I kept clear source and sink abstractions so the tracing backend could change.
->
-> Results. Adoption became self-serve. The moment I knew it worked was when another team got its entire evaluation suite running from the documentation without asking us anything. Teams used it as a release gate in CI.
->
-> What I'd do differently. Validate the adopter journey first. I'd now spend a week watching two teams try to use a prototype before choosing infrastructure.
-
-Likely follow-up
-
-*Why was the original choice reasonable?*
-
-> It matched a well-supported internal pattern, handled large runs, and our first adopter was a close partner who tolerated the setup. The mistake wasn't the technology, it was assuming the first adopter's experience would generalize.
-
-Likely follow-up
-
-*What broke when the tracing platform changed?*
-
-> During SDK development the company default moved from Langfuse to LangSmith. The source and sink abstraction meant we didn't rewrite the pipeline, but the semantics differed, like how runs and feedback were modelled, so the SDK still needed real changes. I'm careful not to claim it was config-only.
-
-Likely follow-up
-
-*How does this apply to Workflows?*
-
-> Workflow Studio has the same two audiences: customers authoring workflows, and internal product teams adding triggers and actions. If adding a new action requires the platform team's help, the platform becomes the bottleneck. I'd want the action and trigger SDK to be as self-serve as the evaluation SDK became.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
 
 ### 06. Walk me through the agent workflow you implemented (tool selection)
 
@@ -271,9 +239,7 @@ Likely follow-up
 
 ### 16. What does a Staff engineer do, in your view?
 
-> Three things. Set technical direction for an area, written down so others can disagree with it. Write the hard parts of the code, so the direction is grounded in reality. And make the people around you more effective, through reviews, paved roads and mentoring.
->
-> For a platform team I'd add a fourth: be the bridge to the product teams that build on you, so the platform solves their real problems instead of the ones we imagine.
+> **Answer:** use the general answer, [48. What makes your work Staff or Principal level?](../../General%20Preparation/Behavioral%20Questions.md#48-what-makes-your-work-staff-or-principal-level).
 
 ### 17. How do you influence teams you don't manage?
 
@@ -289,11 +255,9 @@ Likely follow-up
 
 ### 18. Tell me about a time you changed your mind
 
-> The evaluation platform. I chose Kubernetes jobs and Spark because it was the familiar pattern, and I defended it at first. When I sat with adopting teams and watched them try to set it up and debug locally, it was clear I'd optimized for the wrong thing. I rebuilt it as a Python SDK.
+> **Answer:** use the general answer, [44. Tell me about a time you changed your mind on a design](../../General%20Preparation/Behavioral%20Questions.md#44-tell-me-about-a-time-you-changed-your-mind-on-a-design).
 >
-> What I took away: go and watch someone use your platform before you decide it's right. The evidence was there; I needed to go look at it.
-
-This maps directly to Rippling's go-and-see and change-your-mind principles. Don't name the principles; let the story show it.
+> **For Rippling, add:** This maps directly to Rippling's go-and-see and change-your-mind principles.
 
 ### 19. Tell me about a time you disagreed with your manager
 
@@ -343,7 +307,9 @@ Hiring managers rarely push on this; defer to the recruiter. Fill in your number
 
 ### 28. Is there anything else you'd like us to know? (your close)
 
-> Just that I'm genuinely excited about this. Rippling has already done the hardest part, getting every employee's data into one accurate graph. The workflow engine is what turns that data into work getting done, correctly, once and on time, and AI is about to make it far easier to build those workflows. Making that safe and dependable is exactly what I've been doing, and I'd love to do it here.
+> **Answer:** use the general answer, [97. Is there anything else we should know?](../../General%20Preparation/Behavioral%20Questions.md#97-is-there-anything-else-we-should-know).
+>
+> **For Rippling, add:** Rippling has already done the hardest part, getting every employee's data into one accurate graph.
 
 ## First 90 days (if asked)
 

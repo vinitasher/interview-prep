@@ -50,15 +50,7 @@ These blanks recur throughout. Filling each one once fixes every answer that use
 
 ### 1. Tell me about yourself (90 seconds, standard)
 
-Most recently, I was a **Principal Software Engineer at Expedia**, where I led architecture and development across our **agentic AI and engineering platforms**.
-
-My role spanned setting **technical strategy**, designing **scalable distributed systems**, staying **hands-on in the code**, and driving **alignment across multiple engineering and product teams**.
-
-One of my major initiatives was building a **suite of AI agents across Expedia, Hotels.com and Vrbo**, covering trip planning, search and customer service. Together, those agents contributed **over 50 million dollars in top-line impact** and **15 million dollars in cost savings**.
-
-Beyond customer-facing products, a big part of my role was building **reusable foundations**. For example, I led the **AI evaluation platform** that's now used by **more than 10 engineering teams** to test and ship agents with confidence.
-
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into **platform capabilities** that speed everyone up while making systems more reliable and consistent. That's exactly the kind of work I'm looking to do next.
+Use the standard version in [Tell Me About Yourself](Tell%20Me%20About%20Yourself.md#standard-version--about-90-seconds), which is the single source for the intro. Company documents swap only its last line.
 
 **Likely follow-up:** What are you doing day to day right now?
 
@@ -66,7 +58,7 @@ What I enjoy most is spotting problems that several teams are solving on their o
 
 ### 2. Tell me about yourself (30 seconds, for recruiters and voice screens)
 
-Most recently, I was a **Principal Software Engineer at Expedia**, leading architecture for our agentic AI and engineering platforms. I built a **suite of AI agents across Expedia, Hotels.com and Vrbo** that contributed **over 50 million dollars in top-line impact** and **15 million dollars in cost savings**, and I led the **AI evaluation platform** that's now used by **more than 10 engineering teams**. I'm at my best turning problems several teams are solving on their own into platform capabilities everyone can build on.
+Use the short version in [Tell Me About Yourself](Tell%20Me%20About%20Yourself.md#short-version-recruiters-and-voice-screens--about-30-seconds).
 
 ### 3. Why are you looking to leave?
 

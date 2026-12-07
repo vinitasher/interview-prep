@@ -68,15 +68,9 @@ ASSUMPTION on level: at a 11 to 50 person company the "Senior Software Engineer"
 
 ### Tell me about yourself (60 seconds)
 
-Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.
-
-My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.
-
-One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.
-
-Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.
-
-What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's why WALT caught my attention: you've designed the product so the model never gets to be wrong about the SQL.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For thewalt.ai, add:** That's why WALT caught my attention: you've designed the product so the model never gets to be wrong about the SQL.
 
 ### Why WALT?
 
@@ -114,17 +108,7 @@ Hands-on ownership of a hard, product-critical AI problem, close to customers. I
 
 ### Walk me through the project you're proudest of (Evaluation Platform, about 3 minutes)
 
-**Situation.** At Expedia we had several AI agent teams, trip planning, itinerary, customer service, and every team judged quality differently. Some used spreadsheets of hand-graded conversations, some used ad hoc LLM prompts as judges, and nobody could say with evidence whether a new prompt or model was better than the last one. Releases were gut feel.
-
-**Task.** I took on building one shared way to evaluate agents, good enough that teams would choose it, and strict enough to gate releases.
-
-**Action.** I made three main decisions. First, I built it as a **library first, not a central service**, so teams could run evaluations in their own CI and notebooks without waiting on a platform team; the shared parts, datasets and result storage, sat behind it. Second, I split evaluators into **deterministic checks**, things like "the dates in the itinerary match the request" or "the tool was called with valid arguments", and **LLM judges** for things like helpfulness. The judges were calibrated against human labels, and we tracked their agreement, so we knew when a judge itself drifted. Third, I made **multi-turn replay** a first-class feature, because agent failures usually show up on turn four, not turn one, and I added **baseline versus candidate gates**, so a release has to beat or match the current version on the metrics that matter. Then I proved it by migrating a production itinerary agent onto it myself, which flushed out the rough edges before other teams hit them.
-
-**Result.** More than ten agents use it today, and release decisions are made from a comparison report instead of a demo. PERSONALIZE if you have a regression it caught, name it here.
-
-**Why it matters for WALT.** Your nightly evaluation loop, grading answers against business logic, is the same pattern. I'd compare result sets rather than SQL text, keep deterministic checks ahead of judges, and make every customer's golden set grow from the questions their users actually ask.
-
-Follow-ups: "How do you trust an LLM judge?" Calibrate on a few hundred human-labelled cases, measure agreement, pin the judge model and prompt version, and rerun calibration when either changes. "Why a library?" Adoption: teams adopt what runs in their own pipeline today; a service can come later for the shared state.
+> **Answer:** use the general answer, [15. Walk me through a recent project you’re proud of](../../General%20Preparation/Behavioral%20Questions.md#15-walk-me-through-a-recent-project-youre-proud-of).
 
 ### Trip-planning agents: how did you make tool use reliable? (about 2 minutes)
 
@@ -773,15 +757,19 @@ Other traps to mention when relevant: `COUNT(col)` skips nulls while `COUNT(*)` 
 
 ### Tell me about a production issue you owned
 
-**Situation.** We discovered that some user feedback writes from our agents were being lost: the user clicked thumbs-down, the UI showed success, and the record never landed. **Task.** Find out why, fix it, and make sure we'd know next time. **Action.** I traced a sample of feedback events end to end and found writes failing silently on a path that swallowed the error. PERSONALIZE the exact cause. I fixed the error handling, added a reconciliation count between events sent and records stored, and an alert when they diverged. **Result.** The loss stopped, and the reconciliation check caught a later, unrelated drop within a day. **Learning.** Silent data loss is the worst kind of failure, which is why I care so much about the Operator side of a product like WALT.
+> **Answer:** use the general answer, [35. Walk me through a production incident you handled](../../General%20Preparation/Behavioral%20Questions.md#35-walk-me-through-a-production-incident-you-handled).
+>
+> **For thewalt.ai, add:** Silent data loss is the worst kind of failure, which is why I care so much about the Operator side of a product like WALT.
 
 ### Tell me about a disagreement with a senior person
 
-**Situation.** A platform team proposed a gateway change that would have let one heavy agent starve others of capacity. **Task.** I thought it was the wrong design, and they were senior to me. **Action.** Instead of arguing in the meeting, I wrote up the failure scenario with numbers from our traffic and proposed per-tenant fairness limits as an alternative, and asked for a short review together. **Result.** We adopted fairness limits. **Learning.** Disagree with data and an alternative, not an opinion.
+> **Answer:** use the general answer, [28. Tell me about a disagreement with your manager](../../General%20Preparation/Behavioral%20Questions.md#28-tell-me-about-a-disagreement-with-your-manager).
 
 ### Tell me about working directly with a customer or a non-technical stakeholder
 
-On the WhatsApp travel assistant, I worked directly with product and business partners who wanted the assistant to handle more trip changes. I sat in on conversations, turned their asks into concrete scenarios we could test, and pushed back where the risk was too high for an automated action, offering a human handoff instead. PERSONALIZE one scenario. The lesson I'd bring to WALT, where forward deployment matters, is to translate a business ask into an acceptance test before writing code.
+> **Answer:** use the general answer, [18. Explain your work to a non-technical person](../../General%20Preparation/Behavioral%20Questions.md#18-explain-your-work-to-a-non-technical-person).
+>
+> **For thewalt.ai, add:** The lesson I'd bring to WALT, where forward deployment matters, is to translate a business ask into an acceptance test before writing code.
 
 ### How do you move fast without breaking things?
 
@@ -791,7 +779,9 @@ On the WhatsApp travel assistant, I worked directly with product and business pa
 
 ### Why should we hire you over someone who has built data pipelines for ten years?
 
-Because WALT's hard problem isn't building one pipeline; it's making AI agents that build and run pipelines correctly for many customers. That needs three things together: production agent architecture, evaluation that proves correctness, and enterprise platform experience. I've done all three. I'll learn your customers' dbt and Snowflake specifics quickly, but the agent reliability and evaluation discipline is the part that's hard to hire for, and that's what I bring on day one.
+> **Answer:** use the general answer, [90. Why should we hire you?](../../General%20Preparation/Behavioral%20Questions.md#90-why-should-we-hire-you).
+>
+> **For thewalt.ai, add:** Because WALT's hard problem isn't building one pipeline; it's making AI agents that build and run pipelines correctly for many customers.
 
 ### What would you do in your first 90 days?
 

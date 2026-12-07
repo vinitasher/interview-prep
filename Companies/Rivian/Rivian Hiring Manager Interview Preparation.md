@@ -1,6 +1,6 @@
 # Rivian Hiring Manager Interview Preparation
 
-Vinit Asher • Prepared November 23, 2026 • 32 read-aloud answers, stories, and questions to ask • Back-to-back with the coding round; see [Rivian Coding Interview Prep](Rivian%20Coding%20Interview%20Preparation.md) and [Rivian Recruiter Screen Preparation](Rivian%20Recruiter%20Screen%20Preparation.md). **Contents**
+Vinit Asher • Prepared November 23, 2026 • 32 read-aloud answers, stories, and questions to ask • Back-to-back with the coding round; see [Rivian Coding Interview Preparation](Rivian%20Coding%20Interview%20Preparation.md) and [Rivian Recruiter Screen Preparation](Rivian%20Recruiter%20Screen%20Preparation.md). **Contents**
 
 1.  [Interview brief](#interview-brief)
 2.  [Rivian in two minutes](#rivian-in-two-minutes)
@@ -66,21 +66,9 @@ The first ten minutes set the frame. Keep each answer under ninety seconds and e
 
 ### 01. Tell me about yourself
 
-> Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms.  
->   
-> My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams.  
->   
-> One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings.  
->   
-> Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence.  
->   
-> What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's exactly where Rivian Assistant is now: it's live on R1, it's on every R2, and it has to be right every time, in a moving car. That's the problem I want to own next.
-
-Likely follow-up
-
-*What does your day look like today?*
-
-> About half my time is hands-on: architecture, code and reviews on the agent runtime and the evaluation platform. The other half is leadership: design reviews, setting evaluation standards with agent teams, unblocking engineers, planning with product, and helping new teams adopt the shared tooling.
+> **Answer:** use the general answer, [1. Tell me about yourself (90 seconds, standard)](../../General%20Preparation/Behavioral%20Questions.md#1-tell-me-about-yourself-90-seconds-standard).
+>
+> **For Rivian, add:** That's exactly where Rivian Assistant is now: it's live on R1, it's on every R2, and it has to be right every time, in a moving car.
 
 ### 02. Why Rivian?
 
@@ -88,7 +76,9 @@ Likely follow-up
 
 ### 03. Why are you leaving Expedia, and why now?
 
-> I've had a great run at Expedia. What I set out to build, the agent runtime patterns and the shared evaluation platform, is in production, documented, and owned by the teams that use it, so the platform doesn't depend on me anymore. That's the right moment to move. What I want next is a place where AI is part of a physical product, where quality, latency and safety really matter, and where I can own a meaningful piece of the system. Rivian is one of very few places doing that at real scale.
+> **Answer:** use the general answer, [3. Why are you looking to leave?](../../General%20Preparation/Behavioral%20Questions.md#3-why-are-you-looking-to-leave).
+>
+> **For Rivian, add:** Rivian is one of very few places doing that at real scale.
 
 ### 04. What are you looking for in your next role and your next manager?
 
@@ -100,13 +90,9 @@ The hiring manager will go one or two levels deep to check you're real. Describe
 
 ### 05. Walk me through the architecture of your trip-planning agents
 
-> At the top there's a supervisor agent that understands the traveler's goal and routes work to specialist agents: discovery, lodging, flights and customer service. We built it on LangGraph with explicit state per conversation, so every step is inspectable and resumable. Specialists call tools through typed interfaces: search, availability, pricing and booking. A key choice was to pass references instead of large payloads between agents: a specialist returns an ID and a short summary, and the next agent fetches what it needs. That cut tokens, removed a class of stale-data bugs and reduced how much personal data moved around. Memory is split: short-term for the conversation, long-term for preferences, loaded at conversation start with a periodic refresh. Around all of that is the reliability layer: one correlation ID across every step, guardrails before actions, and the evaluation platform replaying real conversations before every release. The same shape maps well to Rivian Assistant: a planner, vehicle and app capabilities as typed tools, and a policy layer that knows whether the car is parked or moving.
-
-Likely follow-up
-
-*What was the hardest bug?*
-
-> A stale hotel context. When a traveler changed destinations mid-conversation, one specialist kept reasoning over the previous city's hotels. I traced it to state that wasn't invalidated on an intent change, fixed the transition, and added replay tests with mid-conversation changes, because that class of bug only shows up across turns. In a car the same bug would be the assistant acting on an old destination after the driver changed plans.
+> **Answer:** use the general answer, [57. How do you structure a multi-agent system?](../../General%20Preparation/Behavioral%20Questions.md#57-how-do-you-structure-a-multi-agent-system).
+>
+> **For Rivian, add:** The same shape maps well to Rivian Assistant: a planner, vehicle and app capabilities as typed tools, and a policy layer that knows whether the car is parked or moving.
 
 ### 06. How would you design or evolve Rivian Assistant's agentic framework?
 
@@ -122,7 +108,7 @@ Likely follow-up
 
 ### 09. How do you manage latency and cost for LLM features?
 
-> I track two latency numbers: time to first response and time to a completed action, and one cost number: cost per successful task, because a cheap call that fails is expensive. Then the levers: route by difficulty so simple commands never reach a large model, handle common vehicle commands on-device, trim context by passing references and caching stable prompt prefixes, run independent tool calls in parallel, and stream as soon as something is validated. For voice in a car, latency is the experience: if 'set the cabin to 70' takes three seconds, people stop using it. One concrete example: a payload projection I wrote cut about two-thirds of the tokens on a large flight-offer response. The first version changed the meaning of one field and a reviewer caught it, so now anything that reshapes model input has golden tests.
+> **Answer:** use the general answer, [70. How do you manage cost for an AI agent?](../../General%20Preparation/Behavioral%20Questions.md#70-how-do-you-manage-cost-for-an-ai-agent) and [69. What’s your latency budget for a streamed agent response, and where does the time go?](../../General%20Preparation/Behavioral%20Questions.md#69-whats-your-latency-budget-for-a-streamed-agent-response-and-where-does-the-time-go).
 
 ### 10. How do multi-agent systems fail, and how do you debug them?
 
@@ -194,7 +180,9 @@ Rivian is scaling R2 while working toward profitability. Show that you ship, cut
 
 ### 25. How do you partner with product, design and hardware teams?
 
-> I treat product and engineering as co-owners of the outcome: product owns the why and the what, engineering owns the how and the cost, and we both own whether the customer got value. I get involved before the roadmap is fixed, because in AI the feasibility, latency and cost change what's worth building. I translate options into customer terms: not 'we need a second model call', but 'this adds a second of delay and catches most wrong actions'. And I push to agree on a quality bar up front, with an evaluation set product helped write. At Rivian I'd add the vehicle teams: the assistant depends on their signals and APIs, so I'd treat them as platform partners with clear contracts and shared tests, the same way I worked with the teams adopting my platforms at Expedia.
+> **Answer:** use the general answer, [51. How do you work with product managers?](../../General%20Preparation/Behavioral%20Questions.md#51-how-do-you-work-with-product-managers).
+>
+> **For Rivian, add:** At Rivian I'd add the vehicle teams: the assistant depends on their signals and APIs, so I'd treat them as platform partners with clear contracts and shared tests, the same way I worked with the teams adopting my platforms at Expedia.
 
 ### 26. Rivian is scaling fast while managing costs. How do you work in that environment?
 
@@ -218,11 +206,15 @@ Short, honest and forward-looking. Practise the last one as your closing stateme
 
 ### 30. Why should we hire you?
 
-> Because I've done the hard middle part of this journey. Plenty of people can build an agent demo, and plenty can run a large team. I've done the part in between: taking agents into production, building the evaluation and observability that tell you whether they actually work, and turning that into platforms many teams adopted without me in the loop. I also bring a long enterprise platform background from Oracle Digital Assistant. Rivian Assistant needs exactly that: shipping new capabilities fast, while every release stays trustworthy in a car.
+> **Answer:** use the general answer, [90. Why should we hire you?](../../General%20Preparation/Behavioral%20Questions.md#90-why-should-we-hire-you).
+>
+> **For Rivian, add:** Rivian Assistant needs exactly that: shipping new capabilities fast, while every release stays trustworthy in a car.
 
 ### 31. Where do you see yourself in three to five years?
 
-> I'd like to be the person Rivian trusts for how AI in the vehicle gets built well: reliable, measurable and safe. Concretely, I'd want my team to own a part of the assistant platform that many teams build on, to have grown several engineers into leaders, and for our evaluation practices to be the standard other teams copy, maybe even across the Volkswagen joint venture.
+> **Answer:** use the general answer, [9. Where do you see yourself in three to five years? What are your short-term and long-term goals?](../../General%20Preparation/Behavioral%20Questions.md#9-where-do-you-see-yourself-in-three-to-five-years-what-are-your-short-term-and-long-term-goals).
+>
+> **For Rivian, add:** I'd like to be the person Rivian trusts for how AI in the vehicle gets built well: reliable, measurable and safe.
 
 ### 32. Closing statement (when they ask if there's anything else)
 
