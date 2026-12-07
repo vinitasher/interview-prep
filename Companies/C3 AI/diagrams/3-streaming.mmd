@@ -1,0 +1,42 @@
+flowchart LR
+    LLM["LLM astream<br/>parallel tool calls, strict JSON schema"]
+    subgraph Loop["Streaming agent node (loops until no tool calls)"]
+        direction TB
+        CH{"chunk type"}
+        TXT["Text / structured JSON chunk"]
+        TC["Tool-call chunk with index N"]
+        FIRE["First chunk of call N+1 arrives:<br/>call N's args are complete, so start it now"]
+        END1["Stream ends:<br/>merge chunks, start the last call"]
+        GA["gather all tool tasks<br/>errors become error ToolMessages"]
+        CH --> TXT
+        CH --> TC --> FIRE
+        TC --> END1
+        FIRE --> GA
+        END1 --> GA
+    end
+    subgraph Emit["Stream handler"]
+        direction TB
+        PJ["Partial JSON parser<br/>permissive model"]
+        DT["Emit text delta per block"]
+        RS["Recommendation section complete:<br/>emit once, dedup by block index"]
+        PJ --> DT
+        PJ --> RS
+    end
+    subgraph Fmt["Formatter, after loop completes"]
+        direction TB
+        V1["Match recommended IDs<br/>to real search results"]
+        V2["Drop invented IDs,<br/>dedup across sections"]
+        V3["Emit cards, citations,<br/>quick replies"]
+        V1 --> V2 --> V3
+    end
+    PF["Prefetch on turn start<br/>1-3s timeouts, 30 min TTL"]
+    KA["Progress keepalive<br/>during long tools"]
+    SSE["AG-UI events over SSE:<br/>RunStarted, TextMessageChunk,<br/>component events, RunFinished / RunError"]
+    LLM --> CH
+    TXT --> PJ
+    GA -- "tool results" --> LLM
+    RS --> V1
+    DT --> SSE
+    V3 --> SSE
+    PF -.-> LLM
+    KA -.-> SSE

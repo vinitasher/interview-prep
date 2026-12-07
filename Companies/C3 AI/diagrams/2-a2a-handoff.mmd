@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    participant U as Client (SSE)
+    participant H as Host model
+    participant T as ask_property_expert tool
+    participant F as Handoff framework
+    participant R as Agent registry
+    participant S as Property specialist
+    Note over F,R: Startup: fetch and cache each specialist's Agent Card<br/>from /.well-known/agent-card.json
+    H->>T: tool call (property IDs, dates, focused question)
+    T->>T: validate args, build agentContext, classify mode (single / comparison)
+    T->>F: send_to_subagent(name, context_id?)
+    alt context_id is null
+        F->>F: mint new context_id, record session
+    else resume an open session (same scope)
+        F->>F: reuse stored name, context, interaction mode
+    end
+    F->>R: resolve base URL by name
+    F->>S: A2A streaming request + caller's auth headers (minus hop-by-hop)
+    S->>S: own graph, tools, data, permissions
+    loop specialist streams
+        S-->>F: AG-UI events tunneled in A2A DataParts
+        F-->>U: re-host UI events (cards) onto host stream
+    end
+    S-->>F: final agent-result artifact (schemaVersion)
+    F-->>T: artifact stringified
+    T-->>H: tool result = data for the model
+    H-->>U: composed final answer
+    Note over F: Session ids stored in a checkpointed channel,<br/>so turn 5 can resume a session from turn 2.<br/>Scope change (single vs comparison) = new session.

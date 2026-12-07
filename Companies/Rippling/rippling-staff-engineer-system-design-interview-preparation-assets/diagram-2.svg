@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Permissions architecture" class="dg" role="img" viewbox="0 0 920 520">
+<defs><marker id="ar" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="h" x="16" y="22">CALLERS</text>
+<rect class="b" height="46" rx="8" width="190" x="30" y="32"></rect><text x="125" y="52">Product services</text><text class="s" x="125" y="68">payroll, HR, IT, spend</text>
+<rect class="b" height="46" rx="8" width="190" x="250" y="32"></rect><text x="345" y="52">Reporting engine</text><text class="s" x="345" y="68">needs filter, not check</text>
+<rect class="b" height="46" rx="8" width="190" x="470" y="32"></rect><text x="565" y="52">Public API, apps</text><text class="s" x="565" y="68">API keys, OAuth scopes</text>
+<rect class="ba" height="46" rx="8" width="200" x="690" y="32"></rect><text x="790" y="52">AI agents</text><text class="s" x="790" y="68">act as the user, never more</text>
+<rect class="bk" height="56" rx="8" width="860" x="30" y="110"></rect><text x="460" y="134">Authorization service (stateless, many replicas)</text><text class="s" x="460" y="152">check · filter · explain · in-memory cache of compiled roles and group bitmaps per company + version</text>
+<path class="ln" d="M125,78 L125,110"></path><path class="ln" d="M345,78 L345,110"></path><path class="ln" d="M565,78 L565,110"></path><path class="ln" d="M790,78 L790,110"></path>
+<text class="h" x="16" y="196">WRITE SIDE</text>
+<rect class="b" height="56" rx="8" width="200" x="30" y="206"></rect><text x="130" y="228">Employee graph service</text><text class="s" x="130" y="246">attributes, managers, dates</text>
+<rect class="b" height="56" rx="8" width="180" x="260" y="206"></rect><text x="350" y="228">Role admin service</text><text class="s" x="350" y="246">rules compiled to ASTs</text>
+<rect class="b" height="56" rx="8" width="200" x="470" y="206"></rect><text x="570" y="228">Outbox → event bus</text><text class="s" x="570" y="246">ordered per company</text>
+<path class="ln" d="M230,220 L245,220 L245,199 L575,199 L575,206"></path><path class="lnd" d="M350,262 L350,280 L560,280 L560,262"></path>
+<rect class="bk" height="56" rx="8" width="190" x="700" y="206"></rect><text x="795" y="228">Membership materializer</text><text class="s" x="795" y="246">incremental rule eval</text>
+<path class="ln" d="M670,234 L700,234"></path>
+<text class="h" x="16" y="316">STORES</text>
+<rect class="b" height="56" rx="8" width="200" x="30" y="326"></rect><text x="130" y="348">Graph DB (sharded by co.)</text><text class="s" x="130" y="366">employees + closure table</text>
+<rect class="b" height="56" rx="8" width="180" x="260" y="326"></rect><text x="350" y="348">Roles + groups</text><text class="s" x="350" y="366">rules, versions</text>
+<rect class="b" height="56" rx="8" width="200" x="470" y="326"></rect><text x="570" y="348">Memberships</text><text class="s" x="570" y="366">rows + bitmaps</text>
+<rect class="b" height="56" rx="8" width="190" x="700" y="326"></rect><text x="795" y="348">Authz changelog</text><text class="s" x="795" y="366">version per company</text>
+<path class="ln" d="M130,262 L130,326"></path><path class="ln" d="M795,262 L795,326"></path><path class="ln" d="M760,262 L620,326"></path>
+<path class="lnd" d="M795,382 L795,410 L460,410 L460,166"></path>
+<text class="s" x="610" y="404">invalidate cache by version</text>
+<text class="h" x="16" y="440">DOWNSTREAM</text>
+<rect class="b" height="50" rx="8" width="260" x="30" y="450"></rect><text x="160" y="472">SCIM / SSO provisioning</text><text class="s" x="160" y="488">push group changes to 600+ apps</text>
+<rect class="b" height="50" rx="8" width="260" x="320" y="450"></rect><text x="450" y="472">Audit log (append only)</text><text class="s" x="450" y="488">grants, changes, sensitive reads</text>
+<rect class="b" height="50" rx="8" width="280" x="610" y="450"></rect><text x="750" y="472">Search / report indexes</text><text class="s" x="750" y="488">carry group IDs for pushdown</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Payroll architecture" class="dg" role="img" viewbox="0 0 920 470">
+<text class="h" x="16" y="22">INPUTS (EFFECTIVE DATED)</text>
+<rect class="b" height="46" rx="8" width="200" x="30" y="32"></rect><text x="130" y="52">Employee graph</text><text class="s" x="130" y="68">salary, location, status</text>
+<rect class="b" height="46" rx="8" width="200" x="250" y="32"></rect><text x="350" y="52">Time and attendance</text><text class="s" x="350" y="68">hours, overtime, PTO</text>
+<rect class="b" height="46" rx="8" width="200" x="470" y="32"></rect><text x="570" y="52">Benefits</text><text class="s" x="570" y="68">deductions, 401(k)</text>
+<rect class="b" height="46" rx="8" width="200" x="690" y="32"></rect><text x="790" y="52">Spend</text><text class="s" x="790" y="68">reimbursements</text>
+<rect class="bk" height="40" rx="8" width="860" x="30" y="108"></rect><text x="460" y="133">Snapshot builder: freeze all inputs for the pay period into an immutable InputSnapshot</text>
+<path class="ln" d="M130,78 L130,108"></path><path class="ln" d="M350,78 L350,108"></path><path class="ln" d="M570,78 L570,108"></path><path class="ln" d="M790,78 L790,108"></path>
+<text class="h" x="16" y="176">CALCULATE</text>
+<rect class="bk" height="60" rx="8" width="270" x="30" y="186"></rect><text x="165" y="208">Pay run orchestrator</text><text class="s" x="165" y="226">state machine, fan-out by employee</text>
+<rect class="b" height="60" rx="8" width="270" x="330" y="186"></rect><text x="465" y="208">Gross-to-net workers</text><text class="s" x="465" y="226">pure function: snapshot + rules → paycheck</text>
+<rect class="b" height="60" rx="8" width="260" x="630" y="186"></rect><text x="760" y="208">Tax and rules engine</text><text class="s" x="760" y="226">versioned tables per jurisdiction</text>
+<path class="ln" d="M165,148 L165,186"></path><path class="ln" d="M300,216 L330,216"></path><path class="ln" d="M600,216 L630,216"></path>
+<text class="h" x="16" y="274">RECORD AND MOVE MONEY</text>
+<rect class="b" height="56" rx="8" width="270" x="30" y="284"></rect><text x="165" y="306">Paycheck store</text><text class="s" x="165" y="324">unique (payRun, employee)</text>
+<rect class="bk" height="56" rx="8" width="270" x="330" y="284"></rect><text x="465" y="306">Double-entry ledger</text><text class="s" x="465" y="324">append only, balances to zero</text>
+<rect class="b" height="56" rx="8" width="260" x="630" y="284"></rect><text x="760" y="306">Money movement service</text><text class="s" x="760" y="324">ACH, wires, local partners</text>
+<path class="ln" d="M465,246 L165,284"></path><path class="ln" d="M300,312 L330,312"></path><path class="ln" d="M600,312 L630,312"></path>
+<rect class="b" height="50" rx="8" width="270" x="30" y="370"></rect><text x="165" y="392">1. Fund: debit employer</text><text class="s" x="165" y="409">wait for settlement or credit check</text>
+<rect class="b" height="50" rx="8" width="270" x="330" y="370"></rect><text x="465" y="392">2. Disburse: pay employees</text><text class="s" x="465" y="409">NACHA files, idempotent batches</text>
+<rect class="b" height="50" rx="8" width="260" x="630" y="370"></rect><text x="760" y="392">3. Remit: taxes, carriers</text><text class="s" x="760" y="409">filings and payments per agency</text>
+<path class="ln" d="M760,340 L760,355 L165,355 L165,370"></path><path class="ln" d="M300,395 L330,395"></path><path class="ln" d="M600,395 L630,395"></path>
+<rect class="b" height="32" rx="8" width="860" x="30" y="430"></rect><text x="460" y="451">Reconciliation: bank files and returns (R01 insufficient funds, R03 no account) matched back to Payment rows daily</text>
+</svg>

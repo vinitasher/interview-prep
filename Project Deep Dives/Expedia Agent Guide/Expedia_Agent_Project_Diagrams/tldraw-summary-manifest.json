@@ -1,0 +1,92 @@
+[
+  {
+    "name": "overview",
+    "title": "Summary Interview overview",
+    "source": "flowchart TD\nU[\"Traveler request and context\"] --> O[\"Orchestrator interprets and routes\"]\nO --> M[\"Model proposes next action\"]\nM --> T[\"Controlled tools and domain services\"]\nT --> M\nM --> V[\"Validate and format response\"]\nV --> C[\"Client text and recommendation cards\"]\nS[\"Scoped state and preferences\"] --- O\nX[\"Tracing permissions and failure handling\"] -.-> T\nT -.-> C",
+    "pageId": "page:expediaSummaryoverview"
+  },
+  {
+    "name": "scope",
+    "title": "Summary Contribution",
+    "source": "flowchart LR\nA[\"Core agent architecture\"] --> B[\"Planning and personalization modules\"] --> C[\"Evaluation and release evidence\"]",
+    "pageId": "page:expediaSummaryscope"
+  },
+  {
+    "name": "memory",
+    "title": "Summary Context and memory",
+    "source": "flowchart LR\nA[\"Current user intent\"] --> B[\"Separate trip facts state and preferences\"] --> C[\"Apply authority freshness and scope\"] --> D[\"Relevant context with explicit gaps\"]",
+    "pageId": "page:expediaSummarymemory"
+  },
+  {
+    "name": "evaluation",
+    "title": "Summary Evaluation",
+    "source": "flowchart LR\nA[\"Representative tasks and baseline\"] --> B[\"Check actions and outcomes\"] --> C[\"Compare quality floors and regressions\"] --> D[\"Release decision with evidence\"]",
+    "pageId": "page:expediaSummaryevaluation"
+  },
+  {
+    "name": "priority",
+    "title": "Summary Prioritization",
+    "source": "flowchart LR\nA[\"Define one user outcome\"] --> B[\"Build smallest complete journey\"] --> C[\"Check success and failure\"] --> D[\"Expand from observed gaps\"]",
+    "pageId": "page:expediaSummarypriority"
+  },
+  {
+    "name": "scaling",
+    "title": "Summary Capacity and latency",
+    "source": "flowchart LR\nA[\"Measure work per successful task\"] --> B[\"Remove waste and reuse safely\"] --> C[\"Bound fanout retries and admission\"] --> D[\"Verify quality latency and capacity\"]",
+    "pageId": "page:expediaSummaryscaling"
+  },
+  {
+    "name": "collaboration",
+    "title": "Summary Technical decisions",
+    "source": "flowchart LR\nA[\"Agree on user outcome\"] --> B[\"Define shared contract and tradeoffs\"] --> C[\"Test disputed assumptions\"] --> D[\"Decide assign owners and verify\"]",
+    "pageId": "page:expediaSummarycollaboration"
+  },
+  {
+    "name": "incident",
+    "title": "Summary Incident response",
+    "source": "flowchart LR\nA[\"Assess impact and contain\"] --> B[\"Trace behavior and resource use\"] --> C[\"Fix cause and add regression case\"] --> D[\"Restore gradually and verify\"]",
+    "pageId": "page:expediaSummaryincident"
+  },
+  {
+    "name": "agent",
+    "title": "Summary Agent boundaries",
+    "source": "flowchart LR\nA[\"Compare with simple baseline\"] --> B[\"Use model judgment where useful\"] --> C[\"Code owns permissions and limits\"] --> D[\"Keep complexity only with evidence\"]",
+    "pageId": "page:expediaSummaryagent"
+  },
+  {
+    "name": "adjustment",
+    "title": "Summary Adaptive planning",
+    "source": "flowchart LR\nA[\"Preserve explicit user constraints\"] --> B[\"Search only for useful new evidence\"] --> C[\"Validate proposed change\"] --> D[\"Apply or explain the remaining gap\"]",
+    "pageId": "page:expediaSummaryadjustment"
+  },
+  {
+    "name": "failure",
+    "title": "Summary Failure handling",
+    "source": "flowchart LR\nA[\"Classify tool outcome\"] --> B[\"Retry eligible failures within budget\"] --> C[\"Assess useful partial evidence\"] --> D[\"Report verified completion or gaps\"]",
+    "pageId": "page:expediaSummaryfailure"
+  },
+  {
+    "name": "security",
+    "title": "Summary Security boundaries",
+    "source": "flowchart LR\nA[\"Untrusted content informs model\"] --> B[\"Model proposes an action\"] --> C[\"Independent authorization and policy\"] --> D[\"Allowed scoped action or denial\"]",
+    "pageId": "page:expediaSummarysecurity"
+  },
+  {
+    "name": "inputs",
+    "title": "Summary Tool contracts",
+    "source": "flowchart LR\nA[\"User intent and trusted context\"] --> B[\"Small validated tool contract\"] --> C[\"Compatible service request\"] --> D[\"Typed result and explicit gaps\"]",
+    "pageId": "page:expediaSummaryinputs"
+  },
+  {
+    "name": "writes",
+    "title": "Summary Reliable writes",
+    "source": "flowchart LR\nA[\"Authorized operation with stable identity\"] --> B[\"Execute downstream write\"] --> C[\"Reconcile ambiguous outcome\"] --> D[\"Confirm once or report unknown\"]",
+    "pageId": "page:expediaSummarywrites"
+  },
+  {
+    "name": "streaming",
+    "title": "Summary Streaming responses",
+    "source": "flowchart LR\nA[\"Provisional progress\"] --> B[\"Collect tool results\"] --> C[\"Validate final outcome\"] --> D[\"Complete or correct on failure\"]",
+    "pageId": "page:expediaSummarystreaming"
+  }
+]

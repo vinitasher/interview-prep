@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Customer Onboarding architecture" class="dg" role="img" viewbox="0 0 920 520">
+<text class="h" x="16" y="22">ENTRY POINTS</text>
+<rect class="b" height="46" rx="8" width="250" x="40" y="32"></rect><text x="165" y="52">Hosted onboarding / components</text><text class="s" x="165" y="68">dynamic forms from requirements</text>
+<rect class="ba" height="46" rx="8" width="250" x="335" y="32"></rect><text x="460" y="52">Onboarding assistant</text><text class="s" x="460" y="68">guides, explains, pre-checks</text>
+<rect class="b" height="46" rx="8" width="250" x="630" y="32"></rect><text x="755" y="52">Platform API (bulk)</text><text class="s" x="755" y="68">legal entities, documents</text>
+<rect class="bk" height="40" rx="8" width="840" x="40" y="104"></rect><text x="460" y="129">Onboarding API: validation, idempotency keys, versioned writes to the legal entity</text>
+<path class="ln" d="M165,78 L165,104"></path><path class="ln" d="M460,78 L460,104"></path><path class="ln" d="M755,78 L755,104"></path>
+<rect class="b" height="60" rx="8" width="250" x="40" y="172"></rect><text x="165" y="196">Legal entity store</text><text class="s" x="165" y="214">PostgreSQL, versioned; PII in vault</text>
+<rect class="bk" height="60" rx="8" width="250" x="335" y="172"></rect><text x="460" y="196">Requirements engine</text><text class="s" x="460" y="214">country + capability rules as data</text>
+<rect class="b" height="60" rx="8" width="250" x="630" y="172"></rect><text x="755" y="196">Document service</text><text class="s" x="755" y="214">encrypted object store, access log</text>
+<path class="ln" d="M165,144 L165,172"></path><path class="ln" d="M460,144 L460,172"></path><path class="ln" d="M755,144 L755,172"></path>
+<rect class="bk" height="50" rx="8" width="840" x="40" y="262"></rect><text x="460" y="283">Verification orchestrator (durable workflow per legal entity)</text><text class="s" x="460" y="300">state machine, timers, retries, re-verification triggers; emits events</text>
+<path class="ln" d="M460,232 L460,262"></path>
+<rect class="b" height="56" rx="8" width="190" x="40" y="342"></rect><text x="135" y="364">Check adapters</text><text class="s" x="135" y="382">ID, registry, sanctions, bank</text>
+<rect class="ba" height="56" rx="8" width="190" x="250" y="342"></rect><text x="345" y="364">Document AI</text><text class="s" x="345" y="382">extract, compare, flag</text>
+<rect class="b" height="56" rx="8" width="200" x="460" y="342"></rect><text x="560" y="364">Manual review queue</text><text class="s" x="560" y="382">analyst console + copilot</text>
+<rect class="b" height="56" rx="8" width="200" x="680" y="342"></rect><text x="780" y="364">Decision log</text><text class="s" x="780" y="382">append-only, explainable</text>
+<path class="ln" d="M135,312 L135,342"></path><path class="ln" d="M345,312 L345,342"></path><path class="ln" d="M560,312 L560,342"></path><path class="ln" d="M780,312 L780,342"></path>
+<rect class="bk" height="56" rx="8" width="400" x="40" y="430"></rect><text x="240" y="452">Capability service</text><text class="s" x="240" y="470">receivePayments, payouts: allowed / restricted</text>
+<rect class="b" height="56" rx="8" width="400" x="480" y="430"></rect><text x="680" y="452">Event bus → webhooks + Customer Area</text><text class="s" x="680" y="470">verification status, what's missing, why</text>
+<path class="ln" d="M240,398 L240,430"></path><path class="ln" d="M680,398 L680,430"></path>
+</svg>

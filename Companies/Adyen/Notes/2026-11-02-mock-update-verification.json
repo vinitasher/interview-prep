@@ -1,0 +1,16 @@
+{
+  "questions": 62,
+  "existing_followups_preserved": 58,
+  "new_critical_probes_on_existing_answers": 58,
+  "new_mock_questions": 4,
+  "probes_on_new_questions": 4,
+  "pages": 67,
+  "index_links": 62,
+  "graphs_preserved": 84,
+  "html_ui_verification": "Local-file browser preview blocked by URL policy; syntax and data verified",
+  "native_pdf_text": "All question, answer and critical probe text present",
+  "backup": "/Users/vinitasher/Library/Mobile Documents/com~apple~CloudDocs/Interview/Companies/Adyen/Backups/2026-11-02-before-mock-followups",
+  "saved_native_file": "Reopened canonical iCloud Pages path; rehearsal update and LangSmith content verified",
+  "draft_preservation": "JavaScript merge check passed for existing answer and architecture edits; confirmed update notice retained",
+  "visual_review": "All 67 pages of native PDF reviewed as rendered contact sheets"
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Onboarding workflow states" class="dg" role="img" viewbox="0 0 920 330">
+<text class="h" x="16" y="322">VERIFICATION WORKFLOW (ONE PER LEGAL ENTITY VERSION)</text>
+<rect class="b" height="54" rx="8" width="150" x="30" y="130"></rect>
+<text x="105.0" y="154.0">DATA_REQUIRED</text>
+<text class="s" x="105.0" y="170.0">something missing</text>
+<rect class="bk" height="54" rx="8" width="160" x="240" y="130"></rect>
+<text x="320.0" y="154.0">CHECKS_RUNNING</text>
+<text class="s" x="320.0" y="170.0">parallel, timers</text>
+<rect class="b" height="54" rx="8" width="160" x="470" y="40"></rect>
+<text x="550.0" y="64.0">IN_REVIEW</text>
+<text class="s" x="550.0" y="80.0">analyst + copilot</text>
+<rect class="b" height="54" rx="8" width="160" x="470" y="220"></rect>
+<text x="550.0" y="244.0">REMEDIATION</text>
+<text class="s" x="550.0" y="260.0">say exactly what to fix</text>
+<rect class="bk" height="54" rx="8" width="180" x="710" y="130"></rect>
+<text x="800.0" y="154.0">VERIFIED</text>
+<text class="s" x="800.0" y="170.0">capabilities ALLOWED</text>
+<rect class="b" height="54" rx="8" width="180" x="710" y="250"></rect>
+<text x="800.0" y="274.0">REJECTED / SUSPENDED</text>
+<text class="s" x="800.0" y="290.0">analyst action only</text>
+<path class="ln" d="M180,157 L240,157"></path>
+<text class="s" style="text-anchor:middle" x="210" y="150">submit</text>
+<path class="ln" d="M400,145 L470,75"></path>
+<text class="s" style="text-anchor:end" x="420" y="100">ambiguous</text>
+<path class="ln" d="M400,170 L470,240"></path>
+<text class="s" style="text-anchor:end" x="420" y="220">fail</text>
+<path class="ln" d="M400,157 L710,157"></path>
+<text class="s" style="text-anchor:middle" x="555" y="150">all pass</text>
+<path class="ln" d="M630,67 L800,67 L800,130"></path>
+<text class="s" style="text-anchor:middle" x="715" y="60">approve</text>
+<path class="ln" d="M550,94 L550,220"></path>
+<text class="s" style="text-anchor:start" x="556" y="120">request info</text>
+<path class="ln" d="M470,255 L320,255 L320,184"></path>
+<text class="s" style="text-anchor:middle" x="395" y="270">resubmit (affected checks only)</text>
+<path class="lnd" d="M630,70 L660,70 L660,277 L710,277"></path>
+<text class="s" style="text-anchor:start" x="666" y="240">reject</text>
+<path class="lnd" d="M860,130 L860,20 L320,20 L320,128"></path>
+<text class="s" style="text-anchor:middle" x="590" y="14">owner change, new business line, periodic review: re-verify</text>
+</svg>

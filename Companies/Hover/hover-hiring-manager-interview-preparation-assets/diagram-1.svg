@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Proposed data flow: capture produces a versioned measurement snapshot, which feeds scope, then a priced estimate, which leads to carrier exports and retail orders." font-family="system-ui,-apple-system,sans-serif" role="img" style="width:100%;height:auto;display:block" viewbox="0 0 860 200">
+<defs><marker id="arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#536c24"></path></marker></defs>
+<g fill="#f0f4e6" stroke="#8ca866" stroke-width="1.2">
+<rect height="72" rx="8" width="150" x="4" y="34"></rect><rect height="72" rx="8" width="150" x="178" y="34"></rect><rect height="72" rx="8" width="150" x="352" y="34"></rect><rect height="72" rx="8" width="150" x="526" y="34"></rect>
+<rect height="56" rx="8" width="146" x="710" y="8"></rect><rect height="56" rx="8" width="146" x="710" y="78"></rect></g>
+<g fill="none" marker-end="url(#arrow)" stroke="#536c24" stroke-width="1.6"><path d="M154 70H176"></path><path d="M328 70H350"></path><path d="M502 70H524"></path><path d="M676 60L708 40"></path><path d="M676 80L708 102"></path></g>
+<g fill="#24332e" font-size="14" font-weight="650" text-anchor="middle"><text x="79" y="64">Capture</text><text x="253" y="64">Measurements</text><text x="427" y="64">Scope</text><text x="601" y="64">Estimate</text><text x="783" y="33">Carrier exports</text><text x="783" y="103">Retail order</text></g>
+<g fill="#65705f" font-size="12" text-anchor="middle"><text x="79" y="84">photos, scans</text><text x="253" y="84">versioned snapshot</text><text x="427" y="84">work + evidence</text><text x="601" y="84">pinned prices, rules</text><text x="783" y="51">adapters, audit</text><text x="783" y="121">idempotent submit</text></g>
+<g fill="#536c24" font-size="13" font-weight="600" text-anchor="middle"><text x="340" y="150">Every line keeps its provenance: measured, inferred, or entered by a person</text><text x="340" y="172">Manual overrides survive re-measurement · sent estimates are immutable</text></g>
+</svg>

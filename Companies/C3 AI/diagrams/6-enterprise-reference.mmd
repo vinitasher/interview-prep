@@ -1,0 +1,21 @@
+flowchart TB
+    User["Enterprise user"] --> API["Agent API<br/>SSE streaming, tenant + identity"]
+    API --> HostG["Host agent: tenant-specific graph built at startup<br/>routing, elicitation, composition"]
+    HostG <--> State[("Checkpointer<br/>per thread")]
+    HostG -.-> Mem[("Long-term memory<br/>flags + retention + delete")]
+    HostG --> Gate["Tool / agent gateway<br/>allowlist, versioned contracts, audit log"]
+    Gate --> MCPT["MCP tools<br/>bounded operations"]
+    Gate --> A2AS["A2A specialists<br/>owned domains"]
+    MCPT --> SoR[("Systems of record")]
+    A2AS --> SoR
+    HostG --> HITL{"Irreversible or high-risk action?"}
+    HITL -- yes --> Appr["interrupt, checkpoint,<br/>human approves / edits"] --> Gate
+    HITL -- no --> Gate
+    HostG --> LLMGW["LLM gateway<br/>quotas, model allowlist, cost per turn"]
+    subgraph Obs["Observability and evaluation"]
+        direction LR
+        Sp["Spans per layer:<br/>request, node, tool, handoff, model"]
+        Ev["Offline multi-turn replay,<br/>online sampled evals, CI gate"]
+    end
+    HostG -.-> Obs
+    Gate -.-> Obs

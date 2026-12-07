@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2040" viewBox="0 0 1800 2040"><rect width="1800" height="2040" fill="white"/>
+<text x="55" y="49" font-family="Arial" font-size="40" text-anchor="start" fill="#172331">1  Context and intent</text>
+<rect x="55" y="85" width="385" height="125" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="247.5" y="135.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Current request</text>
+<text x="247.5" y="181.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">and intent</text>
+<rect x="490" y="85" width="385" height="125" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="682.5" y="135.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Saved and booked</text>
+<text x="682.5" y="181.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">trip facts</text>
+<rect x="925" y="85" width="385" height="125" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="1117.5" y="135.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Conversation</text>
+<text x="1117.5" y="181.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">state</text>
+<rect x="1360" y="85" width="385" height="125" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="1552.5" y="135.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Stored</text>
+<text x="1552.5" y="181.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">preferences</text>
+<polyline points="247,210 247,248 900,248 900,280" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,280 890,264 910,264" fill="#526574"/>
+<polyline points="682,210 682,248 900,248 900,280" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,280 890,264 910,264" fill="#526574"/>
+<polyline points="1117,210 1117,248 900,248 900,280" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,280 890,264 910,264" fill="#526574"/>
+<polyline points="1552,210 1552,248 900,248 900,280" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,280 890,264 910,264" fill="#526574"/>
+<rect x="390" y="280" width="1020" height="125" rx="16" fill="#e8eef3" stroke="#526574" stroke-width="3"/>
+<text x="900.0" y="330.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Separate sources and apply scope and freshness</text>
+<text x="900.0" y="376.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Keep uncertainty explicit</text>
+<polyline points="900,405 900,490" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,490 890,474 910,474" fill="#526574"/>
+<text x="55" y="474" font-family="Arial" font-size="40" text-anchor="start" fill="#172331">2  Runtime flow</text>
+<rect x="390" y="495" width="1020" height="100" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="900.0" y="556.0" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Initialize context and route the request</text>
+<polyline points="900,595 900,655" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,655 890,639 910,639" fill="#526574"/>
+<rect x="390" y="655" width="1020" height="110" rx="16" fill="#e8eef3" stroke="#526574" stroke-width="3"/>
+<text x="900.0" y="721.0" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Model selects the next useful action</text>
+<polyline points="1410,710 1610,710 1610,845" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="1610,845 1600,829 1620,829" fill="#526574"/>
+<rect x="1230" y="845" width="515" height="135" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="1487.5" y="900.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Controlled tools</text>
+<text x="1487.5" y="946.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">and domain services</text>
+<polyline points="1230,912 1160,912 1160,790 1100,790 1100,765" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="1100,765 1090,781 1110,781" fill="#526574"/>
+<text x="1500" y="1044" font-family="Arial" font-size="32" text-anchor="middle" fill="#172331">Observe results</text>
+<text x="1500" y="1084" font-family="Arial" font-size="32" text-anchor="middle" fill="#172331">and decide again</text>
+<polyline points="750,765 750,1085" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="750,1085 740,1069 760,1069" fill="#526574"/>
+<rect x="390" y="1085" width="1020" height="110" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="900.0" y="1151.0" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Validate and format structured output</text>
+<polyline points="900,1195 900,1255" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,1255 890,1239 910,1239" fill="#526574"/>
+<rect x="390" y="1255" width="1020" height="110" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="900.0" y="1321.0" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Client text and recommendation cards</text>
+<text x="55" y="879" font-family="Arial" font-size="32" text-anchor="start" fill="#172331">Some routes bypass</text>
+<text x="55" y="919" font-family="Arial" font-size="32" text-anchor="start" fill="#172331">the main model loop.</text>
+<text x="55" y="959" font-family="Arial" font-size="32" text-anchor="start" fill="#172331"></text>
+<text x="55" y="999" font-family="Arial" font-size="32" text-anchor="start" fill="#172331">Streaming may start</text>
+<text x="55" y="1039" font-family="Arial" font-size="32" text-anchor="start" fill="#172331">before final validation.</text>
+<polyline points="900,1365 900,1480" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="900,1480 890,1464 910,1464" fill="#526574"/>
+<text x="55" y="1449" font-family="Arial" font-size="40" text-anchor="start" fill="#172331">3  Evaluation and release evidence</text>
+<rect x="55" y="1490" width="780" height="125" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="445.0" y="1540.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Same conversation cases</text>
+<text x="445.0" y="1586.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Candidate and baseline</text>
+<rect x="965" y="1490" width="780" height="125" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="1355.0" y="1540.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Check actions and outcomes</text>
+<text x="1355.0" y="1586.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Inspect important failure slices</text>
+<polyline points="835,1552 965,1552" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="965,1552 949,1542 949,1562" fill="#526574"/>
+<polyline points="1355,1615 1355,1685" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="1355,1685 1345,1669 1365,1669" fill="#526574"/>
+<rect x="965" y="1685" width="780" height="125" rx="16" fill="#e8eef3" stroke="#526574" stroke-width="3"/>
+<text x="1355.0" y="1735.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Quality floors and regressions</text>
+<text x="1355.0" y="1781.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Support a release decision</text>
+<rect x="55" y="1685" width="780" height="125" rx="16" fill="#f3f5f7" stroke="#526574" stroke-width="3"/>
+<text x="445.0" y="1735.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Gradual rollout and observation</text>
+<text x="445.0" y="1781.5" font-family="Arial" font-size="36" text-anchor="middle" fill="#172331">Traveler feedback is a supporting signal</text>
+<polyline points="965,1748 835,1748" fill="none" stroke="#526574" stroke-width="5"/>
+<polygon points="835,1748 851,1738 851,1758" fill="#526574"/>
+<text x="900" y="1914" font-family="Arial" font-size="32" text-anchor="middle" fill="#172331">Traces and outcomes connect runtime behavior to evaluation.</text>
+<text x="900" y="1954" font-family="Arial" font-size="32" text-anchor="middle" fill="#172331">Conceptual overview; exact guarantees are described in the technical reference.</text>
+</svg>

@@ -1,0 +1,284 @@
+{
+  "specs": [
+    {
+      "name": "agent_story_scope",
+      "title": "02 Story scope",
+      "status": "Story framing",
+      "source": "flowchart TD\nscope[\"Core architecture contribution\"] --> route[\"Context loading and routing\"]\nscope --> loop[\"Model tool loop\"]\nscope --> ui[\"Structured streaming UI\"]\nloop --> exec[\"Progressive tool execution\"]\nexec --> planner[\"Module one: itinerary workflows\"]\nroute --> memory[\"Module two: memory and personalization\"]\nplanner --> build[\"Build adjust display\"]\nmemory --> distinct[\"Separate trip facts STM and preferences\"]\nbuild --> eval[\"Supporting evaluation evidence\"]\ndistinct --> eval\neval --> provenance[\"Traceable feedback and regression gates\"]",
+      "pageId": "page:expediaDetail2"
+    },
+    {
+      "name": "selected_memory_decision",
+      "title": "03 Memory and personalization",
+      "status": "Current path and illustrative policy checks",
+      "source": "flowchart TD\nstart[\"Conversation initialization\"] --> trip[\"Fetch authoritative trip facts\"]\nstart --> stm[\"Thread-scoped checkpoint state\"]\nstart --> ltm{\"LTM configured and human message?\"}\nstart --> pvs{\"PVS context already resolved?\"}\nltm -->|Yes| pref[\"Retrieve USER_PREFERENCE\"]\nltm -->|No| skip[\"Continue without LTM\"]\npref -->|Timeout or failure| skip\npref -->|Success| used[\"Mark LTM injected\"]\npvs -->|No and identity configured| resolve[\"Resolve traveler view\"]\npvs -->|Yes| reuse[\"Reuse conversation context\"]\nresolve -->|Failure| empty[\"Store empty sentinel\"]\nresolve -->|Success| reuse\ntrip --> combine[\"Prepare model context\"]\nstm --> combine\nused --> combine\nskip --> combine\nreuse --> combine\nempty --> combine\ncombine --> check[\"Evaluate current intent and stale-context cases\"]",
+      "pageId": "page:expediaDetail3"
+    },
+    {
+      "name": "practice_evaluation",
+      "title": "04 Evaluation release gates",
+      "status": "Implemented contract and illustrative release decision",
+      "source": "flowchart TD\nversion[\"Versioned candidate and baseline\"] --> cases[\"Run same representative cases\"]\ncases --> deterministic[\"Check tool arguments and structured data\"]\ncases --> judge[\"Calibrated quality judges\"]\ndeterministic --> metrics[\"Metric-specific scores and trace links\"]\njudge --> metrics\nmetrics --> floors{\"Absolute floors satisfied?\"}\nfloors -->|No| block[\"Fail required gate\"]\nfloors -->|Yes| drop{\"Allowed baseline drop satisfied?\"}\ndrop -->|No| block\ndrop -->|Yes| pass[\"Pass configured policy\"]\nmetrics --> report[\"Report-only metrics remain visible\"]\nblock --> inspect[\"Inspect source trace and fix\"]",
+      "pageId": "page:expediaDetail4"
+    },
+    {
+      "name": "selected_prioritization",
+      "title": "05 Prioritization",
+      "status": "Illustrative delivery approach",
+      "source": "flowchart TD\nrequest[\"Replace tomorrow afternoon indoors\"] --> outcome[\"Define complete traveler outcome\"]\noutcome --> context[\"Resolve affected day and current trip\"]\ncontext --> supply[\"Retrieve suitable alternatives\"]\nsupply --> verify{\"Required evidence available?\"}\nverify -->|Yes| plan[\"Produce structured adjustment\"]\nverify -->|No| partial[\"Explain gap without invented completion\"]\nplan --> preserve[\"Check unaffected items preserved\"]\npreserve --> present[\"Present usable result\"]\npartial --> assess[\"Evaluate the complete journey\"]\npresent --> assess\nassess --> expand[\"Expand features from observed gaps\"]",
+      "pageId": "page:expediaDetail5"
+    },
+    {
+      "name": "selected_scaling",
+      "title": "06 Scaling",
+      "status": "Proposed scaling plan",
+      "source": "flowchart TD\nload[\"Representative planning and refinements\"] --> trace[\"Measure model tool and queue time\"]\ntrace --> capacity{\"Which dependency saturates?\"}\ncapacity --> redundant[\"Identify repeated work per task\"]\nredundant --> reuse{\"Valid scoped context available?\"}\nreuse -->|Yes| cache[\"Reuse with freshness policy\"]\nreuse -->|No| fetch[\"Fetch only necessary new data\"]\ncache --> budget[\"Shared concurrency and retry budgets\"]\nfetch --> budget\nbudget --> admit{\"Capacity available?\"}\nadmit -->|Yes| execute[\"Execute bounded downstream work\"]\nadmit -->|No| shed[\"Queue reject or degrade by product policy\"]\nexecute --> quality[\"Check throughput latency cost and quality\"]\nshed --> quality\nquality --> scale[\"Add capacity at demonstrated bottleneck\"]",
+      "pageId": "page:expediaDetail6"
+    },
+    {
+      "name": "selected_collaboration",
+      "title": "07 Collaboration",
+      "status": "Illustrative personalization disagreement",
+      "source": "flowchart TD\nconflict[\"Per-turn retrieval versus context reuse\"] --> listen[\"Identify freshness and latency concerns\"]\nlisten --> journey[\"Agree on changed-preference traveler case\"]\njourney --> contract[\"Define context scope freshness and missing data\"]\ncontract --> owner[\"Assign agent service and evaluation responsibilities\"]\nowner --> experiment[\"Compare retrieval approaches on agreed cases\"]\nexperiment --> metrics[\"Correctness latency volume and complexity\"]\nmetrics --> decide{\"Evidence decisive?\"}\ndecide -->|Yes| select[\"Choose supported approach\"]\ndecide -->|No| reversible[\"Decision owner chooses reversible step\"]\nselect --> document[\"Record tradeoffs owners and review point\"]\nreversible --> document\ndocument --> validate[\"Validate real integration\"]",
+      "pageId": "page:expediaDetail7"
+    },
+    {
+      "name": "selected_incident_response",
+      "title": "08 Incident response",
+      "status": "Hypothetical incident approach",
+      "source": "flowchart TD\nsymptoms[\"Slow adjustments or incorrect hotel\"] --> impact[\"Assess affected journeys and versions\"]\nimpact --> contain[\"Choose evidence-based containment\"]\ncontain --> rollback[\"Rollback or restrict affected path\"]\ncontain --> optional[\"Bypass optional context if safe\"]\nrollback --> diagnosis[\"Inspect representative traces\"]\noptional --> diagnosis\ndiagnosis --> behavior[\"Check context tool args and generation\"]\ndiagnosis --> resources[\"Check latency active calls and retries\"]\nresources --> bound[\"Limit amplification and lingering work\"]\nbehavior --> repro[\"Create sanitized reproduction\"]\nbound --> repro\nrepro --> fix[\"Fix established cause and test\"]\nfix --> restore[\"Restore traffic gradually\"]\nrestore --> verify[\"Verify task correctness and resource recovery\"]\nverify --> prevent[\"Owned prevention actions and review\"]",
+      "pageId": "page:expediaDetail8"
+    },
+    {
+      "name": "practice_architecture",
+      "title": "09 Why an agent",
+      "status": "Decision framework",
+      "source": "flowchart TD\ntask[\"Traveler task\"] --> fixed{\"Known steps and inputs?\"}\nfixed -->|Yes| workflow[\"Start with deterministic workflow\"]\nfixed -->|No| adaptive{\"Results change the next useful action?\"}\nadaptive -->|No| simple[\"Single model call or routing may suffice\"]\nadaptive -->|Yes| bounded[\"Consider bounded model tool loop\"]\nworkflow --> compare[\"Compare against common evaluation cases\"]\nsimple --> compare\nbounded --> controls[\"Code-owned state tools and stopping\"]\ncontrols --> compare\ncompare --> measure[\"Task success constraints latency and cost\"]\nmeasure --> justify{\"Benefit justifies complexity?\"}\njustify -->|Yes| retain[\"Retain selective autonomy\"]\njustify -->|No| simplify[\"Simplify execution path\"]",
+      "pageId": "page:expediaDetail9"
+    },
+    {
+      "name": "adjustment_current",
+      "title": "10 Adjustment current",
+      "status": "Inspected implementation",
+      "source": "flowchart TD\nrequest[\"Adjustment request and current itinerary\"] --> history[\"Gather existing items and prior search coverage\"]\nhistory --> first[\"Turn one: tools bound\"]\nfirst --> decide{\"Additional search selected?\"}\ndecide -->|Yes| batch[\"Execute selected tools in parallel\"]\ndecide -->|No| prior[\"Use available context\"]\nbatch --> accumulate[\"Sanitize and accumulate results\"]\naccumulate --> second[\"Turn two: tools unbound\"]\nprior --> second\nsecond --> json[\"Generate adjustment JSON\"]\njson --> validate[\"Validate AdjustmentPlanningOutput\"]\nvalidate --> apply[\"Execute plan and emit updates\"]\nbatch -.-> limits[\"Tool and planning timeouts\"]\nsecond -.-> caveat[\"No further search from this turn\"]",
+      "pageId": "page:expediaDetail10"
+    },
+    {
+      "name": "adjustment_alternative",
+      "title": "11 Adjustment proposed",
+      "status": "Proposed controls",
+      "source": "flowchart TD\nintent[\"Current request and authoritative trip\"] --> ledger[\"Typed constraints and evidence ledger\"]\nledger --> proposal[\"Model proposes useful next search\"]\nproposal --> gate{\"Allowed new coverage within budget?\"}\ngate -->|No| stop[\"Stop or ask focused clarification\"]\ngate -->|Yes| execute[\"Execute and retain query outcome\"]\nexecute --> classify{\"Result evidence sufficient?\"}\nclassify -->|Yes| verify[\"Validate all required constraints\"]\nclassify -->|No| progress{\"Different useful search remains?\"}\nprogress -->|Yes| proposal\nprogress -->|No| stop\nverify --> update[\"Apply grounded adjustment\"]\nverify -->|Unverified| stop\nstop --> unchanged[\"Preserve existing itinerary\"]",
+      "pageId": "page:expediaDetail11"
+    },
+    {
+      "name": "timeout_current",
+      "title": "12 Timeout current",
+      "status": "Inspected execution paths",
+      "source": "flowchart TD\ncall[\"Search tool invocation\"] --> paths{\"Execution path\"}\npaths --> wrapper[\"Simplified wrapper retry helper\"]\nwrapper --> attempt[\"Invoke tool\"]\nattempt -->|Raised exception| count{\"Three total attempts reached?\"}\ncount -->|No| delay[\"Wait 0.5 then 1 second\"]\ndelay --> attempt\ncount -->|Yes| raised[\"Propagate exception\"]\nattempt -->|Returned result including error| result[\"Return immediately\"]\npaths --> main[\"Main middleware or planning executor\"]\nmain --> wait[\"Enclosing per-tool wait timeout\"]\nwait -->|Timeout| error[\"Error-status ToolMessage\"]\nwait -->|Completed| result\nerror --> model[\"Model receives failure or partial context\"]\nresult --> model\nmodel --> partial[\"Do not infer ticket price or availability\"]",
+      "pageId": "page:expediaDetail12"
+    },
+    {
+      "name": "timeout_alternative",
+      "title": "13 Timeout proposed",
+      "status": "Proposed retry ownership",
+      "source": "flowchart TD\noutcome[\"Exception or returned error\"] --> classify{\"Normalize outcome\"}\nclassify -->|Invalid input| correct[\"Correct from trusted context or clarify\"]\nclassify -->|Denied access| access[\"Stop action and recover access\"]\nclassify -->|Empty success| replan[\"Consider a different useful search\"]\nclassify -->|Transient read failure| budget{\"Deadline and retry budget remain?\"}\nbudget -->|Yes| retry[\"One retry owner with capped backoff and jitter\"]\nretry --> outcome\nbudget -->|No| partial[\"Use admissible partial results\"]\nclassify -->|Data success| verify[\"Check original requirements\"]\nverify --> partial\npartial --> report[\"Report verified facts and remaining gaps\"]\ncorrect --> report\naccess --> report\nreplan --> report",
+      "pageId": "page:expediaDetail13"
+    },
+    {
+      "name": "injection_current",
+      "title": "14 Injection current",
+      "status": "Observed controls and unverified boundaries",
+      "source": "flowchart TD\nsupplier[\"Supplier activity description\"] --> first[\"First-party MCP response\"]\nfirst --> model[\"Model consumes reference content\"]\nprompt[\"Local prompt guidance\"] -.-> model\nmodel --> proposed[\"Model-emitted tool call\"]\nproposed --> sanitize[\"Identifier and radius sanitization\"]\nsanitize --> tools[\"Exposed allowlisted tools\"]\ntools --> service[\"Configured first-party service\"]\nidentity[\"Framework execution-context auth forwarding\"] -.-> service\nservice --> unknown[\"Verify receiving-service trip ownership\"]\ntools --> payload[\"Inspect data in permitted search arguments\"]\nfirst -.-> note[\"Trusted transport does not grant prose authority\"]\npayload --> gap[\"End-to-end egress policy not established\"]",
+      "pageId": "page:expediaDetail14"
+    },
+    {
+      "name": "injection_alternative",
+      "title": "15 Injection proposed",
+      "status": "Proposed independent enforcement",
+      "source": "flowchart TD\ndata[\"Untrusted descriptions with provenance\"] --> model[\"Model proposes action\"]\nmodel --> gate{\"Independent execution-policy gate\"}\nsession[\"Validated caller and trip scope\"] --> gate\npolicy[\"Allowed operation arguments and destination\"] --> gate\ngate -->|Denied| refuse[\"No execution and audit metadata\"]\ngate -->|Allowed| service[\"Scoped service capability\"]\nservice --> ownership[\"Receiving-service object access checks\"]\nownership --> response[\"Minimal task-relevant result\"]\nresponse --> render[\"Safe text link and image rendering\"]\ntests[\"Synthetic attack and benign cases\"] -.-> gate\ntests -.-> render\nrender --> assert[\"Inspect actual outbound calls and state changes\"]",
+      "pageId": "page:expediaDetail15"
+    },
+    {
+      "name": "inputs",
+      "title": "16 Search inputs",
+      "status": "Inspected wrapper contract",
+      "source": "flowchart TD\nmessage[\"Traveler asks for family-friendly Seattle activities\"] --> intent[\"Extract interests and disambiguated location\"]\ntrip[\"Known current trip context\"] --> ids[\"Optional place hotel IDs and dates\"]\nintent --> schema[\"SearchActivitiesInput type validation\"]\nids --> schema\nschema --> required[\"Required interests and location\"]\nschema --> optional[\"Omit optional fields when absent\"]\nschema --> limit[\"activityLimit defaults to 10 and is forwarded\"]\nrequired --> request[\"Build downstream arguments\"]\noptional --> request\nlimit --> request\nrequest --> retry[\"Shared retry helper invokes MCP\"]\nretry --> normalize[\"Return content or string representation\"]\nschema -.-> gap[\"Semantic date and numeric bounds not guaranteed\"]",
+      "pageId": "page:expediaDetail16"
+    },
+    {
+      "name": "contracts",
+      "title": "17 Tool contracts",
+      "status": "Inspected dual integration paths",
+      "source": "flowchart TD\nmodel[\"Model-facing tools\"] --> simplified[\"Simplified wrapper path\"]\nmodel --> raw[\"Activity Expert raw MCP path\"]\nsimplified --> local[\"Local typed input schema\"]\nlocal --> translate[\"Translate arguments and omit absent optionals\"]\ntranslate --> owner[\"Authoritative downstream MCP contract\"]\nraw --> binding[\"Bind owner-provided tool schema\"]\nbinding --> owner\nowner --> result[\"MCP tool result\"]\nresult --> wrapperOut[\"Wrapper content extraction\"]\nresult --> rawOut[\"Raw path response handling\"]\nlocal -.-> drift[\"Duplicated defaults and fields may drift\"]\ndrift -.-> proposal[\"Proposed service contract compatibility checks\"]",
+      "pageId": "page:expediaDetail17"
+    },
+    {
+      "name": "proposed",
+      "title": "18 Rebuild tool integration",
+      "status": "Proposed changes",
+      "source": "flowchart TD\nowner[\"Authoritative tool schema\"] --> compat[\"Adapter compatibility tests\"]\ntrusted[\"Trusted trip context\"] --> inject[\"Supply known fields in code\"]\nmodel[\"Small model-facing input\"] --> inject\ncompat --> validate[\"Validate semantics and contract\"]\ninject --> validate\nvalidate --> invoke[\"Invoke bounded tool operation\"]\ninvoke --> outcomes[\"Preserve data empty and error outcomes\"]\noutcomes --> evaluate[\"Compare wrapper and raw binding\"]\nevaluate --> evidence[\"Argument correctness task success latency cost\"]\nevidence --> adopt[\"Adopt demonstrated improvement\"]",
+      "pageId": "page:expediaDetail18"
+    },
+    {
+      "name": "practice_reliability",
+      "title": "19 Reliable writes",
+      "status": "Design extension for unwired save tool",
+      "source": "flowchart TD\nrequest[\"Authorized save operation\"] --> key[\"Stable operation identity\"]\nkey --> invoke[\"Invoke downstream write\"]\ninvoke --> response{\"Outcome known?\"}\nresponse -->|Confirmed success| confirm[\"Report confirmed state\"]\nresponse -->|Confirmed failure| retry{\"Safe retry policy permits?\"}\nresponse -->|Timeout unknown| reconcile[\"Query destination by operation identity\"]\nreconcile -->|Already applied| confirm\nreconcile -->|Not applied| retry\nreconcile -->|Still unknown| uncertain[\"Report unknown and stop duplication\"]\nretry -->|Yes with deduplication| invoke\nretry -->|No| fail[\"Explain failure\"]\nnote[\"save_items exists but main-agent wiring is absent\"] -.-> request",
+      "pageId": "page:expediaDetail19"
+    },
+    {
+      "name": "practice_streaming",
+      "title": "20 Streaming correctness",
+      "status": "Current mechanisms and proposed UI failure policy",
+      "source": "flowchart TD\nmodel[\"Model streams structured chunks\"] --> args[\"Accumulate tool-call arguments\"]\nargs --> ready{\"Complete arguments detected?\"}\nready -->|Yes| tool[\"Start progressive tool task\"]\nready -->|No| args\ntool --> partial[\"Emit provisional text or itinerary events\"]\npartial --> final[\"Collect tool outcomes and final JSON\"]\nfinal --> validate{\"Final model validation succeeds?\"}\nvalidate -->|Yes| format[\"Resolve IDs deduplicate and format\"]\nformat --> completed[\"Emit validated cards and completion\"]\nvalidate -->|No| failed[\"Do not claim validated completion\"]\nfailed --> policy[\"Proposed correction or invalidation event\"]\ncancel[\"Cancellation and deadline policy\"] -.-> tool",
+      "pageId": "page:expediaDetail20"
+    }
+  ],
+  "aliases": {
+    "high_level_architecture": "high_level_architecture",
+    "overview": "high_level_architecture",
+    "tldraw_architecture": "high_level_architecture",
+    "practice_state": "selected_memory_decision",
+    "practice_security": "injection_alternative"
+  },
+  "diagrams": [
+    {
+      "name": "high_level_architecture",
+      "title": "01 Architecture overview",
+      "status": "Current architecture overview"
+    },
+    {
+      "name": "agent_story_scope",
+      "title": "02 Story scope",
+      "status": "Story framing",
+      "source": "flowchart TD\nscope[\"Core architecture contribution\"] --> route[\"Context loading and routing\"]\nscope --> loop[\"Model tool loop\"]\nscope --> ui[\"Structured streaming UI\"]\nloop --> exec[\"Progressive tool execution\"]\nexec --> planner[\"Module one: itinerary workflows\"]\nroute --> memory[\"Module two: memory and personalization\"]\nplanner --> build[\"Build adjust display\"]\nmemory --> distinct[\"Separate trip facts STM and preferences\"]\nbuild --> eval[\"Supporting evaluation evidence\"]\ndistinct --> eval\neval --> provenance[\"Traceable feedback and regression gates\"]",
+      "pageId": "page:expediaDetail2"
+    },
+    {
+      "name": "selected_memory_decision",
+      "title": "03 Memory and personalization",
+      "status": "Current path and illustrative policy checks",
+      "source": "flowchart TD\nstart[\"Conversation initialization\"] --> trip[\"Fetch authoritative trip facts\"]\nstart --> stm[\"Thread-scoped checkpoint state\"]\nstart --> ltm{\"LTM configured and human message?\"}\nstart --> pvs{\"PVS context already resolved?\"}\nltm -->|Yes| pref[\"Retrieve USER_PREFERENCE\"]\nltm -->|No| skip[\"Continue without LTM\"]\npref -->|Timeout or failure| skip\npref -->|Success| used[\"Mark LTM injected\"]\npvs -->|No and identity configured| resolve[\"Resolve traveler view\"]\npvs -->|Yes| reuse[\"Reuse conversation context\"]\nresolve -->|Failure| empty[\"Store empty sentinel\"]\nresolve -->|Success| reuse\ntrip --> combine[\"Prepare model context\"]\nstm --> combine\nused --> combine\nskip --> combine\nreuse --> combine\nempty --> combine\ncombine --> check[\"Evaluate current intent and stale-context cases\"]",
+      "pageId": "page:expediaDetail3"
+    },
+    {
+      "name": "practice_evaluation",
+      "title": "04 Evaluation release gates",
+      "status": "Implemented contract and illustrative release decision",
+      "source": "flowchart TD\nversion[\"Versioned candidate and baseline\"] --> cases[\"Run same representative cases\"]\ncases --> deterministic[\"Check tool arguments and structured data\"]\ncases --> judge[\"Calibrated quality judges\"]\ndeterministic --> metrics[\"Metric-specific scores and trace links\"]\njudge --> metrics\nmetrics --> floors{\"Absolute floors satisfied?\"}\nfloors -->|No| block[\"Fail required gate\"]\nfloors -->|Yes| drop{\"Allowed baseline drop satisfied?\"}\ndrop -->|No| block\ndrop -->|Yes| pass[\"Pass configured policy\"]\nmetrics --> report[\"Report-only metrics remain visible\"]\nblock --> inspect[\"Inspect source trace and fix\"]",
+      "pageId": "page:expediaDetail4"
+    },
+    {
+      "name": "selected_prioritization",
+      "title": "05 Prioritization",
+      "status": "Illustrative delivery approach",
+      "source": "flowchart TD\nrequest[\"Replace tomorrow afternoon indoors\"] --> outcome[\"Define complete traveler outcome\"]\noutcome --> context[\"Resolve affected day and current trip\"]\ncontext --> supply[\"Retrieve suitable alternatives\"]\nsupply --> verify{\"Required evidence available?\"}\nverify -->|Yes| plan[\"Produce structured adjustment\"]\nverify -->|No| partial[\"Explain gap without invented completion\"]\nplan --> preserve[\"Check unaffected items preserved\"]\npreserve --> present[\"Present usable result\"]\npartial --> assess[\"Evaluate the complete journey\"]\npresent --> assess\nassess --> expand[\"Expand features from observed gaps\"]",
+      "pageId": "page:expediaDetail5"
+    },
+    {
+      "name": "selected_scaling",
+      "title": "06 Scaling",
+      "status": "Proposed scaling plan",
+      "source": "flowchart TD\nload[\"Representative planning and refinements\"] --> trace[\"Measure model tool and queue time\"]\ntrace --> capacity{\"Which dependency saturates?\"}\ncapacity --> redundant[\"Identify repeated work per task\"]\nredundant --> reuse{\"Valid scoped context available?\"}\nreuse -->|Yes| cache[\"Reuse with freshness policy\"]\nreuse -->|No| fetch[\"Fetch only necessary new data\"]\ncache --> budget[\"Shared concurrency and retry budgets\"]\nfetch --> budget\nbudget --> admit{\"Capacity available?\"}\nadmit -->|Yes| execute[\"Execute bounded downstream work\"]\nadmit -->|No| shed[\"Queue reject or degrade by product policy\"]\nexecute --> quality[\"Check throughput latency cost and quality\"]\nshed --> quality\nquality --> scale[\"Add capacity at demonstrated bottleneck\"]",
+      "pageId": "page:expediaDetail6"
+    },
+    {
+      "name": "selected_collaboration",
+      "title": "07 Collaboration",
+      "status": "Illustrative personalization disagreement",
+      "source": "flowchart TD\nconflict[\"Per-turn retrieval versus context reuse\"] --> listen[\"Identify freshness and latency concerns\"]\nlisten --> journey[\"Agree on changed-preference traveler case\"]\njourney --> contract[\"Define context scope freshness and missing data\"]\ncontract --> owner[\"Assign agent service and evaluation responsibilities\"]\nowner --> experiment[\"Compare retrieval approaches on agreed cases\"]\nexperiment --> metrics[\"Correctness latency volume and complexity\"]\nmetrics --> decide{\"Evidence decisive?\"}\ndecide -->|Yes| select[\"Choose supported approach\"]\ndecide -->|No| reversible[\"Decision owner chooses reversible step\"]\nselect --> document[\"Record tradeoffs owners and review point\"]\nreversible --> document\ndocument --> validate[\"Validate real integration\"]",
+      "pageId": "page:expediaDetail7"
+    },
+    {
+      "name": "selected_incident_response",
+      "title": "08 Incident response",
+      "status": "Hypothetical incident approach",
+      "source": "flowchart TD\nsymptoms[\"Slow adjustments or incorrect hotel\"] --> impact[\"Assess affected journeys and versions\"]\nimpact --> contain[\"Choose evidence-based containment\"]\ncontain --> rollback[\"Rollback or restrict affected path\"]\ncontain --> optional[\"Bypass optional context if safe\"]\nrollback --> diagnosis[\"Inspect representative traces\"]\noptional --> diagnosis\ndiagnosis --> behavior[\"Check context tool args and generation\"]\ndiagnosis --> resources[\"Check latency active calls and retries\"]\nresources --> bound[\"Limit amplification and lingering work\"]\nbehavior --> repro[\"Create sanitized reproduction\"]\nbound --> repro\nrepro --> fix[\"Fix established cause and test\"]\nfix --> restore[\"Restore traffic gradually\"]\nrestore --> verify[\"Verify task correctness and resource recovery\"]\nverify --> prevent[\"Owned prevention actions and review\"]",
+      "pageId": "page:expediaDetail8"
+    },
+    {
+      "name": "practice_architecture",
+      "title": "09 Why an agent",
+      "status": "Decision framework",
+      "source": "flowchart TD\ntask[\"Traveler task\"] --> fixed{\"Known steps and inputs?\"}\nfixed -->|Yes| workflow[\"Start with deterministic workflow\"]\nfixed -->|No| adaptive{\"Results change the next useful action?\"}\nadaptive -->|No| simple[\"Single model call or routing may suffice\"]\nadaptive -->|Yes| bounded[\"Consider bounded model tool loop\"]\nworkflow --> compare[\"Compare against common evaluation cases\"]\nsimple --> compare\nbounded --> controls[\"Code-owned state tools and stopping\"]\ncontrols --> compare\ncompare --> measure[\"Task success constraints latency and cost\"]\nmeasure --> justify{\"Benefit justifies complexity?\"}\njustify -->|Yes| retain[\"Retain selective autonomy\"]\njustify -->|No| simplify[\"Simplify execution path\"]",
+      "pageId": "page:expediaDetail9"
+    },
+    {
+      "name": "adjustment_current",
+      "title": "10 Adjustment current",
+      "status": "Inspected implementation",
+      "source": "flowchart TD\nrequest[\"Adjustment request and current itinerary\"] --> history[\"Gather existing items and prior search coverage\"]\nhistory --> first[\"Turn one: tools bound\"]\nfirst --> decide{\"Additional search selected?\"}\ndecide -->|Yes| batch[\"Execute selected tools in parallel\"]\ndecide -->|No| prior[\"Use available context\"]\nbatch --> accumulate[\"Sanitize and accumulate results\"]\naccumulate --> second[\"Turn two: tools unbound\"]\nprior --> second\nsecond --> json[\"Generate adjustment JSON\"]\njson --> validate[\"Validate AdjustmentPlanningOutput\"]\nvalidate --> apply[\"Execute plan and emit updates\"]\nbatch -.-> limits[\"Tool and planning timeouts\"]\nsecond -.-> caveat[\"No further search from this turn\"]",
+      "pageId": "page:expediaDetail10"
+    },
+    {
+      "name": "adjustment_alternative",
+      "title": "11 Adjustment proposed",
+      "status": "Proposed controls",
+      "source": "flowchart TD\nintent[\"Current request and authoritative trip\"] --> ledger[\"Typed constraints and evidence ledger\"]\nledger --> proposal[\"Model proposes useful next search\"]\nproposal --> gate{\"Allowed new coverage within budget?\"}\ngate -->|No| stop[\"Stop or ask focused clarification\"]\ngate -->|Yes| execute[\"Execute and retain query outcome\"]\nexecute --> classify{\"Result evidence sufficient?\"}\nclassify -->|Yes| verify[\"Validate all required constraints\"]\nclassify -->|No| progress{\"Different useful search remains?\"}\nprogress -->|Yes| proposal\nprogress -->|No| stop\nverify --> update[\"Apply grounded adjustment\"]\nverify -->|Unverified| stop\nstop --> unchanged[\"Preserve existing itinerary\"]",
+      "pageId": "page:expediaDetail11"
+    },
+    {
+      "name": "timeout_current",
+      "title": "12 Timeout current",
+      "status": "Inspected execution paths",
+      "source": "flowchart TD\ncall[\"Search tool invocation\"] --> paths{\"Execution path\"}\npaths --> wrapper[\"Simplified wrapper retry helper\"]\nwrapper --> attempt[\"Invoke tool\"]\nattempt -->|Raised exception| count{\"Three total attempts reached?\"}\ncount -->|No| delay[\"Wait 0.5 then 1 second\"]\ndelay --> attempt\ncount -->|Yes| raised[\"Propagate exception\"]\nattempt -->|Returned result including error| result[\"Return immediately\"]\npaths --> main[\"Main middleware or planning executor\"]\nmain --> wait[\"Enclosing per-tool wait timeout\"]\nwait -->|Timeout| error[\"Error-status ToolMessage\"]\nwait -->|Completed| result\nerror --> model[\"Model receives failure or partial context\"]\nresult --> model\nmodel --> partial[\"Do not infer ticket price or availability\"]",
+      "pageId": "page:expediaDetail12"
+    },
+    {
+      "name": "timeout_alternative",
+      "title": "13 Timeout proposed",
+      "status": "Proposed retry ownership",
+      "source": "flowchart TD\noutcome[\"Exception or returned error\"] --> classify{\"Normalize outcome\"}\nclassify -->|Invalid input| correct[\"Correct from trusted context or clarify\"]\nclassify -->|Denied access| access[\"Stop action and recover access\"]\nclassify -->|Empty success| replan[\"Consider a different useful search\"]\nclassify -->|Transient read failure| budget{\"Deadline and retry budget remain?\"}\nbudget -->|Yes| retry[\"One retry owner with capped backoff and jitter\"]\nretry --> outcome\nbudget -->|No| partial[\"Use admissible partial results\"]\nclassify -->|Data success| verify[\"Check original requirements\"]\nverify --> partial\npartial --> report[\"Report verified facts and remaining gaps\"]\ncorrect --> report\naccess --> report\nreplan --> report",
+      "pageId": "page:expediaDetail13"
+    },
+    {
+      "name": "injection_current",
+      "title": "14 Injection current",
+      "status": "Observed controls and unverified boundaries",
+      "source": "flowchart TD\nsupplier[\"Supplier activity description\"] --> first[\"First-party MCP response\"]\nfirst --> model[\"Model consumes reference content\"]\nprompt[\"Local prompt guidance\"] -.-> model\nmodel --> proposed[\"Model-emitted tool call\"]\nproposed --> sanitize[\"Identifier and radius sanitization\"]\nsanitize --> tools[\"Exposed allowlisted tools\"]\ntools --> service[\"Configured first-party service\"]\nidentity[\"Framework execution-context auth forwarding\"] -.-> service\nservice --> unknown[\"Verify receiving-service trip ownership\"]\ntools --> payload[\"Inspect data in permitted search arguments\"]\nfirst -.-> note[\"Trusted transport does not grant prose authority\"]\npayload --> gap[\"End-to-end egress policy not established\"]",
+      "pageId": "page:expediaDetail14"
+    },
+    {
+      "name": "injection_alternative",
+      "title": "15 Injection proposed",
+      "status": "Proposed independent enforcement",
+      "source": "flowchart TD\ndata[\"Untrusted descriptions with provenance\"] --> model[\"Model proposes action\"]\nmodel --> gate{\"Independent execution-policy gate\"}\nsession[\"Validated caller and trip scope\"] --> gate\npolicy[\"Allowed operation arguments and destination\"] --> gate\ngate -->|Denied| refuse[\"No execution and audit metadata\"]\ngate -->|Allowed| service[\"Scoped service capability\"]\nservice --> ownership[\"Receiving-service object access checks\"]\nownership --> response[\"Minimal task-relevant result\"]\nresponse --> render[\"Safe text link and image rendering\"]\ntests[\"Synthetic attack and benign cases\"] -.-> gate\ntests -.-> render\nrender --> assert[\"Inspect actual outbound calls and state changes\"]",
+      "pageId": "page:expediaDetail15"
+    },
+    {
+      "name": "inputs",
+      "title": "16 Search inputs",
+      "status": "Inspected wrapper contract",
+      "source": "flowchart TD\nmessage[\"Traveler asks for family-friendly Seattle activities\"] --> intent[\"Extract interests and disambiguated location\"]\ntrip[\"Known current trip context\"] --> ids[\"Optional place hotel IDs and dates\"]\nintent --> schema[\"SearchActivitiesInput type validation\"]\nids --> schema\nschema --> required[\"Required interests and location\"]\nschema --> optional[\"Omit optional fields when absent\"]\nschema --> limit[\"activityLimit defaults to 10 and is forwarded\"]\nrequired --> request[\"Build downstream arguments\"]\noptional --> request\nlimit --> request\nrequest --> retry[\"Shared retry helper invokes MCP\"]\nretry --> normalize[\"Return content or string representation\"]\nschema -.-> gap[\"Semantic date and numeric bounds not guaranteed\"]",
+      "pageId": "page:expediaDetail16"
+    },
+    {
+      "name": "contracts",
+      "title": "17 Tool contracts",
+      "status": "Inspected dual integration paths",
+      "source": "flowchart TD\nmodel[\"Model-facing tools\"] --> simplified[\"Simplified wrapper path\"]\nmodel --> raw[\"Activity Expert raw MCP path\"]\nsimplified --> local[\"Local typed input schema\"]\nlocal --> translate[\"Translate arguments and omit absent optionals\"]\ntranslate --> owner[\"Authoritative downstream MCP contract\"]\nraw --> binding[\"Bind owner-provided tool schema\"]\nbinding --> owner\nowner --> result[\"MCP tool result\"]\nresult --> wrapperOut[\"Wrapper content extraction\"]\nresult --> rawOut[\"Raw path response handling\"]\nlocal -.-> drift[\"Duplicated defaults and fields may drift\"]\ndrift -.-> proposal[\"Proposed service contract compatibility checks\"]",
+      "pageId": "page:expediaDetail17"
+    },
+    {
+      "name": "proposed",
+      "title": "18 Rebuild tool integration",
+      "status": "Proposed changes",
+      "source": "flowchart TD\nowner[\"Authoritative tool schema\"] --> compat[\"Adapter compatibility tests\"]\ntrusted[\"Trusted trip context\"] --> inject[\"Supply known fields in code\"]\nmodel[\"Small model-facing input\"] --> inject\ncompat --> validate[\"Validate semantics and contract\"]\ninject --> validate\nvalidate --> invoke[\"Invoke bounded tool operation\"]\ninvoke --> outcomes[\"Preserve data empty and error outcomes\"]\noutcomes --> evaluate[\"Compare wrapper and raw binding\"]\nevaluate --> evidence[\"Argument correctness task success latency cost\"]\nevidence --> adopt[\"Adopt demonstrated improvement\"]",
+      "pageId": "page:expediaDetail18"
+    },
+    {
+      "name": "practice_reliability",
+      "title": "19 Reliable writes",
+      "status": "Design extension for unwired save tool",
+      "source": "flowchart TD\nrequest[\"Authorized save operation\"] --> key[\"Stable operation identity\"]\nkey --> invoke[\"Invoke downstream write\"]\ninvoke --> response{\"Outcome known?\"}\nresponse -->|Confirmed success| confirm[\"Report confirmed state\"]\nresponse -->|Confirmed failure| retry{\"Safe retry policy permits?\"}\nresponse -->|Timeout unknown| reconcile[\"Query destination by operation identity\"]\nreconcile -->|Already applied| confirm\nreconcile -->|Not applied| retry\nreconcile -->|Still unknown| uncertain[\"Report unknown and stop duplication\"]\nretry -->|Yes with deduplication| invoke\nretry -->|No| fail[\"Explain failure\"]\nnote[\"save_items exists but main-agent wiring is absent\"] -.-> request",
+      "pageId": "page:expediaDetail19"
+    },
+    {
+      "name": "practice_streaming",
+      "title": "20 Streaming correctness",
+      "status": "Current mechanisms and proposed UI failure policy",
+      "source": "flowchart TD\nmodel[\"Model streams structured chunks\"] --> args[\"Accumulate tool-call arguments\"]\nargs --> ready{\"Complete arguments detected?\"}\nready -->|Yes| tool[\"Start progressive tool task\"]\nready -->|No| args\ntool --> partial[\"Emit provisional text or itinerary events\"]\npartial --> final[\"Collect tool outcomes and final JSON\"]\nfinal --> validate{\"Final model validation succeeds?\"}\nvalidate -->|Yes| format[\"Resolve IDs deduplicate and format\"]\nformat --> completed[\"Emit validated cards and completion\"]\nvalidate -->|No| failed[\"Do not claim validated completion\"]\nfailed --> policy[\"Proposed correction or invalidation event\"]\ncancel[\"Cancellation and deadline policy\"] -.-> tool",
+      "pageId": "page:expediaDetail20"
+    }
+  ]
+}

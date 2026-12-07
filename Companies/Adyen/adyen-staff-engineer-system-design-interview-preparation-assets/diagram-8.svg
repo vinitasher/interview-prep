@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Access model and agent guardrails" class="dg" role="img" viewbox="0 0 920 500">
+<text class="h" x="16" y="22">WHO + WHERE: ROLE x SCOPE</text>
+<rect class="bk" height="44" rx="8" width="240" x="30" y="34"></rect>
+<text x="150.0" y="60.0">Company account</text>
+<rect class="b" height="44" rx="8" width="110" x="30" y="96"></rect>
+<text x="85.0" y="122.0">Merchant EU</text>
+<rect class="b" height="44" rx="8" width="110" x="160" y="96"></rect>
+<text x="215.0" y="122.0">Merchant US</text>
+<rect class="b" height="50" rx="8" width="110" x="30" y="158"></rect>
+<text x="85.0" y="180.0">Stores</text>
+<text class="s" x="85.0" y="196.0">region = EMEA</text>
+<rect class="b" height="50" rx="8" width="110" x="160" y="158"></rect>
+<text x="215.0" y="180.0">Stores</text>
+<text class="s" x="215.0" y="196.0">region = NA</text>
+<rect class="b" height="44" rx="8" width="240" x="30" y="226"></rect>
+<text x="150.0" y="252.0">Terminals (inherit settings)</text>
+<path class="ln" d="M85,78 L85,96"></path>
+<path class="ln" d="M215,78 L215,96"></path>
+<path class="ln" d="M85,140 L85,158"></path>
+<path class="ln" d="M215,140 L215,158"></path>
+<path class="ln" d="M85,208 L85,226"></path>
+<path class="ln" d="M215,208 L215,226"></path>
+<rect class="b" height="86" rx="8" width="240" x="30" y="300"></rect>
+<text x="150.0" y="347.0"></text>
+<text x="150" y="322">Role binding</text>
+<text class="s" x="150" y="342">principal + role + scope + expiry</text>
+<text class="s" x="150" y="358">SSO groups + SCIM provisioning</text>
+<text class="s" x="150" y="374">delegated admin, never above own scope</text>
+<text class="h" x="310" y="22">AGENT REQUEST: EVERY LAYER ENFORCED OUTSIDE THE MODEL</text>
+<rect class="b" height="46" rx="8" width="400" x="310" y="34"></rect>
+<text x="510.0" y="54.0">1  Identity</text>
+<text class="s" x="510.0" y="70.0">agent is its own principal, acts for a named human</text>
+<rect class="b" height="46" rx="8" width="400" x="310" y="88"></rect>
+<text x="510.0" y="108.0">2  Permissions</text>
+<text class="s" x="510.0" y="124.0">agent grant ∩ delegating human's grant</text>
+<path class="ln" d="M510,80 L510,88"></path>
+<rect class="bk" height="46" rx="8" width="400" x="310" y="142"></rect>
+<text x="510.0" y="162.0">3  Tool exposure</text>
+<text class="s" x="510.0" y="178.0">destructive tools hidden from agents by default</text>
+<path class="ln" d="M510,134 L510,142"></path>
+<rect class="b" height="46" rx="8" width="400" x="310" y="196"></rect>
+<text x="510.0" y="216.0">4  Scope</text>
+<text class="s" x="510.0" y="232.0">every terminal inside the actor's scope</text>
+<path class="ln" d="M510,188 L510,196"></path>
+<rect class="bk" height="46" rx="8" width="400" x="310" y="250"></rect>
+<text x="510.0" y="270.0">5  Blast radius</text>
+<text class="s" x="510.0" y="286.0">max terminals per action and per hour</text>
+<path class="ln" d="M510,242 L510,250"></path>
+<rect class="ba" height="46" rx="8" width="400" x="310" y="304"></rect>
+<text x="510.0" y="324.0">6  Dry run + approval</text>
+<text class="s" x="510.0" y="340.0">human approves the exact plan hash</text>
+<path class="ln" d="M510,296 L510,304"></path>
+<rect class="b" height="46" rx="8" width="400" x="310" y="358"></rect>
+<text x="510.0" y="378.0">7  Waves</text>
+<text class="s" x="510.0" y="394.0">5, then 50, then rest; halt on bad health</text>
+<path class="ln" d="M510,350 L510,358"></path>
+<rect class="b" height="46" rx="8" width="400" x="310" y="412"></rect>
+<text x="510.0" y="432.0">8  Audit + circuit breaker</text>
+<text class="s" x="510.0" y="448.0">unusual volume pauses agent credentials</text>
+<path class="ln" d="M510,404 L510,412"></path>
+<rect class="ba" height="46" rx="8" width="150" x="740" y="34"></rect>
+<text x="815.0" y="54.0">Agent request</text>
+<text class="s" x="815.0" y="70.0">e.g. reset 3,000</text>
+<path class="ln" d="M740,57 L710,57"></path>
+<rect class="bk" height="46" rx="8" width="150" x="740" y="422"></rect>
+<text x="815.0" y="442.0">Execute + log</text>
+<text class="s" x="815.0" y="458.0">actor + on-behalf-of</text>
+<path class="ln" d="M710,445 L740,445"></path>
+<rect class="b" height="70" rx="8" width="150" x="740" y="230"></rect>
+<text x="815.0" y="262.0">Denied</text>
+<text class="s" x="815.0" y="278.0">“use bulk flow”</text>
+<path class="lnd" d="M710,251 L740,265"></path>
+</svg>

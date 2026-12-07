@@ -1,0 +1,24 @@
+flowchart TB
+    Client["Web / app client &mdash; AG-UI events over SSE"]
+    subgraph Host["Trip-planning host agent: one isolated graph per brand, compiled at startup"]
+        direction LR
+        TR["1. trip_refresh<br/>trip state + budget"] --> SH["2. signal_handler<br/>click signals"] --> AG["3. agent<br/>model-driven loop"] --> OL["4. outline<br/>conversation summary"]
+    end
+    MW["Middleware on every model / tool call<br/>prompt composition &bull; skill disclosure (read skill = unlock its tools)<br/>tool visibility &bull; tool deadlines (60s) &bull; artifacts + entity cache &bull; inline elicitation"]
+    subgraph Deps["Dependencies"]
+        direction LR
+        TOOLS["MCP tools (allowlisted)<br/>lodging search<br/>content selection<br/>flight insights*"]
+        EXP["A2A specialists<br/>property expert<br/>activity expert"]
+        GW["Shared LLM gateway<br/>allowlisted models"]
+        CP[("Postgres checkpointer<br/>per-thread state")]
+        LTM[("Long-term memory<br/>write / read / inject flags")]
+    end
+    NOTE["* flight tools are not even bound in the hotel-only brand's graph:<br/>isolation by construction, not runtime checks"]
+    Client <--> Host
+    AG -.- MW
+    MW --> TOOLS
+    MW --> EXP
+    MW --> GW
+    MW <--> CP
+    MW -.-> LTM
+    TOOLS ~~~ NOTE

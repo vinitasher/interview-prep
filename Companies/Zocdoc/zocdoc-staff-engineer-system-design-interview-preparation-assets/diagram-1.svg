@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Appointment booking architecture" class="dg" role="img" viewbox="0 0 900 500">
+<defs><marker id="ar" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="h" x="16" y="22">CLIENTS</text>
+<rect class="b" height="38" rx="6" width="130" x="16" y="32"></rect><text x="81" y="55">Patient app / web</text>
+<rect class="ba" height="38" rx="6" width="130" x="16" y="80"></rect><text x="81" y="103">AI agents (MCP)</text>
+<rect class="ba" height="38" rx="6" width="130" x="16" y="128"></rect><text x="81" y="151">Zo phone assistant</text>
+<rect class="b" height="38" rx="6" width="110" x="186" y="80"></rect><text x="241" y="98">API gateway</text><text class="s" x="241" y="112">auth, quotas</text>
+<path class="ln" d="M146,51 L186,92"></path><path class="ln" d="M146,99 L186,99"></path><path class="ln" d="M146,147 L186,106"></path>
+<text class="h" x="330" y="22">READ PATH (fast, slightly stale)</text>
+<rect class="b" height="40" rx="6" width="150" x="330" y="32"></rect><text x="405" y="50">Availability API</text><text class="s" x="405" y="64">stateless</text>
+<rect class="b" height="40" rx="6" width="160" x="520" y="32"></rect><text x="600" y="50">Availability cache</text><text class="s" x="600" y="64">provider-day, asOf</text>
+<path class="ln" d="M296,92 L330,58"></path><path class="ln" d="M480,52 L520,52"></path>
+<rect class="b" height="40" rx="6" width="160" x="720" y="32"></rect><text x="800" y="50">Availability builder</text><text class="s" x="800" y="64">rules − blocks − ledger</text>
+<path class="ln" d="M720,52 L680,52"></path>
+<text class="h" x="330" y="128">WRITE PATH (exact)</text>
+<rect class="bk" height="48" rx="6" width="150" x="330" y="138"></rect><text x="405" y="158">Booking service</text><text class="s" x="405" y="174">holds, state machine</text>
+<path class="ln" d="M296,106 L330,150"></path>
+<rect class="bk" height="66" rx="6" width="150" x="330" y="226"></rect><text x="405" y="246">DynamoDB</text><text class="s" x="405" y="262">SlotLedger, Holds,</text><text class="s" x="405" y="276">Appointments, Idempotency</text>
+<path class="ln" d="M405,186 L405,226"></path>
+<rect class="b" height="48" rx="6" width="160" x="520" y="138"></rect><text x="600" y="158">Integration gateway</text><text class="s" x="600" y="174">per-EHR adapters</text>
+<path class="ln" d="M480,162 L520,162"></path>
+<rect class="b" height="34" rx="6" width="160" x="720" y="122"></rect><text x="800" y="144">Zocdoc-native calendar</text>
+<rect class="b" height="34" rx="6" width="160" x="720" y="166"></rect><text x="800" y="188">EHR / PM systems (175+)</text>
+<path class="ln" d="M680,155 L720,140"></path><path class="ln" d="M680,170 L720,182"></path>
+<rect class="b" height="66" rx="6" width="160" x="520" y="226"></rect><text x="600" y="246">Change stream</text><text class="s" x="600" y="262">DynamoDB Streams /</text><text class="s" x="600" y="276">outbox → Kinesis</text>
+<path class="ln" d="M480,259 L520,259"></path>
+<rect class="b" height="66" rx="6" width="160" x="720" y="226"></rect><text x="800" y="246">EHR sync ingest</text><text class="s" x="800" y="262">webhooks, polling,</text><text class="s" x="800" y="276">on-prem agents</text>
+<path class="ln" d="M800,200 L800,226"></path><path class="ln" d="M720,270 L680,270"></path>
+<path class="lnd" d="M680,240 C700,200 700,100 760,72"></path>
+<rect class="b" height="44" rx="6" width="150" x="330" y="340"></rect><text x="405" y="358">Reconciler</text><text class="s" x="405" y="373">PENDING, drift</text>
+<path class="lnd" d="M405,292 L405,340"></path><path class="lnd" d="M480,352 C506,352 500,178 520,178"></path>
+<rect class="b" height="44" rx="6" width="160" x="520" y="340"></rect><text x="600" y="358">SNS / SQS fan-out</text><text class="s" x="600" y="373">per consumer queue</text>
+<path class="ln" d="M600,292 L600,340"></path>
+<rect class="b" height="30" rx="6" width="160" x="720" y="318"></rect><text x="800" y="338">Notifications</text>
+<rect class="b" height="30" rx="6" width="160" x="720" y="356"></rect><text x="800" y="376">Billing (new-patient fee)</text>
+<rect class="b" height="30" rx="6" width="160" x="720" y="394"></rect><text x="800" y="414">Analytics / search</text>
+<path class="ln" d="M680,355 L720,333"></path><path class="ln" d="M680,362 L720,371"></path><path class="ln" d="M680,370 L720,405"></path>
+<text class="s" style="text-anchor:start" x="200" y="455">Solid amber = must be exactly right. Dashed purple = new booking channels. Dashed arrows = asynchronous.</text>
+<text class="s" style="text-anchor:start" x="200" y="475">Every change (ours or the EHR's) lands on one stream; the builder updates availability from that single stream.</text>
+</svg>

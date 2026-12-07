@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant U as Traveler (client)
+    participant W as Wire layer (AG-UI)
+    participant G as Graph runtime
+    participant M as Model
+    participant E as Elicitation middleware
+    participant C as Checkpointer
+    U->>W: message
+    W->>G: run turn
+    G->>M: model call
+    M-->>E: tool call ask_user_input (pick one / pick any / rank + free text)
+    E->>G: interrupt()
+    G->>C: checkpoint paused run
+    G-->>W: __interrupt__
+    W-->>U: TOOL_CALL_START / ARGS / END rendered as inline question card
+    Note over W,E: Emission lives in the wire layer, not the middleware:<br/>interrupt() re-runs its node on resume, so earlier side effects would fire twice
+    U->>W: answer (or dismiss)
+    W->>W: decide this turn resumes the paused run
+    W->>G: run trip_refresh by hand, then Command(resume=answer)
+    G->>C: load checkpoint
+    E->>G: append synthetic ToolMessage with the answer
+    Note over E: Dismiss: tool result first, then the user's HumanMessage.<br/>A pending call must always be resolved or the next model call 400s.
+    G->>M: continue the same plan with the answer
+    M-->>W: response stream
+    W-->>U: answer

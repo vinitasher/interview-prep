@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Workflow engine architecture" class="dg" role="img" viewbox="0 0 920 470">
+<text class="h" x="16" y="22">TRIGGERS</text>
+<rect class="b" height="50" rx="8" width="250" x="30" y="32"></rect><text x="155" y="54">HR write: terminate Sam</text><text class="s" x="155" y="71">graph row + outbox row, one transaction</text>
+<rect class="b" height="50" rx="8" width="250" x="320" y="32"></rect><text x="445" y="54">Scheduler</text><text class="s" x="445" y="71">effective dates, waits, retry timers</text>
+<rect class="b" height="50" rx="8" width="280" x="610" y="32"></rect><text x="750" y="54">External webhooks</text><text class="s" x="750" y="71">connected apps, ATS, device MDM</text>
+<rect class="bk" height="40" rx="8" width="860" x="30" y="110"></rect><text x="460" y="135">Event bus (partitioned by company) · at-least-once · event IDs</text>
+<path class="ln" d="M155,82 L155,110"></path><path class="ln" d="M445,82 L445,110"></path><path class="ln" d="M750,82 L750,110"></path>
+<text class="h" x="16" y="178">ORCHESTRATION</text>
+<rect class="b" height="56" rx="8" width="250" x="30" y="188"></rect><text x="155" y="210">Trigger matcher</text><text class="s" x="155" y="228">event → matching definitions</text>
+<rect class="bk" height="56" rx="8" width="250" x="320" y="188"></rect><text x="445" y="210">Workflow orchestrator</text><text class="s" x="445" y="228">durable state machine per run</text>
+<rect class="b" height="56" rx="8" width="280" x="610" y="188"></rect><text x="750" y="210">Run store (sharded by company)</text><text class="s" x="750" y="228">runs, steps, timers</text>
+<path class="ln" d="M155,150 L155,188"></path><path class="ln" d="M280,216 L320,216"></path><path class="ln" d="M570,216 L610,216"></path>
+<text class="h" x="16" y="272">EXECUTION</text>
+<rect class="b" height="50" rx="8" width="400" x="30" y="282"></rect><text x="230" y="304">Task queues: one per app per company tier</text><text class="s" x="230" y="321">weighted fair scheduling, per-app token buckets</text>
+<path class="ln" d="M445,244 L330,282"></path>
+<rect class="b" height="50" rx="8" width="190" x="30" y="360"></rect><text x="125" y="382">Internal actions</text><text class="s" x="125" y="399">payroll, devices, cards</text>
+<rect class="b" height="50" rx="8" width="190" x="240" y="360"></rect><text x="335" y="382">Connector workers</text><text class="s" x="335" y="399">Google, Slack, GitHub…</text>
+<path class="ln" d="M125,332 L125,360"></path><path class="ln" d="M335,332 L335,360"></path>
+<rect class="b" height="50" rx="8" width="200" x="470" y="282"></rect><text x="570" y="304">Human tasks inbox</text><text class="s" x="570" y="321">approvals, laptop return</text>
+<rect class="ba" height="50" rx="8" width="200" x="690" y="282"></rect><text x="790" y="304">AI remediation agent</text><text class="s" x="790" y="321">diagnose failed steps</text>
+<path class="ln" d="M500,244 L560,282"></path>
+<path class="lnd" d="M430,372 L450,372 L450,264 L400,264 L400,244"></path><text class="s" x="415" y="276">result</text>
+<rect class="b" height="50" rx="8" width="420" x="470" y="360"></rect><text x="680" y="382">Run history UI · alerts on SLA breach · audit log</text><text class="s" x="680" y="399">"Sam: 18 of 20 steps done, GitHub retrying"</text>
+<rect class="b" height="38" rx="8" width="860" x="30" y="420"></rect><text x="460" y="444">Connector call log: idempotency key → response, so a retried call returns the saved result</text>
+</svg>

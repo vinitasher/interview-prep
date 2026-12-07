@@ -1,0 +1,42 @@
+flowchart TB
+    REQ["Turn starts"]
+    subgraph Init["Parallel init, barrier before routing"]
+        direction LR
+        FI["fetch_itinerary<br/>system of record"]
+        LTMR["ltm_retrieval<br/>once per session, 5s timeout"]
+        PV["personalization context"]
+    end
+    BAR{"route_after_init<br/>waits for all three"}
+    AGENT["Agent loop"]
+    REQ --> FI & LTMR & PV
+    FI --> BAR
+    LTMR --> BAR
+    PV --> BAR
+    BAR --> AGENT
+
+    subgraph STM["1. Short-term: conversation state"]
+        direction TB
+        CK[("Postgres checkpointer<br/>per thread")]
+        CH["Checkpointed channels survive compaction:<br/>artifacts, entity cache, unlocked skills,<br/>sub-agent sessions, planning history"]
+        MSG["Message history<br/>can be summarized / compacted"]
+        WR["Wrappers: metrics (Datadog), then traces"]
+        WR --> CK
+        CH --- CK
+        MSG --- CK
+    end
+    subgraph LTM["2. Long-term: user preferences"]
+        direction TB
+        FL["Flags: inject implies read implies write<br/>prod = write only, test = write + read"]
+        ST[("Memory store<br/>preference strategy")]
+        FL --> ST
+    end
+    subgraph SOR["3. System of record: never copied into memory"]
+        direction TB
+        TRIP[("Trip / booking services")]
+    end
+    AGENT <--> STM
+    LTMR -. "timeout or error: metric, continue without memory" .-> ST
+    AGENT -. "write turns (if enabled)" .-> ST
+    FI --> TRIP
+    VER["Versioned, additive records:<br/>unknown keys ignored, newer versions skipped,<br/>so rollbacks stay safe"]
+    VER -.- CH

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Agent booking platform" class="dg" role="img" viewbox="0 0 900 230">
+<defs><marker id="ar2" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"></path></marker></defs>
+<rect class="ba" height="40" rx="6" width="150" x="16" y="40"></rect><text x="91" y="58">AI agents</text><text class="s" x="91" y="73">Gemini, Amazon, Instinct</text>
+<rect class="b" height="40" rx="6" width="150" x="16" y="120"></rect><text x="91" y="145">Patient (consent screen)</text>
+<rect class="b" height="60" rx="6" width="150" x="210" y="70"></rect><text x="285" y="94">OAuth + agent registry</text><text class="s" x="285" y="112">scopes, expiry, revocation</text>
+<rect class="ba" height="60" rx="6" width="150" x="400" y="70"></rect><text x="475" y="94">MCP server</text><text class="s" x="475" y="112">schemas, quotas, audit</text>
+<rect class="bk" height="40" rx="6" width="140" x="590" y="40"></rect><text x="660" y="65">Search + availability</text>
+<rect class="bk" height="40" rx="6" width="140" x="590" y="120"></rect><text x="660" y="145">Booking service (D1)</text>
+<rect class="b" height="40" rx="6" width="124" x="760" y="80"></rect><text x="822" y="105">Audit log + billing</text>
+<path d="M166,60 L210,92" marker-end="url(#ar2)" style="stroke:var(--muted);fill:none;stroke-width:1.4"></path>
+<path d="M166,140 L210,112" marker-end="url(#ar2)" style="stroke:var(--muted);fill:none;stroke-width:1.4"></path>
+<path d="M360,100 L400,100" marker-end="url(#ar2)" style="stroke:var(--muted);fill:none;stroke-width:1.4"></path>
+<path d="M550,90 L590,62" marker-end="url(#ar2)" style="stroke:var(--muted);fill:none;stroke-width:1.4"></path>
+<path d="M550,110 L590,138" marker-end="url(#ar2)" style="stroke:var(--muted);fill:none;stroke-width:1.4"></path>
+<path d="M730,140 L760,108" marker-end="url(#ar2)" style="stroke:var(--muted);fill:none;stroke-width:1.3;stroke-dasharray:4 3"></path>
+<text class="s" x="450" y="200">Same booking service, same guarantees. New: identity, consent, quotas, audit.</text>
+</svg>
