@@ -254,7 +254,7 @@ Result We fixed and backfilled the data within the week, hit the adoption goal, 
 
 Learning Say no early and in writing. People handle a clear no much better than a vague yes.
 
-#### 17 How do you balance new features with tech debt and reliability? STAR story
+### 17 How do you balance new features with tech debt and reliability? STAR story
 
 I don't treat it as a separate budget fight. I tie reliability work to customer or business risk, the same way features are tied to customer value.
 

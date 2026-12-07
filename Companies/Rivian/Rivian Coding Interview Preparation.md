@@ -150,7 +150,7 @@ class LRUCache {
 }
 ```
 
-#### First bad OTA build, and search a rotated array Must know Binary search
+### First bad OTA build, and search a rotated array Must know Binary search
 
 Why Rivian might ask it
 
@@ -215,7 +215,7 @@ class FirstBadBuild {
 }
 ```
 
-##### Parse telemetry and report per-vehicle stats Must know Parsing, hash map, defensive input
+### Parse telemetry and report per-vehicle stats Must know Parsing, hash map, defensive input
 
 Why Rivian might ask it
 
@@ -283,7 +283,7 @@ class TelemetryParser {
 }
 ```
 
-###### Merge intervals and find free calendar slots Must know Sorting + sweep
+### Merge intervals and find free calendar slots Must know Sorting + sweep
 
 Why Rivian might ask it
 
@@ -350,7 +350,7 @@ class MergeIntervals {
 }
 ```
 
-###### Rate limiter for assistant tool calls (token bucket) Must know Concurrency, design-style
+### Rate limiter for assistant tool calls (token bucket) Must know Concurrency, design-style
 
 Why Rivian might ask it
 
@@ -422,7 +422,7 @@ class TokenBucket {
 }
 ```
 
-###### Top K most frequent diagnostic codes Likely Hash map + heap
+### Top K most frequent diagnostic codes Likely Hash map + heap
 
 Why Rivian might ask it
 
@@ -473,7 +473,7 @@ class TopKCodes {
 }
 ```
 
-###### Minimum charging stops on a road trip Likely (DP) Greedy + heap, or DP
+### Minimum charging stops on a road trip Likely (DP) Greedy + heap, or DP
 
 Why Rivian might ask it
 
@@ -535,7 +535,7 @@ class ChargingStops {
 }
 ```
 
-###### Order OTA module updates by dependency Likely Graph, topological sort
+### Order OTA module updates by dependency Likely Graph, topological sort
 
 Why Rivian might ask it
 
@@ -598,7 +598,7 @@ class OtaUpdateOrder {
 }
 ```
 
-###### Shortest drive time between two places Likely Graph, Dijkstra
+### Shortest drive time between two places Likely Graph, Dijkstra
 
 Why Rivian might ask it
 
@@ -657,7 +657,7 @@ class RouteDijkstra {
 }
 ```
 
-###### Sliding window: longest unique substring, and window max Likely Two pointers, monotonic deque
+### Sliding window: longest unique substring, and window max Likely Two pointers, monotonic deque
 
 Why Rivian might ask it
 
@@ -716,7 +716,7 @@ class SlidingWindow {
 }
 ```
 
-###### Time-based key-value store for vehicle signals Likely TreeMap floor lookup
+### Time-based key-value store for vehicle signals Likely TreeMap floor lookup
 
 Why Rivian might ask it
 
@@ -765,7 +765,7 @@ class TimeMap {
 }
 ```
 
-###### Design-style: in-car assistant tool router Must know for an AI role OOP, validation, safety policy, timeouts
+### Design-style: in-car assistant tool router Must know for an AI role OOP, validation, safety policy, timeouts
 
 Why Rivian might ask it
 
@@ -858,7 +858,7 @@ class ToolRouter {
 }
 ```
 
-###### Valid brackets Warm-up Stack
+### Valid brackets Warm-up Stack
 
 Why Rivian might ask it
 
@@ -900,7 +900,7 @@ class Brackets {
 }
 ```
 
-###### Implement a sort from scratch (merge sort) Warm-up Divide and conquer
+### Implement a sort from scratch (merge sort) Warm-up Divide and conquer
 
 Why Rivian might ask it
 
@@ -1003,15 +1003,15 @@ Short read-aloud answers in case the coding interviewer goes one level into the 
 
 > The model proposes and the system decides. Every vehicle function is a typed tool with a schema, and a router validates arguments, checks the vehicle state, for example blocking video while driving, and asks for confirmation on high-impact actions. Calls have timeouts and idempotency keys, results go back to the model as data, and every step is traced with one request ID. Then I gate releases on an evaluation set that checks the right tool was called with the right arguments across multi-turn conversations.
 
-#### On-device versus cloud models?
+### On-device versus cloud models?
 
 > On R2 the assistant can run fully offline, so I'd route by need: on-device models for vehicle control, wake word and anything that must work without signal or within tight latency; frontier cloud models for open-ended questions and multi-step planning when connected. The important part is one tool contract and one evaluation set across both paths, so behavior doesn't silently differ when the car loses coverage.
 
-##### What is CAN, in one breath?
+### What is CAN, in one breath?
 
 > CAN, the Controller Area Network, is the bus that vehicle electronic control units use to talk to each other. It's a broadcast, priority-based bus: each message has an ID, lower IDs win arbitration, and payloads are small, eight bytes in classic CAN and up to sixty-four in CAN FD. Rivian's newer zonal architecture reduces the number of ECUs and uses Ethernet for higher-bandwidth links, but CAN is still common for control messages. I haven't worked on CAN directly; my side would be the software and AI layers above it.
 
-###### How would you test an assistant before an over-the-air release?
+### How would you test an assistant before an over-the-air release?
 
 > Three layers. Deterministic checks on tool selection and arguments over a golden set of multi-turn conversations, including mid-conversation changes of mind. Model-based judges for answer quality, calibrated against human labels. And a staged rollout: internal fleet, then a small percentage, with online scoring on sampled traces and a fast rollback. That's the platform I built at Expedia, applied to a car.
 

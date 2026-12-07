@@ -103,19 +103,19 @@ Clarifying questions to pick from
 - Security and compliance: PII, PCI, audit requirements?
 - What's explicitly out of scope?
 
-##### Moving to the whiteboard
+#### Moving to the whiteboard
 
 "I'll start with the high-level picture and then go deeper where the risk is. On the left are the clients, web and mobile. Requests go through the API gateway, which handles auth and rate limiting, to the X service. X owns its data in Postgres. Slow or unreliable work goes through a queue to workers. Let me walk one request through it…"
 
 "For the data model, the main table is… keyed by… because the main query is…"
 
-###### Trade-offs and deep dive
+#### Trade-offs and deep dive
 
 "There are two ways to do this. Option one is simpler, but it breaks when… Option two handles that at the cost of… Given our scale and the fact that this is money, I'd pick option two."
 
 "The failure I worry about most is a retry after a timeout, because we don't know whether the first call succeeded. So every write takes an idempotency key, and we store the result against it."
 
-###### Proposing and starting the coding part
+#### Proposing and starting the coding part
 
 "For the coding part, I'd like to implement the X component, because that's where correctness lives. I'll keep it in memory in a single process and mark where the database and the queue would go. Here's the interface I'm thinking of… Does that work?"
 
@@ -298,7 +298,7 @@ Follow-ups
 - *"Multi-region writes?"* Single writer per return (partition by return ID, home region) avoids conflicts; reads are global.
 - *"Add an AI assistant: 'where is my refund?'"* It calls this API as a tool, with the user's identity; it never guesses a date. Explains common delay reasons from a vetted knowledge base (RAG), hands off to an expert if the status is stuck.
 
-##### D2. Design a payment processing system for small businesses
+#### D2. Design a payment processing system for small businesses
 
 Clarify
 
@@ -446,7 +446,7 @@ Follow-ups
 - *"Two servers get the same key at once?"* Unique constraint on the key in the DB: one insert wins, the other reads the row and waits or returns 409 "in progress".
 - *"How long to keep keys?"* 24 hours to 7 days, longer than any client retry window.
 
-###### D3. Design a banking transaction and ledger system (money movement)
+#### D3. Design a banking transaction and ledger system (money movement)
 
 Points that score
 
@@ -568,7 +568,7 @@ public class Ledger {
 }
 ```
 
-###### D4. Design a recurring payment system with flexible schedules (bill pay, subscriptions)
+#### D4. Design a recurring payment system with flexible schedules (bill pay, subscriptions)
 
 Points that score
 
@@ -656,7 +656,7 @@ public class RecurringSchedule {
 }
 ```
 
-###### D5. Design a rate limiter (including VIP tiers)
+#### D5. Design a rate limiter (including VIP tiers)
 
 Clarify
 
@@ -805,7 +805,7 @@ public class TokenBucketRateLimiter {
 }
 ```
 
-###### D6. Design a notification system for overdue invoices (QuickBooks)
+#### D6. Design a notification system for overdue invoices (QuickBooks)
 
 Points that score
 
@@ -906,7 +906,7 @@ public class ReminderScheduler {
 }
 ```
 
-###### D7. Add a caching layer to a Spring API (reported, Staff, March 2026)
+#### D7. Add a caching layer to a Spring API (reported, Staff, March 2026)
 
 Points that score
 
@@ -995,7 +995,7 @@ public class LruTtlCache<K, V> {
 }
 ```
 
-###### D8. Design a tax calculation engine (filing statuses, many rules)
+#### D8. Design a tax calculation engine (filing statuses, many rules)
 
 Points that score
 
@@ -1067,7 +1067,7 @@ public class TaxCalculator {
 }
 ```
 
-###### D9. Design a key generation service (unique base-62 keys)
+#### D9. Design a key generation service (unique base-62 keys)
 
 Points that score
 
@@ -1172,7 +1172,7 @@ public class Base62KeyGenerator {
 }
 ```
 
-###### D10. Build an AI-based service (AI integration in the design)
+#### D10. Build an AI-based service (AI integration in the design)
 
 Reported in several Staff and Principal loops, and in the AI round. Reuse [the invoice-agent design](#design) and say this structure:
 
@@ -1237,7 +1237,7 @@ What I enjoy most is spotting problems that several teams are solving on their o
 
 What draws me to Intuit is that you're doing the same thing for people's money: done-for-you agents in QuickBooks and TurboTax, with experts in the loop. That's where I want to spend the next part of my career.
 
-#### 02. Why Intuit?
+### 02. Why Intuit?
 
 Three reasons. First, **the problem**. Intuit is turning tools people use into agents that do the work for them: reconcile the books, chase the invoice, run payroll, file the taxes. That's the hardest and most valuable version of agentic AI, because the agent touches money and the answer has to be right. It's exactly the problem I've been working on, and I want to do it where the stakes are highest.
 
@@ -1245,13 +1245,13 @@ Second, **the approach**. I like that Intuit doesn't pretend AI does everything.
 
 Third, **the customers**. A hundred million consumers and small businesses, many of them for whom a missed payment or a tax mistake is a real problem. Design for Delight, starting from the customer's pain, is how I like to build. I'd love my work to show up in a small business owner getting paid faster.
 
-##### 03. Why a Staff role, and why leave Expedia now?
+### 03. Why a Staff role, and why leave Expedia now?
 
 I'm at my best close to the code and responsible for the direction of a system. A Staff role lets me do both: own the architecture of something like an agent platform or a money-movement flow, write the hard parts myself, and raise the bar for the teams around it with design reviews and standards.
 
 On timing: I've built the agent and evaluation foundations at Expedia and they're in good hands. Travel is a great domain for agents, but finance is where getting it right matters most and where Intuit is clearly investing. It's a natural next step, not an escape.
 
-###### 04. What do you know about our AI work?
+### 04. What do you know about our AI work?
 
 The core is GenOS, your platform for building agents: your own financial LLMs, which you've said beat general models on accuracy and latency for some accounting workflows, GenUX with routing and handoff to human experts, the agent starter kit, and an evaluation service. On top of it there's the team of AI agents in QuickBooks Online covering accounting, payments, customer and project work, plus a payroll agent and agentic features in Intuit Enterprise Suite. What I find interesting is that you've built evaluation into the platform rather than leaving each team to invent it. That's the exact lesson I learned at Expedia.
 
@@ -1269,7 +1269,7 @@ I sat with three teams during real incidents and watched how they debugged. The 
 
 Mean time to detect and resolve issues dropped by about seventy percent, and it became the first tool on-call engineers opened. What I learned is that the requirement wasn't "better logs". It was "show me what the bot saw". You only find that by watching customers work.
 
-#### 06. Courage: tell me about a time you challenged the direction or changed your own mind
+### 06. Courage: tell me about a time you challenged the direction or changed your own mind
 
 Evaluation platform
 
@@ -1279,7 +1279,7 @@ About six weeks in, I looked at how agent teams actually worked. They iterated o
 
 That took some courage because it meant admitting the first plan was wrong. But adoption went from two pilot teams to more than ten agent teams, and evaluations started running on every pull request. The lesson: be loyal to the outcome, not to your first design.
 
-##### 07. Integrity Without Compromise: tell me about a mistake you owned
+### 07. Integrity Without Compromise: tell me about a mistake you owned
 
 Lost feedback writes
 
@@ -1289,7 +1289,7 @@ I found it when an evaluation dataset came out smaller than expected. It was my 
 
 No decisions had shipped on the bad data, and the reconciliation check has since caught one more problem early. In a finance setting this matters even more: when data is wrong, you say so first and fix it second.
 
-###### 08. Stronger Together: influence without authority
+### 08. Stronger Together: influence without authority
 
 Tracing schema conflict
 
@@ -1299,7 +1299,7 @@ I didn't own either team. I wrote a one-page proposal for a shared schema with j
 
 Both teams adopted it within a sprint, and the contract test runs in both pipelines, so the schema can't drift again. My lesson: make the right thing the easy thing, and do the unglamorous part yourself.
 
-###### 09. We Care and Give Back: how you grow others
+### 09. We Care and Give Back: how you grow others
 
 Mentee and SDK releases
 
@@ -1307,7 +1307,7 @@ When the evaluation SDK took off, I was the bottleneck for releases. One enginee
 
 We wrote the release runbook together, and she added automated compatibility tests that I hadn't thought of. Within a quarter she was the person other teams went to for the SDK, and she presented it at our internal engineering forum. For me the measure of a Staff engineer is how many things keep going well when you're not in the room.
 
-###### 10. Disagreement with a senior leader
+### 10. Disagreement with a senior leader
 
 Gateway fairness
 
@@ -1315,7 +1315,7 @@ A director wanted our shared LLM gateway to serve requests first come, first ser
 
 Rather than argue opinion, I replayed a week of real traffic through both policies in a simulation. First come, first served pushed p99 latency for live chat traffic past our budget during batch runs. I proposed per-tenant quotas with priority for interactive traffic, which was only a little more work. The director agreed once the data was on the table, and we shipped it. We disagreed and decided with evidence, and the relationship was better for it.
 
-###### 11. Biggest failure
+### 11. Biggest failure
 
 Configuration service rollout
 
@@ -1323,7 +1323,7 @@ Early on the configuration service, we pushed a config change that was valid by 
 
 The root cause was mine: I'd designed rollout as all-at-once because config felt low risk. We fixed the immediate issue with a rollback, and then I changed the design: staged rollout by region with automatic health checks, semantic validation rules owners could define, and one-click rollback. We never had a fleet-wide config incident after that. The lesson I carry: anything that changes production behavior, whether code, config or a prompt, deserves progressive delivery.
 
-###### 12. Ambiguity: a project with no clear requirements
+### 12. Ambiguity: a project with no clear requirements
 
 Trip-planning agents
 
@@ -1337,21 +1337,21 @@ I turned the ambiguity into an experiment. I built a model-centered tool-selecti
 
 Three things. First, my work changes what other teams do: the evaluation platform is used by more than ten agent teams, the micro-frontend platform by more than fifty. Second, I set direction across teams: the shared trace schema, the gateway fairness policy, the move to evaluation in CI. Those were decisions for the organization, not for my backlog. Third, I still ship the hardest parts myself, and I grow people who can own them after me. A senior engineer delivers a great system. A Staff engineer makes several teams better at delivering theirs. That's what I've been doing for the past several years.
 
-#### 14. Walk me through your most complex project
+### 14. Walk me through your most complex project
 
 The trip-planning agents. A traveler talks to a supervisor agent that understands the goal, then hands off to specialist agents, for flights, lodging and activities, using agent-to-agent handoffs. Each specialist chooses its own tools, like search, pricing and availability, and we stream partial results back so the traveler isn't staring at a spinner.
 
 Three hard parts. One, **memory**: short-term memory for the conversation and long-term memory for preferences, kept separate so a single conversation can't corrupt a traveler's profile. Two, **elicitation**: knowing when to ask a clarifying question instead of guessing dates or budget. Three, **trust**: anything with money, like holding a price or booking, goes through deterministic checks and explicit confirmation, never the model alone. Every change is gated by the evaluation platform, so we know before launch whether quality went up or down.
 
-##### 15. How do you work with product and design?
+### 15. How do you work with product and design?
 
 I like to be in the problem early. I join customer research or watch session replays, I turn fuzzy goals into something we can measure, and I bring options with costs rather than a single answer. For AI features specifically, I push to define the evaluation together with product before we build: what does "good" look like, what's unacceptable. That turns a lot of late debates into an early, cheap conversation.
 
-###### 16. How do you use AI tools in your own engineering?
+### 16. How do you use AI tools in your own engineering?
 
 Every day. I use a coding agent for implementation drafts, tests, refactors and first-pass reviews, and for reading unfamiliar code. But I own every line that ships. I review AI output the way I'd review a new team member's code: I check edge cases, concurrency and error handling, and I make the agent write tests first so I can see what it thinks the behavior is. Once it proposed a retry that would have double-written a record, which a test caught. So for my team the rule is: AI makes us faster, tests and review keep us correct.
 
-###### 17. What would your first 90 days look like?
+### 17. What would your first 90 days look like?
 
 The first month is learning: the customers, the systems, the on-call pain, and the current agent quality metrics. I'd ship a small fix in the first two weeks to learn the path to production. The second month I'd pick one high-leverage problem with the team, for example evaluation coverage for an agent or a reliability gap in a money-movement flow, and write a short design. By the third month, I'd want that delivered and a clear technical roadmap for the next two quarters that the team and my manager both believe in.
 
@@ -1365,11 +1365,11 @@ Retrieval-augmented generation means you fetch relevant facts at request time an
 
 I use RAG when knowledge changes often or must be traceable, like tax rules or a company's policies. I use fine-tuning when I need a behavior or format, not facts. And for user-specific data, like a customer's invoices, I don't use a vector index at all: I give the agent a tool that queries the system of record, with access control, because those numbers must be exact.
 
-#### 19. What do temperature and the system prompt do?
+### 19. What do temperature and the system prompt do?
 
 Temperature controls randomness when the model picks the next token. Near zero it almost always picks the most likely token, which I want for extraction, classification, tool calls and anything financial. Higher, around 0.7, gives variety for drafting text like an email. The system prompt sets the model's role, rules and output format, and it takes priority over the user message. In production I version system prompts like code, review them, and run the evaluation suite on every change, because a one-word prompt change can move quality.
 
-##### 20. Write a prompt that always returns a JSON API body (and the code around it)
+### 20. Write a prompt that always returns a JSON API body (and the code around it)
 
 No prompt alone can guarantee JSON, so I use three layers. One, the provider's structured output or JSON mode with a schema, at temperature zero. Two, a prompt with the exact schema, an example, and an explicit "if something is missing, return an error object" path so it never invents values. Three, code that parses strictly, validates every field, checks facts like the amount against our database, retries with a repair message that says what was wrong, and fails closed to a template after a bounded number of tries.
 
@@ -1474,7 +1474,7 @@ public class StructuredOutput {
 }
 ```
 
-###### 21. A model's accuracy dropped from 95% to 10% in production. How do you debug it?
+### 21. A model's accuracy dropped from 95% to 10% in production. How do you debug it?
 
 A drop that sharp is almost never the model getting worse. It's usually a **pipeline or data problem**, so I'd check in this order.
 
@@ -1482,25 +1482,25 @@ First, **what changed**: deploys, model version, feature pipeline, an upstream s
 
 Meanwhile, I'd mitigate: roll back to the last good version or route to a fallback. And afterwards, add monitors on input distributions and prediction distributions, so we catch it in hours, not weeks.
 
-###### 22. How do you evaluate an AI agent?
+### 22. How do you evaluate an AI agent?
 
 At three levels. **Component**: did it pick the right tool with the right arguments, did retrieval find the right documents. These are mostly deterministic checks. **Conversation**: did it complete the task, how many turns, did it ask when it should have, was it grounded, was it safe. That uses LLM judges, and I calibrate them against human labels before I trust them. **Production**: sample real traces, score them with the same evaluators, and watch business metrics like completion and escalation rate.
 
 The key is that the same evaluators run in a developer's notebook, in CI as a quality gate, and on production traces. That's what I built at Expedia, and it's the same idea as your GenOS evaluation service.
 
-###### 23. How do you validate AI-generated code and keep it reviewable?
+### 23. How do you validate AI-generated code and keep it reviewable?
 
 I treat it like code from a fast but new teammate. Small, focused changes, never a thousand-line drop. Tests first, so the behavior is explicit and reviewable. I pay special attention to the things models get subtly wrong: concurrency, retries and idempotency, error paths, security like injection and secrets, and anything with money or dates. Static analysis and the normal CI gates still apply. And the author who submits it owns it: "the AI wrote it" is never a reason it's wrong.
 
-###### 24. How do you stop an agent from hallucinating or doing something harmful with financial data?
+### 24. How do you stop an agent from hallucinating or doing something harmful with financial data?
 
 Defense in depth. Ground the model in tools that read the system of record, not in its memory. Make every action a tool with a typed schema, and validate the arguments in code against the real data. Use allow-lists of what the agent can do per tenant, and require human approval above a risk threshold, like a payment over a set amount. Make actions idempotent so retries are safe. Guard against prompt injection, especially from content like an invoice description or an email, by treating it as data and never letting it change permissions. And keep a full audit trail, so every action is explainable to the customer and to an auditor.
 
-###### 25. How would you add an LLM endpoint to an existing Spring Boot service?
+### 25. How would you add an LLM endpoint to an existing Spring Boot service?
 
 I'd add a thin controller with a request DTO validated by Bean Validation, and a service that owns the prompt template, calls the model through a client interface so I can swap providers and mock it in tests, and validates the structured output, like the JSON example above. Around it: a timeout and a circuit breaker, because model latency has a long tail; streaming with server-sent events if the response is long; caching for repeated requests; rate limits per tenant; and logging the prompt version, model, token counts and latency for cost and debugging. Personal data is masked before it leaves our boundary.
 
-###### 26. Rapid-fire AI definitions
+### 26. Rapid-fire AI definitions
 
 - **Embedding:** a vector that represents meaning, so similar text is close together.
 - **Hallucination:** fluent but unsupported output. Fix with grounding, citations, refusal paths and evaluation.
@@ -1621,7 +1621,7 @@ public class ReminderAgentTools {
 }
 ```
 
-#### 28. Other design prompts reported at Intuit (short answers)
+### 28. Other design prompts reported at Intuit (short answers)
 
 **Role-based data visibility** (e.g. accountant sees some clients, owner sees all): model tenants, users, roles and resource grants; enforce in one authorization service (policy as code, e.g. OPA or Cedar style), cache decisions with short TTLs, filter at the query layer with tenant_id on every row, and audit every access. For AI: the agent acts with the user's permissions, never a super-user.
 

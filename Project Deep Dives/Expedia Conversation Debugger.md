@@ -180,31 +180,31 @@ Conversation data includes names, bookings and sometimes payment details. **Reda
 - **Reflection**
   - [How does this relate to your later agent work?](#how-does-this-relate-to-your-later-agent-work)
 
-#### Why not use your existing logging and tracing tools?
+### Why not use your existing logging and tracing tools?
 
 Related section · [Structured decision events, not more logs](#1-structured-decision-events-not-more-logs)
 
 They answered "which request was slow or failed." We needed "what did the agent **understand and decide**, turn by turn," and **rules across a whole conversation**. Generic tools didn't model a conversation, so we built a thin layer on top of the same infrastructure: Kafka, Elasticsearch and Grafana.
 
-##### How do you keep it cheap at two million turns a day?
+### How do you keep it cheap at two million turns a day?
 
 Related section · [Architecture](#architecture)
 
 Events are **compact and structured**, payloads are **truncated and redacted**, and retention is **thirty days**, with aggregates kept longer. Elasticsearch indexes are **daily** so old data drops cheaply.
 
-###### How do you avoid alert fatigue?
+### How do you avoid alert fatigue?
 
 Related section · [Journey-level rules](#2-journey-level-rules)
 
 Rules alert on **rates and journeys**, not single events, with thresholds tuned per skill. Every alert links straight to **example conversations** in the debugger, so whoever's on call can confirm it in a minute.
 
-###### How do you handle PII?
+### How do you handle PII?
 
 Related section · [Privacy by default](#4-privacy-by-default)
 
 Redaction **at the source** in the library, **masking by default** in the UI, **audited unmasking** with a reason, role-based access, and **thirty-day retention**.
 
-###### How does this relate to your later agent work?
+### How does this relate to your later agent work?
 
 Related section · [What I'd do differently](#what-id-do-differently)
 

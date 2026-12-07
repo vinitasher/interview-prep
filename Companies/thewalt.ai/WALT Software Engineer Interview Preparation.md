@@ -78,7 +78,7 @@ Beyond customer-facing products, a big part of my role was building reusable fou
 
 What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. That's why WALT caught my attention: you've designed the product so the model never gets to be wrong about the SQL.
 
-#### Why WALT?
+### Why WALT?
 
 Two reasons: the problem and the architecture.
 
@@ -88,13 +88,13 @@ The architecture is what convinced me. Most text-to-SQL products let the model w
 
 Likely follow-up: "What do you know about our product?" Say: five agents, Ingestor, Transformer, Reasoner, Operator and Governor; ReasonBase is the data context graph; the Reasoner is exposed over MCP; nightly evaluation improves accuracy without retraining. "The part I'd want to understand first is where the 5% of wrong answers come from today."
 
-##### Why leave Expedia for a small startup?
+### Why leave Expedia for a small startup?
 
 Expedia gave me scale and a lot of production lessons, but at a large company the AI system is one feature among many and decisions move slowly. At WALT the AI system is the product, and one engineer's decisions show up in a customer's numbers the same week. I've built the foundation I set out to build at Expedia, the agent patterns and the evaluation platform are running and owned by other teams now, so this is the right time to bring those lessons somewhere they matter more.
 
 Follow-up: "Are you OK with no process and a lot of ambiguity?" Say: "Yes. My best work at Expedia started without a spec: nobody asked for a shared evaluation platform, I saw five teams solving the same problem badly and built it. I'd rather have ambiguity and ownership than a clear ticket I don't own."
 
-###### What are you looking for?
+### What are you looking for?
 
 Hands-on ownership of a hard, product-critical AI problem, close to customers. I want to write the core code, not just review designs, and I want a short line between what I ship and a number a customer cares about, like accuracy of answers or time to a report. WALT checks both.
 
@@ -126,7 +126,7 @@ Hands-on ownership of a hard, product-critical AI problem, close to customers. I
 
 Follow-ups: "How do you trust an LLM judge?" Calibrate on a few hundred human-labelled cases, measure agreement, pin the judge model and prompt version, and rerun calibration when either changes. "Why a library?" Adoption: teams adopt what runs in their own pipeline today; a service can come later for the shared state.
 
-#### Trip-planning agents: how did you make tool use reliable? (about 2 minutes)
+### Trip-planning agents: how did you make tool use reliable? (about 2 minutes)
 
 When I joined, the original design was mostly deterministic routing. I implemented the move to a **model-centred tool-selection workflow**: the model sees typed tool descriptions and chooses which tool to call and with what arguments. But the model never executes anything directly. The runtime validates arguments against a schema, checks business rules, like the dates being in the future and the destination being one we can book, and only then calls the service. If validation fails, the error goes back to the model as an observation so it can correct itself, with a step limit so it can't loop.
 
@@ -134,7 +134,7 @@ To decide whether the new workflow was actually better, I built a **comparison p
 
 The WALT parallel is direct. Your LLM fills in intent; the context graph and AST compiler are the validation and execution layer. The model can be wrong about wording, but it can't be wrong about a join.
 
-##### Oracle Digital Assistant: entity resolution (about 90 seconds)
+### Oracle Digital Assistant: entity resolution (about 90 seconds)
 
 At Oracle, I was an architect on Oracle Digital Assistant, an enterprise chatbot platform. Every conversation came down to two things: what does the user want, the intent, and which specific things are they talking about, the entities. Users never type values the way the database stores them, so we had value lists with synonyms, fuzzy matching, and a rule that when two values were close we asked the user instead of guessing. Guessing a wrong filter value is worse than asking, because the answer looks confident and is wrong.
 
@@ -150,19 +150,19 @@ With a deterministic engine, the model only has to get the intent right: which m
 
 The trade-off is coverage: a question the logic models don't support can't be answered. I'd handle that with a clear "I can't answer that yet" plus logging, so those questions drive which logic model to build next.
 
-#### What is a semantic layer, and what goes into the context graph?
+### What is a semantic layer, and what goes into the context graph?
 
 A semantic layer is the agreed meaning of the data, separate from its physical layout. For each **entity**, like customer or order, it records the table, the primary key and the grain. For each **metric**, like net revenue, the expression, the table it lives in, the filters that are always applied, and who owns the definition. For each **dimension**, the column, the allowed values and synonyms. And for each **relationship**, the join keys and the cardinality, one-to-many or many-to-one, which is what lets the compiler avoid fanout.
 
 WALT goes further with an ontology and knowledge graph: business vocabulary per department, so "visibility" maps to a different metric for a CFO than for marketing. I'd version the whole graph, so every answer can say which version of each definition it used, and a change to a definition invalidates cached answers.
 
-##### What's a fanout, and how do you prevent it?
+### What's a fanout, and how do you prevent it?
 
 A fanout happens when you join a table to another table that has many rows per key, and then aggregate a measure from the first table. Orders joined to order items repeats each order's amount once per item, so SUM of amount is inflated. The query runs, and the number is wrong.
 
 You prevent it by knowing the cardinality of every join, which the context graph stores, and by aggregating each measure at its own grain before joining. In practice the compiler detects that a measure's table sits on the "one" side of a one-to-many join in the query and rewrites it: aggregate in a CTE first, then join the aggregates. I wrote that check as a [coding problem below](#c-fanout).
 
-###### How do you measure "95% accuracy" honestly?
+### How do you measure "95% accuracy" honestly?
 
 First, define accuracy as **result accuracy**, not SQL match: run the generated query and the reference query and compare the result sets, with tolerance for floating point and ordering. Two different SQL strings can both be right.
 
@@ -170,23 +170,23 @@ Second, the golden set has to look like real traffic. I'd seed it with the custo
 
 Third, track the "I don't know" rate separately. A system that refuses half the questions can be 99% accurate on the rest. The metric that matters is correct answers out of questions asked, with wrong answers weighted more heavily than refusals.
 
-###### Your site says accuracy improves nightly "not through retraining." How would you build that?
+### Your site says accuracy improves nightly "not through retraining." How would you build that?
 
 I'd treat it as learning in the context, not the weights. Every night, run the evaluation set and the day's real questions that got negative feedback. For each failure, classify the cause: entity not resolved, synonym missing, wrong metric chosen, unsupported logic model, or a data issue. Then the fix goes into the context graph or the prompt's examples: add the synonym, add a few-shot example of the right intent for that phrasing, or add a metric alias. Each change is a candidate that has to pass the full evaluation set before it's promoted, so fixing one question doesn't break ten others. That's the same baseline-versus-candidate gate I built at Expedia, applied to context instead of code.
 
-###### How would you design the MCP interface for the Reasoner?
+### How would you design the MCP interface for the Reasoner?
 
 I'd expose a small number of coarse tools, not raw SQL. Something like `ask_question`, which takes natural language and returns an answer with the metric definitions used, the SQL that ran, and a confidence; `list_metrics` and `describe_metric` so a calling agent can discover what's available; and `get_query_result` for paging large results. Every call carries the end user's identity, so the Governor's row-level security applies to agents the same way it applies to people. I'd also make answers cite a context-graph version, so a downstream agent can tell if two answers are comparable.
 
-###### Multi-tenancy and security: customers in financial services won't send you their data.
+### Multi-tenancy and security: customers in financial services won't send you their data.
 
 That's why WALT's design keeps data in the customer's warehouse. The context graph holds metadata, not rows. Queries are pushed down to the customer's Snowflake under a service role that the customer controls and can scope to read-only on specific schemas. For the LLM, I'd send schema metadata and the question, never raw rows, unless the customer opts in for things like summarizing results, and even then mask PII columns the Governor has tagged. For the strictest customers, run the whole engine in their VPC with their choice of model endpoint. Tenant isolation inside WALT's own systems is enforced by a tenant ID on every key, every cache entry and every vector index partition, tested with cross-tenant leak tests in CI.
 
-###### An answer was wrong in a customer's executive meeting. Walk me through what you do.
+### An answer was wrong in a customer's executive meeting. Walk me through what you do.
 
 First, contain it: tell the customer quickly and plainly what was wrong and what the correct number is, and if it's a definition problem, pin the affected metric so the agent flags it rather than answering. Second, reproduce: every answer should be traceable, the question, the resolved intent, the context-graph version, the compiled SQL and the result, so I can replay it exactly. Third, find the layer that failed: intent, entity resolution, definition, logic model, or the data itself. Fourth, fix it at the right layer and add the question to the golden set so it can never silently regress. Fifth, look for siblings: which other questions used the same definition or join path, and were they wrong too. The Expedia version of this was the lost feedback writes, where the fix wasn't just the bug but making that class of silent loss visible.
 
-###### How should the Operator agent decide what it can fix on its own?
+### How should the Operator agent decide what it can fix on its own?
 
 By risk tier. Read-only actions, like profiling a table or checking freshness, run freely. Reversible actions, like retrying a failed task or rerunning a dbt model, run automatically within limits. Actions that change data or cost real money, like a backfill, dropping a table or changing a schema, require a human approval with the proposed change, the expected impact and the rollback written out. Every action is logged with its reason. Over time, when a type of fix has been approved many times with no rollbacks, it can be promoted to automatic for that customer. That's how you earn trust with an agent that touches production.
 
@@ -771,19 +771,19 @@ Other traps to mention when relevant: `COUNT(col)` skips nulls while `COUNT(*)` 
 
 **Situation.** At Expedia, several agent teams were each building their own way to test quality, and nobody had asked for a shared solution. **Task.** I believed one shared evaluation approach would save every team time and make releases safer, but there was no spec and no mandate. **Action.** I interviewed the teams to find the common needs, built the smallest version as a library, and migrated one production agent myself to prove it worked before asking anyone else to adopt it. **Result.** More than ten agents now use it. **Learning.** In ambiguity, the fastest path to alignment is a working example, not a document.
 
-#### Tell me about a production issue you owned
+### Tell me about a production issue you owned
 
 **Situation.** We discovered that some user feedback writes from our agents were being lost: the user clicked thumbs-down, the UI showed success, and the record never landed. **Task.** Find out why, fix it, and make sure we'd know next time. **Action.** I traced a sample of feedback events end to end and found writes failing silently on a path that swallowed the error. PERSONALIZE the exact cause. I fixed the error handling, added a reconciliation count between events sent and records stored, and an alert when they diverged. **Result.** The loss stopped, and the reconciliation check caught a later, unrelated drop within a day. **Learning.** Silent data loss is the worst kind of failure, which is why I care so much about the Operator side of a product like WALT.
 
-##### Tell me about a disagreement with a senior person
+### Tell me about a disagreement with a senior person
 
 **Situation.** A platform team proposed a gateway change that would have let one heavy agent starve others of capacity. **Task.** I thought it was the wrong design, and they were senior to me. **Action.** Instead of arguing in the meeting, I wrote up the failure scenario with numbers from our traffic and proposed per-tenant fairness limits as an alternative, and asked for a short review together. **Result.** We adopted fairness limits. **Learning.** Disagree with data and an alternative, not an opinion.
 
-###### Tell me about working directly with a customer or a non-technical stakeholder
+### Tell me about working directly with a customer or a non-technical stakeholder
 
 On the WhatsApp travel assistant, I worked directly with product and business partners who wanted the assistant to handle more trip changes. I sat in on conversations, turned their asks into concrete scenarios we could test, and pushed back where the risk was too high for an automated action, offering a human handoff instead. PERSONALIZE one scenario. The lesson I'd bring to WALT, where forward deployment matters, is to translate a business ask into an acceptance test before writing code.
 
-###### How do you move fast without breaking things?
+### How do you move fast without breaking things?
 
 I separate what's reversible from what isn't. Reversible changes, behind a flag with a quick rollback, I ship quickly and learn from. Irreversible ones, data migrations, customer-visible definitions, deletes, get a written plan, a dry run and a review. And I invest early in the safety net, evaluation and tracing, because that's what lets a small team ship daily without fear.
 
@@ -793,15 +793,15 @@ I separate what's reversible from what isn't. Reversible changes, behind a flag 
 
 Because WALT's hard problem isn't building one pipeline; it's making AI agents that build and run pipelines correctly for many customers. That needs three things together: production agent architecture, evaluation that proves correctness, and enterprise platform experience. I've done all three. I'll learn your customers' dbt and Snowflake specifics quickly, but the agent reliability and evaluation discipline is the part that's hard to hire for, and that's what I bring on day one.
 
-#### What would you do in your first 90 days?
+### What would you do in your first 90 days?
 
 First month, learn: ship a small fix in each layer of the Reasoner, read a few weeks of failed questions, and sit in on two customer deployments. Second month, own one measurable problem, probably the biggest category of wrong or refused answers, and move its number. Third month, make the evaluation loop something every engineer runs before merging, so accuracy improves every week and never regresses quietly. ASSUMPTION adjust once they tell you what the role owns.
 
-##### Where do you see this product in three years?
+### Where do you see this product in three years?
 
 I think the Reasoner over MCP becomes the most important surface: other companies' agents asking WALT for trusted numbers, the way apps call a payments API. The context graph becomes the moat, because it encodes a company's definitions and tribal knowledge, and that compounds with every question answered. The risk is the big warehouse vendors building something similar, and the answer to that is being vendor-neutral and more accurate, which is exactly what your "no lock-in" value says.
 
-###### Compensation, location and pace
+### Compensation, location and pace
 
 Have your number ready and ask about equity range, location expectations (listed in Santa Clara; engineering roles seen in Bangalore are in-office), and on-call. Say you're comfortable working across US and India time zones for overlap. ASSUMPTION that the role is US-based; confirm with the recruiter.
 

@@ -181,37 +181,37 @@ The shell hides routes a user can't access, but that's only **convenience**. Eve
 - **Ownership and adoption**
   - [How did you get fifty teams onto it?](#how-did-you-get-fifty-teams-onto-it)
 
-#### Why micro-frontends? Aren't they overkill?
+### Why micro-frontends? Aren't they overkill?
 
 Related section · [Runtime composition, not a monorepo or build-time composition](#1-runtime-composition-not-a-monorepo-or-build-time-composition)
 
 For one team, yes. We had **fifty teams** with **different release schedules** building tools for the **same users**. The main benefit was **independent deployment** with a **consistent experience**. If teams didn't need to deploy independently, I'd use a single app with good module boundaries.
 
-##### How do micro-apps communicate?
+### How do micro-apps communicate?
 
 Related section · [A tiny contract](#2-a-tiny-contract)
 
 As little as possible. The shell provides a **typed event bus** for a few cross-app events, like "user changed partner account", and **URL state** for navigation. Apps don't import each other's code; if two apps share logic, it becomes a **library** with its own version.
 
-###### How do you stop one app from slowing the whole page?
+### How do you stop one app from slowing the whole page?
 
 Related section · [Diagram 3: Page load and isolation](#diagram-3-page-load-and-isolation)
 
 **Lazy loading**, so an app's code loads only when its route is opened; **bundle-size budgets** in CI; and **RUM per app**, so the owning team sees their own load time. An app over budget gets flagged before promotion.
 
-###### How do you handle auth?
+### How do you handle auth?
 
 Related section · [Server-side checks for permissions](#4-server-side-checks-for-permissions)
 
 The shell does **OIDC single sign-on** and holds the session. Apps get a **short-lived token** through the context for their API calls. The shell hides routes the user can't access, but every API **checks permissions server-side**.
 
-###### How do you test it?
+### How do you test it?
 
 Related section · [Diagram 2: Build, promote and roll back](#diagram-2-build-promote-and-roll-back)
 
 Each app has its own unit tests. Before promotion, CI loads the app **in a real shell** and runs a **smoke test**. The shell itself has **contract tests** for the mount API, so a shell change that would break apps fails in our CI.
 
-###### How did you get fifty teams onto it?
+### How did you get fifty teams onto it?
 
 Related section · [Results and how we measured them](#results-and-how-we-measured-them)
 

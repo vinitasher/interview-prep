@@ -172,25 +172,25 @@ Training NLU in every language needed data customers didn't have. A **translatio
 - **Reflection**
   - [Why did you leave Oracle?](#why-did-you-leave-oracle)
 
-#### How is testing an intent-based bot different from testing an LLM agent?
+### How is testing an intent-based bot different from testing an LLM agent?
 
 Related section · [Assert on behavior layers, not just output text](#1-assert-on-behavior-layers-not-just-output-text)
 
 Intent-based bots are mostly **deterministic** once trained, so you can assert **exact intents and states**. LLM agents vary run to run, so you score **behavior across many runs**, combine **deterministic checks** with **calibrated judges**, and gate on **distributions and baselines**. But the layering is the same: **understanding, action, outcome**.
 
-##### How did routing work in a multi-skill assistant?
+### How did routing work in a multi-skill assistant?
 
 Related section · [Architecture](#architecture)
 
 The assistant scored each message against every skill's **intent model**, and routed to the best one above a threshold. If two were close, it **asked the user** which they meant. Most bugs were **overlapping intents** across skills, which is why routing tests mattered.
 
-###### How did you handle versioning in the skill store?
+### How did you handle versioning in the skill store?
 
 Related section · [Overlays for store skills](#2-overlays-for-store-skills)
 
 Published skills had **semantic versions**. Customer changes lived in an **overlay**. On upgrade, we **rebased** the overlay onto the new version and produced a **conflict report** for anything that couldn't merge automatically.
 
-###### Why did you leave Oracle?
+### Why did you leave Oracle?
 
 After ten years, I wanted to apply what I'd learned about conversational systems to a **large consumer product**, with direct traveler impact. Expedia gave me that, and then the chance to work on **LLM agents**.
 

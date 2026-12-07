@@ -175,13 +175,13 @@ POST /v1/runs/{runId}/steps/{stepId}/retry | /skip | /approve      (audited, per
 >
 > Three layers. One, runs are unique on workflow plus trigger event, so a duplicate event is a no-op. Two, every step execution has a stable **idempotency key**, run ID plus step ID, that's the same on every retry. Three, connectors use it. If the app supports idempotency keys, we pass it. If not, we make the action **naturally idempotent**: "ensure user is suspended" rather than "toggle," and "remove from group" checks membership first. And we log every connector call by key, so a retry of a call that actually succeeded returns the saved response.
 
-##### Deep dive 2: Fairness and third-party rate limits during a layoff
+#### Deep dive 2: Fairness and third-party rate limits during a layoff
 
 > A five-thousand-person layoff generates a hundred thousand tasks, and Google's admin API might allow a few hundred calls a minute per customer domain. If tasks went into one FIFO queue, every other company's onboarding would wait behind it.
 >
 > So I queue by **app and company**, and the dispatcher does weighted fair scheduling across companies. Each app has a token bucket per customer credential, since the limit is on the customer's OAuth token, and a global one for our own quotas. Identity revocation steps get a **priority lane**, because they carry the security deadline. And when an app returns 429, we honor its Retry-After for that credential only.
 
-###### Deep dive 3: Building it on Temporal
+#### Deep dive 3: Building it on Temporal
 
 > Your posting lists Temporal, so I'd say plainly: I'd build execution on Temporal rather than write a durable engine, because durable timers, replay, retries and history are exactly what it does, and they're easy to get subtly wrong.
 >
@@ -189,19 +189,19 @@ POST /v1/runs/{runId}/steps/{stepId}/retry | /skip | /approve      (audited, per
 >
 > Three Temporal-specific things I'd mention. One, **versioning**: when we change the interpreter itself, running workflows must replay on the old logic, so we use worker versioning or patch markers, and we test replay against recorded histories in CI. Two, **history size**: a workflow that loops or waits for months, like "every year on their anniversary," uses continue-as-new so its history doesn't grow forever. Three, **multi-tenancy**: task queues by workload class and tenant tier, so a big layoff at one customer can't starve the workers for everyone else, plus per-tenant limits on concurrent workflows.
 
-###### Deep dive 4: Triggers at scale (matching millions of events against thousands of definitions)
+#### Deep dive 4: Triggers at scale (matching millions of events against thousands of definitions)
 
 > Every graph change is a candidate trigger, and every company can have hundreds of active workflows. Evaluating every definition against every event doesn't scale. So the trigger matcher keeps an **index per company**: event type, and which fields the trigger watches, like "department changed." An event only evaluates definitions indexed under its type and changed fields, and then their conditions, which are compiled from the same rule language as permissions.
 >
 > Scheduled triggers, like "thirty days before a visa expires," aren't polled. When the date field is written, we compute the fire time and create a durable timer, and if the date changes, we cancel and recreate it. Events come off Kafka partitioned by company, so triggers for one employee fire in order, and run creation is unique on definition plus event ID, so a redelivered event doesn't double-start anything.
 
-###### Deep dive 5: Natural-language workflow creation, deterministic execution
+#### Deep dive 5: Natural-language workflow creation, deterministic execution
 
 > The posting talks about combining deterministic execution with AI, and Workflow Studio already lets customers describe a workflow in words. The way I'd keep that safe is a hard line: **AI writes the definition; it never executes it**. The model turns "when someone moves to Sales, give them Salesforce and tell their manager" into the same typed definition a human would build in the visual editor. Then the same validator runs: are the trigger, fields and actions real, does the author have permission for each action, does it touch anything destructive.
 >
 > Then a **dry run** against the last thirty days of real events shows "this would have run for 14 people and done these 42 actions," and the admin reviews and publishes. Execution is then fully deterministic. Where a step genuinely needs judgment, like routing a request to the right approver from free text, it's an explicit "AI decision" step with typed outputs, a fallback path, and its inputs and output recorded in the run history, so it can be evaluated offline on recorded cases, the way I evaluated agent changes on simulated conversations at Expedia.
 
-###### Deep dive 6: Rehires, cancellations and changing definitions
+#### Deep dive 6: Rehires, cancellations and changing definitions
 
 > HR often cancels a termination or rehires someone a week later. So a run listens for a **cancel signal**: if the termination is reversed before the effective time, the timer is cancelled and nothing happens. After it has run, we don't blindly undo; we trigger the onboarding workflow, because re-creating access is itself a set of idempotent "ensure" actions. And a definition change never touches running instances: each run pins its version, and admins can opt to migrate.
 
@@ -376,7 +376,7 @@ GET  /v1/authz/who-can?action=view&field=salary&object=emp_123   → {principals
 >
 > When someone's manager changes, the subtree under them moves. I delete the rows linking the subtree to its old ancestors and insert rows to the new ones, in one transaction. For a ten-thousand-person subtree under a five-level chain that's about fifty thousand rows, which is fine as a background job. During that job, I either block the change until it's done for revocations, or I keep the old version readable until the new one commits, using the version number. And reorgs are usually **scheduled with an effective date**, so we can precompute the new closure before the date and flip it at midnight.
 
-##### Deep dive 2: Freshness and the "new enemy" problem
+#### Deep dive 2: Freshness and the "new enemy" problem
 
 > The classic bug: you remove Bob's access, then upload a document Bob shouldn't see, and a stale cache lets Bob see it. Google's Zanzibar solves it with consistency tokens, and I'd do the same, simplified.
 >
@@ -384,13 +384,13 @@ GET  /v1/authz/who-can?action=view&field=salary&object=emp_123   → {principals
 >
 > For **revocations** specifically, I'd also push an invalidation to every authz replica and to active sessions, so a terminated employee's session is killed, not just their next check. Grants can lag a few seconds. Revocations can't.
 
-###### Deep dive 3: Field-level masking and sensitive data
+#### Deep dive 3: Field-level masking and sensitive data
 
 > Grants are per field group: basic profile, compensation, tax and bank details, government IDs. The filter call returns the masked fields along with the row predicate, and the data access layer strips them before anything leaves the service, so no product team can forget to mask.
 >
 > The most sensitive fields, like SSN and bank accounts, I'd keep in a separate encrypted store with their own key per company, and reads require both a permission and a **reason** that's logged. That limits blast radius if a permission bug ever slips through.
 
-###### Deep dive 4: Explainability and "who can see salaries?"
+#### Deep dive 4: Explainability and "who can see salaries?"
 
 > Admins need to answer "why can Priya see Bob's salary?" and auditors ask "who can see salary data at all?" Because every grant is role, then rule, then matched attributes, explain is just walking that chain and returning it. Who-can is the reverse: for each role granting salary, take the subject group's members. I'd precompute that as an admin report, because it's asked rarely but must be exact. This also helps **sell** the product: it's a compliance feature.
 
@@ -552,15 +552,15 @@ POST /v1/pay-runs/{id}/paychecks/{pid}/void  {reason}  → reversal entries
 >
 > And then I'd still **reconcile** daily: the sum of payments per run must equal net pay in the ledger. If it ever doesn't, we page someone, because detection is the last line of defense.
 
-##### Deep dive 2: Retroactive changes
+#### Deep dive 2: Retroactive changes
 
 > HR enters a raise today that was effective three pay periods ago. Because inputs are **bitemporal**, we can ask: "what would those three paychecks have been with what we know now?" The next regular run computes those three periods again with current knowledge, diffs them against what was actually paid, and adds the difference as a retro earnings line, with taxes computed correctly for the period it belongs to. We never edit a past paycheck. Corrections are new line items and reversing ledger entries, which is what auditors want.
 
-###### Deep dive 3: The cutoff crunch
+#### Deep dive 3: The cutoff crunch
 
 > Most admins approve the afternoon before the deadline, so load is spiky and the cost of being slow is people not getting paid. I'd run calculation **continuously in the background** during the period: every time an input changes, recompute that employee's draft paycheck. By approval time, the run is already calculated, and approval just freezes and verifies. I'd also reserve capacity per payday, show admins a countdown to their funding cutoff, and alert our support team about large companies that haven't approved two hours before.
 
-###### Deep dive 4: Going global
+#### Deep dive 4: Going global
 
 > For other countries, the structure stays the same, snapshot, calculate, ledger, move money, but the **calculator and rail plug in per country**. Each country module implements one interface: earnings and deductions rules, statutory filings, and the payment rail. Some countries we calculate in-house; others go through a local partner, where our side becomes "send inputs, receive results, reconcile." Currency is always stored as integer minor units plus currency code, and FX is a ledger transaction of its own with the rate recorded.
 
@@ -717,15 +717,15 @@ POST /v1/alerts              {metric, filter, condition, window, notify}
 
 > Dedupe is keyed state: for each company and actor, keep the event IDs seen in the last day, in RocksDB-backed state with a TTL, or a Bloom filter for the very hot keys with an exact check on hit. Because partitioning is by actor, every duplicate of an event lands on the same worker. Output to the OLAP store is **idempotent upserts** keyed by window and dimensions, and Flink's checkpoints with a transactional sink give us exactly-once results end to end. For the lake, files are written per checkpoint with deterministic names, so a replay overwrites rather than appends.
 
-##### Deep dive 2: Late data and laptops that were offline for three days
+#### Deep dive 2: Late data and laptops that were offline for three days
 
 > The watermark is "event time minus the allowed lateness," say five minutes for real-time windows. Events within that update the window. Events later than that are still enriched and written to the lake, and tagged late. The nightly batch recompute picks them up and corrects the rollups for those days. For alerts, we don't fire on stale windows; we can fire a separate "late signals" alert for security events, like "this laptop reported a malware detection from three days ago."
 
-###### Deep dive 3: Enrichment as of event time
+#### Deep dive 3: Enrichment as of event time
 
 > Sam moved from Sales to Engineering at noon. A login at 11:59 should count for Sales. So the enrichment state stores **attribute history** per employee, not just current values, and lookup is "latest version effective at or before occurredAt." If the graph change itself arrives after the event, which happens, the stream result is briefly wrong, and the batch recompute, which joins against the full history, corrects it. I'd surface that as a known freshness limit rather than slow down the stream.
 
-###### Deep dive 4: Hot tenants and hot keys
+#### Deep dive 4: Hot tenants and hot keys
 
 > One huge customer can produce a third of the traffic. Partitioning by company plus actor already spreads them across partitions. For aggregates where the key is just the company, I'd do two-stage aggregation: partial counts per partition, then a combine step. And I'd put per-tenant quotas at the collectors, so a buggy SDK loop at one customer is throttled before it reaches Kafka.
 

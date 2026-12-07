@@ -165,7 +165,7 @@ GET  /v1/appointments/{id}                            // poll PENDING; also push
 >
 > "The second race is with the front desk booking the same time directly in the EHR. A lock on our side gives no guarantee there. So it depends on what the EHR offers. If it has an atomic booking API that rejects conflicts, we use it as the final arbiter and treat our hold as an optimisation that cuts collisions. If it doesn't, we can't promise atomicity, so we shorten the window: frequent sync for that integration, recheck immediately before writing, PENDING until the EHR echoes the appointment back, and a clear conflict policy with the practice, usually 'the front desk wins and we rebook the patient with an apology and the next slot.' I'd measure conflict rate per integration, because that tells us which adapters need investment."
 
-##### Java: conditional hold on the SlotLedger (AWS SDK v2)
+#### Java: conditional hold on the SlotLedger (AWS SDK v2)
 
 ```java
 // Takes a short hold on one slot. Succeeds only if capacity remains.
@@ -214,7 +214,7 @@ public Optional<Hold> tryHold(SlotKey slot, String patientId, Duration ttl) {
 // Readers treat a hold past expiresAt as released even before it is deleted.
 ```
 
-###### 7b. The booking state machine, idempotency and timeout after commit
+#### 7b. The booking state machine, idempotency and timeout after commit
 
 > "Here's the failure I'd design for first. We send the booking to the EHR, it commits, and our call times out. If we report failure, the patient retries and gets two appointments, or books elsewhere and no-shows. If we report success and it actually failed, the patient shows up to no appointment. Both are bad. So **a timeout is an unknown outcome**. The appointment goes to PENDING, the patient sees 'we're confirming with the office', and the reconciler resolves it by looking up the booking in the EHR using our correlation id, before anything retries a possibly committed write."
 >
@@ -228,7 +228,7 @@ HELD ──book──▶ COMMITTING ──EHR ok──▶ CONFIRMED ──cancel
   └──TTL──▶ EXPIRED (capacity released)
 ```
 
-###### Java: booking orchestration with idempotency, outbox and PENDING
+#### Java: booking orchestration with idempotency, outbox and PENDING
 
 ```java
 public BookingResult book(BookRequest req, String idemKey) {
@@ -270,7 +270,7 @@ public BookingResult book(BookRequest req, String idemKey) {
 }
 ```
 
-###### Java: reconciler for PENDING bookings
+#### Java: reconciler for PENDING bookings
 
 ```java
 // Runs every few seconds per integration. Never blindly re-sends a booking:
@@ -294,7 +294,7 @@ public void resolvePending() {
 }
 ```
 
-###### 7c. Keeping availability fresh from 175+ systems
+#### 7c. Keeping availability fresh from 175+ systems
 
 > "Integrations differ, so the ingest layer has three modes behind one interface: webhooks or HL7/FHIR feeds where the EHR pushes changes, polling with a cursor where it doesn't, and an on-premise agent for practice systems inside a clinic's network. Each change becomes a normalised event with the source's own version or sequence, and the builder applies it only if it's newer than what it has. That way a late or duplicated event can't resurrect a cancelled slot."
 >
@@ -302,7 +302,7 @@ public void resolvePending() {
 >
 > "For hot providers I'd also do a just-in-time recheck: when a patient opens the booking sheet, we fetch that provider-day from the EHR if our copy is older than, say, 60 seconds."
 
-###### Java: apply a change only if it is newer (out-of-order and duplicate safe)
+#### Java: apply a change only if it is newer (out-of-order and duplicate safe)
 
 ```java
 // Consumer of the change stream. Kinesis/SQS give at-least-once delivery and
@@ -329,11 +329,11 @@ public void onSlotChanged(SlotChangedEvent e) {
 }
 ```
 
-###### 7d. Computing slots: time zones, buffers and stacking
+#### 7d. Computing slots: time zones, buffers and stacking
 
 > "Schedule rules are stored as local intent: 'Tuesdays, 9 to 12, America/New_York, 20-minute new-patient visits.' I expand them to instants for a given date using the location's zone, which handles daylight saving correctly: on the spring-forward day a 2:30 a.m. slot doesn't exist, and on fall-back there are two 1:30s. Then I subtract blocks and full slots. Expanding rules is pure and deterministic, so it's easy to test with a table of tricky dates, and easy to compare old and new rule engines side by side before a rollout."
 
-###### Java: expand rules into bookable slots (pure function)
+#### Java: expand rules into bookable slots (pure function)
 
 ```java
 // Expands one provider's rules for one local date into bookable slots.
@@ -366,7 +366,7 @@ public List<Slot> slotsFor(LocalDate date, List<ScheduleRule> rules,
 }
 ```
 
-###### 7e. Cancel and reschedule
+#### 7e. Cancel and reschedule
 
 > "Cancel is idempotent: a second cancel returns the same result. It releases capacity through the same ledger update, emits AppointmentCancelled, and that event both rebuilds availability and triggers the waitlist. Reschedule is the subtle one: I take the new hold first, commit the new appointment, and only then cancel the old one. If the EHR supports an atomic move, I use that. If the new booking fails, the patient keeps the original. If the cancel of the old one fails, the reconciler retries it, and in the meantime the patient sees the new time, because that's the one they asked for. What I won't do is cancel first and hope the rebook works."
 
@@ -518,23 +518,23 @@ public void sendDue(Reminder r) {
 
 > "Eligibility calls go to clearinghouses or payers, are slow and cost money. I'd call it asynchronously after the hold, cache results per patient and plan for a day, set a strict timeout, and never block a booking on it unless the practice requires it; instead show 'we'll verify your coverage' and flag the appointment for the practice. Results are sensitive, so they're stored encrypted with tight access and a retention limit."
 
-#### Provider calendar and inbox (the practice side)
+### Provider calendar and inbox (the practice side)
 
 > "The practice UI needs a live view of the day and an inbox of new, changed and pending bookings. I'd serve the calendar from the Appointment GSI by provider and date, push updates over WebSockets or server-sent events from the same change stream, and make inbox items idempotent tasks with states: new, acknowledged, actioned. Bulk actions, like blocking a whole afternoon, become one rule change, and the system computes which existing appointments conflict and puts them in the inbox, rather than silently cancelling them."
 
-##### Zo, the AI phone assistant
+### Zo, the AI phone assistant
 
 > "Telephony and speech-to-text feed a conversation agent with a small set of tools, the same as the MCP tools: find patient, check availability, hold, book, cancel, hand off to staff. The model handles language; the booking service makes every decision. I'd put hard limits on the agent: it can only offer slots the service returned in this call, it must read back the time and confirm before booking, and anything outside scope, clinical questions especially, goes to a human. Zo is billed per successfully managed appointment, so 'managed' needs a precise, auditable definition, which is the same evaluation-contract problem I solved at Expedia."
 
-###### Reviews and ratings
+### Reviews and ratings
 
 > "Only verified patients who had a completed appointment can review, so the review is linked to an appointment id. Submission goes through moderation, automated plus human for flagged content, before publishing. Aggregates per provider are computed incrementally and written to the search index. Writes are tiny; the work is trust and moderation."
 
-###### Rate limiter (generic, but relevant to agents)
+### Rate limiter (generic, but relevant to agents)
 
 > "Token bucket per key in Redis, updated atomically with a Lua script, keys like agent id, patient id, and IP. Local in-memory buckets in front for very hot keys, with a small allowance to tolerate drift. Return 429 with Retry-After. Limits are configured per agent tier, and I'd fail open for reads and fail closed for booking writes if Redis is unavailable."
 
-###### Java: in-memory token bucket (the local layer)
+### Java: in-memory token bucket (the local layer)
 
 ```java
 // Simple thread-safe token bucket. Used as the local first layer; the

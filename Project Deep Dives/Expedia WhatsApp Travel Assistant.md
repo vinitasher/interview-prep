@@ -193,31 +193,31 @@ Booking lookups, changes and cancellations stayed as **structured skills**, beca
 - **Reflection**
   - [How would you build it today?](#how-would-you-build-it-today)
 
-#### How did you stop the model from hallucinating?
+### How did you stop the model from hallucinating?
 
 Related section · [Ground everything, validate the output](#1-ground-everything-validate-the-output)
 
 Three layers. **Retrieve facts first** from authoritative APIs. Tell the model those facts are **the only allowed source**. Then **validate the output** in code: every price, date and rule must match the source, or we regenerate once and then fall back to a **template**. For entry rules, we **always link the official source**.
 
-##### How do you handle WhatsApp's 24-hour window?
+### How do you handle WhatsApp's 24-hour window?
 
 Related section · [Architecture](#architecture)
 
 Inside the window we can reply freely. Outside it, we can only send **pre-approved templates**, like a booking reminder, and only if the traveler **opted in**. The adapter tracks the window per traveler and picks the right path automatically.
 
-###### WhatsApp redelivers webhooks. How do you avoid double replies?
+### WhatsApp redelivers webhooks. How do you avoid double replies?
 
 Related section · [Hardest technical challenge](#hardest-technical-challenge)
 
 We **deduplicate by message ID** in Redis before processing, and outbound messages carry an **idempotency key** per turn, so a retry never sends the same reply twice.
 
-###### How was the thirty million measured?
+### How was the thirty million measured?
 
 Related section · [Results and how we measured them](#results-and-how-we-measured-them)
 
 By the analytics team: bookings that came through the assistant's **deep links**, compared against a **holdout of markets** where the assistant launched later. It's a **team result**; my part was the architecture, grounding, and the restrictions capability.
 
-###### How would you build it today?
+### How would you build it today?
 
 Related section · [What I'd do differently](#what-id-do-differently)
 

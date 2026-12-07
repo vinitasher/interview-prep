@@ -39,13 +39,13 @@ Experience drafts come from your Adyen notebook; they are not an independent aud
 
 Most recently, I was a Principal Software Engineer at Expedia, where I led architecture and development across our agentic AI and engineering platforms. My role spanned setting technical strategy, designing scalable distributed systems, staying hands-on in the code, and driving alignment across multiple engineering and product teams. One of my major initiatives was building a suite of AI agents across Expedia, Hotels.com and Vrbo, covering trip planning, search and customer service. Together, those agents contributed over 50 million dollars in top-line impact and 15 million dollars in cost savings. Beyond customer-facing products, a big part of my role was building reusable foundations. For example, I led the AI evaluation platform that's now used by more than 10 engineering teams to test and ship agents with confidence. What I enjoy most is spotting problems that several teams are solving on their own, and turning them into platform capabilities that speed everyone up while making systems more reliable and consistent. I'd bring that to scheduling: reliable state, clear service contracts, and deliberate failure handling. I'd learn the appointment domain first rather than assume the agent architecture transfers.
 
-#### 02 · Why Zocdoc and Appointment Management?
+### 02 · Why Zocdoc and Appointment Management?
 
 Suggested wording · personalizeWhat draws me is the direct line from backend correctness to a customer outcome. An appointment that looks available but can't be booked costs both the patient and the practice. I like problems where the data model, operational behavior and user experience have to agree. At Expedia I worked on intent that changes mid-conversation, on shared services, and on proving a change was safe before release. Scheduling is a different domain, but the discipline carries over. This role lets me own a foundational backend problem, stay hands-on, and influence across teams.
 
 Suggested motivation; personalize it. Do not imply healthcare experience or personal Zocdoc usage.
 
-##### 03 · Which two projects should I lead with?
+### 03 · Which two projects should I lead with?
 
 Rehearsal planFirst: the evaluation-platform redesign from Kubernetes jobs and Spark to a Python-native SDK. It shows architectural ownership, a decision I revisited, developer experience, and self-service adoption. Second: the travel-agent workflow change and side-by-side comparison pipeline. It shows implementation depth, evidence-based release, rollout judgment, and correctness across evolving conversations. Keep the stale-hotel investigation and the personalization disagreement as shorter supporting stories. Keep the Configuration Service ready if Elizabeth wants a purely backend example. A real mentorship example is still needed.
 
@@ -59,7 +59,7 @@ Explain the problem, your decision, implementation, adoption evidence, and limit
 
 **Be ready for:** Which developer-experience signals were available at the original decision, and which details in this hindsight account still need confirmation?
 
-#### 05 · How do you build shared infrastructure without taking ownership away from teams
+### 05 · How do you build shared infrastructure without taking ownership away from teams
 
 Experience draft · carried overMultiple agent teams needed similar evaluation infrastructure, but with different targets, datasets and definitions of quality. A mandatory central service would have become a bottleneck and forced everyone into one runtime. So I chose shared contracts over a shared service. I designed the Python-native SDK and implemented reusable evaluators and runners, typed configuration, comparison, and traceability. Teams kept their product-specific criteria and composed pipelines in their own repositories. The proof point: another team got its entire evaluation suite running from the documentation, without help from my team. I don't have numbers yet for adoption breadth, ongoing maintenance or engineering time saved, and those are what I'd measure next.
 
@@ -67,7 +67,7 @@ Explain the problem, your decision, implementation, adoption evidence, and limit
 
 **Be ready for:** What evidence shows another team could run and maintain its suite without your team, and what ongoing ownership remains unproven?
 
-##### 06 · What proves that teams adopted the evaluation SDK independently
+### 06 · What proves that teams adopted the evaluation SDK independently
 
 Experience draft · carried overThe goal was for agent teams to own evaluation in their own repositories, without my team becoming the onboarding bottleneck. My strongest evidence is concrete: another team got its entire evaluation suite running from the SDK documentation, without help from my team. That proves self-service onboarding. It doesn't yet prove an adoption count, time saved or long-term independent maintenance, so I keep those claims separate.
 
@@ -75,7 +75,7 @@ Explain the problem, your decision, implementation, adoption evidence, and limit
 
 **Be ready for:** What did that team configure, debug and subsequently change alone, and what evidence distinguishes initial setup from ongoing ownership?
 
-###### 07 · What was the hardest SDK tradeoff and what would you change now
+### 07 · What was the hardest SDK tradeoff and what would you change now
 
 Experience draft · carried overMidway through SDK development, Expedia's ML platform switched its default GenAI observability platform from Langfuse to LangSmith. The SDK already treated observability as a data source and sink. That abstraction helped, but semantic differences still forced code changes and an SDK release. I also moved evaluator definitions toward OpenEvals-compatible signatures for compatibility. My takeaway: an interface alone doesn't give you platform neutrality. Next time I'd make the adapter contract and its conformance tests explicit before promising a configuration-only migration.
 
@@ -83,7 +83,7 @@ Explain the problem, your decision, implementation, adoption evidence, and limit
 
 **Be ready for:** Beyond source and sink, what does the contract specify for evaluator results and could-not-score, trace and feedback ownership, IDs, retries, idempotency, label and dataset schema versions, and migration equivalence?
 
-###### 08 · What dependency remains on the agent runtime
+### 08 · What dependency remains on the agent runtime
 
 Experience draft · carried overThe SDK is still coupled to LangGraph. A runtime change can affect tool signatures and how modules are mocked or integrated. I'd separate runtime-neutral inputs and results from the hooks that execute tools and adapt runtime events, then test a second runtime against the contract before claiming portability. So I'd call this known, bounded coupling. An observability adapter doesn't make the SDK runtime-independent, and the migration effort still has to be demonstrated.
 
@@ -101,7 +101,7 @@ Connect the lesson to scheduling only after describing what actually happened at
 
 **Be ready for:** What were the dataset and evaluator versions, and which observed improvements can you support without attributing all production feedback to your change?
 
-#### 10 · How did you know the agent improved and what would block release
+### 10 · How did you know the agent improved and what would block release
 
 Experience draft · carried overWhen I changed the agent's decision flow, the main risk was improving a few visible conversations while introducing regressions elsewhere. We needed a consistent comparison, not impressions of individual responses. I built a pipeline that ran both versions on the same simulated conversations and scored conversation success and task completion. In the shared platform I also implemented contracts for absolute quality thresholds, allowed regression, and report-only metrics. My release principle: a blocking metric needs valid, complete evidence, and a missing result is never a pass. I also inspect critical failure categories before trusting an overall average.
 
@@ -109,7 +109,7 @@ Connect the lesson to scheduling only after describing what actually happened at
 
 **Be ready for:** If judges disagree or cannot score a case, how does that affect the release denominator and the critical failure gate?
 
-##### 11 · Describe a production failure you investigated
+### 11 · Describe a production failure you investigated
 
 Experience draft · carried overRecommendations were using an earlier hotel after the traveler had changed their selection. Slow adjustments were reported too, but the correctness problem we confirmed was stale context. I investigated agent traces, dependency behavior and API failures to find where the old hotel was being reused. The team corrected context handling to use the latest confirmed selection and added a regression case for that transition. The outcome that matters: a real failure became an explicit transition test, validated through a gradual rollout. My part was the investigation; teammates owned the fix and rollout steps.
 
@@ -117,7 +117,7 @@ Connect the lesson to scheduling only after describing what actually happened at
 
 **Be ready for:** Which context assembly detail did you verify in traces, and which fix and rollout steps did you personally own?
 
-###### 12 · Tell me about a disagreement and aligning teams without authority
+### 12 · Tell me about a disagreement and aligning teams without authority
 
 Experience draft · carried overThe data and ML teams disagreed on whether to retrieve personalization every turn or load it at conversation start and reuse it. Neither team reported to me. I brought it back to a customer scenario: someone who usually likes museums but asks for outdoor activities today. That let me separate two requirements: respecting current intent and how fresh historical preferences need to be. I worked with both teams to agree on that distinction. We aligned on loading preferences at conversation start with periodic refresh, and shipped without per-turn retrieval. My lesson: a shared customer scenario resolves disagreement better than debating implementations.
 
@@ -125,7 +125,7 @@ Connect the lesson to scheduling only after describing what actually happened at
 
 **Be ready for:** What freshness target did the teams actually agree to, who accepted it, and how did current intent override stored preferences?
 
-###### 13 · Explain the architecture without making AI the whole story
+### 13 · Explain the architecture without making AI the whole story
 
 Experience + proposed applicationAt a high level, the application assembled conversational context, selected tools, called domain services, and used the results to respond. I focused on the tool-selection change and the comparison pipeline. Other teams owned the domain services. The separation that mattered was between application behavior, the domain systems that own business facts, and the evidence we used to assess a change. I'd keep those boundaries in appointment management: a search result or conversational response is a view of state, and the booking service must own whether an appointment is committed.
 
@@ -139,7 +139,7 @@ Evidence-bounded draftI separate what was measured from what I can attribute to 
 
 Before the screen, add any verified counts, dates, baseline, measurement method, and attribution. Do not claim “10+ applications” from an earlier assistant draft.
 
-#### 15 · How do you mentor and grow engineers?
+### 15 · How do you mentor and grow engineers?
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
@@ -149,23 +149,23 @@ The Adyen draft contains a specific three-month evaluator-release mentoring stor
 
 **Be ready for:** Who did you mentor, what changed in their ownership, and how do you know your support helped?
 
-##### 16 · How do you align teams without authority?
+### 16 · How do you align teams without authority?
 
 Experience + proposed applicationI start with the shared customer outcome and make the competing constraints explicit. In the personalization discussion at Expedia, I used a traveler whose historical preferences differed from what they wanted that day. That separated current intent from the freshness of stored preferences. We aligned on loading at conversation start with periodic refresh instead of retrieving every turn. My contribution was getting the teams to agree on the requirement. At Zocdoc I'd use the same method when scheduling correctness, practice flexibility and booking conversion pull in different directions.
 
 Do not invent who made the final decision, exact refresh intervals, or measured latency savings.
 
-###### 17 · How do you balance delivery speed and engineering quality?
+### 17 · How do you balance delivery speed and engineering quality?
 
 Proposed approachI separate the correctness properties we must protect from the improvements we can stage. On a booking path, that means handling authorization, conflicting writes and unknown outcomes before expanding the feature set. Then I look for a smaller release that preserves those properties. For example, a narrow appointment-change workflow with clear eligibility and a recoverable failure path beats a broad workflow with ambiguous state. I'd agree on rollout criteria, operational ownership and stop conditions with product and engineering before launch.
 
 Use a verified delivery example if asked for a past event; this is an approach, not a historical deadline story.
 
-###### 18 · How would you work with product and operations?
+### 18 · How would you work with product and operations?
 
 Proposed approachI'd start with where appointment failures actually show up: patient abandonment, practice corrections, support tickets or integration mismatches. Then I'd turn a few representative cases into explicit product and technical requirements. For a scheduling-rule change, I'd agree on the intended patient and practice behavior, the authoritative owner of each rule, rollout exposure and a measure of success. Operations helps us understand exceptions and recovery, and engineering makes the common path reliable and reduces recurring manual work.
 
-###### 19 · How would you handle a production scheduling incident?
+### 19 · How would you handle a production scheduling incident?
 
 Proposed approachFirst, establish user impact and stop making it worse: isolate affected providers or integrations, pause unsafe mutations if needed, and give support and product a clear status. Preserve the evidence that distinguishes failed, committed and unknown requests. Then reconcile against the authoritative system, repair through an auditable process, and restore traffic gradually. Afterward I'd add a regression scenario for the actual state transition and close the monitoring or ownership gap. My stale-hotel investigation is a real example of following traces to a state-correctness problem, though not a healthcare incident.
 
@@ -179,53 +179,53 @@ All appointment architectures in this guide are proposals. Zocdoc’s internal d
 
 **Be ready for:** Who owns the slot when an external practice system can also book it?
 
-#### 21 · What is the data model?
+### 21 · What is the data model?
 
 Proposed approachI'd model practice, provider, location, appointment type, scheduling rules, exceptions and appointment identity explicitly. An appointment records the patient reference, time interval, timezone context, status, source, external identifier and version. Availability is derived from rules, exceptions, existing reservations and possibly external data. A displayed slot carries enough identity and freshness to validate it later. I'd keep a transition history for reconciliation and support, with sensitive data access controlled separately. I'd design from access patterns and concurrency requirements before choosing keys or indexes. A practice may allow overlapping capacity, so a unique provider-plus-time key isn't automatically the right invariant.
 
 **Be ready for:** How do appointment duration, shared rooms, buffers, and group capacity change the model?
 
-##### 22 · How do you prevent double booking?
+### 22 · How do you prevent double booking?
 
 Proposed approachFirst I'd define the invariant: is capacity one per provider interval, or can a slot support several patients or resources? Within one authoritative store, I'd use a conditional write or transaction over the capacity record and appointment creation, so competing attempts can't both consume the same capacity. That only protects the state we control. If an external calendar can book independently, a local lock gives no global guarantee. We'd need an upstream reservation or atomic booking contract, or an explicit pending-and-reconcile workflow with a known conflict policy. I'd be clear about which guarantee we can actually deliver.
 
 **Be ready for:** Two callers race, and the provider books locally at the same moment. What arbitrates all three?
 
-###### 23 · What if the booking call times out after committing?
+### 23 · What if the booking call times out after committing?
 
 Proposed approachA timeout is an unknown outcome, not a failure. I'd persist a request identity and its state, bind the idempotency key to the authenticated scope and normalized request, and reject reuse with a different payload. Retries return or resolve the original operation. If the external service supports idempotency or lookup by our correlation ID, I'd use that. Otherwise I'd reconcile before retrying a possibly committed mutation, return a clear pending status, and keep notifications from asserting success early. A local idempotency record alone can't make an external operation exactly once.
 
 **Be ready for:** What happens if your process crashes after the external commit but before recording the response?
 
-###### 24 · How do cancellations and reschedules work?
+### 24 · How do cancellations and reschedules work?
 
 Proposed approachI'd define allowed state transitions and distinguish a requested change from a confirmed change. A cancellation releases capacity according to the source-of-truth contract and emits a durable event. Repeated cancellations converge on the same outcome. For rescheduling, I'd prefer an atomic upstream move. Otherwise the product needs an explicit policy for securing the new slot, retaining or releasing the old one, expiry and compensation. I wouldn't cancel the original before knowing how a failed replacement is handled.
 
 **Be ready for:** If the replacement is confirmed but releasing the original fails, what does the patient see?
 
-###### 25 · How do you keep availability fresh?
+### 25 · How do you keep availability fresh?
 
 Proposed approachI'd separate freshness for display from freshness for commitment. I'd ingest source updates with event identity and a source version, and update the read model so older events can't overwrite newer state. I'd track source lag and reconcile periodically, because event delivery can have gaps. At booking time I'd validate against the authoritative service, because a cached result doesn't reserve capacity. When a source is too stale, the product needs an agreed behavior: recheck, show limited availability, or suppress the slots. I'd measure stale-slot rejections separately from genuine contention.
 
-###### 26 · How would you use DynamoDB, Lambda, SQS/SNS, or Kinesis?
+### 26 · How would you use DynamoDB, Lambda, SQS/SNS, or Kinesis?
 
 Proposed approachI'd choose around access patterns and delivery semantics, not use every service available. DynamoDB conditional operations could protect a version or capacity invariant, and Lambda could run bounded handlers. A queue isolates retryable work like notifications, and a stream supports replayable change propagation. At each boundary I'd specify ordering scope, duplicate handling, retry policy, backpressure and recovery. If a database commit must produce an event, I'd use a reliable change-publication mechanism such as an outbox, not an unprotected write-then-publish. I'd validate exact service behavior and team conventions during implementation.
 
 The job posting lists these technologies; this answer is a proposed use, not a claim about Zocdoc’s architecture or your production experience.
 
-###### 27 · How do you handle duplicate and out-of-order events?
+### 27 · How do you handle duplicate and out-of-order events?
 
 Proposed approachI'd use stable event identity for deduplication, entity versions or sequence numbers for ordering, and idempotent consumers. A late event must not overwrite a newer appointment state. For an event that can't be applied: retry transient errors, quarantine invalid payloads, alert on unresolved lag, and reconcile with the source of truth. A timestamp alone may not establish order across systems. Replay updates derived state without sending a second patient notification.
 
-###### 28 · What are the tricky timezone and rule cases?
+### 28 · What are the tricky timezone and rule cases?
 
 Proposed approachI'd store instants unambiguously and preserve the practice's timezone identifier and local scheduling intent. A recurring 9 a.m. schedule is a local-time rule, not twenty-four hours added to a UTC timestamp. I'd explicitly test daylight-saving gaps and overlaps, overnight intervals, buffers, variable lengths, provider exceptions and cross-location resources. I'd clarify boundary inclusivity and whether a rule change affects existing appointments or only future availability. The rule model should make these decisions visible, not bury them in client code.
 
-###### 29 · How would you test and roll out a scheduling-rule change?
+### 29 · How would you test and roll out a scheduling-rule change?
 
 Proposed approachI'd build a scenario matrix: normal booking, conflicting requests, changed rules, stale reads, duplicates, timeout-after-commit, cancellation, rescheduling, timezone transitions and integration outages. Concurrency and fault-injection checks cover what a happy-path test can't prove. I'd compare old and new rule decisions on representative inputs before enabling writes, review disagreement categories with product and operations, then roll out to a bounded cohort. I'd monitor correctness and customer outcomes together. Rollback must account for appointments already created under the new rules, because switching code doesn't undo those records.
 
-###### 30 · What would you measure?
+### 30 · What would you measure?
 
 Proposed approachThree groups. Customer outcomes: completed bookings, failure reasons, reschedule completion and avoidable support contacts. Correctness: conflicting commitments, duplicate mutations, incorrect rule decisions and unresolved pending operations. Operations: availability freshness, booking latency, source error rates, queue lag and reconciliation age. I'd define the denominator and segment by source, practice and flow, so averages can't hide a failing integration. Confirmed bookings don't prove visits occurred or outcomes improved. I'd set targets after reviewing baselines with the team.
 
@@ -235,31 +235,31 @@ Proposed approachThree groups. Customer outcomes: completed bookings, failure re
 
 Suggested positioningI've been a backend engineer for most of my career, from Java services at Oracle to the Configuration Service at Expedia. The AI work needed the same fundamentals: service boundaries, state management, failure analysis, evaluation contracts and cross-team adoption. I'm comfortable being evaluated on those. Scheduling has its own domain complexity. I'd learn the invariants and production failure modes from the team and apply my experience without treating appointment management as an agent problem.
 
-#### 32 · How current are you with C#/.NET and AWS?
+### 32 · How current are you with C#/.NET and AWS?
 
 Honest gap answer · customizeI'll be direct: my production background is Java and Spring from ten years at Oracle, plus Python more recently, not C#/.NET. The concepts transfer: typed contracts, event-driven design, failure handling and integration boundaries. I've also worked with Kafka and Cassandra, so streams and partition-keyed data modeling aren't new, but I'd be precise about what's different in Kinesis and DynamoDB. My ramp-up: trace one real booking flow, run and debug the existing tests, pair on a bounded production change, and learn the team's .NET and AWS conventions through that work.
 
 Fill in verified language history and AWS services personally used. The current source does not establish C#/.NET experience.
 
-##### 33 · Where would AI be useful here?
+### 33 · Where would AI be useful here?
 
 Proposed approachI'd start with the scheduling problem, not the model. AI might help explain practice rules or assist engineers with a bounded workflow, but authoritative eligibility and booking decisions stay in validated services. For a patient-facing assistant, I'd separate explanation from authorization and commitment, limit tool permissions, and evaluate state transitions and failure cases. I'd first ask whether this team owns an AI use case at all. My AI background is useful, but it shouldn't displace the backend priorities of this role.
 
-###### 34 · How do you use GenAI tools in your daily engineering workflow?
+### 34 · How do you use GenAI tools in your daily engineering workflow?
 
 Personal example neededI use coding agents day to day to explore unfamiliar code, investigate failures and draft test cases. \[Confirm these match what you actually do, and name one real example.\] I treat the output as a draft I'm accountable for: I give it bounded context, run and review the result, and verify against tests before it goes anywhere. I keep sensitive data out unless the tool is approved for it, and the engineering decision stays with me.
 
 Personal tool habits are not established in the Adyen guide.
 
-###### 35 · How would you handle patient data?
+### 35 · How would you handle patient data?
 
 Proposed approachI'd first learn the organization's data classification, access controls, retention rules and approved practices. Architecturally, I'd keep sensitive data out of event payloads and diagnostic output, restrict access by actor and resource, and make support actions auditable. For any AI workflow, I'd use only approved data paths and minimize what reaches prompts and traces. I'd work with security and privacy owners on the concrete requirements. I wouldn't claim healthcare compliance expertise.
 
-###### 36 · What would your first 90 days look like?
+### 36 · What would your first 90 days look like?
 
 Proposed approachFirst month: learn the domain, trace one booking end to end, study incident and support patterns, and ship a small change with the team. I'd identify source-of-truth and integration boundaries before proposing any redesign. Second month: pick one recurring correctness or delivery problem with product and engineering, establish a baseline, and agree on a bounded improvement. By day 90: ship it with operational ownership, and have helped another engineer own part of it. I'd adapt to the team's actual priorities rather than promise a migration before understanding the system.
 
-###### 37 · Why are you leaving, and what are you looking for?
+### 37 · Why are you leaving, and what are you looking for?
 
 Partial draft · personal facts neededI'm looking for a hands-on Staff role where I can own a complex backend problem, influence technical direction across teams, and help other engineers take ownership. Appointment Management is a concrete place to do that. \[Add your truthful reason for leaving in one or two sentences, before the sentence above. It isn't in your materials, so I haven't written one.\]
 
@@ -277,7 +277,7 @@ Reported on Glassdoor for a senior role. Report wording is brief, so the exact s
 
 **Be ready for:** What if one team can't migrate before your deadline?
 
-#### 39 · What are your strengths and weaknesses?
+### 39 · What are your strengths and weaknesses?
 
 Reported onlineStrength: I build shared platforms that other teams can own. The proof is another team running our evaluation SDK from the documentation, without my team's help. Weakness: I can lean on familiar infrastructure. I chose Kubernetes and Spark for our evaluation platform and underweighted developer friction. Now I validate early choices against the adopter experience, and revisit them as usage changes.
 
@@ -285,7 +285,7 @@ Reported on Glassdoor. Have a second example ready for each; follow-ups are like
 
 **Be ready for:** When did that weakness last show up, and what did it cost?
 
-##### 40 · Tell me about working in a team and handling conflict.
+### 40 · Tell me about working in a team and handling conflict.
 
 Reported online · reuses Q12The data and ML teams disagreed on whether to retrieve personalization every turn or load it at conversation start. I brought it back to a customer scenario: someone who usually likes museums but wants outdoor activities today. That separated current intent from the freshness of stored preferences, and the teams aligned on loading at conversation start with periodic refresh. What I took from it: a shared customer scenario resolves disagreement better than debating implementations.
 
@@ -293,7 +293,7 @@ Reported on Glassdoor. Do not invent who made the final decision or the refresh 
 
 **Be ready for:** What freshness target did the teams actually agree to?
 
-###### 41 · What about appointment stacking?
+### 41 · What about appointment stacking?
 
 Reported online · proposed approachI'd first confirm what stacking means here: overlapping appointments the practice allows on purpose, or an overlap caused by a conflict. If it's allowed, one appointment per provider and time slot is the wrong invariant. I'd model capacity per provider, interval and appointment type, and let practice rules set the limit. Then the conditional write protects capacity, not the time slot, so competing requests can't exceed the limit. I'd test overlapping lengths, buffers and rule changes that affect existing appointments.
 

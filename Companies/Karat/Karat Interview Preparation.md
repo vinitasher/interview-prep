@@ -67,55 +67,55 @@ Karat's first segment usually asks short scenario questions about the role's dom
 
 First I'd scope it: is it every user or one region, one endpoint or all of them, and did it start with a deploy or a traffic change. Then I'd follow the request path with data, not guesses. I'd look at p50 and p99 latency per hop in our traces, so I can see whether the time is in the browser, the CDN, the API, or the database. On the backend the usual suspects are a slow query or missing index, an N+1 call pattern, a cache whose hit rate dropped, connection-pool exhaustion, or a downstream dependency that got slower. On the front end it's bundle size and render-blocking calls. Once I find the hop, I fix the cause, add an alert on that latency, and if a deploy caused it I roll back first and debug second.
 
-#### A read-heavy service is falling over as traffic grows. How do you scale it?
+### A read-heavy service is falling over as traffic grows. How do you scale it?
 
 Read-heavy is the easy case. First, cache: a CDN for anything static or public, and Redis in front of the database for hot keys, with a TTL plus invalidation on write. Second, add read replicas and route reads there, accepting a little replication lag, and keep read-your-own-writes on the primary where users would notice. Third, make the service tier stateless so I can scale it horizontally behind a load balancer. Only if the data itself outgrows one primary would I shard, by a key that spreads load evenly, like user ID. I'd watch cache hit rate and replica lag as the two key metrics.
 
-##### SQL or NoSQL for a new service?
+### SQL or NoSQL for a new service?
 
 I start from the access patterns and consistency needs, not the technology. If the data is relational, I need multi-row transactions, or I don't yet know all the queries, I pick Postgres, because it's flexible and scales a long way. I pick a key-value or wide-column store like DynamoDB or Cassandra when the access pattern is simple and known, like get-by-key at very high write volume, and I need horizontal scale more than joins. For payments or anything with money, I want strong consistency and transactions, so SQL. Often the real answer is both: Postgres as the source of truth and a cache or search index beside it.
 
-###### How would you design a URL shortener, at a high level?
+### How would you design a URL shortener, at a high level?
 
 Two APIs: create a short code for a long URL, and redirect a code to its URL. Reads outnumber writes about a hundred to one, so I design for reads. To create codes, I take a unique ID from a counter or a Snowflake-style generator and base62-encode it, so seven characters give me over three trillion codes with no collisions. I store code to URL in a key-value store, put Redis in front of it for hot codes, and return a 302 redirect if we want click analytics or a 301 if we want browsers to cache. Analytics go onto a queue asynchronously, so the redirect path stays fast. I'd add rate limiting on create to stop abuse.
 
-###### What is a cache stampede, and how do you prevent it?
+### What is a cache stampede, and how do you prevent it?
 
 It happens when a hot key expires and thousands of requests miss at once and all hit the database together. I prevent it three ways: request coalescing, so only one request rebuilds the key while the others wait for it; jittered TTLs, so keys don't all expire at the same moment; and for very hot keys, refreshing in the background before expiry, so users never see the miss.
 
-###### How do you make a message consumer safe when the queue delivers at least once?
+### How do you make a message consumer safe when the queue delivers at least once?
 
 I assume every message can arrive twice, so I make the handler idempotent. Each message carries an idempotency key, and I record processed keys in the same transaction as the side effect, or use a unique constraint so a duplicate insert fails harmlessly. For ordering I partition by entity ID so one entity's events go to one consumer in order. Messages that keep failing go to a dead-letter queue with an alert, instead of blocking the partition.
 
-###### How would you rate-limit an API?
+### How would you rate-limit an API?
 
 I'd use a token bucket per client: a bucket holds up to N tokens, refills at a fixed rate, and each request takes one. It allows short bursts but caps the average rate. With many API servers, I keep the counters in Redis and update them with an atomic Lua script, so the limit is global. I return 429 with a Retry-After header. For fairness between tenants I'd limit per tenant and per endpoint, and give expensive endpoints a lower limit.
 
-###### How do you deploy without downtime?
+### How do you deploy without downtime?
 
 Stateless services behind a load balancer, rolled out gradually: a canary takes a few percent of traffic first, and I compare its error rate and latency with the baseline before I go wider. Health checks keep the load balancer from sending traffic to instances that aren't ready, and connections drain before old instances stop. Database changes follow expand and contract: add the new column first, deploy code that writes both, backfill, switch reads, and only then drop the old column. Feature flags let me turn a feature off without a redeploy.
 
-###### Explain the CAP theorem in practical terms.
+### Explain the CAP theorem in practical terms.
 
 When the network partitions, a distributed system has to choose between consistency, meaning every read sees the latest write, and availability, meaning every request gets an answer. Partitions will happen, so the real choice is what you do during one. A payment ledger chooses consistency: it's better to reject a request than to double-spend. A shopping cart or a feed chooses availability and reconciles later. Day to day, the more useful trade-off is latency versus consistency, which is what PACELC adds.
 
-###### What happens when you type a URL into a browser and press enter?
+### What happens when you type a URL into a browser and press enter?
 
 The browser resolves the domain through DNS, checking its caches first. It opens a TCP connection to that IP, or QUIC for HTTP/3, and does a TLS handshake to agree keys and verify the certificate. It sends the HTTP request, which usually lands on a CDN or a load balancer that routes it to an application server. The server may hit a cache or a database and returns HTML. The browser parses it, fetches CSS, JavaScript and images, often in parallel and from the CDN, builds the DOM and render tree, and paints the page.
 
-###### How do you know a service is healthy in production?
+### How do you know a service is healthy in production?
 
 I measure the four golden signals: latency, traffic, errors and saturation, ideally per endpoint and at p99, not just the average. I set SLOs from what users need, like 99.9 percent of requests under 300 milliseconds, and alert on error-budget burn rate rather than on raw CPU, so alerts mean user pain. Distributed tracing with a correlation ID across services tells me where the time goes, and structured logs let me drill into one request. Every alert has a runbook.
 
-###### How would you add an LLM feature to a product safely? (likely given your background)
+### How would you add an LLM feature to a product safely? (likely given your background)
 
 I treat the model as an unreliable dependency. Inputs and tool calls go through a gateway that enforces auth, rate limits and per-tenant budgets. Outputs are validated against a schema, and anything with side effects, like a booking or payment, needs a deterministic check or human confirmation. Before launch I build an evaluation set from real conversations and gate releases on it, the way we did at Expedia, and in production I log traces, sample them for quality review, and keep a fallback path when the model is slow or down.
 
-###### Consistent hashing: what is it and why use it?
+### Consistent hashing: what is it and why use it?
 
 Keys and servers are placed on the same hash ring, and each key belongs to the next server clockwise. When I add or remove a server, only the keys next to it move, about one over N of the data, instead of nearly everything moving as with hash mod N. Virtual nodes, many points per server, smooth out uneven load. It's used in distributed caches and in databases like Cassandra and DynamoDB.
 
-###### A database index: when does it help and when does it hurt?
+### A database index: when does it help and when does it hurt?
 
 An index, usually a B-tree, turns a full table scan into a log-n lookup for the columns in a WHERE, JOIN or ORDER BY. It costs extra writes and storage, because every insert and update must also update the index, so on a write-heavy table I index only what queries need. Column order matters in a composite index: it serves queries on its leftmost prefix. I check with EXPLAIN that the planner actually uses it.
 

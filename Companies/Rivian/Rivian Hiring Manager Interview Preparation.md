@@ -152,7 +152,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** A team scales when the reasoning is written down, not when the lead works harder.
 
-##### 14. How do you mentor and grow engineers? STAR
+#### 14. How do you mentor and grow engineers? STAR
 
 > **Standard answer:** use [Mentorship](../../General%20Preparation/Mentorship.md): how you think about it (five principles), the time it didn't go well, and what helped. If they ask what else you do for the team, follow with [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer).
 
@@ -166,7 +166,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** Mentoring works when you hand over the reasoning, not just the code.
 
-###### 15. How do you handle an underperformer? STAR
+#### 15. How do you handle an underperformer? STAR
 
 > My first assumption is that something is in the way, and it's my job to find out quickly, because waiting is unfair to the person and the team.
 >
@@ -180,7 +180,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** Start with clarity and support, and be explicit about the bar. If it hadn't improved, I'd have moved to a written plan with the manager and HR.
 
-###### 16. Tell me about giving someone difficult feedback STAR
+#### 16. Tell me about giving someone difficult feedback STAR
 
 > **Situation:** A strong senior engineer was dominating design reviews. Two junior engineers told me privately they'd stopped raising concerns.
 >
@@ -192,7 +192,7 @@ Every answer should show how you grow people and raise the bar, not only what yo
 >
 > **Learning:** Feedback lands when it's fast, specific and about impact, and comes with a way to grow.
 
-###### 17. How do you handle conflict between teams? STAR
+#### 17. How do you handle conflict between teams? STAR
 
 > **Situation:** A senior engineer on a partner team pushed back on every change to a shared tracing schema our evaluation platform needed. Meetings were getting tense.
 >
@@ -234,7 +234,7 @@ Likely follow-up
 
 > I owned the architecture and core contracts, wrote the first runner, the replay engine and the CI gate, and led design reviews and the adoption plan. The team built out the evaluator library, calibration tooling and dashboards.
 
-#### 21. Tell me about a time you failed STAR
+### 21. Tell me about a time you failed STAR
 
 > **Situation:** I chose Kubernetes jobs and Spark for our first evaluation platform because it was the familiar pattern at Expedia for heavy processing.
 >
@@ -246,7 +246,7 @@ Likely follow-up
 >
 > **Learning:** Validate familiar infrastructure against the adopter's actual experience, and treat the first architecture as a decision to revisit.
 
-##### 22. Tell me about a decision with incomplete information STAR
+### 22. Tell me about a decision with incomplete information STAR
 
 > **Situation:** Midway through building our evaluation SDK, Expedia switched its default AI observability platform from Langfuse to LangSmith while teams were onboarding.
 >
@@ -258,7 +258,7 @@ Likely follow-up
 >
 > **Learning:** Make the decision cheap to reverse and loud when it's wrong.
 
-###### 23. How do you prioritize when everything is important? STAR
+### 23. How do you prioritize when everything is important? STAR
 
 > I start from the outcome we committed to and sort work into three buckets: things that are irreversible or risky if we get them wrong, which come first; things that move the main metric; and everything else, which waits or gets cut.
 >
@@ -272,7 +272,7 @@ Likely follow-up
 >
 > **Learning:** Say no early and in writing. People handle a clear no better than a vague yes.
 
-###### 24. How do you balance new features with reliability and tech debt? STAR
+### 24. How do you balance new features with reliability and tech debt? STAR
 
 > **Situation:** My manager wanted the whole next quarter on new agent features. I believed observability was the bigger risk: roughly a third of our incidents were reported by customer support before our own alerts fired.
 >

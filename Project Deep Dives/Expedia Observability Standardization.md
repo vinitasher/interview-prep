@@ -194,31 +194,31 @@ I didn't ask for the quarter. I asked for **two people for six weeks**, with a *
 - **Reflection**
   - [How does this connect to your AI agent work?](#how-does-this-connect-to-your-ai-agent-work)
 
-#### What would you measure first on a new service?
+### What would you measure first on a new service?
 
 Related section · [Diagram 3: From SLO to page](#diagram-3-from-slo-to-page)
 
 The **RED metrics**, rate, errors and duration per endpoint as **histograms**, the **dependency calls** with outcomes, **saturation** like pool and queue usage, and **deployment markers**. Then one **SLO** that reflects what a user experiences.
 
-##### Average or percentile latency?
+### Average or percentile latency?
 
 Related section · [Low-cardinality labels](#2-low-cardinality-labels)
 
 **Percentiles**, from **histograms**. Averages hide the slow tail that users feel. And you can't average percentiles across instances, which is why we standardized on histograms.
 
-###### How do you avoid alert fatigue?
+### How do you avoid alert fatigue?
 
 Related section · [Burn-rate alerts instead of thresholds](#3-burn-rate-alerts-instead-of-thresholds)
 
 **Burn-rate alerts on SLOs**, multi-window, so short spikes don't page but a sustained budget burn does. Every alert links to the **dashboard and a runbook**.
 
-###### How did you get forty teams to adopt it?
+### How did you get forty teams to adopt it?
 
 Related section · [The disagreement with my manager](#the-disagreement-with-my-manager)
 
 The library was a **one-line integration**, dashboards appeared **automatically**, and I onboarded the first five services myself so others could copy them. Once teams saw their own dashboards appear, most onboarded themselves.
 
-###### How does this connect to your AI agent work?
+### How does this connect to your AI agent work?
 
 Related section · [What I'd do differently](#what-id-do-differently)
 

@@ -259,7 +259,7 @@ I tie-break on the primary key so the answer is deterministic. If that is not go
 **Q: How do you stop this coming back?**  
 A regression test with out-of-order arrivals, one function that owns the cache write, and a nightly consistency check that compares the cache to the derived value and alerts on drift.
 
-#### P2. Some appointment statuses are wrong, then “optimize the queries” Reported (Nov 2026, AI coding round, follow-up not announced up front)
+### P2. Some appointment statuses are wrong, then “optimize the queries” Reported (Nov 2026, AI coding round, follow-up not announced up front)
 
 The reported task: a full-stack app with fake data, some appointment statuses are wrong and the app needs improving, very little information given. A later follow-up asked to optimize the queries that read appointments. The usual bug shapes are time zones (comparing a UTC instant with local wall time), check order (cancellation must win), and boundary errors (is an appointment that ends at 10:00 still in progress at 10:00). The usual performance shape is N+1: the list loads appointments, then the template or serializer loads each provider or patient one at a time.
 
@@ -366,7 +366,7 @@ A composite index on provider id and start time for the provider calendar, and o
 **Q: Should status be stored or derived?**  
 Derived from facts, start time, length, canceled flag, attendance, because a stored status goes stale the moment time passes. If we need it for filtering, store the facts and compute status in the query.
 
-##### P3. Dual rate limiter middleware (global 100/min and per-domain 3/s) Reported (Jul 2026 onsite coding; also in the PracHub question bank)
+### P3. Dual rate limiter middleware (global 100/min and per-domain 3/s) Reported (Jul 2026 onsite coding; also in the PracHub question bank)
 
 Reported as a FastAPI middleware: reject a request if either the global limit (100 requests per minute) or the per-domain limit (3 requests per second) would fire. Fixed window was required; sliding window was a likely follow-up. The trap is ordering: check both limits before counting, so a request rejected by one limit does not use up budget in the other.
 
@@ -461,7 +461,7 @@ HTTP 429 with a Retry-After header computed from the window end, so well-behaved
 **Q: Multiple app instances?**  
 In-memory counters are per process, so the limit becomes N times too high. Shared state in Redis, or accept per-instance limits divided by instance count if approximate is fine.
 
-###### P4. First available slot between 8 AM and 5 PM Reported (technical screen, PracHub question bank)
+### P4. First available slot between 8 AM and 5 PM Reported (technical screen, PracHub question bank)
 
 Given a provider’s booked appointments, find the first free slot of a given length inside working hours. Sort, sweep a cursor, handle overlaps by taking the max end, and check the tail gap. Close to the Journeys world too: “send the reminder at the first open time outside quiet hours” is the same sweep.
 
@@ -518,7 +518,7 @@ Same sweep, but collect every gap of at least the requested length instead of re
 **Q: Across many providers?**  
 Merge the per-provider results with a min-heap on slot start, which is the k-way merge pattern.
 
-###### P5. Journeys: the send decision gate (dedupe, opt-out, cap, quiet hours) Inferred from the Journeys posting (decision engine, channel orchestration)
+### P5. Journeys: the send decision gate (dedupe, opt-out, cap, quiet hours) Inferred from the Journeys posting (decision engine, channel orchestration)
 
 The Journeys team owns how Headway reaches patients and providers at the right moment and channel. A realistic inherited-codebase task: “some patients got the same SMS three times” or “a patient in California got a text at 6 AM”. The gate below shows the rules in the order that makes them correct.
 
@@ -600,7 +600,7 @@ Redis SET NX with a TTL a little longer than the vendor’s retry window, keyed 
 **Q: What if we don’t know the user’s time zone?**  
 Fall back to the provider’s time zone for patient messages, then the area code for SMS, and default to the most conservative window.
 
-###### P6. Journeys: unified message ledger from out-of-order webhooks Inferred (the posting says the role owns the unified message ledger)
+### P6. Journeys: unified message ledger from out-of-order webhooks Inferred (the posting says the role owns the unified message ledger)
 
 Knock, Iterable, Twilio and Mailgun send delivery webhooks that arrive late, duplicated and out of order. A plausible bug: “the dashboard shows messages as SENT that were already DELIVERED” because a late SENT event overwrote DELIVERED. Fix: status only moves forward by rank, terminal states are final, every raw event is stored for audit.
 
@@ -670,7 +670,7 @@ Audit and replay. If the ranking rule changes, we rebuild every status from the 
 **Q: How do you normalize four vendors?**  
 An adapter per vendor maps its event vocabulary to our status enum and our message id, and stores the raw payload with PHI fields stripped or encrypted.
 
-###### P7. Journeys: deterministic A/B assignment Inferred (experimentation layer in the posting)
+### P7. Journeys: deterministic A/B assignment Inferred (experimentation layer in the posting)
 
 Sticky variant assignment without a lookup table: hash the experiment key plus user id, take it modulo the total weight, walk the cumulative weights. The experiment key is the salt, so the same user is not always in the first bucket of every test.
 
@@ -732,7 +732,7 @@ Changing weights moves people between variants and breaks the analysis. Start a 
 **Q: How do you know a channel works better, not just gets more opens?**  
 Pick the outcome metric up front, such as a booked first appointment within 14 days, and keep a holdout group that gets no message so we measure lift, not just activity.
 
-###### P8. Journeys: guardrails for LLM-personalized messages Inferred (posting: take LLM personalization from concept to production)
+### P8. Journeys: guardrails for LLM-personalized messages Inferred (posting: take LLM personalization from concept to production)
 
 The model drafts, deterministic checks decide. Any failure, including a timeout, falls back to the approved template, so the send never depends on the model. Checks: length, clinical terms that must never appear on an SMS lock screen, links not on the allow list, missing opt-out text.
 
@@ -802,7 +802,7 @@ An offline set of a few hundred real-shaped profiles with PHI removed, scored by
 **Q: Latency?**  
 Generate ahead of time for scheduled lifecycle sends, and for real-time sends set a tight timeout and use the template if it fires.
 
-###### P9. Journeys: retry with backoff, then fall back to the next channel Inferred (channel orchestration, multi-vendor delivery)
+### P9. Journeys: retry with backoff, then fall back to the next channel Inferred (channel orchestration, multi-vendor delivery)
 
 Retry the same channel on transient errors with capped exponential backoff and jitter. Move to the next channel on permanent errors. Send the same idempotency key on every attempt so a retry after a timeout does not double-send.
 
@@ -867,7 +867,7 @@ Dead-letter the message with its full attempt history, alert if the dead-letter 
 > Say  
 > Thanks. Before I touch anything, let me play the problem back to you and ask a few questions, then I will spend a few minutes mapping the code before I involve the assistant. My plan is reproduce, root-cause, fix, verify, and then clean up any data that is already wrong. I will narrate as I go, and I will use the AI for searching, tracing and boilerplate, while I own the hypotheses and the decisions.
 
-#### Clarifying questions
+### Clarifying questions
 
 - Can you show me one record that is wrong, or should I find one in the seed data?
 - What is the source of truth for this status, and is the stored value meant to be a cache?
@@ -876,32 +876,32 @@ Dead-letter the message with its full attempt history, alert if the dead-letter 
 - Are there other writers to this table I should know about, such as a nightly job or a vendor webhook?
 - Do you want the smallest safe fix, or would you like me to improve the design if I see a better shape?
 
-##### Stating a hypothesis
+### Stating a hypothesis
 
 > Say  
 > My working hypothesis is that the cached status is written from the wrong lookup, either the first one by id or any successful one. A second possibility is that a newer lookup is added by a path that never updates the cache. I can tell these apart with one test, so let me write that first.
 
-###### When you are stuck
+### When you are stuck
 
 > Say  
 > I have been on this path for a few minutes without new information, so I am going to step back. What I know for sure is that the database has the right lookups and the page shows the wrong status. That narrows it to the derivation or the read path. Let me print the derived value next to the cached value for the broken record.
 
-###### Wrap-up, like a PR description
+### Wrap-up, like a PR description
 
 > Say  
 > To summarize. The problem was that patients showed as eligible when their latest check failed. The root cause was that the status was derived from the first lookup in an unordered list, and the webhook path added lookups without recomputing it. The fix puts the derivation in one function that orders by time with a tie-break, and every write path calls it. I added tests for the reported case, ties, late arrivals and no lookups. Rows already in the database are still wrong, so I would ship a backfill with a dry-run count first. With more time, I would add a nightly check that alerts when the cache drifts from the derived value.
 
-###### “How do you use AI tools day to day?”
+### “How do you use AI tools day to day?”
 
 > Say  
 > I use Claude Code and Cursor every day, but I am deliberate about where. I let the assistant do search, tracing through unfamiliar code, test scaffolding, and the first draft of boilerplate. I keep the hypotheses, the design decisions and the review. My rule is that nothing merges that I could not explain line by line, and every AI change comes with a test that would have caught the bug. On my last team I set that up as a norm: AI-written changes needed the same review bar, and we tracked escaped defects to make sure speed was not costing quality.
 
-###### “What would you do differently in production?”
+### “What would you do differently in production?”
 
 > Say  
 > Three things. First, the backfill, run behind a flag with a dry-run count. Second, an invariant check, a nightly job that compares the cache to the derived value and pages if they drift. Third, I would look at whether we need the cache at all; if an indexed query can serve the list page in under fifty milliseconds, deleting the cache deletes the whole class of bug.
 
-###### Connecting to Journeys (use once, near the end)
+### Connecting to Journeys (use once, near the end)
 
 > Say  
 > This is close to the problems I would expect on Journeys. A message ledger fed by four vendors has exactly this failure mode, a late SENT webhook overwriting DELIVERED. The pattern I trust is a forward-only state machine, idempotent event handling, and keeping raw events so we can rebuild state. I built the same thing for conversation state on our travel assistant, where events from WhatsApp arrived out of order.

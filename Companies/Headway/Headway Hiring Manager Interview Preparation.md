@@ -472,7 +472,7 @@ public class IntakeRouter {
 
 **Talking points:** safety check before and after the model; fail closed to a human on any error; the model is injected so tests can fake it; in production the keyword list is one signal next to a trained classifier, and every decision is logged to the trace for audit.
 
-#### B. Match providers: hard filters, then top-k by score Java
+### B. Match providers: hard filters, then top-k by score Java
 
 Classic "filter then rank" problem. O(n log k) with a min-heap.
 

@@ -185,15 +185,15 @@ record PaymentEvent(String pspReference, long sequence, String type, long amount
 
 > The **read model** is **eventually consistent**, so I'd make the lag a first-class metric: for every event, the time from when the platform emitted it to when it's queryable. I'd alert on p99 **consumer lag** per region, and the UI shows "data as of a few seconds ago" when lag crosses a threshold, instead of silently looking wrong. For the single-payment lookup, which is what a merchant does when a shopper is on the phone, I'd add a fallback: if the index misses on an exact reference, the query service reads through to the platform's payment status API. That covers the one case where freshness really matters without making the whole system strongly consistent.
 
-##### Tenant isolation
+#### Tenant isolation
 
 > I'd enforce it in three places so no single bug leaks data. First, the gateway puts the resolved **tenant** **scope** into a signed request context; services never accept a company ID from the client as authority. Second, the **data access layer** adds the scope filter to every query, and there's no code path that queries without one; a query with no scope throws. Third, the index itself is **partitioned** by company, so even a bad filter can only read within a partition. And I'd test it: a contract test suite that tries cross-tenant reads on every endpoint in CI, and a **canary** in production that uses a synthetic tenant and alarms if it ever sees data it shouldn't.
 
-###### Numbers that reconcile with the ledger
+#### Numbers that reconcile with the ledger
 
 > The fastest way to lose a merchant's trust is a **dashboard** that says one number and a settlement report that says another. So I'd label what each number means: insights show processing-time data, near real time, and reports show settled data from the **ledger**. Every night a **reconciliation** job compares daily totals per merchant account between the **rollups** and the ledger, and any drift above a tiny threshold pages the owning team and marks that day as "being reconciled" in the UI.
 
-###### Scaling the biggest merchants (hot partitions)
+#### Scaling the biggest merchants (hot partitions)
 
 > A single enterprise can be a large share of traffic on a peak day, so partitioning by company alone creates a **hot shard**. I'd partition the index by company and month, and split the very largest companies further by merchant account. On the **Kafka** side the key is the payment reference, so ordering per payment holds while load spreads evenly. Large report exports run on a separate worker pool with per-tenant **concurrency** limits so one merchant's year-end export doesn't slow everyone's **dashboard**.
 
@@ -329,11 +329,11 @@ public final class CapabilityDecider {
 
 > A verification can take two seconds or three weeks, with timers like "remind the merchant after three days" and "escalate the review after the SLA." If I build that from queues and cron jobs, the state is smeared across five places and nobody can answer "where is this merchant stuck?" A **durable workflow** engine, something in the Temporal style or a well-built **state machine** table with an outbox, keeps one record per entity of where it is, what it's waiting for and when it times out. Every check call carries an **idempotency key** made from the entity ID, its version and the check type, so a retry after a crash never double-submits to an external provider, which matters because some of those providers charge per call.
 
-##### Bulk onboarding from platforms
+#### Bulk onboarding from platforms
 
 > A marketplace might push fifty thousand sub-merchants in a migration. I'd accept them asynchronously with per-platform rate limits and a fair-share scheduler in front of the **check adapters**, so one platform's bulk import doesn't starve everyone else's single sign-ups or blow through an external provider's quota. The platform gets per-entity webhooks plus a batch status endpoint, and we report errors per field so their engineers can fix data in bulk.
 
-###### Privacy and data residency
+#### Privacy and data residency
 
 > Identity documents are the most sensitive data we hold. They go to an **encrypted** store in the merchant's region, the onboarding record holds only a reference, and every read is logged with who and why. Analysts see documents through the console with watermarking and no bulk download. Retention follows the regulatory minimum and then deletes. And any AI processing of documents runs in-region with no training on the content unless we have a clear legal basis.
 
@@ -811,7 +811,7 @@ Added 24 Nov 2026 from a web search. The candidate reports are thin and mostly t
 
 > Two layers protect this. Each refund request carries an **idempotency key**, so a double-click or a client retry returns the first result instead of creating a second refund. But two different people are two different **keys**, so the real protection is in the payments platform: the refund is checked against the remaining refundable amount inside one transaction on that payment's record, with a **row lock** or an optimistic version check. The second refund either fails with "amount exceeds remaining balance" or succeeds if there really was enough left for a partial refund. The Customer Area never does this arithmetic on its **read model**, because the read model can be a few seconds behind.
 
-##### Onboarding: a verification result arrives while the merchant is editing their data
+#### Onboarding: a verification result arrives while the merchant is editing their data
 
 > Every check result is tied to the version of the legal entity it was run against. If the merchant changed their company name at version 7 and a registry check comes back for version 6, the decider treats it as stale, records it, and the workflow reruns that check for version 7. Writes to the legal entity use **optimistic concurrency**, so two people editing on the platform side can't silently overwrite each other; the second gets a conflict and sees the latest version.
 
@@ -860,7 +860,7 @@ public final class VelocityCounter {
 }
 ```
 
-##### "Design an idempotent payment flow that prevents duplicate charges"
+#### "Design an idempotent payment flow that prevents duplicate charges"
 
 > The merchant sends an **idempotency key** with each payment request. Before calling the card network, we insert the key with the request **hash** and a status of "in progress" using a **unique constraint**; if the insert fails, someone already started this payment, and we return the stored result, or a 409 if it's still in progress. If the same key arrives with a different request body, that's a client bug and we reject it. After the network responds, we store the result against the key in the same transaction as the payment record. The hard case is a **timeout** with the network: we don't know if the charge happened. We never blindly retry the authorization; we query the network or the acquirer for the status, or reverse it, and only then answer. Adyen has written that its **idempotent** payments API is backed by a distributed database so every payment node can check **keys** locally, which is exactly the **trade-off** I'd make: a key lookup must not depend on one central database.
 

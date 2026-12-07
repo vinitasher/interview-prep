@@ -244,73 +244,73 @@ Tools fail in different ways, so every tool result is normalized into **timeout,
   - [If p95 latency doubles, how do you find out why?](#if-p95-latency-doubles-how-do-you-find-out-why)
   - [How did you prove a prompt or tool change didn't regress the agent?](#how-did-you-prove-a-prompt-or-tool-change-didnt-regress-the-agent)
 
-#### Why did this need an agent rather than a fixed workflow?
+### Why did this need an agent rather than a fixed workflow?
 
 Related section · [Moving from a deterministic workflow to model-centered tool selection](#1-moving-from-a-deterministic-workflow-to-model-centered-tool-selection)
 
 For a fixed request, a workflow is better, and we use one. The agent is justified when the **next step depends on what earlier steps returned** and on how the traveler's intent changes. For example, a traveler asks for two family-friendly days, then says "swap the outdoor afternoon for something indoors but keep the rest." The model decides to **adjust one slot** rather than rebuild, and chooses which searches to run. We kept the agent only where it **beat the simpler path** on task completion and constraint preservation, and measured **cost per successful task** to make sure it was worth it.
 
-##### What did you personally write?
+### What did you personally write?
 
 Related section · [What I owned and what the team owned](#what-i-owned-and-what-the-team-owned)
 
 I **implemented the model-centered tool-selection workflow** that replaced the original deterministic design, and the **comparison pipeline** that proved it. I designed the **outer workflow and routing**, the **handoff contract**, the **itinerary adjustment planner** with its two-turn design and validation, and the **memory separation**. I also wrote the **evaluation integration** for the itinerary agent. The specialist teams wrote their own domain prompts and tools.
 
-###### How does memory work, and what happens when it fails?
+### How does memory work, and what happens when it fails?
 
 Related section · [Three memory classes with different authority](#4-three-memory-classes-with-different-authority)
 
 There are **three classes**. **Short-term memory** in AgentCore holds the conversation thread and survives restarts. **Preference memory** holds things like "prefers museums" and is **optional**: it has a short timeout and the turn **continues without it**. **Trip facts**, like the hotel and dates, always come from **Trips**, the system of record. The precedence is: the **traveler's explicit request** wins, then **trip facts**, then **remembered preferences**.
 
-###### The traveler changes hotels, but memory still has the old hotel. Which wins?
+### The traveler changes hotels, but memory still has the old hotel. Which wins?
 
 Related section · [Three memory classes with different authority](#4-three-memory-classes-with-different-authority)
 
 **Trips wins.** The **latest confirmed selection** is authoritative, so conversation context and memory **never override it**. The prompt puts trip facts in a separate block marked authoritative, and there's a **regression test** for exactly this transition, because we hit it once in production.
 
-###### A save succeeds downstream but the response times out. What happens on retry?
+### A save succeeds downstream but the response times out. What happens on retry?
 
 Related section · [Normalized failure classes](#6-normalized-failure-classes)
 
 The save carries an **idempotency key** built from the conversation, the turn and the item, so a retry **returns the original result** instead of saving twice. And we never tell the traveler "saved" based on a timeout. If the outcome is unknown, we **read back from Trips** before confirming.
 
-###### How do you defend against prompt injection from supplier content?
+### How do you defend against prompt injection from supplier content?
 
 Related section · [What I'd do differently](#what-id-do-differently)
 
 Supplier text, like an activity description, is treated as **data, never instructions**. It goes into the prompt inside a clearly delimited block, the model has **no tool that can send data to an arbitrary URL**, and any action that writes is checked by code against the **traveler's own trip and request**. The receiving service also checks **ownership**, so even a successful injection can't touch another traveler's trip. We have **red-team cases** in the evaluation suite for this.
 
-###### Can a caller supply another traveler's trip ID?
+### Can a caller supply another traveler's trip ID?
 
 Related section · [Architecture](#architecture)
 
 No. The FastAPI layer checks that the **authenticated traveler owns the trip** before the graph runs, and the Trips service **checks again** on every read and write. The model never chooses a trip ID on its own; it comes from the session.
 
-###### You streamed half an itinerary and final validation failed. What does the traveler see?
+### You streamed half an itinerary and final validation failed. What does the traveler see?
 
 Related section · [Normalized failure classes](#6-normalized-failure-classes)
 
 The stream never says **"complete"** before validation. Partial cards stream as **drafts**. If validation fails, we send a **correction event** that replaces or removes the affected card and says honestly what we couldn't confirm. Then the traveler can retry or adjust.
 
-###### What breaks first at ten times the traffic?
+### What breaks first at ten times the traffic?
 
 Related section · [Architecture](#architecture)
 
 Not the app servers. The first things to saturate are the **model gateway quota** and the **search services**, because one traveler request can fan out into several model calls, searches and retries. So I'd **measure work per successful task**, **reuse** valid trip context and search results within a trip, put a **shared concurrency and retry budget** across nested planners, and **shed optional work**, like preference retrieval, before required work.
 
-###### If p95 latency doubles, how do you find out why?
+### If p95 latency doubles, how do you find out why?
 
 Related section · [Normalized failure classes](#6-normalized-failure-classes)
 
 Every span carries the **correlation ID**, and traces break a turn into **model time, tool time, retries and queueing**. I'd compare the slow turns against baseline by span type. Most of the time it's one of three things: a **slow dependency**, **retry amplification**, or the model taking **more loop steps** after a prompt change. Each has a different fix.
 
-###### How did you prove a prompt or tool change didn't regress the agent?
+### How did you prove a prompt or tool change didn't regress the agent?
 
 Related section · [Evaluation Platform release decision](Expedia%20AI%20Evaluation%20Platform.md#diagram-2-a-release-decision-in-ci)
 
 Every change runs through the **evaluation platform**: the candidate against the **baseline** on the same **versioned dataset**, with models and judges pinned. The gate needs **absolute floors** and a **maximum allowed drop** against baseline, **per slice**, so a regression in cancellations can't hide behind gains in planning.
 
-###### When would you split a tool into a separate agent?
+### When would you split a tool into a separate agent?
 
 Related section · [Host and specialists, with a typed contract instead of shared state](#2-host-and-specialists-with-a-typed-contract-instead-of-shared-state)
 

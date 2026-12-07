@@ -190,31 +190,31 @@ Low-code makes changes **easy**, which also makes **mistakes easy**. A **reviewe
 - **Reflection**
   - [How would you build this today with LLMs?](#how-would-you-build-this-today-with-llms)
 
-#### Why build it instead of buying a bot-building tool?
+### Why build it instead of buying a bot-building tool?
 
 Related section · [The problem](#the-problem)
 
 The runtime, connectors and channels were already Expedia's own, and vendor tools wanted to own the **runtime** too. We needed a builder for **our** runtime and **our** connectors, with our auth and promotion rules. The build was small because the **schema** and **Configuration Service** already existed.
 
-##### How does versioning work?
+### How does versioning work?
 
 Related section · [Diagram 3: Version pinning for in-flight conversations](#diagram-3-version-pinning-for-in-flight-conversations)
 
 Every promotion creates an **immutable version**. Conversations are **pinned** to the version they started with. Rollback is promoting the previous version. The **diff view** shows exactly which nodes and connectors changed.
 
-###### How do you stop non-engineers from breaking production?
+### How do you stop non-engineers from breaking production?
 
 Related section · [Two-person rule for production](#4-two-person-rule-for-production)
 
 **Validation as you build**, **saved tests that block promotion**, a **reviewer approval** for production, and **pinned versions** so a mistake only affects new conversations and is **one click to roll back**.
 
-###### How do connectors handle secrets?
+### How do connectors handle secrets?
 
 Related section · [Architecture](#architecture)
 
 Connector definitions **reference** a secret by name; the secret itself lives in the **secrets manager** and is resolved by the runtime. Studio never sees or stores secret values.
 
-###### How would you build this today with LLMs?
+### How would you build this today with LLMs?
 
 Related section · [What I'd do differently](#what-id-do-differently)
 
