@@ -1,35 +1,32 @@
-# Mentorship and Team Performance
+# Improving the Team Day to Day
 
-Vinit Asher · Hiring manager answer · December 7, 2026 · For "How do you mentor and grow engineers?", "How do you improve team performance?" and "How do you raise the bar?"
+Vinit Asher · Hiring manager answer · December 7, 2026 · For "Beyond mentoring, what do you do to make the team better?", "How do you improve team productivity?", "How do you raise the bar?" and "What do you do outside your own deliverables?"
 
-At a **Staff or Principal Engineer level**, mentorship should extend beyond mentoring individual engineers. Show how you raise the engineering maturity, operational excellence and productivity of the entire organization.
-
-Position the answer around three dimensions: **individual development, team enablement and organizational engineering excellence.** Then back it with one concrete story: the mentoring story in [Behavioral Questions](Behavioral%20Questions.md#24-how-do-you-mentor-and-grow-engineers) for the individual level, and the examples below for the team and organization levels.
+Mentoring individual engineers is its own answer: see the story in [Behavioral Questions](Behavioral%20Questions.md#24-how-do-you-mentor-and-grow-engineers). This answer is about everything else you do to improve the day-to-day life of the team: fewer pages and faster debugging, less toil, shared tools, and standards that make the right choice the default. At a **Staff or Principal Engineer level**, that's the stronger signal: you raise the engineering maturity, operational excellence and productivity of the whole organization, not just one engineer.
 
 ```mermaid
-flowchart TB
-    i["Individual development<br/>judgment, architecture, ownership"] --> t["Team enablement<br/>on-call, observability, toil, developer experience"]
-    t --> o["Organizational excellence<br/>platforms, standards, reusable AI skills"]
-    o --> m["Measured by how well the organization runs<br/>without my direct involvement"]
+flowchart LR
+    pain["Day-to-day friction<br/>noisy on-call, slow debugging, toil, repeated reviews"] --> mech["Mechanisms I build<br/>runbooks and SLOs, shared observability,<br/>debugging tools, reusable AI skills, quality gates"]
+    mech --> out["Team runs better without me<br/>faster recovery, less toil, consistent quality"]
 ```
 
 ## Recommended consolidated answer
 
-**How do you approach mentorship and improving overall team performance?**
+**Beyond mentoring, what do you do to improve your team's day-to-day work?**
 
-> I think about mentorship at three different levels.
+> I look for the things that make every engineer's week harder, and I fix them with mechanisms rather than heroics.
 >
-> **At the individual level**, I focus on developing technical judgment, architectural thinking and ownership. I tailor my mentorship to the individual's maturity and progressively give them more complex and ambiguous problems to solve.
+> **On-call is the first place I look.** I treat it as a feedback loop, not just support duty: cut noisy and non-actionable alerts, write runbooks for the incidents that keep coming back, set SLO-based alerts, and run blameless postmortems with tracked actions. The goal is that any engineer on the team can diagnose and fix a production issue without waiting for one of two experts.
 >
-> **At the team level**, I focus on identifying systemic bottlenecks that prevent engineers from operating effectively. This could involve improving production on-call, standardizing observability, reducing operational toil, improving developer experience or establishing better engineering practices.
+> **Then I make the system easy to understand.** At Expedia I standardized observability context, metrics and dashboards across teams, and built conversation debugging tooling that reduced MTTD and MTTR by 70%.
 >
-> **At the organizational level**, I focus on scaling expertise through reusable platforms, common engineering standards, reference implementations and, increasingly, reusable AI skills that encapsulate institutional knowledge.
+> **I turn repeated expert work into shared tools.** That's what the evaluation platform was: more than 10 teams evaluate their AI applications on their own, and onboarding takes less than a day once their evaluation data is ready. Increasingly I do the same with reusable AI skills, encoding how our best engineers review a design or debug an incident so the whole team gets that help, while people stay accountable for the decisions.
 >
-> For example, at Expedia, I worked on standardizing observability practices, building conversation debugging capabilities that reduced MTTD and MTTR by 70%, and creating an evaluation platform that enabled more than 10 teams to independently evaluate their AI applications, with onboarding taking less than a day when their evaluation data was ready.
+> **And I make quality the default.** Review checklists, production-readiness reviews and automated CI quality gates mean good engineering doesn't depend on whether I was in the room.
 >
-> Ultimately, I measure my effectiveness not just by what I deliver personally, but by how much more effectively the organization can operate without requiring my direct involvement.
+> I measure it by how the team works without me: fewer pages, faster recovery, shorter lead times and fewer escalations to the same few people.
 
-Your differentiator: **you don't just mentor engineers; you build mechanisms that continuously make engineers better.**
+Your differentiator: **you don't just help engineers one at a time; you build mechanisms that make every engineer's day better.**
 
 ## 1. Improving production on-call maturity
 
@@ -120,9 +117,9 @@ The [AI Evaluation Platform](../Project%20Deep%20Dives/Expedia%20AI%20Evaluation
 | **Reducing toil** | Automate repetitive operational tasks so engineers can focus on higher-value work. |
 | **Technical decision-making** | Introduce RFCs and architecture decision records to improve transparency and alignment. |
 
-## 6. How to measure the impact of your mentorship
+## 6. How to measure the impact
 
-At the Principal level, articulate measurable outcomes beyond individual career progression.
+At the Principal level, articulate measurable outcomes, not just activity.
 
 | Dimension | Success metrics |
 |---|---|
@@ -143,8 +140,7 @@ At the Principal level, articulate measurable outcomes beyond individual career 
 | 3 | Reusable AI skills and workflows | AI-driven engineering productivity |
 | 4 | Observability standardization | Cross-team technical leadership |
 | 5 | Micro-frontend platform adopted by 50+ teams | Engineering leverage at scale |
-| 6 | Individual mentorship of junior engineers | Talent development |
-| 7 | Engineering standards and automated quality gates | Engineering culture |
+| 6 | Engineering standards and automated quality gates | Engineering culture |
 
 ## Before you use this
 

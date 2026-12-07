@@ -301,7 +301,7 @@ Some interviewers walk through your career and ask how you and others would rate
 
 ### How do you mentor engineers?
 
-> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
+> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
 
 > I **transfer decision-making, not just tasks**. I start with **a bounded piece of ownership**, explain **constraints and alternatives**, pair early, then move **from author to reviewer**. Growth means they can **make and explain the next decision independently**.
 >

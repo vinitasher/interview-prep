@@ -141,7 +141,7 @@ For each job: **why you joined → what you owned → hardest decision → outco
 
 ### E. Mentoring / raising the bar
 
-> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](../../General%20Preparation/Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
+> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
 
 > I raised review standards from syntax to semantics, concurrency, data integrity and failure isolation. On one architecture review, half my findings were confirmed real defects. I made standards adoptable through tutorials, scaffolding and reference implementations.
 

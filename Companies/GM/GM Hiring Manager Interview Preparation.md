@@ -390,7 +390,7 @@ Likely follow-up
 
 ###### 23. How do you mentor and coach engineers, including on AI-assisted workflows?
 
-> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](../../General%20Preparation/Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
+> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
 
 > I coach by giving people real ownership with a safety net. At Expedia I had a mid-level engineer take over releases of the evaluation SDK. I paired with them for the first two, then reviewed, then stepped back. Within a quarter they owned the roadmap.
 >

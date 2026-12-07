@@ -714,7 +714,7 @@ A user deletes a preference. Which copies disappear, including traces and derive
 
 ## 32. How do you mentor and grow engineers
 
-> **Hiring manager version:** widen the answer from one engineer to the whole organization: individual development, team enablement and organizational engineering excellence. Use the consolidated answer in [Mentorship and Team Performance](../../General%20Preparation/Mentorship%20and%20Team%20Performance.md#recommended-consolidated-answer), then tell this story as the individual-level example.
+> **Likely follow-up, "Beyond mentoring, what do you do for the team?":** answer with the day-to-day mechanisms in [Improving the Team Day to Day](../../General%20Preparation/Improving%20the%20Team%20Day%20to%20Day.md#recommended-consolidated-answer): on-call, observability and debugging, shared tools and reusable AI skills, and quality gates.
 
 **Situation and task.** On our evaluation platform, I had become the bottleneck. Every shared-evaluator release and most design questions came through me. One of the mid-level engineers on the itinerary-planning agent team was using the toolkit and clearly wanted to go deeper, so I made it a goal to turn them from a consumer of the platform into an owner of part of it.
 
