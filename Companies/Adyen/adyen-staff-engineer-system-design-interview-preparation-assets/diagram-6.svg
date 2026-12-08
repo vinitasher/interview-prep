@@ -1,41 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" aria-label="Authorization rate data flow" class="dg" role="img" viewbox="0 0 920 360">
+<svg class="dg" viewBox="0 0 920 360" role="img" aria-label="Authorization rate data flow" xmlns="http://www.w3.org/2000/svg" width="920.0" height="360.0"><rect x="0.0" y="0.0" width="920.0" height="360.0" fill="#0f1115"/>
 <text class="h" x="16" y="22">PRODUCE</text>
-<rect class="bk" height="54" rx="8" width="170" x="30" y="34"></rect>
+<rect class="bk" x="30" y="34" width="170" height="54" rx="8"/>
 <text x="115.0" y="58.0">Authorization events</text>
 <text class="s" x="115.0" y="74.0">every attempt</text>
-<rect class="b" height="54" rx="8" width="190" x="240" y="34"></rect>
+<rect class="b" x="240" y="34" width="190" height="54" rx="8"/>
 <text x="335.0" y="58.0">Stream aggregator</text>
 <text class="s" x="335.0" y="74.0">late events re-open window</text>
-<rect class="bk" height="54" rx="8" width="200" x="470" y="34"></rect>
+<rect class="bk" x="470" y="34" width="200" height="54" rx="8"/>
 <text x="570.0" y="58.0">Minute rollups</text>
 <text class="s" x="570.0" y="74.0">COUNTS, never ratios</text>
-<rect class="b" height="54" rx="8" width="180" x="710" y="34"></rect>
+<rect class="b" x="710" y="34" width="180" height="54" rx="8"/>
 <text x="800.0" y="58.0">Hourly / daily rollups</text>
 <text class="s" x="800.0" y="74.0">built from minutes</text>
-<path class="ln" d="M200,61 L240,61"></path>
-<path class="ln" d="M430,61 L470,61"></path>
-<path class="ln" d="M670,61 L710,61"></path>
-<text class="s" style="text-anchor:middle" x="570" y="106">key: merchant, store, method, network, issuer country, minute + refusal reason counts</text>
-<rect class="b" height="44" rx="8" width="300" x="30" y="120"></rect>
+<path class="ln" d="M200,61 L240,61"/>
+<path class="ln" d="M430,61 L470,61"/>
+<path class="ln" d="M670,61 L710,61"/>
+<text class="s" x="570" y="106" style="text-anchor:middle">key: merchant, store, method, network, issuer country, minute + refusal reason counts</text>
+<rect class="b" x="30" y="120" width="300" height="44" rx="8"/>
 <text x="180.0" y="146.0">Nightly recompute vs raw + ledger</text>
-<path class="lnd" d="M115,88 L115,120"></path>
+<path class="lnd" d="M115,88 L115,120"/>
 <text class="h" x="16" y="196">CONSUME (ONE SOURCE OF TRUTH)</text>
-<rect class="b" height="70" rx="8" width="200" x="30" y="210"></rect>
+<rect class="b" x="30" y="210" width="200" height="70" rx="8"/>
 <text x="130.0" y="242.0">Dashboard</text>
 <text class="s" x="130.0" y="258.0">pull; drill-down</text>
-<rect class="b" height="70" rx="8" width="200" x="250" y="210"></rect>
+<rect class="b" x="250" y="210" width="200" height="70" rx="8"/>
 <text x="350.0" y="242.0">Webhook / alert</text>
 <text class="s" x="350.0" y="258.0">push; seasonal baseline</text>
-<rect class="b" height="70" rx="8" width="200" x="470" y="210"></rect>
+<rect class="b" x="470" y="210" width="200" height="70" rx="8"/>
 <text x="570.0" y="242.0">Queryable API + export</text>
 <text class="s" x="570.0" y="258.0">their BI; versioned contract</text>
-<rect class="ba" height="70" rx="8" width="200" x="690" y="210"></rect>
+<rect class="ba" x="690" y="210" width="200" height="70" rx="8"/>
 <text x="790.0" y="242.0">Assistant</text>
 <text class="s" x="790.0" y="258.0">“why did it drop?”</text>
-<path class="ln" d="M800,88 L800,180 L130,180 L130,210"></path>
-<path class="ln" d="M800,88 L800,180 L350,180 L350,210"></path>
-<path class="ln" d="M800,88 L800,180 L570,180 L570,210"></path>
-<path class="ln" d="M800,88 L800,180 L790,180 L790,210"></path>
-<text class="s" style="text-anchor:middle" x="460" y="310">Divide attempts by authorised at read time, so any grouping is a cheap sum over thousands of rows.</text>
-<text class="s" style="text-anchor:middle" x="460" y="330">Rare high-cardinality drill-downs (e.g. BIN range) go to raw recent data, slower, with a time limit.</text>
+<path class="ln" d="M800,88 L800,180 L130,180 L130,210"/>
+<path class="ln" d="M800,88 L800,180 L350,180 L350,210"/>
+<path class="ln" d="M800,88 L800,180 L570,180 L570,210"/>
+<path class="ln" d="M800,88 L800,180 L790,180 L790,210"/>
+<text class="s" x="460" y="310" style="text-anchor:middle">Divide attempts by authorised at read time, so any grouping is a cheap sum over thousands of rows.</text>
+<text class="s" x="460" y="330" style="text-anchor:middle">Rare high-cardinality drill-downs (e.g. BIN range) go to raw recent data, slower, with a time limit.</text>
 </svg>

@@ -1,56 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" aria-label="Terminal fleet triage pipeline" class="dg" role="img" viewbox="0 0 920 400">
+<svg class="dg" viewBox="0 0 920 400" role="img" aria-label="Terminal fleet triage pipeline" xmlns="http://www.w3.org/2000/svg" width="920.0" height="400.0"><rect x="0.0" y="0.0" width="920.0" height="400.0" fill="#0f1115"/>
 <text class="h" x="16" y="22">DETERMINISTIC</text>
-<rect class="b" height="54" rx="8" width="160" x="30" y="34"></rect>
+<rect class="b" x="30" y="34" width="160" height="54" rx="8"/>
 <text x="110.0" y="58.0">Terminal telemetry</text>
 <text class="s" x="110.0" y="74.0">heartbeats, errors, acks</text>
-<rect class="b" height="54" rx="8" width="170" x="220" y="34"></rect>
+<rect class="b" x="220" y="34" width="170" height="54" rx="8"/>
 <text x="305.0" y="58.0">Fingerprint</text>
 <text class="s" x="305.0" y="74.0">type, model, fw, config</text>
-<rect class="b" height="54" rx="8" width="200" x="420" y="34"></rect>
+<rect class="b" x="420" y="34" width="200" height="54" rx="8"/>
 <text x="520.0" y="58.0">Cluster into incidents</text>
 <text class="s" x="520.0" y="74.0">same cause, 15-min window</text>
-<rect class="bk" height="54" rx="8" width="240" x="650" y="34"></rect>
+<rect class="bk" x="650" y="34" width="240" height="54" rx="8"/>
 <text x="770.0" y="58.0">Score: revenue at risk</text>
 <text class="s" x="770.0" y="74.0">volume these terminals take now</text>
-<path class="ln" d="M190,61 L220,61"></path>
-<path class="ln" d="M390,61 L420,61"></path>
-<path class="ln" d="M620,61 L650,61"></path>
-<text class="s" style="text-anchor:middle" x="460" y="108">3,000 alerts become ~3 incidents, ranked by money at risk</text>
+<path class="ln" d="M190,61 L220,61"/>
+<path class="ln" d="M390,61 L420,61"/>
+<path class="ln" d="M620,61 L650,61"/>
+<text class="s" x="460" y="108" style="text-anchor:middle">3,000 alerts become ~3 incidents, ranked by money at risk</text>
 <text class="h" x="16" y="140">AI (OFF THE PAYMENT PATH)</text>
-<rect class="ba" height="92" rx="8" width="400" x="30" y="152"></rect>
+<rect class="ba" x="30" y="152" width="400" height="92" rx="8"/>
 <text x="230.0" y="202.0"></text>
 <text x="230" y="174">Triage agent: read-only tools</text>
 <text class="s" x="230" y="194">event log · config diff · firmware rollouts</text>
 <text class="s" x="230" y="210">network tests · known issues · platform incidents</text>
 <text class="s" x="230" y="228">structured output schema</text>
-<rect class="b" height="92" rx="8" width="200" x="470" y="152"></rect>
+<rect class="b" x="470" y="152" width="200" height="92" rx="8"/>
 <text x="570.0" y="195.0">Diagnosis + citations</text>
 <text class="s" x="570.0" y="211.0">code checks every cited ID</text>
-<rect class="b" height="92" rx="8" width="190" x="700" y="152"></rect>
+<rect class="b" x="700" y="152" width="190" height="92" rx="8"/>
 <text x="795.0" y="195.0">Proposed fix</text>
 <text class="s" x="795.0" y="211.0">blast radius shown</text>
-<path class="ln" d="M770,88 L770,120 L230,120 L230,152"></path>
-<path class="ln" d="M430,198 L470,198"></path>
-<path class="ln" d="M670,198 L700,198"></path>
+<path class="ln" d="M770,88 L770,120 L230,120 L230,152"/>
+<path class="ln" d="M430,198 L470,198"/>
+<path class="ln" d="M670,198 L700,198"/>
 <text class="h" x="16" y="278">GUARDED ACTION</text>
-<rect class="bk" height="54" rx="8" width="210" x="30" y="290"></rect>
+<rect class="bk" x="30" y="290" width="210" height="54" rx="8"/>
 <text x="135.0" y="314.0">Policy gate</text>
 <text class="s" x="135.0" y="330.0">risk class, scope, caps</text>
-<rect class="b" height="54" rx="8" width="200" x="280" y="290"></rect>
+<rect class="b" x="280" y="290" width="200" height="54" rx="8"/>
 <text x="380.0" y="314.0">Low risk + opt-in</text>
 <text class="s" x="380.0" y="330.0">auto-apply</text>
-<rect class="b" height="40" rx="8" width="200" x="280" y="350"></rect>
+<rect class="b" x="280" y="350" width="200" height="40" rx="8"/>
 <text x="380.0" y="374.0">Otherwise: human approves</text>
-<rect class="b" height="54" rx="8" width="190" x="520" y="290"></rect>
+<rect class="b" x="520" y="290" width="190" height="54" rx="8"/>
 <text x="615.0" y="314.0">Waves + health check</text>
 <text class="s" x="615.0" y="330.0">auto-rollback by version</text>
-<rect class="ba" height="54" rx="8" width="150" x="740" y="290"></rect>
+<rect class="ba" x="740" y="290" width="150" height="54" rx="8"/>
 <text x="815.0" y="314.0">Feedback</text>
 <text class="s" x="815.0" y="330.0">to eval set</text>
-<path class="ln" d="M795,244 L795,268 L135,268 L135,290"></path>
-<path class="ln" d="M240,317 L280,317"></path>
-<path class="ln" d="M240,330 L280,368"></path>
-<path class="ln" d="M480,317 L520,317"></path>
-<path class="ln" d="M480,370 L615,370 L615,344"></path>
-<path class="ln" d="M710,317 L740,317"></path>
+<path class="ln" d="M795,244 L795,268 L135,268 L135,290"/>
+<path class="ln" d="M240,317 L280,317"/>
+<path class="ln" d="M240,330 L280,368"/>
+<path class="ln" d="M480,317 L520,317"/>
+<path class="ln" d="M480,370 L615,370 L615,344"/>
+<path class="ln" d="M710,317 L740,317"/>
 </svg>

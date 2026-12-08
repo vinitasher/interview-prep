@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" aria-label="Event pipeline architecture" class="dg" role="img" viewbox="0 0 920 470">
+<svg class="dg" viewBox="0 0 920 470" role="img" aria-label="Event pipeline architecture" xmlns="http://www.w3.org/2000/svg" width="920.0" height="470.0"><rect x="0.0" y="0.0" width="920.0" height="470.0" fill="#0f1115"/>
 <text class="h" x="16" y="22">SOURCES</text>
-<rect class="b" height="46" rx="8" width="260" x="30" y="32"></rect><text x="160" y="52">Web and mobile SDK</text><text class="s" x="160" y="68">batch, retry, local buffer</text>
-<rect class="b" height="46" rx="8" width="260" x="330" y="32"></rect><text x="460" y="52">Device agent (laptops)</text><text class="s" x="460" y="68">offline queue, days late</text>
-<rect class="b" height="46" rx="8" width="260" x="630" y="32"></rect><text x="760" y="52">Backend services</text><text class="s" x="760" y="68">audit, auth, payments</text>
-<rect class="bk" height="40" rx="8" width="860" x="30" y="106"></rect><text x="460" y="131">Collectors (stateless): auth, schema validate, stamp receivedAt, write to Kafka, then 202</text>
-<path class="ln" d="M160,78 L160,106"></path><path class="ln" d="M460,78 L460,106"></path><path class="ln" d="M760,78 L760,106"></path>
-<rect class="b" height="44" rx="8" width="400" x="30" y="172"></rect><text x="230" y="192">Kafka: raw events, partitioned by company + actor</text><text class="s" x="230" y="208">7 days retention, replayable</text>
-<path class="ln" d="M230,146 L230,172"></path>
-<rect class="b" height="44" rx="8" width="420" x="470" y="172"></rect><text x="680" y="192">Kafka: employee graph changes (compacted)</text><text class="s" x="680" y="208">versioned attributes, from the graph outbox</text>
+<rect class="b" x="30" y="32" width="260" height="46" rx="8"/><text x="160" y="52">Web and mobile SDK</text><text class="s" x="160" y="68">batch, retry, local buffer</text>
+<rect class="b" x="330" y="32" width="260" height="46" rx="8"/><text x="460" y="52">Device agent (laptops)</text><text class="s" x="460" y="68">offline queue, days late</text>
+<rect class="b" x="630" y="32" width="260" height="46" rx="8"/><text x="760" y="52">Backend services</text><text class="s" x="760" y="68">audit, auth, payments</text>
+<rect class="bk" x="30" y="106" width="860" height="40" rx="8"/><text x="460" y="131">Collectors (stateless): auth, schema validate, stamp receivedAt, write to Kafka, then 202</text>
+<path class="ln" d="M160,78 L160,106"/><path class="ln" d="M460,78 L460,106"/><path class="ln" d="M760,78 L760,106"/>
+<rect class="b" x="30" y="172" width="400" height="44" rx="8"/><text x="230" y="192">Kafka: raw events, partitioned by company + actor</text><text class="s" x="230" y="208">7 days retention, replayable</text>
+<path class="ln" d="M230,146 L230,172"/>
+<rect class="b" x="470" y="172" width="420" height="44" rx="8"/><text x="680" y="192">Kafka: employee graph changes (compacted)</text><text class="s" x="680" y="208">versioned attributes, from the graph outbox</text>
 <text class="h" x="16" y="244">STREAM (REAL TIME)</text>
-<rect class="bk" height="56" rx="8" width="860" x="30" y="254"></rect><text x="460" y="276">Stream processor (Flink): dedupe by eventId → enrich from local versioned graph state → event-time windows with watermarks</text><text class="s" x="460" y="294">keyed state per (company, actor); late events within the allowed lateness update windows</text>
-<path class="ln" d="M230,216 L230,254"></path><path class="ln" d="M680,216 L680,254"></path>
-<rect class="b" height="50" rx="8" width="270" x="30" y="338"></rect><text x="165" y="358">OLAP store (Pinot or ClickHouse)</text><text class="s" x="165" y="375">minute rollups, dashboards</text>
-<rect class="b" height="50" rx="8" width="270" x="330" y="338"></rect><text x="465" y="358">Alert evaluator</text><text class="s" x="465" y="375">rules on windows → notifications</text>
-<rect class="ba" height="50" rx="8" width="260" x="630" y="338"></rect><text x="760" y="358">Anomaly and agent triage</text><text class="s" x="760" y="375">"why did this spike?"</text>
-<path class="ln" d="M165,310 L165,338"></path><path class="ln" d="M465,310 L465,338"></path><path class="ln" d="M760,310 L760,338"></path>
+<rect class="bk" x="30" y="254" width="860" height="56" rx="8"/><text x="460" y="276">Stream processor (Flink): dedupe by eventId → enrich from local versioned graph state → event-time windows with watermarks</text><text class="s" x="460" y="294">keyed state per (company, actor); late events within the allowed lateness update windows</text>
+<path class="ln" d="M230,216 L230,254"/><path class="ln" d="M680,216 L680,254"/>
+<rect class="b" x="30" y="338" width="270" height="50" rx="8"/><text x="165" y="358">OLAP store (Pinot or ClickHouse)</text><text class="s" x="165" y="375">minute rollups, dashboards</text>
+<rect class="b" x="330" y="338" width="270" height="50" rx="8"/><text x="465" y="358">Alert evaluator</text><text class="s" x="465" y="375">rules on windows → notifications</text>
+<rect class="ba" x="630" y="338" width="260" height="50" rx="8"/><text x="760" y="358">Anomaly and agent triage</text><text class="s" x="760" y="375">"why did this spike?"</text>
+<path class="ln" d="M165,310 L165,338"/><path class="ln" d="M465,310 L465,338"/><path class="ln" d="M760,310 L760,338"/>
 <text class="h" x="16" y="414">OFFLINE (EXACT)</text>
-<rect class="b" height="38" rx="8" width="860" x="30" y="422"></rect><text x="460" y="446">Enriched events → object storage lake (Parquet, partitioned by company/date) → nightly batch recompute overwrites the day's rollups</text>
+<rect class="b" x="30" y="422" width="860" height="38" rx="8"/><text x="460" y="446">Enriched events → object storage lake (Parquet, partitioned by company/date) → nightly batch recompute overwrites the day's rollups</text>
 </svg>

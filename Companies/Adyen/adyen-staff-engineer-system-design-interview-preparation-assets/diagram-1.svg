@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" aria-label="Interview timeline" class="dg" role="img" viewbox="0 0 920 200">
+<svg class="dg" viewBox="0 0 920 200" role="img" aria-label="Interview timeline" xmlns="http://www.w3.org/2000/svg" width="920.0" height="200.0"><rect x="0.0" y="0.0" width="920.0" height="200.0" fill="#0f1115"/>
 <text class="h" x="16" y="22">60-MINUTE ROUND</text>
-<rect class="b" height="44" rx="8" width="70.0" x="40.0" y="40"></rect>
+<rect class="b" x="40.0" y="40" width="70.0" height="44" rx="8"/>
 <text x="75.0" y="66.0">Intro</text>
-<rect class="bk" height="44" rx="8" width="350.0" x="110.0" y="40"></rect>
+<rect class="bk" x="110.0" y="40" width="350.0" height="44" rx="8"/>
 <text x="285.0" y="66.0">Requirements + high-level design</text>
-<rect class="bk" height="44" rx="8" width="308.0" x="460.0" y="40"></rect>
+<rect class="bk" x="460.0" y="40" width="308.0" height="44" rx="8"/>
 <text x="614.0" y="66.0">Deep dive + follow-ups</text>
-<rect class="b" height="44" rx="8" width="112.0" x="768.0" y="40"></rect>
+<rect class="b" x="768.0" y="40" width="112.0" height="44" rx="8"/>
 <text x="824.0" y="66.0">Q&amp;A</text>
-<text class="s" style="text-anchor:middle" x="40.0" y="104">0</text>
-<text class="s" style="text-anchor:middle" x="110.0" y="104">5</text>
-<text class="s" style="text-anchor:middle" x="250.0" y="104">15</text>
-<text class="s" style="text-anchor:middle" x="320.0" y="104">20</text>
-<text class="s" style="text-anchor:middle" x="460.0" y="104">30</text>
-<text class="s" style="text-anchor:middle" x="670.0" y="104">45</text>
-<text class="s" style="text-anchor:middle" x="768.0" y="104">52</text>
-<text class="s" style="text-anchor:middle" x="880.0" y="104">60</text>
-<path class="lnd" d="M250.0,90 L250.0,128"></path>
-<rect class="ba" height="44" rx="8" width="190" x="230.0" y="130"></rect>
+<text class="s" x="40.0" y="104" style="text-anchor:middle">0</text>
+<text class="s" x="110.0" y="104" style="text-anchor:middle">5</text>
+<text class="s" x="250.0" y="104" style="text-anchor:middle">15</text>
+<text class="s" x="320.0" y="104" style="text-anchor:middle">20</text>
+<text class="s" x="460.0" y="104" style="text-anchor:middle">30</text>
+<text class="s" x="670.0" y="104" style="text-anchor:middle">45</text>
+<text class="s" x="768.0" y="104" style="text-anchor:middle">52</text>
+<text class="s" x="880.0" y="104" style="text-anchor:middle">60</text>
+<path class="lnd" d="M250.0,90 L250.0,128"/>
+<rect class="ba" x="230.0" y="130" width="190" height="44" rx="8"/>
 <text x="325.0" y="149.0">Raise AI here (min ~15)</text>
 <text class="s" x="325.0" y="165.0">right after the diagram</text>
-<path class="lnd" d="M460.0,90 L460.0,128"></path>
-<rect class="b" height="44" rx="8" width="200" x="450.0" y="130"></rect>
+<path class="lnd" d="M460.0,90 L460.0,128"/>
+<rect class="b" x="450.0" y="130" width="200" height="44" rx="8"/>
 <text x="550.0" y="149.0">Midpoint: AI milestone</text>
 <text class="s" x="550.0" y="165.0">interviewer hints if you haven't</text>
-<rect class="b" height="44" rx="8" width="120" x="100.0" y="130"></rect>
+<rect class="b" x="100.0" y="130" width="120" height="44" rx="8"/>
 <text x="160.0" y="149.0">Clarify, numbers</text>
 <text class="s" x="160.0" y="165.0">min 5 to 12</text>
-<rect class="bk" height="44" rx="8" width="220" x="662.0" y="130"></rect>
+<rect class="bk" x="662.0" y="130" width="220" height="44" rx="8"/>
 <text x="772.0" y="149.0">Each follow-up: change,</text>
 <text class="s" x="772.0" y="165.0">trade-off, verify at scale</text>
 </svg>

@@ -161,6 +161,45 @@ Calibrate the example judges against a labelled set run on real models, add pair
 
 Three parts that never see each other: targets, evaluators and the runner between them. A target runs one case against an agent and produces a `RunRecord`. Evaluators read only the record and return scores. The runner owns everything else: loading cases, preflight, concurrency, judges, storage, baselines, the gate and reports. Because evaluators only know the record, the same `tool_selection` check scores an in-process Tern agent and a remote agent over HTTP identically.
 
+```mermaid
+flowchart TB
+    cli["tern-eval CLI<br/><small>init, check, list, run, compare, split, capture, calibrate, online</small>"]
+    subgraph inputs["Team repo"]
+      cfg["evals.yaml<br/><small>config.py: targets, datasets, suites, thresholds</small>"]
+      cases["JSONL cases<br/><small>cases.py: input, expect, constraints</small>"]
+      jdir["evals/judges<br/><small>prompt overrides, labels, calibration cards</small>"]
+    end
+    subgraph core["tern.evals"]
+      runner["Runner<br/><small>runner.py: preflight, concurrency, gate</small>"]
+      targets["Targets<br/><small>targets.py: Tern, HTTP SSE, A2A, stored records</small>"]
+      record@{ shape: h-cyl, label: "RunRecord v1 (record.py)" }
+      evaluators["Evaluators<br/><small>evaluators.py: 14 deterministic</small>"]
+      judges["Judges<br/><small>judges.py: 6 LLM judges, calibration, kappa</small>"]
+      prompts["Prompt assets<br/><small>prompts/: versioned, hashed</small>"]
+      scores["Scores<br/><small>scores.py: 0 to 1 or not applicable</small>"]
+    end
+    store[("EvalStore<br/><small>store.py: eval_runs, eval_case_results, eval_scores</small>")]
+    reports["Reports<br/><small>report.py: report.json, report.md, baseline deltas</small>"]
+    exporters["Exporters<br/><small>exporters.py: OpenTelemetry</small>"]
+    judge_model["Judge model<br/><small>Anthropic or OpenAI</small>"]
+
+    cli --> cfg
+    cli --> runner
+    cfg --> runner
+    cases --> runner
+    runner --> targets --> record
+    record --> evaluators --> scores
+    record --> judges --> scores
+    prompts --> judges
+    jdir --> judges
+    judges --> judge_model
+    scores --> runner
+    runner --> store
+    runner --> reports
+    runner --> exporters
+    store -- "baseline run" --> reports
+```
+
 ### What is the run contract, and why version it?
 
 `RunRecord` is a frozen [Pydantic](https://docs.pydantic.dev/latest/) model with `contract_version: 1`: `final_text`, `outcome`, `turns`, `tool_calls` (name, args, output, error, status), `grounding` (the text the answer may cite, tagged by source), `route`, `usage`, `duration_millis`, `fingerprint`, `example` (the case echoed back), `trace_id` and `started_at_millis`. It's versioned because it's the API between every agent team and every evaluator. Adding an optional field is free; changing one bumps the major, and readers reject a major they don't know instead of guessing.
