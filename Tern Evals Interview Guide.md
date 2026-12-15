@@ -382,6 +382,47 @@ flowchart LR
 
 *Failures in production become reviewed cases that gate the next change.*
 
+### Give an example where eval results changed a launch decision.
+
+**How to tell these.** Each one is a walkthrough of how you make a launch call. Where a real event of yours matches, tell your real details as fact; otherwise present it as "here's how I run it", not as something that happened. Numbers are illustrative.
+
+The pattern is the same every time: offline evals say ship, a scored canary or shadow run split by slice or severity says "not all of it", and the decision is a scoped launch, not a veto.
+
+```mermaid
+flowchart LR
+    offline["Offline evals green<br/><small>CI gate passes</small>"] --> canary["Canary or shadow<br/><small>scored by calibrated judges</small>"]
+    canary --> split{"Split by intent,<br/>slice or severity:<br/>any slice below bar?"}
+    split -- "no" --> all["Ship to everyone"]
+    split -- "yes" --> scoped["Scoped launch<br/><small>ship the rest on time, hold that slice</small>"]
+    scoped --> fix["Fix the cause"]
+    fix --> cases[("Failing answers<br/>become regression cases")]
+    cases --> offline
+```
+
+**1. Model upgrade: the average hid one journey.**
+- **Setup.** A newer, cheaper model is ready. CI is green on tool selection, routing and latency, and product wants it live this week.
+- **Catch.** On a canary slice, a calibrated per-claim [faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/) judge scores new and old side by side. Overall it's flat, but hotel-detail answers have about twice the unsupported claims: amenities the tool never returned, like a "rooftop pool". The judge's calibration card is current, so the team acts instead of arguing.
+- **Decision.** Ship everything except hotel details on time; keep that journey on the old model. The model was filling gaps from its own knowledge, so the instruction now says "not listed". The failing answers join the gate, and hotel details ship a week later.
+- **Line to land.** "An average hides the slice that hurts users. A trusted judge is what lets you hold one slice and ship the rest on time."
+
+**2. Prompt change: the "helpful" prompt that skipped a tool.**
+- **Setup.** A prompt edit makes answers warmer and more detailed. In side-by-side review, people prefer it.
+- **Catch.** Quality judges are green, but the deterministic `tool_selection` check drops on multi-city trips: the longer prompt nudges the agent to answer availability from memory instead of calling the tool.
+- **Decision.** Hold the change, because a nicer answer with stale availability is worse than a plain one. Tone rules move after tool calls, multi-city cases join the gate, and it ships two days later.
+- **Line to land.** "A preference score said people liked it. A trajectory check said it was wrong."
+
+**3. New journey: cut scope, keep the date.**
+- **Setup.** A new "plan my weekend" journey has a marketing date. The eval set was written before the build, and its pass rate is the acceptance bar agreed with product.
+- **Catch.** Two weeks out, single-city trips pass. Trips with a flight miss the bar, because flight changes are where the agent gets times wrong.
+- **Decision.** Launch single-city on the date and keep flight trips behind a flag until they pass. Marketing keeps its date; flights follow when the gate is green.
+- **Line to land.** "The eval set turned 'is it ready?' into 'which part is ready?'"
+
+**4. Hardware program: one critical miss stops a rollout.** (From the hardware-development proposal; the product is fictional.)
+- **Setup.** A test-triage agent for a scooter program has run in shadow for six weeks. It matches engineers' root causes on most failures, and the team wants it drafting change requests for real.
+- **Catch.** The severity gate shows one critical miss: a brake-test failure it blamed on the test rig, which was really a bad batch of brake pads.
+- **Decision.** Live for non-safety triage only. The miss becomes a replay case, and brake and battery scope reopens after a shadow period with 100% recall on critical cases.
+- **Line to land.** "The average said ready. The gate said not for brakes, so we launched where it was safe."
+
 ### Walk me through the whole loop.
 
 A change opens a PR, the deterministic suite gates it against the baseline, and a merge makes the run a new baseline. Production runs are stored; the daily online job judges a sample; low scores become draft cases; a person reviews them and commits; and they gate the next change.
